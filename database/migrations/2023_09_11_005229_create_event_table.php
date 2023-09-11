@@ -14,12 +14,11 @@ return new class extends Migration
         Schema::create('event', function (Blueprint $table) {
             $table->id();
             $table->string('nama');
+            $table->enum('jenis', ['kabupaten/kota', 'provinsi', 'nasional', 'internasional']);
             $table->text('lokasi')->nullable();
             $table->date('tanggal_mulai');
             $table->date('tanggal_selesai');
             $table->string('foto');
-
-            $table->foreignId('venue_id')->constrained('venue');
 
             $table->timestamps();
         });

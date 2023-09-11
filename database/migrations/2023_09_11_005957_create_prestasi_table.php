@@ -13,12 +13,9 @@ return new class extends Migration
     {
         Schema::create('prestasi', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_event')->nullable();
-            $table->string('lokasi')->nullable();
             $table->integer('emas');
             $table->integer('perak');
             $table->integer('perunggu');
-            $table->string('file_sertifikat');
 
             $table->foreignId('atlet_id')->constrained('atlet');
             $table->foreignId('event_id')->constrained('event');

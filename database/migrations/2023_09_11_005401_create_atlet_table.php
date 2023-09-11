@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('nomor_kartu_keluarga');
             $table->string('tempat_lahir');
             $table->date('tanggal_lahir');
-            $table->string('jenis_kelamin');
+            $table->enum('jenis_kelamin', ['L', 'P']);
             $table->string('status');
             $table->string('agama');
             $table->string('pekerjaan');

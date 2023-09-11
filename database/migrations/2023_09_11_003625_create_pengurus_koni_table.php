@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('nik')->unique();
             $table->string('tempat_lahir');
             $table->date('tanggal_lahir');
-            $table->string('jenis_kelamin');
+            $table->enum('jenis_kelamin', ['L', 'P']);
             $table->string('pendidikan');
             $table->string('jabaatan');
             $table->string('nomor_hp');
