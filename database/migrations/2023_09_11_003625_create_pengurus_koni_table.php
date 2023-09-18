@@ -19,11 +19,12 @@ return new class extends Migration
             $table->date('tanggal_lahir');
             $table->enum('jenis_kelamin', ['L', 'P']);
             $table->string('pendidikan');
-            $table->string('jabaatan');
+            $table->string('jabatan');
             $table->string('nomor_hp');
             $table->text('alamat');
             $table->string('foto');
             $table->string('foto_ktp');
+
             $table->timestamps();
         });
     }

@@ -20,6 +20,7 @@ return new class extends Migration
             $table->date('tanggal_sk');
             $table->string('masa_bakti');
             $table->string('foto');
+
             $table->timestamps();
         });
     }
