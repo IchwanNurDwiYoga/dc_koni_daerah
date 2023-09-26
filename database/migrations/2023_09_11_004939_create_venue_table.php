@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nama');
             $table->text('sejarah');
+            $table->integer('kapasitas');
             $table->string('kondisi');
             $table->string('email');
             $table->string('nomor_hp');

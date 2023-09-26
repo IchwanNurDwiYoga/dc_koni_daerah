@@ -34,24 +34,53 @@ Route::middleware('auth')->group(function(){
 
     Route::get('/admin', [PengurusKoniController::class, 'show'])->name('admin');
     Route::post('/admin', [PengurusKoniController::class, 'store'])->name('admin.store');
+    Route::put('/admin/{id}', [PengurusKoniController::class, 'update'])->name('admin.update');
     Route::delete('/admin/{id}', [PengurusKoniController::class, 'destroy'])->name('admin.destroy');
-
+    Route::delete('/admin', [PengurusKoniController::class, 'destroySelected'])->name('admin.destroySelected');
+    Route::delete('/trunc/admin', [PengurusKoniController::class, 'destroyAll'])->name('admin.destroyAll');
 
     Route::get('/athlete', [AtletController::class, 'show'])->name('athlete');
 
-
     Route::get('/event', [EventController::class, 'show'])->name('event');
-
+    Route::post('/event', [EventController::class, 'store'])->name('event.store');
+    Route::put('/event/{id}', [EventController::class, 'update'])->name('event.update');
+    Route::delete('/event/{id}', [EventController::class, 'destroy'])->name('event.destroy');
+    Route::delete('/event', [EventController::class, 'destroySelected'])->name('event.destroySelected');
+    Route::delete('/trunc/event', [EventController::class, 'destroyAll'])->name('event.destroyAll');
 
     Route::get('/venue', [VenueController::class, 'show'])->name('venue');
-
+    Route::post('/venue', [VenueController::class, 'store'])->name('venue.store');
+    Route::put('/venue/{id}', [VenueController::class, 'update'])->name('venue.update');
+    Route::delete('/venue/{id}', [VenueController::class, 'destroy'])->name('venue.destroy');
+    Route::delete('/venue', [VenueController::class, 'destroySelected'])->name('venue.destroySelected');
+    Route::delete('/trunc/venue', [VenueController::class, 'destroyAll'])->name('venue.destroyAll');
 
     Route::get('/coach', [PelatihController::class, 'show'])->name('coach');
+    Route::post('/coach', [PelatihController::class, 'store'])->name('coach.store');
+    Route::put('/coach/{id}', [PelatihController::class, 'update'])->name('coach.update');
+    Route::delete('/coach/{id}', [PelatihController::class, 'destroy'])->name('coach.destroy');
+    Route::delete('/coach', [PelatihController::class, 'destroySelected'])->name('coach.destroySelected');
+    Route::delete('/trunc/coach', [PelatihController::class, 'destroyAll'])->name('coach.destroyAll');
+
 
     Route::get('/sports-admin', [PengurusProvinsiCaborController::class, 'show'])->name('sports-admin');
+    Route::post('/sports-admin', [PengurusProvinsiCaborController::class, 'store'])->name('sports-admin.store');
+    Route::put('/sports-admin/{id}', [PengurusProvinsiCaborController::class, 'update'])->name('sports-admin.update');
+    Route::delete('/sports-admin/{id}', [PengurusProvinsiCaborController::class, 'destroy'])->name('sports-admin.destroy');
+    Route::delete('/sports-admin', [PengurusProvinsiCaborController::class, 'destroySelected'])->name('sports-admin.destroySelected');
+    Route::delete('/trunc/sports-admin', [PengurusProvinsiCaborController::class, 'destroyAll'])->name('sports-admin.destroyAll');
 
     Route::get('/referee', [WasitController::class, 'show'])->name('referee');
+    Route::post('/referee', [WasitController::class, 'store'])->name('referee.store');
+    Route::put('/referee/{id}', [WasitController::class, 'update'])->name('referee.update');
+    Route::delete('/referee/{id}', [WasitController::class, 'destroy'])->name('referee.destroy');
+    Route::delete('/referee', [WasitController::class, 'destroySelected'])->name('referee.destroySelected');
+    Route::delete('/trunc/referee', [WasitController::class, 'destroyAll'])->name('referee.destroyAll');
 
     Route::get('/sports', [CaborController::class, 'show'])->name('sports');
-
+    Route::post('/sports', [CaborController::class, 'store'])->name('sports.store');
+    Route::put('/sports/{id}', [CaborController::class, 'update'])->name('sports.update');
+    Route::delete('/sports/{id}', [CaborController::class, 'destroy'])->name('sports.destroy');
+    Route::delete('/sports', [CaborController::class, 'destroySelected'])->name('sports.destroySelected');
+    Route::delete('/trunc/sports', [CaborController::class, 'destroyAll'])->name('sports.destroyAll');
 });

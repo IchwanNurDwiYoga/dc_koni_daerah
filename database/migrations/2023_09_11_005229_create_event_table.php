@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('event', function (Blueprint $table) {
             $table->id();
             $table->string('nama');
-            $table->enum('jenis', ['kabupaten/kota', 'provinsi', 'nasional', 'internasional']);
+            $table->enum('jenis', ['Kabupaten/kota', 'Provinsi', 'Nasional', 'Internasional']);
             $table->text('lokasi')->nullable();
             $table->date('tanggal_mulai');
             $table->date('tanggal_selesai');

@@ -8,4 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 class Event extends Model
 {
     use HasFactory;
+
+    protected $table = 'event';
+
+    protected $fillable = [
+        'nama',
+        'jenis',
+        'lokasi',
+        'tanggal_mulai',
+        'tanggal_selesai',
+        'foto',
+    ];
 }

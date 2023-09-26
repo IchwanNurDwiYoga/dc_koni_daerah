@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->string('nama');
             $table->string('nik');
-            $table->string('nama_cabor');
             $table->string('jabatan');
             $table->string('masa_bakti');
             $table->text('alamat');

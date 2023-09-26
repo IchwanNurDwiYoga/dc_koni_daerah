@@ -1,138 +1,164 @@
 <template>
-    <div
-        class="fixed group left-0 top-0 z-20 min-h-screen h-screen lg:w-[calc(14rem)] border-r border-gray-300/40 bg-white w-[calc(3.73rem)] hover:w-56 hover:shadow-2xl"
-        >
+    <div class="fixed group left-0 top-0 z-20 min-h-screen h-screen lg:w-[calc(14rem)] border-r border-gray-300/40 bg-white w-[calc(3.73rem)] hover:w-56 hover:shadow-2xl">
         <div class="flex flex-col justify-between">
             <div>
                 <div class="h-16 flex items-center border-b">
                     <Link href="/" method="GET" class="block w-max px-3 hover:text-black">
-                    <div class="w-max flex items-center">
-                        <img class="h-10" src="/images/koniriau.ico" alt="KONI Riau">
-                        <div class="hidden lg:block mx-8 group-hover:block">KONI RIAU</div>
-                    </div>
+                        <div class="w-max flex items-center">
+                            <img class="h-10" src="/images/koniriau.ico" alt="KONI Riau">
+                            <div class="hidden lg:block mx-8 group-hover:block">KONI RIAU</div>
+                        </div>
                     </Link>
                 </div>
                 <div class="mt-6">
                     <ul class="px-1 -ml-px font-medium tracking-wide">
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/" method="GET" class="block py-3 w-[52px] group-hover:w-full  lg:w-full"
-                            :class="{
-                            'bg-gradient-to-r from-sky-600 to-cyan-400 text-white hover:text-gray-600': route().current('home'),
-        'hover:text-sky-600': !route().current('home')
-                            }">
-
-                            <div class="w-max flex items-center px-3 gap-4">
-                                <IconHome class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Dashboard</span>
-                            </div>
+                            <Link
+                                href="/"
+                                method="GET"
+                                class="block py-3 w-[52px] group-hover:w-full  lg:w-full"
+                                :class="{
+                                'selected': route().current('home'),
+                                'hover:text-sky-600': !route().current('home')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconHome class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Dashboard</span>
+                                </div>
                             </Link>
                         </li>
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/about" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                            :class="{
-                            'bg-gradient-to-r from-sky-600 to-cyan-400 hover:text-gray-600 text-white': route().current('about'),
-        'hover:text-sky-600': !route().current('about')
-                            }">
-                            <div class="w-max flex items-center px-3 gap-4">
-                                <IconListNumbers class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Visi dan Misi</span>
-                            </div>
+                            <Link
+                                href="/about"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('about'),
+                                    'hover:text-sky-600': !route().current('about')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconListNumbers class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Visi dan Misi</span>
+                                </div>
                             </Link>
                         </li>
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/admin" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                            :class="{
-                            'bg-gradient-to-r from-sky-600 to-cyan-400 hover:text-gray-600 text-white': route().current('admin'),
-        'hover:text-sky-600': !route().current('admin')
-                            }">
-                            <div class="w-max flex items-center px-3 gap-4">
-                                <IconUserPentagon class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Pengurus KONI</span>
-                            </div>
+                            <Link
+                                href="/admin"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('admin'),
+                                    'hover:text-sky-600': !route().current('admin')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconUserPentagon class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Pengurus KONI</span>
+                                </div>
                             </Link>
                         </li>
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/sports-admin" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                            :class="{
-                            'bg-gradient-to-r from-sky-600 to-cyan-400 hover:text-gray-600 text-white': route().current('sports-adminitrator'),
-        'hover:text-sky-600': !route().current('sports-adminitrator')
-                            }">
-                            <div class="w-max flex items-center px-3 gap-4">
-                                <IconUsersGroup class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Pengprov Cabor</span>
-                            </div>
+                            <Link
+                                href="/sports-admin"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
+                                    'selected': route().current('sports-admin'),
+                                    'hover:text-sky-600': !route().current('sports-admin')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconUsersGroup class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Pengprov Cabor</span>
+                                </div>
                             </Link>
                         </li>
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/sports" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                            :class="{
-                            'bg-gradient-to-r from-sky-600 to-cyan-400 hover:text-gray-600 text-white': route().current('sports'),
-        'hover:text-sky-600': !route().current('sports')
-                            }">
-                            <div class="w-max flex items-center px-3 gap-4">
-                                <IconOlympics class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Cabor</span>
-                            </div>
+                            <Link
+                                href="/sports"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('sports'),
+                                    'hover:text-sky-600': !route().current('sports')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconOlympics class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Cabor</span>
+                                </div>
                             </Link>
                         </li>
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/athlete" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                            :class="{
-                            'bg-gradient-to-r from-sky-600 to-cyan-400 hover:text-gray-600 text-white': route().current('athlete'),
-        'hover:text-sky-600': !route().current('athlete')
-                            }">
-                            <div class="w-max flex items-center px-3 gap-4">
-                                <IconRun class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Atlet</span>
-                            </div>
+                            <Link
+                                href="/athlete"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('athlete'),
+                                    'hover:text-sky-600': !route().current('athlete')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconRun class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Atlet</span>
+                                </div>
                             </Link>
                         </li>
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/coach" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                            :class="{
-                            'bg-gradient-to-r from-sky-600 to-cyan-400 hover:text-gray-600 text-white': route().current('coach'),
-        'hover:text-sky-600': !route().current('coach')
-                            }">
-                            <div class="w-max flex items-center px-3 gap-4">
-                                <IconMeeple class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Pelatih</span>
-                            </div>
+                            <Link
+                                href="/coach"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('coach'),
+                                    'hover:text-sky-600': !route().current('coach')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconMeeple class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Pelatih</span>
+                                </div>
                             </Link>
                         </li>
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/referee" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                            :class="{
-                            'bg-gradient-to-r from-sky-600 to-cyan-400 hover:text-gray-600 text-white': route().current('referee'),
-        'hover:text-sky-600': !route().current('referee')
-                            }">
-                            <div class="w-max flex items-center px-3 gap-4">
-                                <IconUsers class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Wasit/Juri</span>
-                            </div>
+                            <Link
+                                href="/referee"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('referee'),
+                                    'hover:text-sky-600': !route().current('referee')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconUsers class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Wasit/Juri</span>
+                                </div>
                             </Link>
                         </li>
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/venue" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                            :class="{
-                            'bg-gradient-to-r from-sky-600 to-cyan-400 hover:text-gray-600 text-white': route().current('venue'),
-        'hover:text-sky-600': !route().current('venue')
-                            }">
-                            <div class="w-max flex items-center px-3 gap-4">
-                                <IconBuildingEstate class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Venue</span>
-                            </div>
+                            <Link
+                                href="/venue"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('venue'),
+                                    'hover:text-sky-600': !route().current('venue')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconBuildingEstate class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Venue</span>
+                                </div>
                             </Link>
                         </li>
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/event" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                            :class="{
-                            'bg-gradient-to-r from-sky-600 to-cyan-400 hover:text-gray-600 text-white': route().current('event'),
-        'hover:text-sky-600': !route().current('event')
-                            }">
-                            <div class="w-max flex items-center px-3 gap-4">
-                                <IconCalendarEvent class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Event</span>
-                            </div>
+                            <Link
+                                href="/event"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('event'),
+                                    'hover:text-sky-600': !route().current('event')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconCalendarEvent class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Event</span>
+                                </div>
                             </Link>
                         </li>
                     </ul>
@@ -143,8 +169,24 @@
 </template>
 
 <script>
-    import { Link } from '@inertiajs/vue3';
-    import {
+import { Link } from '@inertiajs/vue3';
+import {
+    IconHome,
+    IconListNumbers,
+    IconUserPentagon,
+    IconUsersGroup,
+    IconOlympics,
+    IconRun,
+    IconMeeple,
+    IconUsers,
+    IconBuildingEstate,
+    IconCalendarEvent
+} from '@tabler/icons-vue';
+
+export default {
+    name: "Sidebar",
+    components: {
+        Link,
         IconHome,
         IconListNumbers,
         IconUserPentagon,
@@ -155,34 +197,23 @@
         IconUsers,
         IconBuildingEstate,
         IconCalendarEvent
-    } from '@tabler/icons-vue';
+    },
+    data() {
+        return {
+        };
+    },
+    props: {
+    },
+    computed: {
+    },
+    methods: {
 
-    export default {
-        name: "Sidebar",
-        components: {
-            Link,
-            IconHome,
-            IconListNumbers,
-            IconUserPentagon,
-            IconUsersGroup,
-            IconOlympics,
-            IconRun,
-            IconMeeple,
-            IconUsers,
-            IconBuildingEstate,
-            IconCalendarEvent
-        },
-        data() {
-            return {
-            };
-        },
-        props: {
-        },
-        computed: {
-        },
-        methods: {
-
-        },
-    };
+    },
+};
 </script>
 
+<style>
+.selected {
+   @apply bg-gradient-to-r from-sky-600 to-cyan-400  hover:bg-gradient-to-r hover:from-cyan-400 hover:to-sky-600 text-white;
+}
+</style>
