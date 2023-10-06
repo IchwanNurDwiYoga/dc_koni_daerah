@@ -14,13 +14,13 @@ return new class extends Migration
         Schema::create('atlet', function (Blueprint $table) {
             $table->id();
             $table->string('nama');
-            $table->string('nik');
-            $table->string('nomor_kartu_keluarga');
+            $table->string('nik')->unique();
+            $table->string('nomor_kartu_keluarga')->unique();
             $table->string('tempat_lahir');
             $table->date('tanggal_lahir');
             $table->enum('jenis_kelamin', ['L', 'P']);
-            $table->string('status');
-            $table->string('agama');
+            $table->enum('status', ['Belum Menikah', 'Menikah']);
+            $table->enum('agama', ['Islam', 'Kristen', 'Katolik', 'Hindu', 'Budha', 'Konghucu', 'Lainnya']);
             $table->string('pekerjaan');
             $table->float('tinggi');
             $table->float('berat');

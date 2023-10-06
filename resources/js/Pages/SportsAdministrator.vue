@@ -130,6 +130,7 @@
                                                     </label>
                                                 </li>
                                                 <a
+                                                    v-if="jabatanItems.length > 2"
                                                     @click="showAllJabatan"
                                                     href="#"
                                                     class="flex items-center text-sm font-medium text-primary-600 dark:text-primary-500 hover:underline">

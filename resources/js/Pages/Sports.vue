@@ -309,7 +309,7 @@
                                 <label
                                     for="nama"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                    >Nama Cabang Olaharaga</label
+                                    >Nama Cabang Olahraga</label
                                 >
                                 <input
                                     type="text"

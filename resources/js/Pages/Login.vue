@@ -3,7 +3,7 @@
         <div class="sm:mx-auto sm:w-full sm:max-w-sm">
             <img class="mx-auto h-20 w-auto" src="/images/koniriau.ico" alt="KONI Riau">
             <h2 class="mt-5 text-center text-2xl font-bold leading-9 tracking-tight text-gray-900">
-                Login ke akun anda
+                KONI Riau Data Center
             </h2>
         </div>
         <div class="mt-7 sm:mx-auto sm:w-full sm:max-w-sm">

@@ -19,4 +19,9 @@ class Event extends Model
         'tanggal_selesai',
         'foto',
     ];
+
+    public function prestasi()
+    {
+        return $this->hasMany(Prestasi::class);
+    }
 }

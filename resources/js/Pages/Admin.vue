@@ -130,6 +130,7 @@
                                                     </label>
                                                 </li>
                                                 <a
+                                                    v-if="jabatanItems.length > 2"
                                                     @click="showAllJabatan"
                                                     href="#"
                                                     class="flex items-center text-sm font-medium text-primary-600 dark:text-primary-500 hover:underline">
@@ -667,13 +668,11 @@
                                 <div
                                     class="relative p-2 bg-gray-100 rounded-lg justify-center align-items-center flex"
                                     >
-                    <div
-                        class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
-                        >
-                        <img :src="selectedData.foto" alt="Foto" />
-                    </div>
-
-                                    <!-- <img :src="selectedData.foto" alt="Foto KTP" class="" /> -->
+                                    <div
+                                        class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
+                                        >
+                                        <img :src="selectedData.foto" alt="Foto" />
+                                    </div>
                                     <button
                                         type="button"
                                         @click="removeFoto(selectedData.id)"
@@ -708,7 +707,6 @@
                                         >
                                         <img :src="selectedData.foto_ktp" alt="Foto KTP" />
                                     </div>
-                                    <!-- <img :src="selectedData.foto_ktp" alt="Foto KTP" /> -->
                                     <button
                                         type="button"
                                         @click="removeFotoKtp(selectedData.id)"

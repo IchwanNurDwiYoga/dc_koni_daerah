@@ -43,7 +43,7 @@
                             <button
                                 @click="createModal"
                                 type="button"
-                                id="crete-product-button"
+                                id="create-product-button"
                                 class="flex items-center justify-center text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800"
                                 >
                                 <IconPlus class="w-4 h-4 mr-1.5" />
@@ -116,8 +116,8 @@
                                             <ul  class="space-y-2">
                                                 <li v-for="type in eventType" class="flex items-center">
                                                     <input
-                                                        @change="filterByCabor(type)"
-                                                        :id="`checkbox-cabor-${type}`"
+                                                        @change="filterByEventType(type)"
+                                                        :id="`checkbox-event-${type}`"
                                                         type="checkbox"
                                                         value=""
                                                         class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
@@ -129,12 +129,6 @@
                                                         {{type}}
                                                     </label>
                                                 </li>
-                                                <a
-                                                    @click="showAllCabor"
-                                                    href="#"
-                                                    class="flex items-center text-sm font-medium text-primary-600 dark:text-primary-500 hover:underline">
-                                                    {{ isAllEventTypeShowed ? 'Sembunyikan' : 'Tampilkan semua' }}
-                                                </a>
                                             </ul>
                                         </div>
                                     </div>
@@ -421,7 +415,7 @@
                             </div>
                             <div>
                                 <label
-                                    for="cabor"
+                                    for="event"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
                                     Pilih Jenis Event
@@ -447,7 +441,7 @@
                                     for="tanggal-mulai"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
-                                    Tanggal Mulasi
+                                    Tanggal Mulai
                                 </label>
                                 <input
                                     v-model="form.tanggal_mulai"
@@ -629,7 +623,7 @@
                     <div class="space-y-4 sm:space-y-6">
                         <div>
                             <label
-                                for="cabor"
+                                for="event"
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
                                 <b>Jenis Event</b>
@@ -961,9 +955,8 @@ let editedData = useForm({
 })
 const eventType = ref(['Kabupaten/kota', 'Provinsi', 'Nasional', 'Internasional'])
 let eventTypeArray = ref([])
-const isAllEventTypeShowed = ref(false)
 
-const filterByCabor = (eventType) => {
+const filterByEventType = (eventType) => {
     if(!eventTypeArray.value.includes(eventType)){
         eventTypeArray.value.push(eventType)
     }else{
@@ -1283,13 +1276,9 @@ const removeFoto = (id) => {
     isPhotoRemoved.value = true
 }
 
-const showAllCabor = () => {
-    isAllEventTypeShowed.value = !isAllEventTypeShowed.value
-}
-
 const resetFilter = () => {
     eventTypeArray.value = []
-    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-cabor-"]')
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-event-"]')
     checkboxes.forEach((checkbox) => {
         checkbox.checked = false
     })

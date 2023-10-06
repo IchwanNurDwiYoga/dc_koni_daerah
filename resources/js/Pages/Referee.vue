@@ -114,7 +114,7 @@
                                             class="py-2 font-light border-b border-gray-200 dark:border-gray-600"
                                             >
                                             <ul  class="space-y-2">
-                                                <li v-for="cab in cabor" class="flex items-center">
+                                                <li v-for="cab in caborItems" class="flex items-center">
                                                     <input
                                                         @change="filterByCabor(cab.nama)"
                                                         :id="`checkbox-cabor-${cab.nama}`"
@@ -130,6 +130,7 @@
                                                     </label>
                                                 </li>
                                                 <a
+                                                    v-if="caborItems.length > 2"
                                                     @click="showAllCabor"
                                                     href="#"
                                                     class="flex items-center text-sm font-medium text-primary-600 dark:text-primary-500 hover:underline">
@@ -1025,6 +1026,11 @@ let editedData = useForm({
 let caborArray = ref([])
 const isAllCaborShowed = ref(false)
 const selectedCaborData = ref({})
+
+const caborItems = computed(() => {
+    const items = props.cabor
+    return isAllCaborShowed.value ?  items :  items.slice(0, 3)
+})
 
 const filterByCabor = (namaCabor) => {
     if(!caborArray.value.includes(namaCabor)){

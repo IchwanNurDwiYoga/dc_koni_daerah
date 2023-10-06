@@ -35,4 +35,9 @@ class Cabor extends Model
     {
         return $this->hasMany(Wasit::class);
     }
+
+    public function atlet()
+    {
+        return $this->hasMany(Atlet::class);
+    }
 }

@@ -9,6 +9,7 @@ use App\Http\Controllers\CaborController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\PelatihController;
 use App\Http\Controllers\PengurusProvinsiCaborController;
+use App\Http\Controllers\PrestasiController;
 use App\Http\Controllers\VenueController;
 use App\Http\Controllers\WasitController;
 use Illuminate\Support\Facades\Route;
@@ -40,6 +41,13 @@ Route::middleware('auth')->group(function(){
     Route::delete('/trunc/admin', [PengurusKoniController::class, 'destroyAll'])->name('admin.destroyAll');
 
     Route::get('/athlete', [AtletController::class, 'show'])->name('athlete');
+    Route::post('/athlete', [AtletController::class, 'store'])->name('athlete.store');
+    Route::put('/athlete/{id}', [AtletController::class, 'update'])->name('athlete.update');
+    Route::delete('/athlete/{id}', [AtletController::class, 'destroy'])->name('athlete.destroy');
+    Route::delete('/athlete', [AtletController::class, 'destroySelected'])->name('athlete.destroySelected');
+    Route::delete('/trunc/athlete', [AtletController::class, 'destroyAll'])->name('athlete.destroyAll');
+    Route::get('/athlete/search/', [AtletController::class, 'search'])->name('athlete.search');
+    Route::get('/athlete/detail/{id}', [AtletController::class, 'showDetail'])->name('athlete.showDetail');
 
     Route::get('/event', [EventController::class, 'show'])->name('event');
     Route::post('/event', [EventController::class, 'store'])->name('event.store');
@@ -62,7 +70,6 @@ Route::middleware('auth')->group(function(){
     Route::delete('/coach', [PelatihController::class, 'destroySelected'])->name('coach.destroySelected');
     Route::delete('/trunc/coach', [PelatihController::class, 'destroyAll'])->name('coach.destroyAll');
 
-
     Route::get('/sports-admin', [PengurusProvinsiCaborController::class, 'show'])->name('sports-admin');
     Route::post('/sports-admin', [PengurusProvinsiCaborController::class, 'store'])->name('sports-admin.store');
     Route::put('/sports-admin/{id}', [PengurusProvinsiCaborController::class, 'update'])->name('sports-admin.update');
@@ -83,4 +90,11 @@ Route::middleware('auth')->group(function(){
     Route::delete('/sports/{id}', [CaborController::class, 'destroy'])->name('sports.destroy');
     Route::delete('/sports', [CaborController::class, 'destroySelected'])->name('sports.destroySelected');
     Route::delete('/trunc/sports', [CaborController::class, 'destroyAll'])->name('sports.destroyAll');
+
+    Route::get('/achievement', [PrestasiController::class, 'show'])->name('achievement');
+    Route::post('/achievement', [PrestasiController::class, 'store'])->name('achievement.store');
+    Route::put('/achievement/{id}', [PrestasiController::class, 'update'])->name('achievement.update');
+    Route::delete('/achievement/{id}', [PrestasiController::class, 'destroy'])->name('achievement.destroy');
+    Route::delete('/achievement', [PrestasiController::class, 'destroySelected'])->name('achievement.destroySelected');
+    Route::delete('/trunc/achievement', [PrestasiController::class, 'destroyAll'])->name('achievement.destroyAll');
 });
