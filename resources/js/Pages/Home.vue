@@ -148,7 +148,7 @@
 
                     <!-- Donut Chart -->
                     <div v-if="athlete.length !== 0" class="py-6" id="donut-chart-atlet"></div>
-                    <div v-else> Belum ada data </div>
+                    <div v-else class="flex justify-center items-center h-32"> Belum ada data </div>
                 </div>
             </div>
             <div
@@ -165,7 +165,7 @@
 
                     <!-- Donut Chart -->
                     <div v-if="coach.length !== 0" class="py-6" id="donut-chart-pelatih"></div>
-                    <div v-else> Belum ada data </div>
+                    <div v-else class="flex justify-center items-center h-32"> Belum ada data </div>
                 </div>
 
             </div>
@@ -184,7 +184,7 @@
 
                     <!-- Donut Chart -->
                     <div v-if="referee.length !== 0" class="py-6" id="donut-chart-wasit"></div>
-                    <div v-else> Belum ada data </div>
+                    <div v-else class="flex justify-center items-center h-32"> Belum ada data </div>
                 </div>
             </div>
         </div>
