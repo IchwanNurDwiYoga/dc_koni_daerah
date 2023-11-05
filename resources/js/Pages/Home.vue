@@ -147,7 +147,8 @@
                     </div>
 
                     <!-- Donut Chart -->
-                    <div class="py-6" id="donut-chart-atlet"></div>
+                    <div v-if="athlete.length !== 0" class="py-6" id="donut-chart-atlet"></div>
+                    <div v-else> Belum ada data </div>
                 </div>
             </div>
             <div
@@ -163,7 +164,8 @@
 
 
                     <!-- Donut Chart -->
-                    <div class="py-6" id="donut-chart-pelatih"></div>
+                    <div v-if="coach.length !== 0" class="py-6" id="donut-chart-pelatih"></div>
+                    <div v-else> Belum ada data </div>
                 </div>
 
             </div>
@@ -181,7 +183,8 @@
                     </div>
 
                     <!-- Donut Chart -->
-                    <div class="py-6" id="donut-chart-wasit"></div>
+                    <div v-if="referee.length !== 0" class="py-6" id="donut-chart-wasit"></div>
+                    <div v-else> Belum ada data </div>
                 </div>
             </div>
         </div>
@@ -242,6 +245,9 @@
                                 <p class="font-bold text-meta-5">{{top.perunggu}}</p>
                             </div>
                         </div>
+                        <div v-if="topFiveAthlete.length === 0" class="flex justify-center items-center h-32">
+                            Belum ada data
+                        </div>
 
                     </div>
                 </div>
@@ -261,7 +267,7 @@
                         </div>
                     </div>
 
-                    <div class="flow-root max-w-3xl mx-auto mt-8 sm:mt-12 lg:mt-16">
+                    <div v-if="event.length !== 0" class="flow-root max-w-3xl mx-auto mt-8 sm:mt-12 lg:mt-16">
                         <div class="-my-4 divide-y divide-gray-200 dark:divide-gray-700">
                             <div v-for="ev in event" :key="ev.id" class="flex flex-col gap-2 py-4 sm:gap-6 sm:flex-row sm:items-center">
                                 <img :src="ev.foto" alt="event" class="w-22 h-16" />
@@ -272,6 +278,11 @@
                                     {{ev.nama}}
                                 </h3>
                             </div>
+                        </div>
+                    </div>
+                    <div v-else>
+                        <div class="flex justify-center items-center h-32">
+                            Belum ada data
                         </div>
                     </div>
                 </div>
