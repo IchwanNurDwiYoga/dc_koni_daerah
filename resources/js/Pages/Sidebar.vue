@@ -38,7 +38,7 @@
                                 }">
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconListNumbers class="h-7 w-7" />
-                                    <span class="group-hover:block hidden lg:block">Visi dan Misi</span>
+                                    <span class="group-hover:block hidden lg:block">Tentang KONI</span>
                                 </div>
                             </Link>
                         </li>
@@ -67,7 +67,7 @@
                                 }">
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconUsersGroup class="h-7 w-7" />
-                                    <span class="group-hover:block hidden lg:block">Pengprov Cabor</span>
+                                    <span class="group-hover:block hidden lg:block">Pengurus Cabor</span>
                                 </div>
                             </Link>
                         </li>

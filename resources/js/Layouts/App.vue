@@ -28,7 +28,10 @@
                 </div>
                 <article>
                     <div class="p-6 lg:px-12">
-                        <div class="flex justify-center items-center ">
+                        <div v-if="title !== 'Dashboard'" class="flex justify-center items-center ">
+                            <slot :title="title" />
+                        </div>
+                        <div v-else>
                             <slot :title="title" />
                         </div>
                     </div>
