@@ -514,7 +514,7 @@
                             </div>
 
                             <div class="hidden items-center justify-center p-2.5 sm:flex xl:p-5">
-                                <p class="font-bold text-meta-5">{{top.perunggu}}</p>
+                                <p class="font-bold text-orange-500">{{top.perunggu}}</p>
                             </div>
                         </div>
                         <div v-if="topFiveAthlete.length === 0" class="flex justify-center items-center h-32">

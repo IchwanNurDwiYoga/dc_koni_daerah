@@ -1,21 +1,42 @@
 <script setup>
-import { Head, router } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { Head, router, usePage } from '@inertiajs/vue3';
+import { ref, computed } from 'vue';
 import Layout from '../Layouts/App.vue'
+import Pagination from './Pagination.vue';
 import {
     IconFileDescription,
     IconClipboardHeart,
     IconPlus,
     IconX
 } from '@tabler/icons-vue';
+import {IconInfoCircle} from '@tabler/icons-vue';
 
 const title = 'Detail Atlet'
+
+const totalPages = computed(() => {
+    return Math.ceil(usePage().props.data.prestasi.length / perPage.value)
+})
+console.log(usePage().props.data)
+const onPageChanged = (page) => {
+    currentPage.value = page
+}
+const perPage = ref(2)
+const currentPage = ref(1)
+
+
+const filteredPrestasiData = computed(() => {
+    const data = usePage().props.data.prestasi
+    const start = (currentPage.value - 1) * perPage.value
+    const end = currentPage.value * perPage.value
+    return data.slice(start, end)
+})
 
 defineProps({
     data: Object,
     event: Object
 })
 
+const selectedData = ref(null)
 const isKtpShowed = ref(false)
 const modal = ref(null)
 const form = ref({
@@ -44,9 +65,25 @@ const createModal = () => {
 }
 
 const deleteModal = (field) =>{
+    selectedData.value = field
     const targetEl = document.querySelector('#delete-modal')
     const modal = initModal(targetEl)
     modal.show()
+}
+
+const deleteData = (id) => {
+    router.delete(`/achievement/${id}`,
+        {
+            onSuccess: () => {
+                console.log('Data berhasil dihapus')
+                closeModal()
+            },
+            onError: (e) => {
+                console.log(e)
+                console.log('Data gagal dihapus')
+            }
+        }
+    )
 }
 
 const closeModal = () => {
@@ -236,9 +273,9 @@ function submitData(){
                         <!-- Experience and education -->
                         <div class="bg-white p-3 shadow-sm rounded-sm">
 
-                            <div class="grid grid-cols-2">
-                                <div class="grid grid-cols-2">
-                                    <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
+                            <div class="grid grid-cols-6">
+                                <div class="xl:col-span-4 col-span-6 grid grid-cols-6">
+                                    <div class="col-span-5 flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
                                         <span clas="text-green-500">
                                             <IconFileDescription />
                                         </span>
@@ -253,21 +290,72 @@ function submitData(){
                                             <IconPlus class="w-4 h-4 mr-1.5" />
                                         </button>
                                     </div>
-                                    <div v-if="data.prestasi.length != 0">
-                                        <ul v-for="prestasi in data.prestasi" class="mt-2 list-inside space-y-2">
-                                            <li>
-                                                <div class="text-sky-600">{{prestasi.event.nama}}</div>
-                                                <div class="text-yellow-500 text-xs">Emas : {{prestasi.emas}} medali</div>
-                                                <div class="text-gray-500 text-xs">Perak : {{prestasi.perak}} medali</div>
-                                                <div class="text-orange-500 text-xs">Perunggu : {{prestasi.perunggu}} medali</div>
-                                            </li>
-                                        </ul>
+                                    <div class="col-span-6" v-if="filteredPrestasiData != 0">
+                                        <!-- <ul v-for="prestasi in data.prestasi" class="mt-2 list-inside space-y-2"> -->
+                                        <!--     <li> -->
+                                        <!--         <div class="text-sky-600">{{prestasi.event.nama}}</div> -->
+                                        <!--         <div class="text-yellow-500 text-xs">Emas : {{prestasi.emas}} medali</div> -->
+                                        <!--         <div class="text-gray-500 text-xs">Perak : {{prestasi.perak}} medali</div> -->
+                                        <!--         <div class="text-orange-500 text-xs">Perunggu : {{prestasi.perunggu}} medali</div> -->
+                                        <!--     </li> -->
+                                        <!-- </ul> -->
+                                        <table>
+                                            <thead class="border-b">
+                                                <tr>
+                                                    <th class="px-4 py-2">Event</th>
+                                                    <th class="px-4 py-2">Emas</th>
+                                                    <th class="px-4 py-2">Perak</th>
+                                                    <th class="px-4 py-2">Perunggu</th>
+                                                    <th class="px-4 py-2">Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr v-for="prestasi in filteredPrestasiData" :key="prestasi.id">
+                                                    <td class="border-b px-4 py-2">{{prestasi.event.nama}}</td>
+                                                    <td class="border-b text-yellow-500 px-4 py-2">{{prestasi.emas}}</td>
+                                                    <td class="border-b text-sky-500 px-4 py-2">{{prestasi.perak}}</td>
+                                                    <td class="border-b text-orange-500 px-4 py-2">{{prestasi.perunggu}}</td>
+                                                    <td class="border-b px-4 py-2">
+                                                        <button
+                                                            @click="deleteModal(prestasi)"
+                                                            type="button"
+                                                            id="create-product-button"
+                                                            >
+                                                            <IconX class="w-4 h-4 text-red-600 mr-1.5" />
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                        <nav
+                        class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-3 md:space-y-0 p-4"
+                        aria-label="Table navigation"
+                        >
+                        <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
+                            Menampilkan
+                            <span class="font-semibold text-gray-900 dark:text-white">
+                                {{ filteredPrestasiData.length?(currentPage - 1) * perPage + 1 : 0 }} - {{ filteredPrestasiData.length ? (currentPage - 1) * perPage + filteredPrestasiData.length : 0 }}
+
+                            </span>
+                            dari
+                            <span class="font-semibold text-gray-900 dark:text-white">
+                                {{ data.prestasi.length}}
+                            </span>
+                            data
+                        </span>
+                        <Pagination
+                            :totalPages="totalPages"
+                            :perPage="perPage"
+                            :currentPage="currentPage"
+                            @pageChanged="onPageChanged"
+                            />
+                    </nav>
                                     </div>
-                                    <div v-else class="text-gray-400">
+                                    <div v-else class="col-span-6 text-gray-400">
                                         Tidak ada data prestasi
                                     </div>
                                 </div>
-                                <div>
+                                <div class="ml-16 col-span-2 mt-8 xl:mt-0">
                                     <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
                                         <span clas="text-green-500">
                                             <IconClipboardHeart />
@@ -290,6 +378,46 @@ function submitData(){
                             <!-- End of Experience and education grid -->
                         </div>
                         <!-- End of profile tab -->
+                    </div>
+                </div>
+            </div>
+            <div
+                id="delete-modal"
+                tabindex="-1"
+                class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full"
+                >
+                <div class="relative w-full h-auto max-w-md max-h-full">
+                    <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+                        <button
+                            type="button"
+                            @click="closeModal()"
+                            class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white"
+                            >
+                            <IconX class="w-5 h-5" />
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                        <div class="p-6 text-center">
+                            <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" />
+                            <h3
+                                class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400"
+                                >
+                                Apakah anda yakin menghapus prestasi ini pada {{data.nama}}?
+                            </h3>
+                            <button
+                                @click="deleteData(selectedData.id)"
+                                type="button"
+                                class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2"
+                                >
+                                Ya, saya yakin
+                            </button>
+                            <button
+                                @click="closeModal()"
+                                type="button"
+                                class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600"
+                                >
+                                Tidak, batalkan
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

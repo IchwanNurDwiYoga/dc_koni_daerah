@@ -57,7 +57,7 @@
                     </div>
                     <div v-else class="p-4">
                         Hasil pencarian untuk <span class="font-semibold">{{ searchQuery }}</span>
-                        <div class="mt-2">
+                        <div v-if="athletes.length !== 0" class="mt-2">
                                 <div class="flow-root">
                                     <ul role="list" class="divide-y divide-gray-200 dark:divide-gray-700">
                                         <li v-for="athlete in athletes" :key="athlete.id" class="py-3 sm:py-4">
@@ -85,6 +85,9 @@
                                         </li>
                                     </ul>
                                 </div>
+                        </div>
+                        <div v-else class="mt-2">
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Tidak ditemukan</p>
                         </div>
                     </div>
                 </div>
