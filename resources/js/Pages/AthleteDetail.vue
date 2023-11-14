@@ -10,6 +10,7 @@ import {
     IconX
 } from '@tabler/icons-vue';
 import {IconInfoCircle} from '@tabler/icons-vue';
+import {IconHeartRateMonitor} from '@tabler/icons-vue';
 
 const title = 'Detail Atlet'
 
@@ -355,23 +356,44 @@ function submitData(){
                                         Tidak ada data prestasi
                                     </div>
                                 </div>
-                                <div class="ml-16 col-span-2 mt-8 xl:mt-0">
-                                    <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
-                                        <span clas="text-green-500">
-                                            <IconClipboardHeart />
-                                        </span>
-                                        <span class="tracking-wide">MCU</span>
+                                <div class="grid grid-rows-2 col-span-2">
+                                    <div class="ml-16 col-span-2 mt-8 xl:mt-0">
+                                        <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
+                                            <span clas="text-green-500">
+                                                <IconClipboardHeart />
+                                            </span>
+                                            <span class="tracking-wide">MCU</span>
+                                        </div>
+                                        <div v-if="data.mcu">
+                                            <ul class="list-inside space-y-2">
+                                                <li>
+                                                    <div class="text-sky-600">MCU 1</div>
+                                                    <div class="text-gray-500 text-xs">2023</div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div v-else class="text-gray-400">
+                                            Belum ada data MCU
+                                        </div>
                                     </div>
-                                    <div v-if="data.mcu">
-                                        <ul class="list-inside space-y-2">
-                                            <li>
-                                                <div class="text-sky-600">MCU 1</div>
-                                                <div class="text-gray-500 text-xs">2023</div>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                    <div v-else class="text-gray-400">
-                                        Belum ada data MCU
+                                    <div class="ml-16 col-span-2 mt-8 xl:mt-0">
+                                        <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
+                                            <span clas="text-green-500">
+                                                <IconHeartRateMonitor />
+                                            </span>
+                                            <span class="tracking-wide">Monitoring Performa</span>
+                                        </div>
+                                        <div v-if="data.monitoring">
+                                            <ul class="list-inside space-y-2">
+                                                <li>
+                                                    <div class="text-sky-600">MCU 1</div>
+                                                    <div class="text-gray-500 text-xs">2023</div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div v-else class="text-gray-400">
+                                            Belum ada data monitoring
+                                        </div>
                                     </div>
                                 </div>
                             </div>

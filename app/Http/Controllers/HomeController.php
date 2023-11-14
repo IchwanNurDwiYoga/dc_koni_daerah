@@ -44,6 +44,7 @@ class HomeController extends Controller
             'sportsAdministrator' => $sportsAdministrator,
             'event' => $event,
             'topFiveAthlete' => $topFiveAthlete->unique('atlet_id')->take(5),
+            'prestasi' => $prestasi,
         ]);
     }
 }
