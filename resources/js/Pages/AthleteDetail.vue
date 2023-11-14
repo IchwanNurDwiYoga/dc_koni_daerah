@@ -1,8 +1,9 @@
 <script setup>
 import { Head, router, usePage } from '@inertiajs/vue3';
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import Layout from '../Layouts/App.vue'
 import Pagination from './Pagination.vue';
+import { initFlowbite } from 'flowbite';
 import {
     IconFileDescription,
     IconClipboardHeart,
@@ -11,6 +12,7 @@ import {
 } from '@tabler/icons-vue';
 import {IconInfoCircle} from '@tabler/icons-vue';
 import {IconHeartRateMonitor} from '@tabler/icons-vue';
+import ApexCharts from 'apexcharts';
 
 const title = 'Detail Atlet'
 
@@ -24,6 +26,13 @@ const onPageChanged = (page) => {
 const perPage = ref(2)
 const currentPage = ref(1)
 
+const isComponentMounted = ref(false)
+
+onMounted(() => {
+    initFlowbite()
+    isComponentMounted.value = true
+    renderCharts()
+})
 
 const filteredPrestasiData = computed(() => {
     const data = usePage().props.data.prestasi
@@ -85,6 +94,125 @@ const deleteData = (id) => {
             }
         }
     )
+}
+
+
+const renderCharts = () =>{
+  if (isComponentMounted.value && typeof ApexCharts !== 'undefined'){
+    const options = {
+          colors: ["#1A56DB", "#FDBA8C"],
+          series: [
+            {
+              name: "Emas",
+              color: "#1A56DB",
+              data: [
+                { x: "Porwil 2021", y: 1 },
+                { x: "Porwil 2022", y: 3 },
+                { x: "Porwil 2023", y: 2 },
+                { x: "Porwil 2024", y: 0 },
+              ],
+            },
+            {
+              name: "Perak",
+              color: "#FDBA8C",
+              data: [
+                { x: "Porwil 2021", y: 2 },
+                { x: "Porwil 2022", y: 0 },
+                { x: "Porwil 2023", y: 3 },
+                { x: "Porwil 2024", y: 0 },
+              ],
+            },
+            {
+              name: "Perunggu",
+              color: "#B794F4",
+              data: [
+                { x: "Porwil 2021", y: 1 },
+                { x: "Porwil 2022", y: 1 },
+                { x: "Porwil 2023", y: 3 },
+                { x: "Porwil 2024", y: 4 },
+              ],
+            },
+          ],
+          chart: {
+            type: "bar",
+            height: "320px",
+            fontFamily: "Inter, sans-serif",
+            toolbar: {
+              show: false,
+            },
+          },
+          plotOptions: {
+            bar: {
+              horizontal: false,
+              columnWidth: "70%",
+              borderRadiusApplication: "end",
+              borderRadius: 8,
+            },
+          },
+          tooltip: {
+            shared: true,
+            intersect: false,
+            style: {
+              fontFamily: "Inter, sans-serif",
+            },
+          },
+          states: {
+            hover: {
+              filter: {
+                type: "darken",
+                value: 1,
+              },
+            },
+          },
+          stroke: {
+            show: true,
+            width: 0,
+            colors: ["transparent"],
+          },
+          grid: {
+            show: false,
+            strokeDashArray: 4,
+            padding: {
+              left: 2,
+              right: 2,
+              top: -14
+            },
+          },
+          dataLabels: {
+            enabled: false,
+          },
+          legend: {
+            show: false,
+          },
+          xaxis: {
+            floating: false,
+            labels: {
+              show: true,
+              style: {
+                fontFamily: "Inter, sans-serif",
+                cssClass: 'text-xs font-normal fill-gray-500 dark:fill-gray-400'
+              }
+            },
+            axisBorder: {
+              show: false,
+            },
+            axisTicks: {
+              show: false,
+            },
+          },
+          yaxis: {
+            show: false,
+          },
+          fill: {
+            opacity: 1,
+          },
+        }
+
+        if(document.getElementById("column-chart")) {
+          const chart = new ApexCharts(document.getElementById("column-chart"), options);
+          chart.render();
+        }
+  }
 }
 
 const closeModal = () => {
@@ -376,6 +504,8 @@ function submitData(){
                                             Belum ada data MCU
                                         </div>
                                     </div>
+                                </div>
+                                <div class="col-span-6  mt-8">
                                     <div class="ml-16 col-span-2 mt-8 xl:mt-0">
                                         <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
                                             <span clas="text-green-500">
@@ -392,10 +522,13 @@ function submitData(){
                                             </ul>
                                         </div>
                                         <div v-else class="text-gray-400">
-                                            Belum ada data monitoring
+                                            <div class="w-full bg-white  dark:bg-gray-800 p-4 md:p-6">
+                                                <div id="column-chart"></div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
+
                             </div>
                             <!-- End of Experience and education grid -->
                         </div>
