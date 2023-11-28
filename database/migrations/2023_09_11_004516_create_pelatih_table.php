@@ -13,13 +13,7 @@ return new class extends Migration
     {
         Schema::create('pelatih', function (Blueprint $table) {
             $table->id();
-            $table->string('nama');
-            $table->string('nik')->unique();
-            $table->string('email');
-            $table->string('nomor_hp');
-            $table->text('alamat');
-            $table->string('foto');
-
+            $table->foreignId('profil_id')->constrained('profil');
             $table->foreignId('cabor_id')->constrained('cabor');
 
             $table->timestamps();

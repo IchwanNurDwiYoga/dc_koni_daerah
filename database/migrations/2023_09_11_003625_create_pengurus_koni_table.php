@@ -13,18 +13,7 @@ return new class extends Migration
     {
         Schema::create('pengurus_koni', function (Blueprint $table) {
             $table->id();
-            $table->string('nama');
-            $table->string('nik')->unique();
-            $table->string('tempat_lahir');
-            $table->date('tanggal_lahir');
-            $table->enum('jenis_kelamin', ['L', 'P']);
-            $table->string('pendidikan');
-            $table->string('jabatan');
-            $table->string('nomor_hp');
-            $table->text('alamat');
-            $table->string('foto');
-            $table->string('foto_ktp');
-
+            $table->foreignId('profil_id')->constrained('profil');
             $table->timestamps();
         });
     }

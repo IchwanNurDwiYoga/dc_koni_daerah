@@ -13,14 +13,7 @@ return new class extends Migration
     {
         Schema::create('pengurus_provinsi_cabor', function (Blueprint $table) {
             $table->id();
-            $table->string('nama');
-            $table->string('nik')->unique();
-            $table->string('jabatan');
-            $table->string('masa_bakti');
-            $table->text('alamat');
-            $table->string('foto');
-            $table->string('foto_ktp');
-
+            $table->foreignId('profil_id')->constrained('profil');
             $table->foreignId('cabor_id')->constrained('cabor');
 
             $table->timestamps();
