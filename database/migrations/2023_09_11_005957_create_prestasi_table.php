@@ -19,7 +19,7 @@ return new class extends Migration
 
             $table->foreignId('atlet_id')->constrained('atlet');
             $table->foreignId('event_id')->constrained('event');
-
+            $table->boolean('is_verified')->default(false);
             $table->timestamps();
         });
     }
