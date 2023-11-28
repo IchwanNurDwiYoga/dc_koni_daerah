@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('cabor', function (Blueprint $table) {
             $table->id();
             $table->string('nama');
+            $table->enum('tipe', ['INDIVIDU', 'BEREGU'])->default('INDIVIDU');
             $table->text('alamat');
             $table->string('kontak');
             $table->string('nomor_sk');
