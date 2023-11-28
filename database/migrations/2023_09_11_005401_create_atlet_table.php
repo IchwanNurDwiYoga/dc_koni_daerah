@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('profil_id')->constrained('profil');
             $table->string('kondisi_kesehatan');
             $table->foreignId('cabor_id')->constrained('cabor');
+            $table->boolean('is_verified')->default(false);
             $table->timestamps();
         });
     }
