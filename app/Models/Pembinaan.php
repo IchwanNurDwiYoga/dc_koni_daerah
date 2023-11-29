@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Model;
+
+class Pembinaan extends Model
+{
+    protected $table = 'pembinaan';
+
+    protected function nominalRupiah(): Attribute{
+        return Attribute::make(
+            get: function (string $value){
+                $indonesia = number_format($value, 0, ',', '.');
+                return 'Rp '.$indonesia;
+            }
+        );
+    }
+}
