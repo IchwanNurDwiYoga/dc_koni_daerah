@@ -12,16 +12,18 @@ class Prestasi extends Model
     protected $table = 'prestasi';
 
     protected $fillable = [
-        'emas',
-        'perak',
-        'perunggu',
         'atlet_id',
-        'event_id'
+        'event_id',
+        'nomor_pertandingan_id'
     ];
 
-    public function atlet()
+    protected $casts = [
+        'atlet_id' => 'array'
+    ];
+
+    public function cabor()
     {
-        return $this->belongsTo(Atlet::class);
+        return $this->belongsTo(Cabor::class);
     }
 
     public function event()

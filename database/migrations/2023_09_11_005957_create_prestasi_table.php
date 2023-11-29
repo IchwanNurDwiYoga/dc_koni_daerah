@@ -13,12 +13,11 @@ return new class extends Migration
     {
         Schema::create('prestasi', function (Blueprint $table) {
             $table->id();
-            $table->integer('emas');
-            $table->integer('perak');
-            $table->integer('perunggu');
-
-            $table->foreignId('atlet_id')->constrained('atlet');
             $table->foreignId('event_id')->constrained('event');
+            $table->foreignId('cabor_id')->constrained('cabor');
+            $table->foreignId('nomor_pertandingan_id')->constrained('nomor_pertandingan');
+            $table->enum('medali', ['EMAS', 'PERAK', 'PERUNGGU'])->nullable();
+            $table->jsonb('altet_id')->comment('Atlet ids');
             $table->boolean('is_verified')->default(false);
             $table->timestamps();
         });

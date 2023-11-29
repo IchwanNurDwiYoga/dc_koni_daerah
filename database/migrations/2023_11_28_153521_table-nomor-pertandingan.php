@@ -14,6 +14,7 @@ return new class extends Migration
     {
         Schema::create($this->table, function (Blueprint $table){
             $table->id();
+            $table->foreignId('event_id')->constrained('event');
             $table->foreignId('cabor_id')->constrained('cabor');
             $table->string('nomor')->comment('Nomor pertandingan');
             $table->enum('gender', ['PUTRA', 'PUTRI', 'TERBUKA'])->default('PUTRA')->comment('putra, putri, terbuka');

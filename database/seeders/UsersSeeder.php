@@ -17,13 +17,13 @@ class UsersSeeder extends Seeder
         $users = [
             [
                 'name' => 'Admin',
-                'email' => 'admin@koniriau.com',
+                'email' => 'admin@koniriau.org',
                 'password' => 'password',
                 'role' => 'admin',
             ],
             [
                 'name' => 'John',
-                'email' => 'john@koniriau.com',
+                'email' => 'john@koniriau.org',
                 'password' => 'password',
                 'role' => 'standard',
             ]
