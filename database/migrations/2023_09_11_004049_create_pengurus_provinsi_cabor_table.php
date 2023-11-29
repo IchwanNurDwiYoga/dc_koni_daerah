@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('profil_id')->constrained('profil');
             $table->foreignId('cabor_id')->constrained('cabor');
-
+            $table->boolean('is_aktif')->default(true);
             $table->timestamps();
         });
     }

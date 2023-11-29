@@ -14,7 +14,11 @@ return new class extends Migration
     {
         Schema::create($this->table, function (Blueprint $table){
             $table->id();
-
+            $table->string('nama');
+            $table->year('tahun_pengadaan');
+            $table->integer('jumlah')->comment('Jumlah barang');
+            $table->integer('kondisi_baik');
+            $table->integer('kondisi_rusak');
             $table->timestamps();
         });
     }

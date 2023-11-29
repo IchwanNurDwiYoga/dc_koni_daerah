@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('kondisi_kesehatan');
             $table->foreignId('cabor_id')->constrained('cabor');
             $table->boolean('is_verified')->default(false);
+            $table->boolean('is_aktif')->default(true);
             $table->timestamps();
         });
     }

@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('pengurus_koni', function (Blueprint $table) {
             $table->id();
             $table->foreignId('profil_id')->constrained('profil');
+            $table->boolean('is_aktif')->default(true);
             $table->timestamps();
         });
     }
