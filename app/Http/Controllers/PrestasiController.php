@@ -59,8 +59,8 @@ class PrestasiController extends Controller
      */
     public function show(Prestasi $prestasi)
     {
-        $prestasi = Prestasi::orderBy('created_at', 'desc')->get();
-        return Inertia::render('Venue', [
+        $prestasi = Prestasi::orderBy('created_at', 'desc')->with('cabor', 'event', 'nomor_pertandingan')->get();
+        return Inertia::render('Achievement', [
             'data' => $prestasi
         ]);
     }

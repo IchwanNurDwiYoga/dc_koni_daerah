@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Cabor;
 use App\Models\Pelatih;
+use App\Models\Profil;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -34,11 +35,8 @@ class PelatihController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'nama' => 'required ',
-            'nik' => 'required | unique:pelatih,nik',
+            'nik' => 'required | unique:profil,nik',
             'email' => 'required | unique:pelatih,email',
-            'nomor_hp' => 'required',
-            'alamat' => 'required',
-            'foto' => 'required',
             'cabor_id' => 'required'
         ]);
 
@@ -64,13 +62,17 @@ class PelatihController extends Controller
         }
 
 
-        Pelatih::create([
+        $profil = Profil::create([
             'nama' => $request->nama,
             'nik' => $request->nik,
-            'email' => $request->email,
             'nomor_hp' => $request->nomor_hp,
             'alamat' => $request->alamat,
             'foto' => $foto,
+        ]);
+
+        Pelatih::create([
+            'profil_id' => $profil->id,
+            'email' => $request->email,
             'cabor_id' => $request->cabor_id
         ]);
 
@@ -82,7 +84,7 @@ class PelatihController extends Controller
      */
     public function show(Pelatih $pelatih)
     {
-        $pelatih = Pelatih::orderBy('created_at', 'DESC')->with('cabor')->get();
+        $pelatih = Pelatih::orderBy('created_at', 'DESC')->with('profil')->with('cabor')->get();
         $cabor = Cabor::all();
 
         return Inertia::render('Coach', [
@@ -105,14 +107,14 @@ class PelatihController extends Controller
     public function update(Request $request, $id)
     {
         $pelatih = Pelatih::find($id);
+        $profil = Profil::find($pelatih->profil_id);
 
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
-            'data.nik' => 'required | unique:pelatih,nik,' . $pelatih->id . ',id',
-            'data.email' => 'required | unique:pelatih,email,' . $pelatih->id . ',id',
-            'data.nomor_hp' => 'required',
-            'data.alamat' => 'required',
-            'data.cabor_id' => 'required'
+            'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
+            'data.email' => 'required | unique:pelatih,email,' . $profil->id . ',id',
+            'data.cabor_id' => 'required',
+            'data.foto' => 'required'
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -124,7 +126,7 @@ class PelatihController extends Controller
         $foto = '';
 
         if ($request->data['is_photo_removed']) {
-            $image_path = public_path() . $pelatih->foto;
+            $image_path = public_path() . $pelatih->profil->foto;
             if (file_exists($image_path)) {
                 unlink($image_path);
             }
@@ -136,19 +138,21 @@ class PelatihController extends Controller
                 $foto = '/assets/img/pelatih' . '/' . $name;
             }
         } else {
-            $foto = $pelatih->foto;
+            $foto = $pelatih->profil->foto;
         }
 
-        $pelatih->update([
+        $profil->update([
             'nama' => $request->data['nama'],
             'nik' => $request->data['nik'],
-            'email' => $request->data['email'],
             'nomor_hp' => $request->data['nomor_hp'],
             'alamat' => $request->data['alamat'],
             'foto' => $foto,
-            'cabor_id' => $request->data['cabor_id']
         ]);
 
+        $pelatih->update([
+            'cabor_id' => $request->data['cabor_id'],
+            'email' => $request->data['email'],
+        ]);
 
         return to_route('coach')->with('success', 'Data berhasil diubah');
     }
@@ -158,9 +162,8 @@ class PelatihController extends Controller
      */
     public function destroy($id)
     {
-
         $image = Pelatih::find($id);
-        $image_path = public_path() . $image->foto;
+        $image_path = public_path() . $image->profil->foto;
 
         if (file_exists($image_path)) {
             unlink($image_path);
@@ -168,6 +171,7 @@ class PelatihController extends Controller
 
 
         Pelatih::destroy($id);
+        Profil::destroy($image->profil_id);
 
         return to_route('coach')->with('success', 'Data berhasil dihapus');
     }
@@ -176,9 +180,11 @@ class PelatihController extends Controller
     {
         $ids = $request->ids;
 
+        $profilImageId = [];
         foreach ($ids as $id) {
             $image = Pelatih::find($id);
-            $image_path = public_path() . $image->foto;
+            array_push($profilImageId, $image->profil_id);
+            $image_path = public_path() . $image->profil->foto;
 
             if (file_exists($image_path)) {
                 unlink($image_path);
@@ -186,6 +192,8 @@ class PelatihController extends Controller
         }
 
         Pelatih::whereIn('id', $ids)->delete();
+
+        Profil::whereIn('id', $profilImageId)->delete();
 
         return to_route('coach')->with('success', 'Data terpilih berhasil dihapus');
     }

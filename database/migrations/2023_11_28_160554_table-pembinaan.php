@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    protected $table = 'diklat';
+    protected $table = 'pembinaan';
     /**
      * Run the migrations.
      */

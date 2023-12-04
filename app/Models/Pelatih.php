@@ -12,18 +12,19 @@ class Pelatih extends Model
     protected $table = 'pelatih';
 
     protected $fillable = [
-        'nama',
-        'nik',
-        'email',
-        'nomor_hp',
-        'alamat',
-        'foto',
-        'cabor_id'
+        'profil_id',
+        'cabor_id',
+        'email'
     ];
 
     public function cabor()
     {
         return $this->belongsTo(Cabor::class);
+    }
+
+    public function profil()
+    {
+        return $this->belongsTo(Profil::class);
     }
 
 }

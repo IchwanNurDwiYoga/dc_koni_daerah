@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Atlet;
 use App\Models\Cabor;
 use App\Models\Event;
+use App\Models\Prestasi;
+use App\Models\Profil;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -35,8 +37,8 @@ class AtletController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'nama' => 'required',
-            'nik' => 'required | unique:atlet,nik',
-            'nomor_kartu_keluarga' => 'required | unique:atlet,nomor_kartu_keluarga',
+            'nik' => 'required | unique:profil,nik',
+            'nomor_kartu_keluarga' => 'required | unique:profil,no_kk',
             'tempat_lahir' => 'required',
             'tanggal_lahir' => 'required',
             'jenis_kelamin' => 'required',
@@ -45,7 +47,6 @@ class AtletController extends Controller
             'pekerjaan' => 'required',
             'tinggi' => 'required',
             'berat' => 'required',
-            'kondisi_kesehatan' => 'required',
             'email' => 'required',
             'nomor_hp' => 'required',
             'alamat' => 'required',
@@ -55,6 +56,7 @@ class AtletController extends Controller
             'golongan_darah' => 'required',
             'foto' => 'required',
             'foto_ktp' => 'required',
+            'kondisi_kesehatan' => 'required',
             'cabor_id' => 'required',
         ]);
 
@@ -93,10 +95,10 @@ class AtletController extends Controller
             $foto_ktp = 'https://via.placeholder.com/300x200';
         }
 
-        Atlet::create([
+        $profil = Profil::create([
             'nama' => $request->nama,
             'nik' => $request->nik,
-            'nomor_kartu_keluarga' => $request->nomor_kartu_keluarga,
+            'no_kk' => $request->nomor_kartu_keluarga,
             'tempat_lahir' => $request->tempat_lahir,
             'tanggal_lahir' => $request->tanggal_lahir,
             'jenis_kelamin' => $request->jenis_kelamin,
@@ -105,7 +107,6 @@ class AtletController extends Controller
             'pekerjaan' => $request->pekerjaan,
             'tinggi' => $request->tinggi,
             'berat' => $request->berat,
-            'kondisi_kesehatan' => $request->kondisi_kesehatan,
             'email' => $request->email,
             'nomor_hp' => $request->nomor_hp,
             'alamat' => $request->alamat,
@@ -115,6 +116,11 @@ class AtletController extends Controller
             'golongan_darah' => $request->golongan_darah,
             'foto' => $foto,
             'foto_ktp' => $foto_ktp,
+        ]);
+
+        Atlet::create([
+            'profil_id' => $profil->id,
+            'kondisi_kesehatan' => $request->kondisi_kesehatan,
             'cabor_id' => $request->cabor_id,
         ]);
 
@@ -126,7 +132,7 @@ class AtletController extends Controller
      */
     public function show(Atlet $atlet)
     {
-        $atlet = Atlet::orderBy('created_at', 'DESC')->with('cabor')->get();
+        $atlet = Atlet::orderBy('created_at', 'DESC')->with('cabor')->with('profil')->get();
         $cabor = Cabor::all();
 
         return Inertia::render('Athlete', [
@@ -140,7 +146,13 @@ class AtletController extends Controller
     {
         $query = $request->all();
 
-        $atlet = Atlet::orderBy('created_at', 'DESC')->with('cabor')->where('nama', 'LIKE', '%' . $query['search'] . '%')->get();
+        $profil = Profil::orderBy('created_at', 'DESC')->where('nama', 'LIKE', '%' . $query['search']. '%')->get();
+
+        $atlet = [];
+
+        foreach ($profil as $item) {
+            array_push($atlet, Atlet::orderBy('created_at', 'DESC')->with('cabor')->with('profil')->where('profil_id', $item->id)->first());
+        }
 
         return response()->json([
             'data' => $atlet,
@@ -149,12 +161,19 @@ class AtletController extends Controller
 
     public function showDetail($id)
     {
-        $atlet = Atlet::where('id', $id)->with('cabor')->with('prestasi')->with('prestasi.event')->first();
+        // $atlet = Atlet::where('id', $id)->with('cabor')->with('profil')->with('prestasi')->with('prestasi.event')->first();
+        $atlet = Atlet::where('id', $id)->with('cabor')->with('profil')->first();
+
+        $id = intval($id);
+
+        $prestasi = Prestasi::whereJsonContains('atlet_id', $id)->with('event', 'cabor', 'nomor_pertandingan')->get();
+
         $event = Event::all();
 
         return Inertia::render('AthleteDetail', [
             'data' => $atlet,
-            'event' => $event
+            'event' => $event,
+            'prestasi' => $prestasi,
         ]);
     }
 
@@ -172,11 +191,12 @@ class AtletController extends Controller
     public function update(Request $request, $id)
     {
         $atlet = Atlet::find($id);
+        $profil = Profil::find($atlet->profil_id);
 
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
-            'data.nik' => 'required | unique:atlet,nik,' . $atlet->id . ',id',
-            'data.nomor_kartu_keluarga' => 'required | unique:atlet,nomor_kartu_keluarga,' . $atlet->id . ',id',
+            'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
+            'data.no_kk' => 'required | unique:profil,no_kk,' . $profil->id . ',id',
             'data.tempat_lahir' => 'required',
             'data.tanggal_lahir' => 'required',
             'data.jenis_kelamin' => 'required',
@@ -185,7 +205,6 @@ class AtletController extends Controller
             'data.pekerjaan' => 'required',
             'data.tinggi' => 'required',
             'data.berat' => 'required',
-            'data.kondisi_kesehatan' => 'required',
             'data.email' => 'required',
             'data.nomor_hp' => 'required',
             'data.alamat' => 'required',
@@ -195,6 +214,7 @@ class AtletController extends Controller
             'data.golongan_darah' => 'required',
             'data.foto' => 'required',
             'data.foto_ktp' => 'required',
+            'data.kondisi_kesehatan' => 'required',
             'data.cabor_id' => 'required',
         ]);
 
@@ -208,7 +228,7 @@ class AtletController extends Controller
         $foto_ktp = '';
 
         if ($request->data['is_photo_removed']) {
-            $image_path = public_path() . $atlet->foto;
+            $image_path = public_path() . $atlet->profil->foto;
             if (file_exists($image_path)) {
                 unlink($image_path);
             }
@@ -220,11 +240,11 @@ class AtletController extends Controller
                 $foto = '/assets/img/atlet' . '/' . $name;
             }
         } else {
-            $foto = $atlet->foto;
+            $foto = $atlet->profil->foto;
         }
 
         if ($request->data['is_photo_ktp_removed']) {
-            $image_path = public_path() . $atlet->foto_ktp;
+            $image_path = public_path() . $atlet->profil->foto_ktp;
             if (file_exists($image_path)) {
                 unlink($image_path);
             }
@@ -236,14 +256,13 @@ class AtletController extends Controller
                 $foto_ktp = '/assets/img/atlet' . '/' . $name;
             }
         } else {
-            $foto_ktp = $atlet->foto_ktp;
+            $foto_ktp = $atlet->profil->foto_ktp;
         }
 
-
-        $atlet->update([
+        $profil->update([
             'nama' => $request->data['nama'],
             'nik' => $request->data['nik'],
-            'nomor_kartu_keluarga' => $request->data['nomor_kartu_keluarga'],
+            'no_kk' => $request->data['no_kk'],
             'tempat_lahir' => $request->data['tempat_lahir'],
             'tanggal_lahir' => $request->data['tanggal_lahir'],
             'jenis_kelamin' => $request->data['jenis_kelamin'],
@@ -252,7 +271,6 @@ class AtletController extends Controller
             'pekerjaan' => $request->data['pekerjaan'],
             'tinggi' => $request->data['tinggi'],
             'berat' => $request->data['berat'],
-            'kondisi_kesehatan' => $request->data['kondisi_kesehatan'],
             'email' => $request->data['email'],
             'nomor_hp' => $request->data['nomor_hp'],
             'alamat' => $request->data['alamat'],
@@ -262,6 +280,10 @@ class AtletController extends Controller
             'golongan_darah' => $request->data['golongan_darah'],
             'foto' => $foto,
             'foto_ktp' => $foto_ktp,
+        ]);
+
+        $atlet->update([
+            'kondisi_kesehatan' => $request->data['kondisi_kesehatan'],
             'cabor_id' => $request->data['cabor_id'],
         ]);
 
@@ -275,8 +297,8 @@ class AtletController extends Controller
     public function destroy($id)
     {
         $image = Atlet::find($id);
-        $image_path = public_path() . $image->foto;
-        $image_path_ktp = public_path() . $image->foto_ktp;
+        $image_path = public_path() . $image->profil->foto;
+        $image_path_ktp = public_path() . $image->profil->foto_ktp;
 
         if (file_exists($image_path)) {
             unlink($image_path);
@@ -287,6 +309,7 @@ class AtletController extends Controller
         }
 
         Atlet::destroy($id);
+        Profil::destroy($image->profil_id);
 
         return to_route('athlete')->with('success', 'Data berhasil dihapus');
     }
@@ -295,10 +318,12 @@ class AtletController extends Controller
     {
         $ids = $request->ids;
 
+        $profilImageId = [];
         foreach ($ids as $id) {
             $image = Atlet::find($id);
-            $image_path = public_path() . $image->foto;
-            $image_path_ktp = public_path() . $image->foto_ktp;
+            array_push($profilImageId, $image->profil_id);
+            $image_path = public_path() . $image->profil->foto;
+            $image_path_ktp = public_path() . $image->profil->foto_ktp;
 
             if (file_exists($image_path)) {
                 unlink($image_path);
@@ -307,9 +332,12 @@ class AtletController extends Controller
             if (file_exists($image_path_ktp)) {
                 unlink($image_path_ktp);
             }
+
         }
 
         Atlet::whereIn('id', $ids)->delete();
+
+        Profil::whereIn('id', $profilImageId)->delete();
 
         return to_route('athlete')->with('success', 'Data terpilih berhasil dihapus');
     }
@@ -323,6 +351,10 @@ class AtletController extends Controller
             if (is_file($file))
                 unlink($file);
         }
+
+        // TODO:
+        // When delete atlet, is profile deleted also? or no?
+        // if profile is not deleted, so when we create other atlet using same profil, how is it work? is it have option to chose the profile?
 
         return to_route('athlete')->with('success', 'Data berhasil dikosongkan');
     }

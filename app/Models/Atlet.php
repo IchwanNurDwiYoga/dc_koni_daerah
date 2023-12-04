@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Atlet extends Model
 {
@@ -12,29 +13,9 @@ class Atlet extends Model
     protected $table = 'atlet';
 
     protected $fillable = [
-        'id',
-        'nama',
-        'nik',
-        'nomor_kartu_keluarga',
-        'tempat_lahir',
-        'tanggal_lahir',
-        'jenis_kelamin',
-        'status',
-        'agama',
-        'pekerjaan',
-        'tinggi',
-        'berat',
-        'kondisi_kesehatan',
-        'email',
-        'nomor_hp',
-        'alamat',
-        'kabupaten',
-        'provinsi',
-        'pendidikan_terakhir',
-        'golongan_darah',
-        'foto',
-        'foto_ktp',
+        'profil_id',
         'cabor_id',
+        'kondisi_kesehatan',
     ];
 
     public function cabor()
@@ -45,5 +26,10 @@ class Atlet extends Model
     public function prestasi()
     {
         return $this->hasMany(Prestasi::class);
+    }
+
+    public function profil()
+    {
+        return $this->belongsTo(Profil::class);
     }
 }

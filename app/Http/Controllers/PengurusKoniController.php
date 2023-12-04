@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\PengurusKoni;
+use App\Models\Profil;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Inertia\Inertia;
@@ -32,17 +33,7 @@ class PengurusKoniController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'nama' => 'required',
-            'jabatan' => 'required',
-            'foto' => 'required',
-            'alamat' => 'required',
-            'nomor_hp' => 'required',
-            'jenis_kelamin' => 'required',
-            'tanggal_lahir' => 'required | date',
-            'tempat_lahir' => 'required',
-            'foto_ktp' => 'required',
-            'nik' => 'required | unique:pengurus_koni,nik',
-            'pendidikan' => 'required',
-            'jabatan' => 'required'
+            'nik' => 'required | unique:profil,nik',
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -80,19 +71,24 @@ class PengurusKoniController extends Controller
             $foto_ktp = 'https://via.placeholder.com/300x200';
         }
 
-        PengurusKoni::create([
+        $profil = Profil::create([
             'nama' => $request->nama,
             'jabatan' => $request->jabatan,
-            'foto' => $foto,
-            'alamat' => $request->alamat,
-            'nomor_hp' => $request->nomor_hp,
+            'gelar_depan' => $request->gelar_depan,
+            'gelar_belakang' => $request->gelar_belakang,
+            'nik' => $request->nik,
+            'alamat' => $request->alamat == '' ? '-' : $request->alamat,
+            'nomor_hp' => $request->nomor_hp == '' ? '-' : $request->nomor_hp,
             'jenis_kelamin' => $request->jenis_kelamin,
             'tanggal_lahir' => $request->tanggal_lahir,
-            'tempat_lahir' => $request->tempat_lahir,
+            'tempat_lahir' => $request->tempat_lahir == '' ? '-' : $request->tempat_lahir,
+            'pendidikan_terakhir' => $request->pendidikan == '' ? '-' : $request->pendidikan,
+            'foto' => $foto,
             'foto_ktp' => $foto_ktp,
-            'nik' => $request->nik,
-            'pendidikan' => $request->pendidikan,
-            'jabatan' => $request->jabatan
+        ]);
+
+        PengurusKoni::create([
+            'profil_id' => $profil->id,
         ]);
 
         return to_route('admin')->with('success', 'Data berhasil ditambahkan');
@@ -103,7 +99,7 @@ class PengurusKoniController extends Controller
      */
     public function show()
     {
-        $pengurusKoni = PengurusKoni::orderBy('created_at', 'DESC')->get();
+        $pengurusKoni = PengurusKoni::orderBy('created_at', 'DESC')->with('profil')->get();
 
         return Inertia::render('Admin', [
             'data' => $pengurusKoni,
@@ -124,20 +120,15 @@ class PengurusKoniController extends Controller
     public function update(Request $request, $id)
     {
         $pengurusKoni = PengurusKoni::find($id);
+        $profil = Profil::find($pengurusKoni->profil_id);
 
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
+            'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
             'data.jabatan' => 'required',
             'data.foto' => 'required',
-            'data.alamat' => 'required',
-            'data.nomor_hp' => 'required',
-            'data.jenis_kelamin' => 'required',
-            'data.tanggal_lahir' => 'required',
-            'data.tempat_lahir' => 'required',
             'data.foto_ktp' => 'required',
-            'data.nik' => 'required | unique:pengurus_koni,nik,' . $pengurusKoni->id . ',id',
-            'data.pendidikan' => 'required',
-            'data.jabatan' => 'required'
+            'data.jenis_kelamin' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -150,7 +141,7 @@ class PengurusKoniController extends Controller
         $foto_ktp = '';
 
         if ($request->data['is_photo_removed']) {
-            $image_path = public_path() . $pengurusKoni->foto;
+            $image_path = public_path() . $pengurusKoni->profil->foto;
             if (file_exists($image_path)) {
                 unlink($image_path);
             }
@@ -162,11 +153,11 @@ class PengurusKoniController extends Controller
                 $foto = '/assets/img/pengurus_koni' . '/' . $name;
             }
         } else {
-            $foto = $pengurusKoni->foto;
+            $foto = $pengurusKoni->profil->foto;
         }
 
         if ($request->data['is_photo_ktp_removed']) {
-            $image_path = public_path() . $pengurusKoni->foto_ktp;
+            $image_path = public_path() . $pengurusKoni->profil->foto_ktp;
             if (file_exists($image_path)) {
                 unlink($image_path);
             }
@@ -178,13 +169,14 @@ class PengurusKoniController extends Controller
                 $foto_ktp = '/assets/img/pengurus_koni' . '/' . $name;
             }
         } else {
-            $foto_ktp = $pengurusKoni->foto_ktp;
+            $foto_ktp = $pengurusKoni->profil->foto_ktp;
         }
 
-
-        $pengurusKoni->update([
+        $profil->update([
             'nama' => $request->data['nama'],
             'jabatan' => $request->data['jabatan'],
+            'gelar_depan' => $request->data['gelar_depan'],
+            'gelar_belakang' => $request->data['gelar_belakang'],
             'foto' => $foto,
             'alamat' => $request->data['alamat'],
             'nomor_hp' => $request->data['nomor_hp'],
@@ -193,10 +185,8 @@ class PengurusKoniController extends Controller
             'tempat_lahir' => $request->data['tempat_lahir'],
             'foto_ktp' => $foto_ktp,
             'nik' => $request->data['nik'],
-            'pendidikan' => $request->data['pendidikan'],
-            'jabatan' => $request->data['jabatan']
+            'pendidikan_terakhir' => $request->data['pendidikan_terakhir'],
         ]);
-
 
         return to_route('admin')->with('success', 'Data berhasil diubah');
     }
@@ -206,10 +196,9 @@ class PengurusKoniController extends Controller
      */
     public function destroy($id)
     {
-
         $image = PengurusKoni::find($id);
-        $image_path = public_path() . $image->foto;
-        $image_path_ktp = public_path() . $image->foto_ktp;
+        $image_path = public_path() . $image->profil->foto;
+        $image_path_ktp = public_path() . $image->profil->foto_ktp;
 
         if (file_exists($image_path)) {
             unlink($image_path);
@@ -220,6 +209,7 @@ class PengurusKoniController extends Controller
         }
 
         PengurusKoni::destroy($id);
+        Profil::destroy($image->profil_id);
 
         return to_route('admin')->with('success', 'Data berhasil dihapus');
     }
@@ -228,10 +218,12 @@ class PengurusKoniController extends Controller
     {
         $ids = $request->ids;
 
+        $profilImageId = [];
         foreach ($ids as $id) {
             $image = PengurusKoni::find($id);
-            $image_path = public_path() . $image->foto;
-            $image_path_ktp = public_path() . $image->foto_ktp;
+            array_push($profilImageId, $image->profil_id);
+            $image_path = public_path() . $image->profil->foto;
+            $image_path_ktp = public_path() . $image->profil->foto_ktp;
 
             if (file_exists($image_path)) {
                 unlink($image_path);
@@ -243,6 +235,8 @@ class PengurusKoniController extends Controller
         }
 
         PengurusKoni::whereIn('id', $ids)->delete();
+
+        Profil::whereIn('id', $profilImageId)->delete();
 
         return to_route('admin')->with('success', 'Data terpilih berhasil dihapus');
     }

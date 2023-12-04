@@ -292,11 +292,11 @@
                                         >
                                         <div class="flex items-center mr-3">
                                             <img
-                                                :src="field.foto"
-                                                :alt="field.nama"
+                                                :src="field.profil.foto"
+                                                :alt="field.profil.nama"
                                                 class="h-8 w-auto mr-3"
                                                 />
-                                                {{field.nama}}
+                                                {{field.profil.nama}}
                                         </div>
                                     </th>
                                     <td class="px-4 py-3">
@@ -482,7 +482,6 @@
                                     id="nomor-hp"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan nomor HP"
-                                    required=""
                                     />
                             </div>
                             <div class="sm:col-span-2">
@@ -493,7 +492,6 @@
                                     Alamat Lengkap
                                 </label>
                                 <textarea
-                                    required
                                     v-model="form.alamat"
                                     id="alamat"
                                     rows="4"
@@ -940,7 +938,7 @@
                                 Apakah anda yakin menghapus data {{selectedData.nama}}?
                             </h3>
                             <button
-                                @click="deleteData(selectedData.id)"
+                                @click="deleteData(selectedData.pelatih_id)"
                                 type="button"
                                 class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2"
                                 >
@@ -1150,6 +1148,8 @@ const createModal = () => {
 
 const deleteModal = (field) =>{
     selectedData.value = Object.assign({}, field)
+    field.pelatih_id ?
+        selectedData.value.pelatih_id = field.pelatih_id : selectedData.value.pelatih_id = field.id
     const targetEl = document.querySelector('#delete-modal')
     const modal = initModal(targetEl)
     modal.show()
@@ -1166,8 +1166,11 @@ const closeModal = () => {
 }
 
 const previewDrawer = (field) => {
-    selectedData.value = Object.assign({}, field)
+    selectedData.value = Object.assign({}, field.profil)
     selectedCaborData.value = Object.assign({}, field.cabor)
+    selectedData.value.pelatih_id = field.id
+    selectedData.value.cabor_id = field.cabor.id
+    selectedData.value.email = field.email
     const targetEl = document.querySelector('#drawer-read-product-advanced')
     const drawer = initDrawer(targetEl)
     drawer.show()
@@ -1184,7 +1187,10 @@ const previewToUpdateDrawer = (field) => {
 const updateDrawer = (field) => {
     isPhotoRemoved.value = false
     isPhotoKtpRemoved.value = false
-    selectedData.value = Object.assign({}, field)
+    selectedData.value = Object.assign({}, field.profil)
+    selectedData.value.cabor_id = field.cabor.id
+    selectedData.value.pelatih_id = field.id
+    selectedData.value.email = field.email
     const targetEl = document.querySelector('#drawer-update-product')
     const drawer = initDrawer(targetEl)
     drawer.show()

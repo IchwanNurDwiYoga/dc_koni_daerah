@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cabor;
+use App\Models\Profil;
 use App\Models\Wasit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -34,11 +35,8 @@ class WasitController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'nama' => 'required ',
-            'nik' => 'required | unique:wasit,nik',
+            'nik' => 'required | unique:profil,nik',
             'email' => 'required | unique:wasit,email',
-            'nomor_hp' => 'required',
-            'alamat' => 'required',
-            'foto' => 'required',
             'cabor_id' => 'required'
         ]);
 
@@ -64,13 +62,17 @@ class WasitController extends Controller
         }
 
 
-        Wasit::create([
+        $profil = Profil::create([
             'nama' => $request->nama,
             'nik' => $request->nik,
-            'email' => $request->email,
             'nomor_hp' => $request->nomor_hp,
             'alamat' => $request->alamat,
             'foto' => $foto,
+        ]);
+
+        Wasit::create([
+            'email' => $request->email,
+            'profil_id' => $profil->id,
             'cabor_id' => $request->cabor_id
         ]);
 
@@ -82,7 +84,7 @@ class WasitController extends Controller
      */
     public function show(Wasit $wasit)
     {
-        $wasit = Wasit::orderBy('created_at', 'DESC')->with('cabor')->get();
+        $wasit = Wasit::orderBy('created_at', 'DESC')->with('cabor')->with('profil')->get();
         $cabor= Cabor::all();
         return Inertia::render('Referee', [
             'data' => $wasit,
@@ -104,13 +106,12 @@ class WasitController extends Controller
     public function update(Request $request, $id)
     {
         $wasit = Wasit::find($id);
+        $profil = Profil::find($wasit->profil_id);
 
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
-            'data.nik' => 'required | unique:wasit,nik,' . $wasit->id,
-            'data.email' => 'required | unique:wasit,email,' . $wasit->id,
-            'data.nomor_hp' => 'required',
-            'data.alamat' => 'required',
+            'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
+            'data.email' => 'required | unique:wasit,email,' . $profil->id . ',id',
             'data.cabor_id' => 'required'
         ]);
 
@@ -123,7 +124,7 @@ class WasitController extends Controller
         $foto = '';
 
         if ($request->data['is_photo_removed']) {
-            $image_path = public_path() . $wasit->foto;
+            $image_path = public_path() . $wasit->profil->foto;
             if (file_exists($image_path)) {
                 unlink($image_path);
             }
@@ -135,19 +136,21 @@ class WasitController extends Controller
                 $foto = '/assets/img/wasit' . '/' . $name;
             }
         } else {
-            $foto = $wasit->foto;
+            $foto = $wasit->profil->foto;
         }
 
-        $wasit->update([
+        $profil->update([
             'nama' => $request->data['nama'],
             'nik' => $request->data['nik'],
-            'email' => $request->data['email'],
             'nomor_hp' => $request->data['nomor_hp'],
             'alamat' => $request->data['alamat'],
             'foto' => $foto,
-            'cabor_id' => $request->data['cabor_id']
         ]);
 
+        $wasit->update([
+            'email' => $request->data['email'],
+            'cabor_id' => $request->data['cabor_id']
+        ]);
 
         return to_route('referee')->with('success', 'Data berhasil diubah');
     }
@@ -158,13 +161,14 @@ class WasitController extends Controller
     public function destroy($id)
     {
         $image = Wasit::find($id);
-        $image_path = public_path() . $image->foto;
+        $image_path = public_path() . $image->profil->foto;
 
         if (file_exists($image_path)) {
             unlink($image_path);
         }
 
         Wasit::destroy($id);
+        Profil::destroy($image->profil_id);
 
         return to_route('referee')->with('success', 'Data berhasil dihapus');
     }
@@ -173,9 +177,11 @@ class WasitController extends Controller
     {
         $ids = $request->ids;
 
+        $profilImageId = [];
         foreach ($ids as $id) {
             $image = Wasit::find($id);
-            $image_path = public_path() . $image->foto;
+            array_push($profilImageId, $image->profil_id);
+            $image_path = public_path() . $image->profil->foto;
 
             if (file_exists($image_path)) {
                 unlink($image_path);
@@ -183,6 +189,8 @@ class WasitController extends Controller
         }
 
         Wasit::whereIn('id', $ids)->delete();
+
+        Profil::whereIn('id', $profilImageId)->delete();
 
         return to_route('referee')->with('success', 'Data terpilih berhasil dihapus');
     }

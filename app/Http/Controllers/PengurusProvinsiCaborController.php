@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Cabor;
 use App\Models\PengurusProvinsiCabor;
+use App\Models\Profil;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -34,12 +35,8 @@ class PengurusProvinsiCaborController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'nama' => 'required',
-            'nik' => 'required | unique:pengurus_provinsi_cabor,nik',
+            'nik' => 'required | unique:profil,nik',
             'jabatan' => 'required',
-            'masa_bakti' => 'required',
-            'alamat' => 'required',
-            'foto' => 'required',
-            'foto_ktp' => 'required',
             'cabor_id' => 'required'
         ]);
 
@@ -78,15 +75,19 @@ class PengurusProvinsiCaborController extends Controller
             $foto_ktp = 'https://via.placeholder.com/300x200';
         }
 
-        PengurusProvinsiCabor::create([
+        $profil = Profil::create([
             'nama' => $request->nama,
             'nik' => $request->nik,
             'jabatan' => $request->jabatan,
-            'masa_bakti' => $request->masa_bakti,
-            'alamat' => $request->alamat,
+            'alamat' => $request->alamat == '' ? '-' : $request->alamat,
             'foto' => $foto,
             'foto_ktp' => $foto_ktp,
-            'cabor_id' => $request->cabor_id
+        ]);
+
+        PengurusProvinsiCabor::create([
+            'cabor_id' => $request->cabor_id,
+            'masa_bakti' => $request->masa_bakti == '' ? '-' : $request->masa_bakti,
+            'profil_id' => $profil->id,
         ]);
 
         return to_route('sports-admin')->with('success', 'Data berhasil ditambahkan');
@@ -97,7 +98,7 @@ class PengurusProvinsiCaborController extends Controller
      */
     public function show(PengurusProvinsiCabor $pengurusProvinsiCabor)
     {
-        $pengurusProvinsiCabor = PengurusProvinsiCabor::orderBy('created_at', 'desc')->with('cabor')->get();
+        $pengurusProvinsiCabor = PengurusProvinsiCabor::orderBy('created_at', 'desc')->with('cabor')->with('profil')->get();
         $cabor = Cabor::all();
 
         return Inertia::render('SportsAdministrator', [
@@ -120,16 +121,15 @@ class PengurusProvinsiCaborController extends Controller
     public function update(Request $request, $id)
     {
         $pengurusProvinsiCabor = PengurusProvinsiCabor::find($id);
+        $profil = Profil::find($pengurusProvinsiCabor->profil_id);
 
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
-            'data.nik' => 'required | unique:pengurus_provinsi_cabor,nik,' . $pengurusProvinsiCabor->id,
+            'data.nik' => 'required | unique:profil,nik,' . $profil->id,
             'data.jabatan' => 'required',
-            'data.masa_bakti' => 'required',
-            'data.alamat' => 'required',
+            'data.cabor_id' => 'required',
             'data.foto' => 'required',
             'data.foto_ktp' => 'required',
-            'data.cabor_id' => 'required'
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -142,7 +142,7 @@ class PengurusProvinsiCaborController extends Controller
         $foto_ktp = '';
 
         if ($request->data['is_photo_removed']) {
-            $image_path = public_path() . $pengurusProvinsiCabor->foto;
+            $image_path = public_path() . $pengurusProvinsiCabor->profil->foto;
             if (file_exists($image_path)) {
                 unlink($image_path);
             }
@@ -154,11 +154,11 @@ class PengurusProvinsiCaborController extends Controller
                 $foto = '/assets/img/pengurus_provinsi_cabor' . '/' . $name;
             }
         } else {
-            $foto = $pengurusProvinsiCabor->foto;
+            $foto = $pengurusProvinsiCabor->profil->foto;
         }
 
         if ($request->data['is_photo_ktp_removed']) {
-            $image_path = public_path() . $pengurusProvinsiCabor->foto_ktp;
+            $image_path = public_path() . $pengurusProvinsiCabor->profil->foto_ktp;
             if (file_exists($image_path)) {
                 unlink($image_path);
             }
@@ -170,21 +170,23 @@ class PengurusProvinsiCaborController extends Controller
                 $foto_ktp = '/assets/img/pengurus_provinsi_cabor' . '/' . $name;
             }
         } else {
-            $foto_ktp = $pengurusProvinsiCabor->foto_ktp;
+            $foto_ktp = $pengurusProvinsiCabor->profil->foto_ktp;
         }
 
 
-        $pengurusProvinsiCabor->update([
+        $profil->update([
             'nama' => $request->data['nama'],
             'nik' => $request->data['nik'],
             'jabatan' => $request->data['jabatan'],
-            'masa_bakti' => $request->data['masa_bakti'],
             'alamat' => $request->data['alamat'],
             'foto' => $foto,
             'foto_ktp' => $foto_ktp,
-            'cabor_id' => $request->data['cabor_id']
         ]);
 
+        $pengurusProvinsiCabor->update([
+            'masa_bakti' => $request->data['masa_bakti'],
+            'cabor_id' => $request->data['cabor_id']
+        ]);
 
         return to_route('sports-admin')->with('success', 'Data berhasil diubah');
     }
@@ -194,10 +196,9 @@ class PengurusProvinsiCaborController extends Controller
      */
     public function destroy($id)
     {
-
         $image = PengurusProvinsiCabor::find($id);
-        $image_path = public_path() . $image->foto;
-        $image_path_ktp = public_path() . $image->foto_ktp;
+        $image_path = public_path() . $image->profil->foto;
+        $image_path_ktp = public_path() . $image->profil->foto_ktp;
 
         if (file_exists($image_path)) {
             unlink($image_path);
@@ -208,6 +209,7 @@ class PengurusProvinsiCaborController extends Controller
         }
 
         PengurusProvinsiCabor::destroy($id);
+        Profil::destroy($image->profil_id);
 
         return to_route('sports-admin')->with('success', 'Data berhasil dihapus');
     }
@@ -216,10 +218,12 @@ class PengurusProvinsiCaborController extends Controller
     {
         $ids = $request->ids;
 
+        $profilImageId = [];
         foreach ($ids as $id) {
             $image = PengurusProvinsiCabor::find($id);
-            $image_path = public_path() . $image->foto;
-            $image_path_ktp = public_path() . $image->foto_ktp;
+            array_push($profilImageId, $image->profil_id);
+            $image_path = public_path() . $image->profil->foto;
+            $image_path_ktp = public_path() . $image->profil->foto_ktp;
 
             if (file_exists($image_path)) {
                 unlink($image_path);
@@ -231,6 +235,8 @@ class PengurusProvinsiCaborController extends Controller
         }
 
         PengurusProvinsiCabor::whereIn('id', $ids)->delete();
+
+        Profil::whereIn('id', $profilImageId)->delete();
 
         return to_route('sports-admin')->with('success', 'Data terpilih berhasil dihapus');
     }

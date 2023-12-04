@@ -12,17 +12,11 @@ class PengurusKoni extends Model
     protected $table = 'pengurus_koni';
 
     protected $fillable = [
-        'nama',
-        'jabatan',
-        'foto',
-        'alamat',
-        'nomor_hp',
-        'jenis_kelamin',
-        'tanggal_lahir',
-        'tempat_lahir',
-        'foto_ktp',
-        'nik',
-        'pendidikan',
-        'jabatan'
+        'profil_id'
     ];
+
+    public function profil()
+    {
+        return $this->belongsTo(Profil::class);
+    }
 }

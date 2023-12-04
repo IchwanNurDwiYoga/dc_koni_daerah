@@ -3,7 +3,6 @@
         class="hovered block h-64 relative overflow-hidden rounded-lg border-2 border-gray-300 border-dashed"
         >
         <input
-            required
             :id="id"
             type="file"
             class="overlayed cursor-pointer"

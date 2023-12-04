@@ -294,11 +294,11 @@
                                         >
                                         <div class="flex items-center mr-3">
                                             <img
-                                                :src="field.foto"
-                                                :alt="field.nama"
+                                                :src="field.profil.foto"
+                                                :alt="field.profil.nama"
                                                 class="h-8 w-auto mr-3"
                                                 />
-                                                {{field.nama}}
+                                                {{field.profil.nama}}
                                         </div>
                                     </th>
                                     <td class="px-4 py-3">
@@ -312,17 +312,17 @@
                                         <span
                                             class="text-xs font-medium px-2 py-0.5 rounded"
                                             :class="{
-                                                'bg-red-400 text-white': field.jabatan == 'Ketua',
-                                                'bg-green-400 text-white': field.jabatan !== 'Ketua'
+                                                'bg-red-400 text-white': field.profil.jabatan == 'Ketua',
+                                                'bg-green-400 text-white': field.profil.jabatan !== 'Ketua'
                                             }">
-                                                {{field.jabatan}}
+                                                {{field.profil.jabatan}}
                                         </span>
                                     </td>
                                     <td class="px-4 py-3">
                                         <span
                                             class="text-xs font-medium px-2 py-0.5 rounded"
                                             >
-                                                {{field.masa_bakti}}
+                                                {{field.profil.masa_bakti}}
                                         </span>
                                     </td>
                                     <td
@@ -485,7 +485,6 @@
                                     id="masa-bakti"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan masa bakti"
-                                    required=""
                                     />
                             </div>
                             <div>
@@ -513,7 +512,6 @@
                                     Alamat Lengkap
                                 </label>
                                 <textarea
-                                    required
                                     v-model="form.alamat"
                                     id="alamat"
                                     rows="4"
@@ -701,7 +699,6 @@
                                 <b>Alamat Lengkap</b>
                             </span>
                             <textarea
-                                required
                                 v-model="selectedData.alamat"
                                 placeholder="Masukkan alamat"
                                 name="alamat"
@@ -755,6 +752,7 @@
                                 <b>Cabang Olahraga</b>
                             </label>
                             <select
+                                required
                                 v-model="selectedData.cabor_id"
                                 id="cabor"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
@@ -782,7 +780,6 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.masa_bakti"
                                 placeholder="Masukkan masa bakti"
-                                required=""
                                 />
                         </div>
                     </div>
@@ -872,8 +869,10 @@
                             {{selectedData.masa_bakti}}
                         </dd>
                     </div>
+                </dl>
+
                     <div
-                        class="p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 dark:border-gray-600"
+                        class="mb-4 p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 dark:border-gray-600"
                         >
                         <dt
                             class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
@@ -884,7 +883,6 @@
                             {{selectedCaborData.nama}}
                         </dd>
                     </div>
-                </dl>
                 <div
                     class="col-span-2 mb-5 p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 sm:col-span-1 dark:border-gray-600"
                     >
@@ -902,7 +900,7 @@
                     <button
                         type="button"
                         class="text-white w-full inline-flex items-center justify-center bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
-                        @click="previewToUpdateDrawer(selectedData)"
+                        @click="previewToUpdateDrawer(selectedData, selectedCaborData)"
                         >
                         <IconEdit class="w-4 h-4 mr-2 -ml-1" />
                         Edit
@@ -1023,7 +1021,7 @@
                                 Apakah anda yakin menghapus data {{selectedData.nama}}?
                             </h3>
                             <button
-                                @click="deleteData(selectedData.id)"
+                                @click="deleteData(selectedData.pengurus_id)"
                                 type="button"
                                 class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2"
                                 >
@@ -1115,8 +1113,8 @@ const selectedCaborData = ref({})
 const jabatanItems = computed(()=>{
     const items = []
         props.data.forEach((item)=>{
-            if(!items.includes(item.jabatan)){
-                items.push(item.jabatan)
+            if(!items.includes(item.profil.jabatan)){
+                items.push(item.profil.jabatan)
             }
         })
     return isAllJabatanShowed.value ?  items :  items.slice(0, 3)
@@ -1139,17 +1137,17 @@ const filteredData = computed(() => {
     let data = []
     if (search.value && jabatanArray.value.length <= 0) {
         data = props.data.filter((item) => {
-            return item.nama.toLowerCase().includes(search.value.toLowerCase())
+            return item.profil.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
     }else if(jabatanArray.value.length > 0 && !search.value){
         data = props.data.filter((item) => {
-            return jabatanArray.value.includes(item.jabatan)
+            return jabatanArray.value.includes(item.profil.jabatan)
         })
         totalFilteredData.value = data.length
     }else if(jabatanArray.value.length > 0 && search.value){
         data = props.data.filter((item) => {
-            return jabatanArray.value.includes(item.jabatan) && item.nama.toLowerCase().includes(search.value.toLowerCase())
+            return jabatanArray.value.includes(item.profil.jabatan) && item.profil.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
     }else{
@@ -1241,6 +1239,8 @@ const createModal = () => {
 
 const deleteModal = (field) =>{
     selectedData.value = Object.assign({}, field)
+    field.pengurus_id ?
+        selectedData.value.pengurus_id = field.pengurus_id : selectedData.value.pengurus_id = field.id
     const targetEl = document.querySelector('#delete-modal')
     const modal = initModal(targetEl)
     modal.show()
@@ -1257,16 +1257,19 @@ const closeModal = () => {
 }
 
 const previewDrawer = (field) => {
-    selectedData.value = Object.assign({}, field)
+    selectedData.value = Object.assign({}, field.profil)
     selectedCaborData.value = Object.assign({}, field.cabor)
+    selectedData.value.masa_bakti = field.masa_bakti
+    selectedData.value.pengurus_id = field.id
     const targetEl = document.querySelector('#drawer-read-product-advanced')
     const drawer = initDrawer(targetEl)
     drawer.show()
 }
 
-const previewToUpdateDrawer = (field) => {
+const previewToUpdateDrawer = (field, fieldCabor) => {
     closeDrawer()
     selectedData.value = Object.assign({}, field)
+    selectedData.value.cabor_id = fieldCabor.id
     const targetEl = document.querySelector('#drawer-update-product')
     const drawer = initDrawer(targetEl)
     drawer.show()
@@ -1275,7 +1278,10 @@ const previewToUpdateDrawer = (field) => {
 const updateDrawer = (field) => {
     isPhotoRemoved.value = false
     isPhotoKtpRemoved.value = false
-    selectedData.value = Object.assign({}, field)
+    selectedData.value = Object.assign({}, field.profil)
+    selectedData.value.masa_bakti = field.masa_bakti
+    selectedData.value.cabor_id = field.cabor_id
+    selectedData.value.pengurus_id = field.id
     const targetEl = document.querySelector('#drawer-update-product')
     const drawer = initDrawer(targetEl)
     drawer.show()

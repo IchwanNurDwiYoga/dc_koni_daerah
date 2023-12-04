@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RolesSeeder::class,
             UsersSeeder::class,
-            PengurusKoniSeeder::class,
+            // PengurusKoniSeeder::class,
         ]);
     }
 }

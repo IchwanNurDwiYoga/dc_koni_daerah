@@ -12,17 +12,18 @@ class Wasit extends Model
     protected $table = 'wasit';
 
     protected $fillable = [
-        'nama',
-        'nik',
         'email',
-        'nomor_hp',
-        'alamat',
-        'foto',
+        'profil_id',
         'cabor_id'
     ];
 
     public function cabor()
     {
         return $this->belongsTo(Cabor::class);
+    }
+
+    public function profil()
+    {
+        return $this->belongsTo(Profil::class);
     }
 }

@@ -40,4 +40,9 @@ class Cabor extends Model
     {
         return $this->hasMany(Atlet::class);
     }
+
+    public function nomor_pertandingan()
+    {
+        return $this->hasMany(NomorPertandingan::class);
+    }
 }

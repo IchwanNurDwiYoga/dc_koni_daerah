@@ -193,7 +193,7 @@ class VenueController extends Controller
 
     public function destroyAll()
     {
-        DB::table('cabor')->delete();
+        DB::table('venue')->delete();
 
         $files = glob(public_path('/assets/img/venue/*'));
         foreach ($files as $file) {

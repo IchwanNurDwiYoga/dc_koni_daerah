@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('pengurus_provinsi_cabor', function (Blueprint $table) {
             $table->id();
             $table->foreignId('profil_id')->constrained('profil');
+            $table->string('masa_bakti')->nullable();
             $table->foreignId('cabor_id')->constrained('cabor');
             $table->boolean('is_aktif')->default(true);
             $table->timestamps();

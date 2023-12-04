@@ -292,21 +292,21 @@
                                         >
                                         <div class="flex items-center mr-3">
                                             <img
-                                                :src="field.foto"
-                                                :alt="field.nama"
+                                                :src="field.profil.foto"
+                                                :alt="field.profil.nama"
                                                 class="h-8 w-auto mr-3"
                                                 />
-                                                {{field.nama}}
+                                            {{field.profil.gelar_depan}} {{field.profil.nama}} {{field.profil.gelar_belakang}}
                                         </div>
                                     </th>
                                     <td class="px-4 py-3">
                                         <span
                                             class="text-xs font-medium px-2 py-0.5 rounded"
                                             :class="{
-                                                'bg-red-400 text-white': field.jabatan == 'Ketua',
-                                                'bg-green-400 text-white': field.jabatan !== 'Ketua'
+                                                'bg-red-400 text-white': field.profil.jabatan == 'Ketua',
+                                                'bg-green-400 text-white': field.profil.jabatan !== 'Ketua'
                                             }">
-                                                {{field.jabatan}}
+                                                {{field.profil.jabatan}}
                                         </span>
                                     </td>
                                     <td
@@ -433,6 +433,39 @@
                                         <option value="P">Perempuan</option>
                                     </select>
                             </div>
+
+                            <div>
+                                <label
+                                    for="gelar-depan"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Gelar Depan
+                                </label>
+                                    <input
+                                        v-model="form.gelar_depan"
+                                        type="text"
+                                        name="gelar_depan"
+                                        id="gelar-depan"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        placeholder="Masukkan gelar depan"
+                                        />
+                            </div>
+                            <div>
+                                <label
+                                    for="gelar-belakang"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Gelar Belakang
+                                </label>
+                                    <input
+                                        v-model="form.gelar_belakang"
+                                        type="text"
+                                        name="gelar_belakang"
+                                        id="gelar-belakang"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        placeholder="Masukkan gelar belakang"
+                                        />
+                            </div>
                             <div>
                                 <label
                                     for="jabatan"
@@ -481,7 +514,6 @@
                                     id="nomor-hp"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan nomor HP"
-                                    required=""
                                     />
                             </div>
                             <div>
@@ -495,7 +527,6 @@
                                     v-model="form.pendidikan"
                                     id="pendidikan"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    required
                                     >
                                     <option value="" disabled>Pilih tingkat pendidikan</option>
                                     <option
@@ -521,7 +552,6 @@
                                     id="tanggal-lahir"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Pilih tanggal lahir"
-                                    required=""
                                     />
                             </div>
                             <div>
@@ -537,7 +567,6 @@
                                 id="tempat-lahir"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 placeholder="Masukkan tempat lahir"
-                                required=""
                                 />
                             </div>
                             <div class="sm:col-span-2">
@@ -548,7 +577,6 @@
                                     Alamat
                                 </label>
                                 <textarea
-                                    required
                                     v-model="form.alamat"
                                     id="alamat"
                                     rows="4"
@@ -733,7 +761,6 @@
                                 <b>Alamat</b>
                             </span>
                             <textarea
-                                required
                                 v-model="selectedData.alamat"
                                 placeholder="Masukkan alamat"
                                 name="alamat"
@@ -746,6 +773,36 @@
                         </div>
                     </div>
                     <div class="space-y-4 sm:space-y-6">
+                        <div>
+                            <label
+                                for="gelar-depan"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Gelar Depan</b>
+                            </label>
+                            <input
+                                type="text"
+                                id="gelar-depan"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.gelar_depan"
+                                placeholder="Masukkan gelar depan"
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="gelar-belakang"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Gelar Belakang</b>
+                            </label>
+                            <input
+                                type="text"
+                                id="gelar-belakang"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.gelar_belakang"
+                                placeholder="Masukkan gelar belakang"
+                                />
+                        </div>
                         <div>
                             <label
                                 for="jabatan"
@@ -770,6 +827,7 @@
                                 <b>Jenis Kelamin</b>
                             </label>
                             <select
+                                required
                                 v-model="selectedData.jenis_kelamin"
                                 id="jenis-kelamin"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
@@ -810,7 +868,6 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.nomor_hp"
                                 placeholder="Masukkan nomor HP"
-                                required=""
                                 />
                         </div>
                         <div>
@@ -821,11 +878,13 @@
                                 <b>Pendidikan</b>
                             </label>
                             <select
-                                v-model="selectedData.pendidikan"
+                                v-model="selectedData.pendidikan_terakhir"
                                 id="pendidikan"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 >
-                                <option value="" disabled>Pilih pendidikan terakhir</option>
+                                <option
+                                    value="-" disabled
+                                >Pilih pendidikan terakhir</option>
                                 <option
                                     v-for="pendidikanOption in ['SD', 'SMP', 'SMA', 'D3', 'S1', 'S2', 'S3', 'Lainnya']"
                                     :key="pendidikanOption"
@@ -849,7 +908,6 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.tempat_lahir"
                                 placeholder="Masukkan tempat lahir"
-                                required=""
                                 />
                         </div>
                         <div>
@@ -866,7 +924,6 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.tanggal_lahir"
                                 placeholder="Pilih tanggal lahir"
-                                required=""
                                 />
                         </div>
                     </div>
@@ -902,7 +959,7 @@
                         id="read-drawer-label"
                         class="mb-1.5 leading-none text-xl font-semibold text-gray-900 dark:text-white"
                         >
-                        {{selectedData.nama}}
+                        {{selectedData.gelar_depan}} {{selectedData.nama}} {{selectedData.gelar_belakang}}
                     </h4>
                     <h5 class="mb-5 text-xl font-bold text-gray-900 dark:text-white">
                         {{selectedData.jabatan}}
@@ -987,10 +1044,10 @@
                         <dt
                             class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
                             >
-                            Pendidikan
+                            Pendidikan Terakhir
                         </dt>
                         <dd class="text-gray-500 dark:text-gray-400">
-                            {{selectedData.pendidikan}}
+                            {{selectedData.pendidikan_terakhir}}
                         </dd>
                     </div>
                     <div
@@ -1156,7 +1213,7 @@
                                 Apakah anda yakin menghapus data {{selectedData.nama}}?
                             </h3>
                             <button
-                                @click="deleteData(selectedData.id)"
+                                @click="deleteData(selectedData.pengurus_id)"
                                 type="button"
                                 class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2"
                                 >
@@ -1250,8 +1307,8 @@ const isAllJabatanShowed = ref(false)
 const jabatanItems = computed(()=>{
     const items = []
         props.data.forEach((item)=>{
-            if(!items.includes(item.jabatan)){
-                items.push(item.jabatan)
+            if(!items.includes(item.profil.jabatan)){
+                items.push(item.profil.jabatan)
             }
         })
     return isAllJabatanShowed.value ?  items :  items.slice(0, 3)
@@ -1274,17 +1331,17 @@ const filteredData = computed(() => {
     let data = []
     if (search.value && jabatanArray.value.length <= 0) {
         data = props.data.filter((item) => {
-            return item.nama.toLowerCase().includes(search.value.toLowerCase())
+            return item.profil.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
     }else if(jabatanArray.value.length > 0 && !search.value){
         data = props.data.filter((item) => {
-            return jabatanArray.value.includes(item.jabatan)
+            return jabatanArray.value.includes(item.profil.jabatan)
         })
         totalFilteredData.value = data.length
     }else if(jabatanArray.value.length > 0 && search.value){
         data = props.data.filter((item) => {
-            return jabatanArray.value.includes(item.jabatan) && item.nama.toLowerCase().includes(search.value.toLowerCase())
+            return jabatanArray.value.includes(item.profil.jabatan) && item.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
     }else{
@@ -1336,6 +1393,8 @@ const form = reactive({
     foto: '',
     foto_ktp: '',
     jabatan: '',
+    gelar_depan: '',
+    gelar_belakang: '',
     jenis_kelamin: '',
     nik: '',
     nomor_hp: '',
@@ -1379,6 +1438,9 @@ const createModal = () => {
 
 const deleteModal = (field) =>{
     selectedData.value = Object.assign({}, field)
+    field.pengurus_id ?
+        selectedData.value.pengurus_id = field.pengurus_id : selectedData.value.pengurus_id = field.id
+
     const targetEl = document.querySelector('#delete-modal')
     const modal = initModal(targetEl)
     modal.show()
@@ -1395,7 +1457,8 @@ const closeModal = () => {
 }
 
 const previewDrawer = (field) => {
-    selectedData.value = Object.assign({}, field)
+    selectedData.value = Object.assign({}, field.profil)
+    selectedData.value.pengurus_id = field.id
     const targetEl = document.querySelector('#drawer-read-product-advanced')
     const drawer = initDrawer(targetEl)
     drawer.show()
@@ -1412,7 +1475,8 @@ const previewToUpdateDrawer = (field) => {
 const updateDrawer = (field) => {
     isPhotoRemoved.value = false
     isPhotoKtpRemoved.value = false
-    selectedData.value = Object.assign({}, field)
+    selectedData.value = Object.assign({}, field.profil)
+    selectedData.value.pengurus_id = field.id
     const targetEl = document.querySelector('#drawer-update-product')
     const drawer = initDrawer(targetEl)
     drawer.show()
@@ -1455,10 +1519,12 @@ const editData = () => {
         nama: selectedData.value.nama,
         alamat: selectedData.value.alamat,
         jabatan: selectedData.value.jabatan,
+        gelar_depan: selectedData.value.gelar_depan,
+        gelar_belakang: selectedData.value.gelar_belakang,
         jenis_kelamin: selectedData.value.jenis_kelamin,
         nik: selectedData.value.nik,
         nomor_hp: selectedData.value.nomor_hp,
-        pendidikan: selectedData.value.pendidikan,
+        pendidikan_terakhir: selectedData.value.pendidikan_terakhir,
         tanggal_lahir: selectedData.value.tanggal_lahir,
         tempat_lahir: selectedData.value.tempat_lahir,
         is_photo_removed: isPhotoRemoved.value,
@@ -1466,7 +1532,7 @@ const editData = () => {
     }
 
 
-    router.post(`/admin/${selectedData.value.id}`,
+    router.post(`/admin/${selectedData.value.pengurus_id}`,
         {
             _method: 'PUT',
             data: editedData

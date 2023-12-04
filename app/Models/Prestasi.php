@@ -30,4 +30,9 @@ class Prestasi extends Model
     {
         return $this->belongsTo(Event::class);
     }
+
+    public function nomor_pertandingan()
+    {
+        return $this->belongsTo(NomorPertandingan::class);
+    }
 }

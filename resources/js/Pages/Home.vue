@@ -338,7 +338,8 @@
                         </div>
                     </div>
                 </div>
-                <div id="column-chart" class="mt-10"></div>
+                <!-- - TODO:  <04-12-23, column chart perolehan medali belum > - -->
+                <!-- <div id="column-chart" class="mt-10"></div> -->
 
             </div>
 
@@ -393,7 +394,7 @@
                             </div>
                         </div>
 
-                        <div v-for="top in topFiveAthlete" :key="top.id"
+                        <!-- <div v-for="top in topFiveAthlete" :key="top.id"
                             class="grid grid-cols-3 border-b border-stroke dark:border-strokedark sm:grid-cols-5"
                             :class="{'border-b-0': top.id === topFiveAthlete[topFiveAthlete.length - 1].id}"
                             >
@@ -424,7 +425,7 @@
                         </div>
                         <div v-if="topFiveAthlete.length === 0" class="flex justify-center items-center h-32">
                             Belum ada data
-                        </div>
+                        </div> -->
 
                     </div>
                 </div>
@@ -488,8 +489,8 @@ defineProps({
   venue: Array,
   administrator: Array,
   sportsAdministrator: Array,
-  topFiveAthlete: Array,
-  prestasi: Array,
+  //topFiveAthlete: Array,
+  //prestasi: Array,
 })
 
 onMounted(() => {
@@ -542,7 +543,7 @@ const getPendidikanAtlet = () => {
     const total = usePage().props.athlete.length
     const data = pendidikan.value.map((pendidikan) => {
         const totalPendidikan = usePage().props.athlete.filter((atlet) => {
-            return atlet.pendidikan_terakhir === pendidikan.nama
+            return atlet.profil.pendidikan_terakhir === pendidikan.nama
         }).length
 
         return {
@@ -556,7 +557,7 @@ const getPendidikanAtlet = () => {
 
 const getPekerjaanAtlet = () => {
     return usePage().props.athlete.forEach((atlet) => {
-        const pekerjaanAtlet = atlet.pekerjaan
+        const pekerjaanAtlet = atlet.profil.pekerjaan
         const isExist = pekerjaan.value.find((pekerjaan) => {
             return pekerjaan.nama === pekerjaanAtlet
         })
@@ -572,60 +573,63 @@ const getPekerjaanAtlet = () => {
     })
 }
 
-const getTotalMedaliEmasPerCabor = () => {
-    return usePage().props.sports.map((sport) => {
-        const totalMedali = usePage().props.prestasi.filter((prestasi) => {
-            return prestasi.atlet.cabor.id === sport.id
-        })
 
-        return {
-            x : sport.nama,
-            y: totalMedali.map((medali) => {
-                return medali.emas
-            }).reduce((a, b) => {
-                return a + b
-            }, 0),
-        }
-    })
-}
-const getTotalMedaliPerakPerCabor = () => {
-    return usePage().props.sports.map((sport) => {
-        const totalMedali = usePage().props.prestasi.filter((prestasi) => {
-            return prestasi.atlet.cabor.id === sport.id
-        })
+// - TODO:  <04-12-23, get total medali percabor belum> -
 
-        return {
-            x : sport.nama,
-            y: totalMedali.map((medali) => {
-                return medali.perak
-            }).reduce((a, b) => {
-                return a + b
-            }, 0),
-        }
-    })
-}
-const getTotalMedaliPerungguPerCabor = () => {
-    return usePage().props.sports.map((sport) => {
-        const totalMedali = usePage().props.prestasi.filter((prestasi) => {
-            return prestasi.atlet.cabor.id === sport.id
-        })
+// const getTotalMedaliEmasPerCabor = () => {
+//     return usePage().props.sports.map((sport) => {
+//         const totalMedali = usePage().props.prestasi.filter((prestasi) => {
+//             return prestasi.atlet.cabor.id === sport.id
+//         })
 
-        return {
-            x : sport.nama,
-            y: totalMedali.map((medali) => {
-                return medali.perunggu
-            }).reduce((a, b) => {
-                return a + b
-            }, 0),
-        }
-    })
-}
+//         return {
+//             x : sport.nama,
+//             y: totalMedali.map((medali) => {
+//                 return medali.emas
+//             }).reduce((a, b) => {
+//                 return a + b
+//             }, 0),
+//         }
+//     })
+// }
+// const getTotalMedaliPerakPerCabor = () => {
+//     return usePage().props.sports.map((sport) => {
+//         const totalMedali = usePage().props.prestasi.filter((prestasi) => {
+//             return prestasi.atlet.cabor.id === sport.id
+//         })
 
-const getTotalMedaliPerCabor = () => {
-    getTotalMedaliEmasPerCabor()
-    getTotalMedaliPerakPerCabor()
-    getTotalMedaliPerungguPerCabor()
-}
+//         return {
+//             x : sport.nama,
+//             y: totalMedali.map((medali) => {
+//                 return medali.perak
+//             }).reduce((a, b) => {
+//                 return a + b
+//             }, 0),
+//         }
+//     })
+// }
+// const getTotalMedaliPerungguPerCabor = () => {
+//     return usePage().props.sports.map((sport) => {
+//         const totalMedali = usePage().props.prestasi.filter((prestasi) => {
+//             return prestasi.atlet.cabor.id === sport.id
+//         })
+
+//         return {
+//             x : sport.nama,
+//             y: totalMedali.map((medali) => {
+//                 return medali.perunggu
+//             }).reduce((a, b) => {
+//                 return a + b
+//             }, 0),
+//         }
+//     })
+// }
+
+// const getTotalMedaliPerCabor = () => {
+//     getTotalMedaliEmasPerCabor()
+//     getTotalMedaliPerakPerCabor()
+//     getTotalMedaliPerungguPerCabor()
+// }
 
 const formatDate = (date) => {
     const [year, month, day] = date.split('-')
@@ -737,110 +741,110 @@ const renderCharts = () =>{
       chart.render();
     }
 
-    const optionsColumn = {
-      colors: ["#1A56DB", "#FDBA8C", "#DDD"],
-      series: [
-        {
-          name: "Emas",
-          color: "#FDBA8C",
-          data: getTotalMedaliEmasPerCabor(),
-        },
-        {
-          name: "Perak",
-          data: getTotalMedaliPerakPerCabor(),
-          color: "#16BDCA",
-        },
-        {
-          name: "Perunggu",
-          data: getTotalMedaliPerungguPerCabor(),
-          color: "#9061F9",
-        },
-      ],
-      chart: {
-        sparkline: {
-          enabled: false,
-        },
-        type: "bar",
-        width: "100%",
-        height: 800,
-        toolbar: {
-          show: false,
-        }
-      },
-      fill: {
-        opacity: 1,
-      },
-      plotOptions: {
-        bar: {
-          horizontal: true,
-          columnWidth: "100%",
-          borderRadiusApplication: "end",
-          borderRadius: 6,
-          dataLabels: {
-            position: "top",
-          },
-        },
-      },
-      legend: {
-        show: true,
-        position: "bottom",
-      },
-      dataLabels: {
-        enabled: false,
-      },
-      tooltip: {
-        shared: true,
-        intersect: false,
-        formatter: function (value) {
-          return "" + value
-        }
-      },
-      xaxis: {
-        labels: {
-          show: true,
-          style: {
-            fontFamily: "Inter, sans-serif",
-            cssClass: 'text-xs font-normal fill-gray-500 dark:fill-gray-400'
-          },
-          formatter: function(value) {
-            return "" + value
-          }
-        },
-        categories: getNamaCabor(),
-        axisTicks: {
-          show: true,
-        },
-        axisBorder: {
-          show: true,
-        },
-      },
-      yaxis: {
-        labels: {
-          show: true,
-          style: {
-            fontFamily: "Inter, sans-serif",
-            cssClass: 'text-lg font-bold'
-          }
-        }
-      },
-      grid: {
-        show: true,
-        strokeDashArray: 4,
-        padding: {
-          left: 2,
-          right: 2,
-          top: -20
-        },
-      },
-      fill: {
-        opacity: 1,
-      }
-    }
+    // const optionsColumn = {
+    //   colors: ["#1A56DB", "#FDBA8C", "#DDD"],
+    //   series: [
+    //     {
+    //       name: "Emas",
+    //       color: "#FDBA8C",
+    //       data: getTotalMedaliEmasPerCabor(),
+    //     },
+    //     {
+    //       name: "Perak",
+    //       data: getTotalMedaliPerakPerCabor(),
+    //       color: "#16BDCA",
+    //     },
+    //     {
+    //       name: "Perunggu",
+    //       data: getTotalMedaliPerungguPerCabor(),
+    //       color: "#9061F9",
+    //     },
+    //   ],
+    //   chart: {
+    //     sparkline: {
+    //       enabled: false,
+    //     },
+    //     type: "bar",
+    //     width: "100%",
+    //     height: 800,
+    //     toolbar: {
+    //       show: false,
+    //     }
+    //   },
+    //   fill: {
+    //     opacity: 1,
+    //   },
+    //   plotOptions: {
+    //     bar: {
+    //       horizontal: true,
+    //       columnWidth: "100%",
+    //       borderRadiusApplication: "end",
+    //       borderRadius: 6,
+    //       dataLabels: {
+    //         position: "top",
+    //       },
+    //     },
+    //   },
+    //   legend: {
+    //     show: true,
+    //     position: "bottom",
+    //   },
+    //   dataLabels: {
+    //     enabled: false,
+    //   },
+    //   tooltip: {
+    //     shared: true,
+    //     intersect: false,
+    //     formatter: function (value) {
+    //       return "" + value
+    //     }
+    //   },
+    //   xaxis: {
+    //     labels: {
+    //       show: true,
+    //       style: {
+    //         fontFamily: "Inter, sans-serif",
+    //         cssClass: 'text-xs font-normal fill-gray-500 dark:fill-gray-400'
+    //       },
+    //       formatter: function(value) {
+    //         return "" + value
+    //       }
+    //     },
+    //     categories: getNamaCabor(),
+    //     axisTicks: {
+    //       show: true,
+    //     },
+    //     axisBorder: {
+    //       show: true,
+    //     },
+    //   },
+    //   yaxis: {
+    //     labels: {
+    //       show: true,
+    //       style: {
+    //         fontFamily: "Inter, sans-serif",
+    //         cssClass: 'text-lg font-bold'
+    //       }
+    //     }
+    //   },
+    //   grid: {
+    //     show: true,
+    //     strokeDashArray: 4,
+    //     padding: {
+    //       left: 2,
+    //       right: 2,
+    //       top: -20
+    //     },
+    //   },
+    //   fill: {
+    //     opacity: 1,
+    //   }
+    // }
 
-    if(document.getElementById("column-chart") ) {
-      const chart = new ApexCharts(document.getElementById("column-chart"), optionsColumn);
-      chart.render();
-    }
+    // if(document.getElementById(" column chart perolehan medali belumcolumn-chart") ) {
+    //   const chart = new ApexCharts(document.getElementById("column-chart"), optionsColumn);
+    //   chart.render();
+    // }
 
     const getChartOptionsPiePekerjaan = () => {
       return {

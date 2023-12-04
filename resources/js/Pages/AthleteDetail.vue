@@ -18,7 +18,8 @@ import {IconBusinessplan} from '@tabler/icons-vue';
 const title = 'Detail Atlet'
 
 const totalPages = computed(() => {
-    return Math.ceil(usePage().props.data.prestasi.length / perPage.value)
+    // return Math.ceil(usePage().props.data.prestasi.length / perPage.value)
+    return 1
 })
 console.log(usePage().props.data)
 const onPageChanged = (page) => {
@@ -36,15 +37,17 @@ onMounted(() => {
 })
 
 const filteredPrestasiData = computed(() => {
-    const data = usePage().props.data.prestasi
+    const data = usePage().props.prestasi
     const start = (currentPage.value - 1) * perPage.value
     const end = currentPage.value * perPage.value
     return data.slice(start, end)
+    // return usePage().props.data.prestasi
 })
 
 defineProps({
     data: Object,
-    event: Object
+    event: Object,
+    prestasi: Object,
 })
 
 const selectedData = ref(null)
@@ -315,8 +318,8 @@ function submitData(){
 
 </script>
 <template>
-    <Head :title="`${title} - ${data.nama}`" />
-        <Layout :title="`${title} - ${data.nama}`">
+    <Head :title="`${title} - ${data.profil.nama}`" />
+        <Layout :title="`${title} - ${data.profil.nama}`">
             <div class="container mx-auto my-5 p-5">
                 <div class="md:flex no-wrap md:-mx-2 ">
                     <!-- Left Side -->
@@ -325,10 +328,10 @@ function submitData(){
                         <div class="bg-white p-3 border-t-4 border-sky-400">
                             <div class="image overflow-hidden">
                                 <img class="h-auto w-full mx-auto"
-                                :src="data.foto"
-                                :alt="data.nama">
+                                :src="data.profil.foto"
+                                :alt="data.profil.nama">
                             </div>
-                            <h1 class="text-gray-900 font-bold text-xl leading-8 my-1">{{data.nama}}</h1>
+                            <h1 class="text-gray-900 font-bold text-xl leading-8 my-1">{{data.profil.nama}}</h1>
                             <div>
                                 <h3 class="text-gray-600 font-lg text-semibold leading-6">{{data.cabor.nama}}</h3>
                                 <img :src="data.cabor.foto" :alt="data.cabor.nama" class="h-auto w-full mt-6">
@@ -389,61 +392,61 @@ function submitData(){
                                 <div class="grid md:grid-cols-2 text-sm">
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Nama Lengkap</div>
-                                        <div class="px-4 py-2">{{data.nama}}</div>
+                                        <div class="px-4 py-2">{{data.profil.nama}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">NIK</div>
-                                        <div class="px-4 py-2">{{data.nik}}</div>
+                                        <div class="px-4 py-2">{{data.profil.nik}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Nomor Kartu Keluarga</div>
-                                        <div class="px-4 py-2">{{data.nomor_kartu_keluarga}}</div>
+                                        <div class="px-4 py-2">{{data.profil.no_kk}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Jenis Kelamin</div>
-                                        <div class="px-4 py-2">{{data.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan'}}</div>
+                                        <div class="px-4 py-2">{{data.profil.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan'}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Nomor HP</div>
-                                        <div class="px-4 py-2">{{ data.nomor_hp }}</div>
+                                        <div class="px-4 py-2">{{ data.profil.nomor_hp }}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Email</div>
                                         <div class="px-4 py-2">
-                                            <a class="text-blue-800" :href="`mailto:${data.email}`">{{data.email}}</a>
+                                            <a class="text-blue-800" :href="`mailto:${data.profil.email}`">{{data.profil.email}}</a>
                                         </div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Kabupaten</div>
-                                        <div class="px-4 py-2">{{data.kabupaten}}</div>
+                                        <div class="px-4 py-2">{{data.profil.kabupaten}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Provinsi</div>
-                                        <div class="px-4 py-2">{{data.provinsi}}</div>
+                                        <div class="px-4 py-2">{{data.profil.provinsi}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Alamat Lengkap</div>
-                                        <div class="px-4 py-2">{{data.alamat}}</div>
+                                        <div class="px-4 py-2">{{data.profil.alamat}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Status</div>
-                                        <div class="px-4 py-2">{{data.status}}</div>
+                                        <div class="px-4 py-2">{{data.profil.status}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Tanggal Lahir</div>
-                                        <div class="px-4 py-2">{{data.tanggal_lahir}}</div>
+                                        <div class="px-4 py-2">{{data.profil.tanggal_lahir}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Tempat Lahir</div>
-                                        <div class="px-4 py-2">{{data.tempat_lahir}}</div>
+                                        <div class="px-4 py-2">{{data.profil.tempat_lahir}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Tinggi Badan</div>
-                                        <div class="px-4 py-2">{{data.tinggi}} cm</div>
+                                        <div class="px-4 py-2">{{data.profil.tinggi}} cm</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Berat Badan</div>
-                                        <div class="px-4 py-2">{{data.berat}} kg</div>
+                                        <div class="px-4 py-2">{{data.profil.berat}} kg</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Kondisi Kesehatan</div>
@@ -451,11 +454,11 @@ function submitData(){
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Pendidikan terakhir</div>
-                                        <div class="px-4 py-2">{{data.pendidikan_terakhir}}</div>
+                                        <div class="px-4 py-2">{{data.profil.pendidikan_terakhir}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Golongan Darah</div>
-                                        <div class="px-4 py-2">{{data.golongan_darah}}</div>
+                                        <div class="px-4 py-2">{{data.profil.golongan_darah}}</div>
                                     </div>
                                 </div>
                             </div>
@@ -466,16 +469,16 @@ function submitData(){
                                 Tampilkan KTP
                             </button>
                             <div v-if="isKtpShowed" class="flex justify-center">
-                                <img :src="data.foto_ktp" :alt="data.nik" class="h-auto">
+                                <img :src="data.profil.foto_ktp" :alt="data.profil.nik" class="h-auto">
                             </div>
                         </div>
                         <!-- End of about section -->
 
                         <div class="my-4"></div>
 
+                        <!-- - TODO:  <04-12-23, Belum fix untuk tambah prestasi> - -->
                         <!-- Experience and education -->
                         <div class="bg-white p-3 shadow-sm rounded-sm">
-
                             <div class="grid grid-cols-6">
                                 <div class="xl:col-span-4 col-span-6 grid grid-cols-6">
                                     <div class="col-span-5 flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
@@ -506,18 +509,23 @@ function submitData(){
                                             <thead class="border-b">
                                                 <tr>
                                                     <th class="px-4 py-2">Event</th>
-                                                    <th class="px-4 py-2">Emas</th>
-                                                    <th class="px-4 py-2">Perak</th>
-                                                    <th class="px-4 py-2">Perunggu</th>
+                                                    <th class="px-4 py-2">Cabor</th>
+                                                    <th class="px-4 py-2">Sport Gender</th>
+                                                    <th class="px-4 py-2">Nomor Pertandingan</th>
+                                                    <th class="px-4 py-2">Fase</th>
+                                                    <th class="px-4 py-2">Medali</th>
                                                     <th class="px-4 py-2">Aksi</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
+                                                <!-- TODO prestasi -->
                                                 <tr v-for="prestasi in filteredPrestasiData" :key="prestasi.id">
                                                     <td class="border-b px-4 py-2">{{prestasi.event.nama}}</td>
-                                                    <td class="border-b text-yellow-500 px-4 py-2">{{prestasi.emas}}</td>
-                                                    <td class="border-b text-sky-500 px-4 py-2">{{prestasi.perak}}</td>
-                                                    <td class="border-b text-orange-500 px-4 py-2">{{prestasi.perunggu}}</td>
+                                                    <td class="border-b px-4 py-2">{{prestasi.cabor.nama}}</td>
+                                                    <td class="border-b px-4 py-2">{{prestasi.nomor_pertandingan.gender}}</td>
+                                                    <td class="border-b px-4 py-2">{{prestasi.nomor_pertandingan.nomor}}</td>
+                                                    <td class="border-b px-4 py-2">{{prestasi.nomor_pertandingan.keterangan}}</td>
+                                                    <td class="border-b px-4 py-2">{{prestasi.nomor_pertandingan.medali == null ? '-' : prestasi.nomor_pertandingan.medali}}</td>
                                                     <td class="border-b px-4 py-2">
                                                         <button
                                                             @click="deleteModal(prestasi)"
@@ -530,29 +538,30 @@ function submitData(){
                                                 </tr>
                                             </tbody>
                                         </table>
-                        <nav
-                        class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-3 md:space-y-0 p-4"
-                        aria-label="Table navigation"
-                        >
-                        <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
-                            Menampilkan
-                            <span class="font-semibold text-gray-900 dark:text-white">
-                                {{ filteredPrestasiData.length?(currentPage - 1) * perPage + 1 : 0 }} - {{ filteredPrestasiData.length ? (currentPage - 1) * perPage + filteredPrestasiData.length : 0 }}
+                                        <nav
+                                            class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-3 md:space-y-0 p-4"
+                                            aria-label="Table navigation"
+                                            >
+                                            <!-- TODO PRESTASI -->
+                                            <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
+                                                Menampilkan
+                                                <span class="font-semibold text-gray-900 dark:text-white">
+                                                    {{ filteredPrestasiData.length?(currentPage - 1) * perPage + 1 : 0 }} - {{ filteredPrestasiData.length ? (currentPage - 1) * perPage + filteredPrestasiData.length : 0 }}
 
-                            </span>
-                            dari
-                            <span class="font-semibold text-gray-900 dark:text-white">
-                                {{ data.prestasi.length}}
-                            </span>
-                            data
-                        </span>
-                        <Pagination
-                            :totalPages="totalPages"
-                            :perPage="perPage"
-                            :currentPage="currentPage"
-                            @pageChanged="onPageChanged"
-                            />
-                    </nav>
+                                                </span>
+                                                dari
+                                                <span class="font-semibold text-gray-900 dark:text-white">
+                                                    {{ prestasi.length}}
+                                                </span>
+                                                data
+                                            </span>
+                                            <Pagination
+                                                :totalPages="totalPages"
+                                                :perPage="perPage"
+                                                :currentPage="currentPage"
+                                                @pageChanged="onPageChanged"
+                                                />
+                                        </nav>
                                     </div>
                                     <div v-else class="col-span-6 text-gray-400">
                                         Tidak ada data prestasi

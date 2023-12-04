@@ -12,18 +12,18 @@ class PengurusProvinsiCabor extends Model
     protected $table = 'pengurus_provinsi_cabor';
 
     protected $fillable = [
-        'nama',
-        'nik',
-        'jabatan',
+        'cabor_id',
+        'profil_id',
         'masa_bakti',
-        'alamat',
-        'foto',
-        'foto_ktp',
-        'cabor_id'
     ];
 
     public function cabor()
     {
         return $this->belongsTo(Cabor::class);
+    }
+
+    public function profil()
+    {
+        return $this->belongsTo(Profil::class);
     }
 }

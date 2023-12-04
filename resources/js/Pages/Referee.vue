@@ -292,11 +292,11 @@
                                         >
                                         <div class="flex items-center mr-3">
                                             <img
-                                                :src="field.foto"
-                                                :alt="field.nama"
+                                                :src="field.profil.foto"
+                                                :alt="field.profil.nama"
                                                 class="h-8 w-auto mr-3"
                                                 />
-                                                {{field.nama}}
+                                                {{field.profil.nama}}
                                         </div>
                                     </th>
                                     <td class="px-4 py-3">
@@ -783,18 +783,6 @@
                         <dt
                             class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
                             >
-                            Email
-                        </dt>
-                        <dd class="text-gray-500 dark:text-gray-400">
-                            {{selectedData.email}}
-                        </dd>
-                    </div>
-                    <div
-                        class="p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 dark:border-gray-600"
-                        >
-                        <dt
-                            class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
-                            >
                             Nomor HP
                         </dt>
                         <dd class="text-gray-500 dark:text-gray-400">
@@ -802,6 +790,18 @@
                         </dd>
                     </div>
                 </dl>
+                    <div
+                        class="mb-4 p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 dark:border-gray-600"
+                        >
+                        <dt
+                            class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
+                            >
+                            Email
+                        </dt>
+                        <dd class="text-gray-500 dark:text-gray-400">
+                            {{selectedData.email}}
+                        </dd>
+                    </div>
                 <div
                     class="col-span-2 mb-5 p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 sm:col-span-1 dark:border-gray-600"
                     >
@@ -940,7 +940,7 @@
                                 Apakah anda yakin menghapus data {{selectedData.nama}}?
                             </h3>
                             <button
-                                @click="deleteData(selectedData.id)"
+                                @click="deleteData(selectedData.wasit_id)"
                                 type="button"
                                 class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2"
                                 >
@@ -1150,6 +1150,8 @@ const createModal = () => {
 
 const deleteModal = (field) =>{
     selectedData.value = Object.assign({}, field)
+    field.wasit_id ?
+        selectedData.value.wasit_id = field.wasit_id : selectedData.value.wasit_id = field.id
     const targetEl = document.querySelector('#delete-modal')
     const modal = initModal(targetEl)
     modal.show()
@@ -1166,8 +1168,10 @@ const closeModal = () => {
 }
 
 const previewDrawer = (field) => {
-    selectedData.value = Object.assign({}, field)
+    selectedData.value = Object.assign({}, field.profil)
     selectedCaborData.value = Object.assign({}, field.cabor)
+    selectedData.value.wasit_id = field.id
+    selectedData.value.email = field.email
     const targetEl = document.querySelector('#drawer-read-product-advanced')
     const drawer = initDrawer(targetEl)
     drawer.show()
@@ -1184,7 +1188,10 @@ const previewToUpdateDrawer = (field) => {
 const updateDrawer = (field) => {
     isPhotoRemoved.value = false
     isPhotoKtpRemoved.value = false
-    selectedData.value = Object.assign({}, field)
+    selectedData.value = Object.assign({}, field.profil)
+    selectedData.value.cabor_id = field.cabor.id
+    selectedData.value.wasit_id = field.id
+    selectedData.value.email = field.email
     const targetEl = document.querySelector('#drawer-update-product')
     const drawer = initDrawer(targetEl)
     drawer.show()

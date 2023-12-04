@@ -103,6 +103,21 @@
                         </li>
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
+                                href="/achievement"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('achievement'),
+                                    'hover:text-sky-600': !route().current('achievement')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconAward class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Prestasi</span>
+                                </div>
+                            </Link>
+                        </li>
+                        <li class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link
                                 href="/coach"
                                 method="GET"
                                 class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
@@ -161,6 +176,21 @@
                                 </div>
                             </Link>
                         </li>
+                        <li class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link
+                                href="/facility"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('facility'),
+                                    'hover:text-sky-600': !route().current('facility')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconBuildingWarehouse class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Sarana & Prasarana</span>
+                                </div>
+                            </Link>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -171,6 +201,7 @@
 <script>
 import { Link } from '@inertiajs/vue3';
 import {
+    IconBuildingWarehouse,
     IconHome,
     IconListNumbers,
     IconUserPentagon,
@@ -180,24 +211,27 @@ import {
     IconMeeple,
     IconUsers,
     IconBuildingEstate,
-    IconCalendarEvent
+    IconCalendarEvent,
+IconAward
 } from '@tabler/icons-vue';
 
 export default {
     name: "Sidebar",
     components: {
-        Link,
-        IconHome,
-        IconListNumbers,
-        IconUserPentagon,
-        IconUsersGroup,
-        IconOlympics,
-        IconRun,
-        IconMeeple,
-        IconUsers,
-        IconBuildingEstate,
-        IconCalendarEvent
-    },
+    Link,
+    IconHome,
+    IconListNumbers,
+    IconUserPentagon,
+    IconUsersGroup,
+    IconOlympics,
+    IconRun,
+    IconMeeple,
+    IconUsers,
+    IconBuildingEstate,
+    IconCalendarEvent,
+    IconBuildingWarehouse,
+    IconAward
+},
     data() {
         return {
         };

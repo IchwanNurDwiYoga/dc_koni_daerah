@@ -292,11 +292,11 @@
                                         >
                                         <div class="flex items-center mr-3">
                                             <img
-                                                :src="field.foto"
-                                                :alt="field.nama"
+                                                :src="field.profil.foto"
+                                                :alt="field.profil.nama"
                                                 class="h-8 w-auto mr-3"
                                                 />
-                                                {{field.nama}}
+                                                {{field.profil.nama}}
                                         </div>
                                     </th>
                                     <td class="px-4 py-3">
@@ -578,7 +578,22 @@
                                     >
                                     Pekerjaan
                                 </label>
-                                <input
+                                <select
+                                    v-model="form.pekerjaan"
+                                    id="pekerjaan"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih pekerjaan</option>
+                                    <option
+                                        v-for="item in pekerjaan"
+                                        :key="item.id"
+                                        :value="item.id"
+                                        >
+                                        {{item.nama}}
+                                    </option>
+                                </select>
+                                <!-- <input
                                     v-model="form.pekerjaan"
                                     type="text"
                                     name="pekerjaan"
@@ -586,7 +601,7 @@
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan pekerjaan"
                                     required=""
-                                    />
+                                    /> -->
                             </div>
                             <div>
                                 <label
@@ -703,7 +718,7 @@
                                     >
                                     Golongan Darah
                                 </label>
-                                <input
+                                <!-- <input
                                     v-model="form.golongan_darah"
                                     type="text"
                                     name="golongan_darah"
@@ -711,7 +726,22 @@
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan golongan darah"
                                     required=""
-                                    />
+                                    /> -->
+                                <select
+                                    v-model="form.golongan_darah"
+                                    id="golongan-darah"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih golongan darah</option>
+                                    <option
+                                        v-for="item in golonganDarah"
+                                        :key="item.id"
+                                        :value="item.id"
+                                        >
+                                        {{item.id}}
+                                    </option>
+                                </select>
                             </div>
                             <div>
                             </div>
@@ -1065,7 +1095,7 @@
                                 name="nomor_kartu_keluarga"
                                 id="nomor-kartu-keluarga"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                v-model="selectedData.nomor_kartu_keluarga"
+                                v-model="selectedData.no_kk"
                                 placeholder="Masukkan Nomor Kartu Keluarga"
                                 required=""
                                 />
@@ -1185,14 +1215,29 @@
                                 >
                                 <b>Pekerjaan</b>
                             </label>
-                            <input
+                            <select
+                                v-model="selectedData.pekerjaan"
+                                id="pekerjaan"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5
+                                dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih pekerjaan</option>
+                                <option
+                                    v-for="item in pekerjaan"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{item.nama}}
+                                </option>
+                            </select>
+                            <!-- <input
                                 type="text"
                                 id="pekerjaan"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.pekerjaan"
                                 placeholder="Masukkan pekerjaan"
                                 required=""
-                                />
+                                /> -->
                         </div>
                         <div>
                             <label
@@ -1265,14 +1310,31 @@
                                 >
                                 <b>Golongan Darah</b>
                             </label>
-                            <input
+                            <select
+                                v-model="selectedData.golongan_darah"
+                                id="golongan-darah"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500
+                                focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400
+                                dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih golongan darah</option>
+                                <option
+                                    v-for="item in golonganDarah"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{item.id}}
+                                </option>
+
+                            </select>
+                            <!-- <input
                                 type="text"
                                 id="golongan-darah"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.golongan_darah"
                                 placeholder="Masukkan golongan darah"
                                 required=""
-                                />
+                                /> -->
                         </div>
 
                     </div>
@@ -1508,7 +1570,7 @@
                                 Apakah anda yakin menghapus data {{selectedData.nama}}?
                             </h3>
                             <button
-                                @click="deleteData(selectedData.id)"
+                                @click="deleteData(selectedData.atlet_id)"
                                 type="button"
                                 class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2"
                                 >
@@ -1642,6 +1704,21 @@ const agama = ref([
     { id: 'Budha', nama: 'Budha' },
     { id: 'Konghucu', nama: 'Konghucu' },
     { id: 'Lainnya', nama: 'Lainnya' },
+])
+const pekerjaan = ref([
+    { id: 'Pelajar/Mahasiswa', nama: 'Pelajar/Mahasiswa' },
+    { id: 'PNS', nama: 'PNS' },
+    { id: 'TNI/Polri', nama: 'TNI/Polri' },
+    { id: 'Pegawai Swasta', nama: 'Pegawai Swasta' },
+    { id: 'Pegawai BUMN', nama: 'Pegawai BUMN' },
+    { id: 'Wiraswasta', nama: 'Wiraswasta' },
+    { id: 'Lainnya', nama: 'Lainnya' },
+])
+const golonganDarah = ref([
+    { id: 'A', nama: 'A' },
+    { id: 'B', nama: 'B' },
+    { id: 'AB', nama: 'AB' },
+    { id: 'O', nama: 'O' },
 ])
 const provinsi = ref([])
 const kota = ref([])
@@ -1784,6 +1861,9 @@ const createModal = () => {
 
 const deleteModal = (field) =>{
     selectedData.value = Object.assign({}, field)
+    field.atlet_id ?
+        selectedData.value.atlet_id = field.atlet_id : selectedData.value.atlet_id = field.id
+    console.log(selectedData.value)
     const targetEl = document.querySelector('#delete-modal')
     const modal = initModal(targetEl)
     modal.show()
@@ -1824,9 +1904,13 @@ const updateDrawer = (field) => {
     isPhotoRemoved.value = false
     isPhotoKtpRemoved.value = false
 
-    getCity(field.provinsi)
+    getCity(field.profil.provinsi)
 
-    selectedData.value = Object.assign({}, field)
+    selectedData.value = Object.assign({}, field.profil)
+    selectedData.value.cabor_id = field.cabor.id
+    selectedData.value.atlet_id = field.id
+    selectedData.value.kondisi_kesehatan = field.kondisi_kesehatan
+
     const targetEl = document.querySelector('#drawer-update-product')
     const drawer = initDrawer(targetEl)
     drawer.show()
@@ -1866,7 +1950,7 @@ const editData = () => {
     editedData = {
         nama: selectedData.value.nama,
         nik: selectedData.value.nik,
-        nomor_kartu_keluarga: selectedData.value.nomor_kartu_keluarga,
+        no_kk: selectedData.value.no_kk,
         email: selectedData.value.email,
         nomor_hp: selectedData.value.nomor_hp,
         alamat: selectedData.value.alamat,
@@ -1891,7 +1975,7 @@ const editData = () => {
     }
 
 
-    router.post(`/athlete/${selectedData.value.id}`,
+    router.post(`/athlete/${selectedData.value.atlet_id}`,
         {
             _method: 'PUT',
             data: editedData

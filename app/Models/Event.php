@@ -24,4 +24,10 @@ class Event extends Model
     {
         return $this->hasMany(Prestasi::class);
     }
+
+    public function nomor_pertandingan()
+    {
+        return $this->hasMany(NomorPertandingan::class);
+    }
+
 }

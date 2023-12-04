@@ -18,4 +18,20 @@ class NomorPertandingan extends Model
     {
         return self::GENDER;
     }
+
+    public function cabor()
+    {
+        return $this->belongsTo(Cabor::class);
+    }
+
+    public function event()
+    {
+        return $this->belongsTo(Event::class);
+    }
+
+    public function prestasi()
+    {
+        return $this->hasMany(Prestasi::class);
+    }
+
 }

@@ -10,6 +10,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\PelatihController;
 use App\Http\Controllers\PengurusProvinsiCaborController;
 use App\Http\Controllers\PrestasiController;
+use App\Http\Controllers\SarprasController;
 use App\Http\Controllers\VenueController;
 use App\Http\Controllers\WasitController;
 use Illuminate\Support\Facades\Route;
@@ -97,4 +98,6 @@ Route::middleware('auth')->group(function(){
     Route::delete('/achievement/{id}', [PrestasiController::class, 'destroy'])->name('achievement.destroy');
     Route::delete('/achievement', [PrestasiController::class, 'destroySelected'])->name('achievement.destroySelected');
     Route::delete('/trunc/achievement', [PrestasiController::class, 'destroyAll'])->name('achievement.destroyAll');
+
+    Route::get('/facility', [SarprasController::class, 'show'])->name('facility');
 });
