@@ -41,7 +41,10 @@ class SarprasController extends Controller
 
         Sarpras::create([
             'nama' => $request->nama,
-            ''
+            'tahun_pengadaan' => $request->tahun_pengadaan,
+            'jumlah' => $request->jumlah,
+            'kondisi_baik' => $request->kondisi_baik,
+            'kondisi_rusak' => $request->kondisi_rusak,
         ]);
 
         return to_route('facility')->with('success', 'Data berhasil ditambahkan');
@@ -75,7 +78,6 @@ class SarprasController extends Controller
 
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
-            
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -86,6 +88,10 @@ class SarprasController extends Controller
 
         $sarpras->update([
             'nama' => $request->data['nama'],
+            'tahun_pengadaan' => $request->data['tahun_pengadaan'],
+            'jumlah' => $request->data['jumlah'],
+            'kondisi_baik' => $request->data['kondisi_baik'],
+            'kondisi_rusak' => $request->data['kondisi_rusak'],
         ]);
 
         return to_route('facility')->with('success', 'Data berhasil diubah');
@@ -98,7 +104,7 @@ class SarprasController extends Controller
     {
         Sarpras::destroy($id);
 
-        return to_route('fasility')->with('success', 'Data berhasil dihapus');
+        return to_route('facility')->with('success', 'Data berhasil dihapus');
     }
 
     public function destroySelected(Request $request)

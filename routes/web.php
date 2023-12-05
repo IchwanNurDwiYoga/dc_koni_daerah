@@ -100,9 +100,16 @@ Route::middleware('auth')->group(function(){
     Route::delete('/achievement', [PrestasiController::class, 'destroySelected'])->name('achievement.destroySelected');
     Route::delete('/trunc/achievement', [PrestasiController::class, 'destroyAll'])->name('achievement.destroyAll');
     Route::get('/getNomorPertandingan/{eventId}/{caborId}', [PrestasiController::class, 'getNomorPertandingan'])->name('getNomorPertandingan');
+    Route::get('/getAtletAwarded/{atlet_id}', [PrestasiController::class, 'getAtletAwarded'])->name('getAtletAwarded');
+
     Route::get('/getAtlet/{caborId}', [PrestasiController::class, 'getAtlet'])->name('getAtlet');
 
     Route::get('/facility', [SarprasController::class, 'show'])->name('facility');
+    Route::post('/facility', [SarprasController::class, 'store'])->name('facility.store');
+    Route::put('/facility/{id}', [SarprasController::class, 'update'])->name('facility.update');
+    Route::delete('/facility/{id}', [SarprasController::class, 'destroy'])->name('facility.destroy');
+    Route::delete('/facility', [SarprasController::class, 'destroySelected'])->name('facility.destroySelected');
+    Route::delete('/trunc/facility', [SarprasController::class, 'destroyAll'])->name('facility.destroyAll');
 
     Route::get('/setEvent/{id}', [HomeController::class, 'getTotalMedali'])->name('setEvent');
     Route::get('/getTopFive/{id}', [HomeController::class, 'getTopFive'])->name('getTopFive');

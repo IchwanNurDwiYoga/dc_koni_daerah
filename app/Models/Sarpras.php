@@ -13,5 +13,9 @@ class Sarpras extends Model
 
     protected $fillable = [
         'nama',
+        'tahun_pengadaan',
+        'jumlah',
+        'kondisi_baik',
+        'kondisi_rusak',
     ];
 }

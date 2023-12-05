@@ -338,16 +338,17 @@
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                                         >
                                         <div class="flex items-center space-x-4">
-                                            <button
-                                                @click="updateDrawer(field)"
-                                                id="btn-drawer-update"
-                                                type="button"
-                                                aria-controls="drawer-update-product"
-                                                class="py-2 px-3 flex items-center text-sm font-medium text-center text-white bg-primary-700 rounded-lg hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
-                                                >
-                                                <IconEdit class="w-4 h-4 mr-2 -ml-0.5" />
-                                                Edit
-                                            </button>
+                                            <!-- - TODO:  <05-12-23, tidak memakai edit> - -->
+                                            <!-- <button -->
+                                            <!--     @click="updateDrawer(field)" -->
+                                            <!--     id="btn-drawer-update" -->
+                                            <!--     type="button" -->
+                                            <!--     aria-controls="drawer-update-product" -->
+                                            <!--     class="py-2 px-3 flex items-center text-sm font-medium text-center text-white bg-primary-700 rounded-lg hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800" -->
+                                            <!--     > -->
+                                            <!--     <IconEdit class="w-4 h-4 mr-2 -ml-0.5" /> -->
+                                            <!--     Edit -->
+                                            <!-- </button> -->
                                             <button
                                                 @click="previewDrawer(field)"
                                                 id="btn-drawer-preview"
@@ -409,7 +410,7 @@
                     <!-- Modal header -->
                     <div class="flex justify-between items-center pb-4 mb-4 rounded-t border-b sm:mb-5 dark:border-gray-600">
                         <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                            Tambah Event
+                            Tambah Prestasi
                         </h3>
                         <button
                             @click="closeModal"
@@ -760,58 +761,6 @@
                     </button>
                 <div class="grid gap-4 sm:grid-cols-3 sm:gap-6">
                     <div class="space-y-4 sm:col-span-2 sm:space-y-6">
-                        <div>
-                            <label
-                                for="nama"
-                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                >
-                                <b>Nama</b>
-                            </label>
-                            <input
-                                type="text"
-                                name="nama"
-                                id="nama"
-                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                v-model="selectedData.nama"
-                                placeholder="Masukkan nama pengurus provinsi"
-                                required=""
-                                />
-                        </div>
-                        <div class="mb-4">
-                            <span
-                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                >
-                                <b>Foto</b>
-                            </span>
-                            <div v-if="!isPhotoRemoved" class="grid grid-cols-3 gap-4 mb-4">
-                                <div
-                                    class="relative p-2 bg-gray-100 rounded-lg justify-center align-items-center flex"
-                                    >
-                                    <div
-                                        class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
-                                        >
-                                        <img :src="selectedData.foto" alt="Foto" />
-                                    </div>
-
-                                    <button
-                                        type="button"
-                                        @click="removeFoto(selectedData.id)"
-                                        class="absolute text-red-600 dark:text-red-500 hover:text-red-500 dark:hover:text-red-400 bottom-1 left-1"
-                                        >
-                                        <IconTrash class="w-5 h-5" />
-                                        <span class="sr-only">Hapus foto</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div v-else class="flex items-center justify-center w-full ">
-                                <PhotoUploader
-                                    class="w-full"
-                                    id="edit-foto"
-                                    @input="editFoto($event)"
-                                    :isDestroyed="isDestroyed"
-                                    />
-                            </div>
-                        </div>
                         <div class="relative">
                             <span
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
@@ -837,55 +786,66 @@
                                 for="event"
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
-                                <b>Jenis Event</b>
+                                <b>Event</b>
                             </label>
                             <select
-                                v-model="selectedData.jenis"
-                                id="jenis"
+                                v-model="selectedData.event_id"
+                                id="event"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 >
-                                <option value="" disabled>Pilih jenis event</option>
+                                <option value="" disabled>Pilih event</option>
                                 <option
-                                    v-for="item in eventType"
-                                    :key="item"
-                                    :value="item"
+                                    v-for="item in event"
+                                    :key="item.id"
+                                    :value="item.id"
                                     >
-                                    {{ item }}
+                                    {{ item.nama }}
                                 </option>
                             </select>
                         </div>
                         <div>
                             <label
-                                for="tanggal-mulai"
+                                for="cabor"
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
-                                <b>Tanggal Mulai</b>
+                                <b>Event</b>
                             </label>
-                            <input
-                                type="date"
-                                name="tanggal_mulai"
-                                id="tanggal-mulai"
-                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                v-model="selectedData.tanggal_mulai"
-                                placeholder="Pilih tanggal mulai"
-                                required=""
-                                />
+                            <select
+                                v-model="selectedData.cabor_id"
+                                id="cabor"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih cabang olahraga</option>
+                                <option
+                                    v-for="item in cabor"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{ item.nama }}
+                                </option>
+                            </select>
                         </div>
                         <div>
                             <label
-                                for="tanggal-selesai"
+                                for="no-pertandingan"
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
-                                <b>Tanggal Selesai</b>
+                                <b>Event</b>
                             </label>
-                            <input
-                                type="date"
-                                id="tanggal-selesai"
+                            <select
+                                v-model="selectedData.nomor_pertandingan_id"
+                                id="no-pertandingan"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                v-model="selectedData.tanggal_selesai"
-                                placeholder="Pilih tanggal selesai"
-                                required=""
-                                />
+                                >
+                                <option value="" disabled>Pilih nomor pertandingan</option>
+                                <option
+                                    v-for="item in nomorPertandingans"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{ item.nomor }} - {{item.gender}}
+                                </option>
+                            </select>
                         </div>
                     </div>
                 </div>
@@ -920,10 +880,10 @@
                         id="read-drawer-label"
                         class="mb-1.5 leading-none text-xl font-semibold text-gray-900 dark:text-white"
                         >
-                        {{selectedData.nama}}
+                        {{selectedEventNama.nama}}
                     </h4>
                     <h5 class="mb-5 text-xl font-bold text-gray-900 dark:text-white">
-                        {{dateFormat(selectedData.tanggal_mulai)}} - {{dateFormat(selectedData.tanggal_selesai) }}
+                        {{selectedCaborNama.nama}}
                     </h5>
                 </div>
                 <button
@@ -939,13 +899,18 @@
                     <div
                         class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
                         >
-                        <img :src="selectedData.foto" alt="Foto" />
+                        <img :src="selectedCaborNama.foto" alt="Foto" />
+                    </div>
+                    <div
+                        class="col col-span-2 p-2 w-auto bg-gray-100 rounded-lg flex items-center justify-center"
+                        >
+                        <img :src="selectedEventNama.foto" alt="Foto Event" />
                     </div>
                 </div>
                 <dl class="sm:mb-5">
-                    <dt class="mb-2 font-semibold leading-none text-gray-900 dark:text-white">Jenis Event</dt>
+                    <dt class="mb-2 font-semibold leading-none text-gray-900 dark:text-white">Nomor Pertandingan</dt>
                     <dd class="mb-4 font-light text-gray-500 sm:mb-5 dark:text-gray-400">
-                        {{selectedData.jenis}}
+                        {{selectedNomorPertandinganNama.nomor}} - {{selectedNomorPertandinganNama.gender}}
                     </dd>
                 </dl>
                 <div
@@ -958,27 +923,49 @@
                     </dt>
                     <dd class="flex items-center text-gray-500 dark:text-gray-400">
                         <IconMapPinFilled class="w-4 h-4 mr-5 ml-2" />
-                        <span>{{selectedData.lokasi}}</span>
+                        <span>{{selectedEventNama.lokasi}}</span>
                     </dd>
                 </div>
-                <div class="flex bottom-0 left-0 justify-center pb-4 space-x-4 w-full">
-                    <button
-                        type="button"
-                        class="text-white w-full inline-flex items-center justify-center bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
-                        @click="previewToUpdateDrawer(selectedData)"
+                <div
+                    class="col-span-2 mb-5 p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 sm:col-span-1 dark:border-gray-600"
+                    >
+                    <dt
+                        class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
                         >
-                        <IconEdit class="w-4 h-4 mr-2 -ml-1" />
-                        Edit
-                    </button>
-                    <button
-                        type="button"
-                        class="inline-flex w-full items-center text-white justify-center bg-red-600 hover:bg-red-700 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-red-500 dark:hover:bg-red-600 dark:focus:ring-red-900"
-                        @click="deleteModal(selectedData)"
-                        >
-                        <IconTrash class="w-4 h-4 mr-2 -ml-1" />
-                        Delete
-                    </button>
+                        Atlet yang berprestasi
+                    </dt>
+                    <dd class="flex items-center text-gray-500 dark:text-gray-400">
+                        <ul>
+                            <li v-for="(item) in selectedAtletNama[0]" :key="item.id">
+
+                                <Link
+                                    :href="`/athlete/detail/${item.id}`"
+                                    class="grid grid-cols-8 col-span-8 p-2 font-medium rounded-md hover:bg-gray-100 hover:text-black"
+                                >
+                                    {{item['profil']['nama']}}
+                                </Link>
+                            </li>
+                        </ul>
+                    </dd>
                 </div>
+                <!-- <div class="flex bottom-0 left-0 justify-center pb-4 space-x-4 w-full"> -->
+                <!--     <button -->
+                <!--         type="button" -->
+                <!--         class="text-white w-full inline-flex items-center justify-center bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800" -->
+                <!--         @click="previewToUpdateDrawer(selectedData)" -->
+                <!--         > -->
+                <!--         <IconEdit class="w-4 h-4 mr-2 -ml-1" /> -->
+                <!--         Edit -->
+                <!--     </button> -->
+                <!--     <button -->
+                <!--         type="button" -->
+                <!--         class="inline-flex w-full items-center text-white justify-center bg-red-600 hover:bg-red-700 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-red-500 dark:hover:bg-red-600 dark:focus:ring-red-900" -->
+                <!--         @click="deleteModal(selectedData)" -->
+                <!--         > -->
+                <!--         <IconTrash class="w-4 h-4 mr-2 -ml-1" /> -->
+                <!--         Delete -->
+                <!--     </button> -->
+                <!-- </div> -->
             </div>
             <!-- Delete All Modal -->
             <div
@@ -1111,7 +1098,7 @@
 import { Drawer, initFlowbite, Modal } from 'flowbite'
 import { watch, ref, reactive, computed, onMounted } from 'vue'
 import Layout from '../Layouts/App.vue'
-import { Head, router, useForm } from '@inertiajs/vue3'
+import { Head, Link, router, useForm } from '@inertiajs/vue3'
 import {
     IconInfoCircle,
     IconSearch,
@@ -1142,10 +1129,10 @@ const props = defineProps({
         type: Array,
         required: true
     },
-    // nomorPertandingan: {
-    //     type: Array,
-    //     required: true
-    // },
+    nomorPertandingans: {
+        type: Array,
+        required: true
+    },
     fase: {
         type: Array,
         required: true
@@ -1209,6 +1196,16 @@ const nomorPertandinganNama = ref('')
 const faseNama = ref('')
 const atlet = ref([])
 const selectedAtlet = ref([])
+
+
+const selectedEventNama = ref('')
+const selectedCaborNama = ref('')
+const selectedNomorPertandinganNama = ref('')
+const selectedFaseNama = ref('')
+const selectedAtletNama = ref([])
+
+
+
 
 
 const changeEvent = (event, item) => {
@@ -1281,6 +1278,20 @@ const changeCabor = (event,item) => {
             console.log(error)
         })
 
+}
+
+const getAtletAwarded = (atlet_id) => {
+    selectedAtletNama.value = []
+    for(let i = 0; i < atlet_id.length; i++){
+        axios.get(`/getAtlet/${atlet_id[i]}`)
+            .then((response) => {
+                console.log(response.data)
+                selectedAtletNama.value.push(response.data)
+            })
+            .catch((error) => {
+                console.log(error)
+            })
+    }
 }
 
 const resetAtlet = (event) => {
@@ -1458,6 +1469,12 @@ const closeModal = () => {
 
 const previewDrawer = (field) => {
     selectedData.value = Object.assign({}, field)
+    selectedEventNama.value = field.event
+    selectedCaborNama.value = field.cabor
+    selectedNomorPertandinganNama.value = field.nomor_pertandingan
+    selectedFaseNama.value = field.fase
+    getAtletAwarded(field.atlet_id)
+
     const targetEl = document.querySelector('#drawer-read-product-advanced')
     const drawer = initDrawer(targetEl)
     drawer.show()

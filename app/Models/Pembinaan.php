@@ -9,6 +9,12 @@ class Pembinaan extends Model
 {
     protected $table = 'pembinaan';
 
+    protected $fillable = [
+        'atlet_id',
+        'tahun',
+        'nominal',
+    ];
+
     protected function nominalRupiah(): Attribute{
         return Attribute::make(
             get: function (string $value){

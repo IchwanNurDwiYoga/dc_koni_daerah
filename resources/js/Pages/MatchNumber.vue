@@ -258,7 +258,7 @@
                                 <tr v-if="filteredData.length === 0">
                                     <td colspan="5" class="p-4 text-center">
                                         <span  class="text-gray-400 dark:text-gray-300">
-                                            {{search ? 'Prestasi tidak ditemukan' : 'Tidak ada data prestasi'}}
+                                            {{search ? 'Nomor pertandingan tidak ditemukan' : 'Tidak ada data nomor pertandingan'}}
                                         </span>
                                     </td>
                                 </tr>
@@ -969,7 +969,7 @@ onMounted(() => {
 })
 
 const title = computed(() => {
-    return 'Prestasi'
+    return 'Nomor Pertandingan'
 })
 
 const selectedData = ref({})

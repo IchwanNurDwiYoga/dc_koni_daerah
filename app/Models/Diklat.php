@@ -7,4 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 class Diklat extends Model
 {
     protected $table = 'diklat';
+
+    protected $fillable = [
+        'atlet_id',
+        'kegiatan',
+        'tanggal',
+        'durasi',
+        'satuan_durasi',
+        'lokasi',
+        'keterangan'
+
+    ];
 }

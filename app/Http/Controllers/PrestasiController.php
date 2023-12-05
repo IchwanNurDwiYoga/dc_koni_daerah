@@ -76,7 +76,7 @@ class PrestasiController extends Controller
             'data' => $prestasi,
             'event' => $event,
             'cabor' => $cabor,
-            // 'nomorPertandingan' => $nomorPertandingan,
+            'nomorPertandingans' => $nomorPertandingan,
             'fase' => $fase,
             // 'atlet' => $atlet,
         ]);
@@ -94,6 +94,13 @@ class PrestasiController extends Controller
         $atlet = Atlet::where('cabor_id', $caborId)->with('profil')->get();
 
         return response()->json($atlet);
+    }
+
+    public function getAtletAwarded($atlet_id)
+    {
+        $atlet = Atlet::whereIn('id', $atlet_id)->with('profil')->get();
+        dd($atlet);
+        return $atlet;
     }
 
     /**
