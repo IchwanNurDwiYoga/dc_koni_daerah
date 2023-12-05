@@ -15,13 +15,11 @@ return new class extends Migration
             $table->id();
             $table->string('nama');
             $table->enum('tipe', ['INDIVIDU', 'BEREGU'])->default('INDIVIDU');
-            $table->text('alamat');
-            $table->string('kontak');
-            $table->string('nomor_sk');
-            $table->date('tanggal_sk');
-            $table->string('masa_bakti');
-            $table->string('foto');
-
+            $table->text('alamat')->nullable();
+            $table->string('kontak')->nullable();
+            $table->string('nomor_sk')->nullable();
+            $table->date('tanggal_sk')->nullable();
+            $table->string('foto')->nullable();
             $table->timestamps();
         });
     }

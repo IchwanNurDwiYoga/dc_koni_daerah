@@ -18,8 +18,7 @@ return new class extends Migration
             $table->text('lokasi')->nullable();
             $table->date('tanggal_mulai');
             $table->date('tanggal_selesai');
-            $table->string('foto');
-
+            $table->string('foto')->nullable();
             $table->timestamps();
         });
     }
