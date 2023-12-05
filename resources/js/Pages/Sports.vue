@@ -390,6 +390,29 @@
                                         required=""
                                         />
                             </div>
+                            <div>
+                                <label
+                                    for="tipe"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Tipe
+                                </label>
+                                <select
+                                    v-model="form.tipe"
+                                    id="tipe"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih tipe</option>
+                                    <option
+                                        v-for="item in ['INDIVIDU', 'BEREGU']"
+                                        :key="item"
+                                        :value="item"
+                                        >
+                                        {{item}}
+                                    </option>
+                                </select>
+                            </div>
                             <div class="sm:col-span-2">
                                 <label
                                     for="alamat"
@@ -610,6 +633,29 @@
                                 required=""
                                 />
                         </div>
+                        <div>
+                            <label
+                                for="tipe"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Tipe</b>
+                            </label>
+                                <select
+                                    v-model="selectedData.tipe"
+                                    id="tipe"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih tipe</option>
+                                    <option
+                                        v-for="item in ['INDIVIDU', 'BEREGU']"
+                                        :key="item"
+                                        :value="item"
+                                        >
+                                        {{item}}
+                                    </option>
+                                </select>
+                        </div>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-4 mt-6 sm:w-1/2">
@@ -643,7 +689,7 @@
                         id="read-drawer-label"
                         class="mb-1.5 leading-none text-xl font-semibold text-gray-900 dark:text-white"
                         >
-                        {{selectedData.nama}}
+                        {{selectedData.nama}} ({{selectedData.tipe}})
                     </h4>
                     <h5 class="mb-5 text-xl font-bold text-gray-900 dark:text-white">
                         {{selectedData.masa_bakti}}
@@ -975,6 +1021,7 @@ const form = reactive({
     nomor_sk: '',
     tanggal_sk: '',
     masa_bakti: '',
+    tipe:''
 })
 
 const initDrawer = (targetEl) => {
@@ -1078,7 +1125,9 @@ const editData = () => {
         nomor_sk: selectedData.value.nomor_sk,
         tanggal_sk: selectedData.value.tanggal_sk,
         masa_bakti: selectedData.value.masa_bakti,
-        is_photo_removed: isPhotoRemoved.value
+        is_photo_removed: isPhotoRemoved.value,
+        tipe: selectedData.value.tipe
+
     }
 
     router.post(`/sports/${selectedData.value.id}`,

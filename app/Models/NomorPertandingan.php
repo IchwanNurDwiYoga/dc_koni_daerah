@@ -8,6 +8,14 @@ class NomorPertandingan extends Model
 {
     protected $table = 'nomor_pertandingan';
 
+    protected $fillable = [
+        'event_id',
+        'cabor_id',
+        'nomor',
+        'gender',
+        'keterangan'
+    ];
+
     const GENDER = [
         'PUTRA',
         'PUTRI',

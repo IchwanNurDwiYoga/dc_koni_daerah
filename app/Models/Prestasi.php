@@ -13,8 +13,11 @@ class Prestasi extends Model
 
     protected $fillable = [
         'atlet_id',
+        'cabor_id',
         'event_id',
-        'nomor_pertandingan_id'
+        'nomor_pertandingan_id',
+        'medali',
+        'fase_id'
     ];
 
     protected $casts = [
@@ -34,5 +37,10 @@ class Prestasi extends Model
     public function nomor_pertandingan()
     {
         return $this->belongsTo(NomorPertandingan::class);
+    }
+
+    public function fase_pertandingan()
+    {
+        return $this->belongsTo(FasePertandingan::class);
     }
 }

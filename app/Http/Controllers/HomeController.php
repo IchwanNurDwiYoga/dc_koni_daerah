@@ -24,67 +24,21 @@ class HomeController extends Controller
         $referee = Wasit::with('cabor')->get();
         $administrator = PengurusKoni::all();
         $sportsAdministrator = PengurusProvinsiCabor::with('cabor')->get();
-
-        // $event is 3 recent upcoming event based on event tanggal_mulai to tanggal_selesai
         $event = Event::where('tanggal_mulai', '>=', date('Y-m-d'))->orderBy('tanggal_mulai')->take(3)->get();
+        $allEvent = Event::all();
 
-        $prestasi = Prestasi::with('cabor', 'event')->get();
+        // $sortedTopFive = $this->getTopFiveAthlete();
 
-        $allEmas = Prestasi::where('medali', 'emas')->get();
-        $emas = [];
-        foreach ($allEmas as $key => $value) {
-            foreach ($value->atlet_id as $key => $value) {
-                if (array_key_exists($value, $emas)) {
-                    $emas[$value] += 1;
-                } else {
-                    $emas[$value] = 1;
-                }
-            }
+        $prestasi = $this->getPrestasi();
+
+        $totalMedali = $this->getTotalMedali();
+
+        $totalMedali = array_values($totalMedali);
+
+        $recentEvent = $this->getRecentEvent();
+        if (!isset($recentEvent)) {
+            $recentEvent = [];
         }
-        $allPerak = Prestasi::where('medali', 'perak')->get();
-        $perak = [];
-        foreach ($allPerak as $key => $value) {
-            foreach ($value->atlet_id as $key => $value) {
-                if (array_key_exists($value, $perak)) {
-                    $perak[$value] += 1;
-                } else {
-                    $perak[$value] = 1;
-                }
-            }
-        }
-        $allPerunggu = Prestasi::where('medali', 'perunggu')->get();
-        $perunggu = [];
-        foreach ($allPerunggu as $key => $value) {
-            foreach ($value->atlet_id as $key => $value) {
-                if (array_key_exists($value, $perunggu)) {
-                    $perunggu[$value] += 1;
-                } else {
-                    $perunggu[$value] = 1;
-                }
-            }
-        }
-        $topFiveAthlete = [];
-
-        foreach ($emas as $key => $value) {
-            if (array_key_exists($key, $perak)) {
-                if (array_key_exists($key, $perunggu)) {
-                    $topFiveAthlete[$key] = ['emas' => $emas[$key], 'perak' => $perak[$key], 'perunggu' => $perunggu[$key]];
-                } else {
-                    $topFiveAthlete[$key] = ['emas' => $emas[$key], 'perak' => $perak[$key]];
-                }
-            } else {
-                if (array_key_exists($key, $perunggu)) {
-                    $topFiveAthlete[$key] = ['emas' => $emas[$key], 'perunggu' => $perunggu[$key]];
-                } else {
-                    $topFiveAthlete[$key] = ['emas' => $emas[$key]];
-                }
-            }
-        }
-
-        // TODO : sort topFiveAthlete by emas, perak, perunggu
-        // /* TODO:  <04-12-23, > */
-
-        // dd($topFiveAthlete->unique('atlet_id')->take(5));
 
         return Inertia::render('Home',[
             'sports' => $sports,
@@ -95,8 +49,137 @@ class HomeController extends Controller
             'administrator' => $administrator,
             'sportsAdministrator' => $sportsAdministrator,
             'event' => $event,
-            // 'topFiveAthlete' => $topFiveAthlete->unique('atlet_id')->take(5),
+            // 'topFiveAthlete' => $sortedTopFive,
             // 'prestasi' => $prestasi,
+            'totalMedali' => $totalMedali,
+            'allEvent' => $allEvent,
+            'recentEvent' => $recentEvent
         ]);
+    }
+
+    public function getTopFiveRecent()
+    {
+        return $this->getTopFive(null);
+    }
+
+    public function getTopFive($eventId)
+    {
+        $medals = ['emas', 'perak', 'perunggu'];
+        $medalCounts = [];
+
+        foreach ($medals as $medal) {
+            if (isset($eventId)) {
+                $allMedals = Prestasi::where('medali', $medal)->where('event_id', $eventId)->get();
+            }else{
+                $allMedals = Prestasi::where('medali', $medal)->get();
+            }
+
+            foreach ($allMedals as $medalRecord) {
+                foreach ($medalRecord->atlet_id as $athleteId) {
+                    $medalCounts[$athleteId][$medal] = isset($medalCounts[$athleteId][$medal]) ? $medalCounts[$athleteId][$medal] + 1 : 1;
+                }
+            }
+        }
+
+        $topFiveAthlete = collect($medalCounts)
+            ->sortByDesc(function ($ath) {
+                return $ath['emas'] ?? 0;
+            })
+            ->take(5)
+            ->toArray();
+
+        $athleteIds = array_keys($topFiveAthlete);
+
+
+        $athletes = Atlet::whereIn('id', $athleteIds)->with('cabor', 'profil')->get();
+
+
+        foreach ($athletes as $ath) {
+            $athleteId = $ath->id;
+
+            if (isset($topFiveAthlete[$athleteId])) {
+                $medalCounts = $topFiveAthlete[$athleteId];
+                $ath->medalCounts = $medalCounts;
+            }
+        }
+
+        $athArr = $athletes->sortByDesc(function ($ath) {
+            return $ath->medalCounts['emas'] ?? 0;
+        });
+
+        return $athArr->values()->all();
+    }
+
+    public function getRecentEvent()
+    {
+            return Event::where('tanggal_selesai', '<=', date('Y-m-d'))->orderBy('tanggal_selesai', 'desc')->first();
+    }
+
+    public function getPrestasi($id=null)
+    {
+        if (!isset($id)) {
+            $recentEvent = $this->getRecentEvent();
+            if (!isset($recentEvent)) {
+                return [];
+            }
+            return Prestasi::where('event_id', $recentEvent->id)->with('cabor', 'event', 'nomor_pertandingan')->get();
+        }else{
+            return Prestasi::where('event_id', $id)->with('cabor', 'event', 'nomor_pertandingan')->get();
+        }
+    }
+
+    public function getTotalMedali($id = null)
+    {
+        // Get all cabang olahraga
+        $cabors = Cabor::all();
+
+        // Initialize an array to store the total medals for each cabor
+        $totalMedals = [];
+
+        // Loop through all cabang olahraga
+        foreach ($cabors as $cabor) {
+            $caborId = $cabor->id;
+
+            // Initialize counters for each medal type
+            $totalMedals[$caborId] = [
+                'cabor_id' => $caborId,
+                'x' => $cabor->nama,
+                'emas' => 0,
+                'perak' => 0,
+                'perunggu' => 0,
+            ];
+
+            // If $id is set, get prestasi for the specific event
+            if (isset($id)) {
+                $prestasi = Prestasi::where('event_id', $id)
+                    ->where('cabor_id', $caborId)
+                    ->get();
+            } else {
+                // Otherwise, get all prestasi for the most recent event
+                $recentEvent = $this->getRecentEvent();
+                $prestasi = Prestasi::where('event_id', $recentEvent->id)
+                    ->where('cabor_id', $caborId)
+                    ->get();
+            }
+
+            // Loop through the Prestasi data and calculate total medals for each cabor
+            foreach ($prestasi as $prestasiItem) {
+                switch ($prestasiItem->medali) {
+                    case 'EMAS':
+                        $totalMedals[$caborId]['emas']++;
+                        break;
+                    case 'PERAK':
+                        $totalMedals[$caborId]['perak']++;
+                        break;
+                    case 'PERUNGGU':
+                        $totalMedals[$caborId]['perunggu']++;
+                        break;
+                }
+            }
+        }
+        // dd($totalMedals);
+
+        // Return the total medals array
+        return $totalMedals;
     }
 }

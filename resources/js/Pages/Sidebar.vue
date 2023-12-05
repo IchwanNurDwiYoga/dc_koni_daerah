@@ -88,6 +88,21 @@
                         </li>
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
+                                href="/match"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('match'),
+                                    'hover:text-sky-600': !route().current('match')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconCategory class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">No Pertandingan</span>
+                                </div>
+                            </Link>
+                        </li>
+                        <li class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link
                                 href="/athlete"
                                 method="GET"
                                 class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
@@ -200,6 +215,7 @@
 
 <script>
 import { Link } from '@inertiajs/vue3';
+import {IconCategory} from '@tabler/icons-vue';
 import {
     IconBuildingWarehouse,
     IconHome,
@@ -230,7 +246,8 @@ export default {
     IconBuildingEstate,
     IconCalendarEvent,
     IconBuildingWarehouse,
-    IconAward
+    IconAward,
+    IconCategory
 },
     data() {
         return {

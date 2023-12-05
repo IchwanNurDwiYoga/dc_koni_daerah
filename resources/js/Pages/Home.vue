@@ -310,36 +310,70 @@
                 <div class="flex justify-center items-center w-full">
                     <div class="flex-col items-center">
                         <div class="flex items-center mb-1">
-                            <h5 class="text-xl font-bold leading-none text-gray-900 dark:text-white mr-1">Data Perolehan Medali Cabor pada Event -</h5>
+                            <h5 class="text-xl font-bold leading-none text-gray-900 dark:text-white mr-1">Data Perolehan Medali Cabor pada Event {{selectedEvent.nama ? selectedEvent.nama : recentEvent.nama ?? '-'}}</h5>
                         </div>
                     </div>
                 </div>
                 <div class="grid grid-cols-1 items-center border-gray-200 border-b dark:border-gray-700 justify-between">
                     <div class="flex justify-between items-center pt-5">
-                        <!-- Button -->
+                        <!-- - TODO:  <05-12-23, > - -->
                         <button
-                            id="dropdownDefaultButton"
-                            data-dropdown-toggle="caborDropdown"
+                            id="dropdownSearchButton"
+                            data-dropdown-toggle="dropdownSearch"
                             data-dropdown-placement="bottom"
-                            class="my-8 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 text-center inline-flex items-center dark:hover:text-white"
-                            type="button">
+                            class="mb-4 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800" type="button">
                             Pilih Event
-                            <svg class="w-2.5 m-2.5 ml-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
-                            </svg>
+                            <IconChevronDown class=""/>
                         </button>
+
                         <!-- Dropdown menu -->
-                        <div id="caborDropdown" class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700">
-                            <ul class="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownDefaultButton">
+                        <div id="dropdownSearch" class="z-10 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                            <div class="p-3">
+                                <label for="input-group-search" class="sr-only">Cari</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                        <IconSearch class="w-4 h-4 text-gray-500 dark:text-gray-400" />
+                                    </div>
+                                    <input v-model="cariEvent" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari event">
+                                </div>
+                            </div>
+                            <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
                                 <li>
-                                    <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Bola Tangan</a>
+                                    <div v-for="event in filteredEvent" class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                        <!-- <input id="checkbox-item-11" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"> -->
+                                        <button @click="setEvent(event)" class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">
+                                            {{event.nama}}
+                                        </button>
+                                    </div>
                                 </li>
                             </ul>
                         </div>
+                        <!-- Button -->
+                        <!-- <button -->
+                        <!--     id="dropdownDefaultButton" -->
+                        <!--     data-dropdown-toggle="caborDropdown" -->
+                        <!--     data-dropdown-placement="bottom" -->
+                        <!--     class="my-8 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 text-center inline-flex items-center dark:hover:text-white" -->
+                        <!--     type="button"> -->
+                        <!--     Pilih Event -->
+                        <!--     <svg class="w-2.5 m-2.5 ml-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6"> -->
+                        <!--         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/> -->
+                        <!--     </svg> -->
+                        <!-- </button> -->
+                        <!-- Dropdown menu -->
+                        <!-- <div id="caborDropdown" class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700"> -->
+                        <!--     <ul class="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownDefaultButton"> -->
+                        <!--         <li v-for="event in allEvent" > -->
+                        <!--             <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">{{event.nama}}</a> -->
+                        <!--         </li> -->
+                        <!--     </ul> -->
+                        <!-- </div> -->
                     </div>
                 </div>
                 <!-- - TODO:  <04-12-23, column chart perolehan medali belum > - -->
-                <!-- <div id="column-chart" class="mt-10"></div> -->
+                <div v-show="!chartKosong" id="column-chart" class="mt-10"></div>
+                <div class="flex justify-center items-center mt-6" v-if="chartKosong">Tidak ada data perolehan pada event ini</div>
+
 
             </div>
 
@@ -349,38 +383,49 @@
                 <div
                     class="rounded-lg shadow bg-white px-5 pt-6 pb-2.5 sm:px-7.5 xl:pb-1">
                     <h4 class="text-xl font-bold text-black dark:text-white">
-                        Top 5 Atlet Berprestasi berdasarkan Cabor pada Event -
+                        Top 5 Atlet Berprestasi berdasarkan Cabor pada {{selectedEvent.nama ? `Event ` + selectedEvent.nama : `Seluruh Event`}}
                     </h4>
 <div class="grid grid-cols-1 items-center border-gray-200 border-b dark:border-gray-700 justify-between">
                     <div class="flex justify-between items-center pt-5">
                         <!-- Button -->
-                        <button
-                            id="dropdownDefaultButton"
-                            data-dropdown-toggle="caborDropdown"
-                            data-dropdown-placement="bottom"
-                            class="my-8 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 text-center inline-flex items-center dark:hover:text-white"
-                            type="button">
-                            Pilih Event
-                            <svg class="w-2.5 m-2.5 ml-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
-                            </svg>
-                        </button>
+                        <!-- <button -->
+                        <!--     id="dropdownSearchButton1" -->
+                        <!--     data-dropdown-toggle="dropdownSearch1" -->
+                        <!--     data-dropdown-placement="bottom" -->
+                        <!--     class="mb-4 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800" type="button"> -->
+                        <!--     Filter cabor -->
+                        <!--     <IconChevronDown class=""/> -->
+                        <!-- </button> -->
+
                         <!-- Dropdown menu -->
-                        <div id="caborDropdown" class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700">
-                            <ul class="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownDefaultButton">
-                                <li>
-                                    <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Bola Tangan</a>
-                                </li>
-                            </ul>
-                        </div>
+                        <!-- <div id="dropdownSearch1" class="z-10 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700"> -->
+                        <!--     <div class="p-3"> -->
+                        <!--         <label for="input-group-search" class="sr-only">Cari</label> -->
+                        <!--         <div class="relative"> -->
+                        <!--             <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none"> -->
+                        <!--                 <IconSearch class="w-4 h-4 text-gray-500 dark:text-gray-400" /> -->
+                        <!--             </div> -->
+                        <!--             <input v-model="filterCabor" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari event"> -->
+                        <!--         </div> -->
+                        <!--     </div> -->
+                        <!--     <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton"> -->
+                        <!--         <li> -->
+                        <!--             <div v-for="sport in filteredCabor" class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600"> -->
+                        <!--                 <button @click="changeCabor(sport)" class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300"> -->
+                        <!--                     {{sport.nama}} -->
+                        <!--                 </button> -->
+                        <!--             </div> -->
+                        <!--         </li> -->
+                        <!--     </ul> -->
+                        <!-- </div> -->
                     </div>
                 </div>
                     <div class="mt-8 flex flex-col">
-                        <div class="grid grid-cols-3 rounded-sm bg-gray-2 dark:bg-meta-4 sm:grid-cols-5">
-                            <div class="p-2.5 xl:p-5">
+                        <div class="grid grid-cols-8 rounded-sm bg-gray-2 dark:bg-meta-4 sm:grid-cols-8">
+                            <div class="p-2.5 xl:p-5 col-span-3">
                                 <h5 class="text-sm font-medium uppercase xsm:text-base">Nama</h5>
                             </div>
-                            <div class="p-2.5 text-center xl:p-5">
+                            <div class="p-2.5 text-center col-span-2 xl:p-5">
                                 <h5 class="text-sm font-medium uppercase xsm:text-base">Cabang Olahraga</h5>
                             </div>
                             <div class="p-2.5 text-center xl:p-5">
@@ -393,39 +438,43 @@
                                 <h5 class="text-sm font-medium uppercase xsm:text-base">Perunggu</h5>
                             </div>
                         </div>
-
-                        <!-- <div v-for="top in topFiveAthlete" :key="top.id"
-                            class="grid grid-cols-3 border-b border-stroke dark:border-strokedark sm:grid-cols-5"
+                        <div v-for="top in topFiveAthlete" :key="top.id"
+                            class="grid grid-cols-8 border-b border-stroke dark:border-strokedark sm:grid-cols-8"
                             :class="{'border-b-0': top.id === topFiveAthlete[topFiveAthlete.length - 1].id}"
                             >
-                            <div class="flex items-center gap-3 p-2.5 xl:p-5">
+                            <Link
+                                :href="`/athlete/detail/${top.id}`"
+                                class="grid grid-cols-8 col-span-8 p-2 font-medium rounded-md hover:bg-gray-100 hover:text-black"
+                            >
+                            <div class="flex items-center col-span-3 gap-3 p-2.5 xl:p-5">
                                 <div class="flex-shrink-0">
-                                    <img src="/assets/img/atlet/1696575980.png" alt="football" class="w-22 h-16" />
+                                    <img :src="top.profil.foto" alt="football" class="w-22 h-16" />
                                 </div>
                             <p class="hidden font-medium sm:block">
-                            {{top.atlet.nama}}
+                                {{top.profil.nama}}
                             </p>
                             </div>
 
-                            <div class="flex items-center justify-center p-2.5 xl:p-5">
-                                <p class="font-bold ">{{top.atlet.cabor.nama}}</p>
+                            <div class="flex items-center col-span-2 justify-center p-2.5 xl:p-5">
+                                <p class="font-bold ">{{top.cabor.nama}}</p>
                             </div>
 
                             <div class="flex items-center justify-center p-2.5 xl:p-5">
-                                <p class="font-bold text-meta-3 text-yellow-400">{{top.emas}}</p>
+                                <p class="font-bold text-meta-3 text-yellow-400">{{top.medalCounts.emas ?? 0}}</p>
                             </div>
 
                             <div class="hidden items-center justify-center p-2.5 sm:flex xl:p-5">
-                                <p class="font-bold text-sky-400">{{top.perak}}</p>
+                                <p class="font-bold text-sky-400">{{top.medalCounts.perak ?? 0}}</p>
                             </div>
 
                             <div class="hidden items-center justify-center p-2.5 sm:flex xl:p-5">
-                                <p class="font-bold text-orange-500">{{top.perunggu}}</p>
+                                <p class="font-bold text-orange-500">{{top.medalCounts.perunggu ?? 0}}</p>
                             </div>
+                            </Link>
                         </div>
                         <div v-if="topFiveAthlete.length === 0" class="flex justify-center items-center h-32">
                             Belum ada data
-                        </div> -->
+                        </div>
 
                     </div>
                 </div>
@@ -470,11 +519,14 @@
 
 <script setup>
 import Layout from '../Layouts/App.vue'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { Head, Link, usePage } from '@inertiajs/vue3'
 import ApexCharts from 'apexcharts'
 import {IconArrowRight} from '@tabler/icons-vue';
 import { initFlowbite } from 'flowbite';
+import {IconChevronDown} from '@tabler/icons-vue';
+import {IconSearch} from '@tabler/icons-vue';
+import axios from 'axios';
 
 const title = computed(() => 'Dashboard')
 
@@ -489,14 +541,44 @@ defineProps({
   venue: Array,
   administrator: Array,
   sportsAdministrator: Array,
-  //topFiveAthlete: Array,
-  //prestasi: Array,
+  // topFiveAthlete: Object,
+  // prestasi: Array,
+  totalMedali: Object,
+  allEvent: Object,
+  recentEvent: Object
 })
 
 onMounted(() => {
   initFlowbite()
   isComponentMounted.value = true
   renderCharts()
+  getTopFiveRecent()
+})
+
+const topFiveAthlete = ref([])
+
+const getTopFiveRecent = () =>{
+    axios.get(`/getTopFiveRecent/`)
+        .then((response) => {
+            console.log(response.data)
+            topFiveAthlete.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+}
+const getTopFiveAthlete = (event_id) =>{
+    axios.get(`/getTopFive/${event_id}`)
+        .then((response) => {
+            console.log(response.data)
+            topFiveAthlete.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+}
+
+const selectedEvent = ref({
 })
 
 const pendidikan = ref([
@@ -539,6 +621,58 @@ const pendidikan = ref([
 
 const pekerjaan = ref([])
 
+const cariEvent = ref('')
+
+const filterCabor = ref('')
+
+const filteredEvent = computed(() => {
+    return usePage().props.allEvent.filter((event) => {
+        return event.nama.toLowerCase().includes(cariEvent.value.toLowerCase())
+    })
+})
+
+const filteredCabor = computed(()=>{
+    return usePage().props.sports.filter((cabor)=>{
+        return cabor.nama.toLowerCase().includes(filterCabor.value.toLowerCase())
+    })
+})
+
+const changeCabor = (sport) => {
+    // - TODO:  <05-12-23, filter by cabor> -
+}
+
+const chartKosong = ref(false)
+
+const setEvent = (event) => {
+    getTopFiveAthlete(event.id)
+    axios.get(`/setEvent/${event.id}`)
+        .then((response) => {
+            selectedEvent.value = event
+            if (response.data.length == 0 ) {
+                chartKosong.value = true
+            }else{
+                chartKosong.value = false
+            }
+            chartMedali.value.updateSeries([
+                {
+                    name: 'Emas',
+                    data: getTotalMedaliPerCabor(response.data, 'emas'),
+                },
+                {
+                    name: 'Perak',
+                    data: getTotalMedaliPerCabor(response.data, 'perak'),
+                },
+                {
+                    name: 'Perunggu',
+                    data: getTotalMedaliPerCabor(response.data, 'perunggu'),
+                },
+            ])
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+}
+
 const getPendidikanAtlet = () => {
     const total = usePage().props.athlete.length
     const data = pendidikan.value.map((pendidikan) => {
@@ -573,63 +707,42 @@ const getPekerjaanAtlet = () => {
     })
 }
 
+// - TODO:  <05-12-23, masih error, ketika ditambah cabor baru, karena cabor baru belum punya prestasi, sedangkan ia mencetak record berdasarkan presatsi> -
 
-// - TODO:  <04-12-23, get total medali percabor belum> -
+const getTotalMedaliPerCabor = (data, medal) => {
+    return usePage().props.sports.map((sport) => {
+        let medali = []
+        if (data !== undefined) {
+            medali = Object.values(data)
+        }else{
+            medali = usePage().props.totalMedali
+        }
+        for (let i = 0; i < medali.length; i++) {
+            if (sport.id === medali[i].cabor_id) {
+                switch (medal) {
+                    case 'emas':
+                        return {
+                            x : sport.nama,
+                            y: medali[i].emas,
+                        }
+                    case 'perak':
+                        return {
+                            x : sport.nama,
+                            y: medali[i].perak,
+                        }
 
-// const getTotalMedaliEmasPerCabor = () => {
-//     return usePage().props.sports.map((sport) => {
-//         const totalMedali = usePage().props.prestasi.filter((prestasi) => {
-//             return prestasi.atlet.cabor.id === sport.id
-//         })
-
-//         return {
-//             x : sport.nama,
-//             y: totalMedali.map((medali) => {
-//                 return medali.emas
-//             }).reduce((a, b) => {
-//                 return a + b
-//             }, 0),
-//         }
-//     })
-// }
-// const getTotalMedaliPerakPerCabor = () => {
-//     return usePage().props.sports.map((sport) => {
-//         const totalMedali = usePage().props.prestasi.filter((prestasi) => {
-//             return prestasi.atlet.cabor.id === sport.id
-//         })
-
-//         return {
-//             x : sport.nama,
-//             y: totalMedali.map((medali) => {
-//                 return medali.perak
-//             }).reduce((a, b) => {
-//                 return a + b
-//             }, 0),
-//         }
-//     })
-// }
-// const getTotalMedaliPerungguPerCabor = () => {
-//     return usePage().props.sports.map((sport) => {
-//         const totalMedali = usePage().props.prestasi.filter((prestasi) => {
-//             return prestasi.atlet.cabor.id === sport.id
-//         })
-
-//         return {
-//             x : sport.nama,
-//             y: totalMedali.map((medali) => {
-//                 return medali.perunggu
-//             }).reduce((a, b) => {
-//                 return a + b
-//             }, 0),
-//         }
-//     })
-// }
-
-// const getTotalMedaliPerCabor = () => {
-//     getTotalMedaliEmasPerCabor()
-//     getTotalMedaliPerakPerCabor()
-//     getTotalMedaliPerungguPerCabor()
-// }
+                    case 'perunggu':
+                        return {
+                            x : sport.nama,
+                            y: medali[i].perunggu,
+                        }
+                    default:
+                        break;
+                }
+            }
+        }
+    })
+}
 
 const formatDate = (date) => {
     const [year, month, day] = date.split('-')
@@ -661,7 +774,9 @@ const getTotalWasitPerCabor = () => {
     })
 }
 
-const renderCharts = () =>{
+const chartMedali = ref(null)
+
+const renderCharts = (data) =>{
   if (isComponentMounted.value && typeof ApexCharts !== 'undefined'){
     let options = {
       chart: {
@@ -741,110 +856,111 @@ const renderCharts = () =>{
       chart.render();
     }
 
-    // const optionsColumn = {
-    //   colors: ["#1A56DB", "#FDBA8C", "#DDD"],
-    //   series: [
-    //     {
-    //       name: "Emas",
-    //       color: "#FDBA8C",
-    //       data: getTotalMedaliEmasPerCabor(),
-    //     },
-    //     {
-    //       name: "Perak",
-    //       data: getTotalMedaliPerakPerCabor(),
-    //       color: "#16BDCA",
-    //     },
-    //     {
-    //       name: "Perunggu",
-    //       data: getTotalMedaliPerungguPerCabor(),
-    //       color: "#9061F9",
-    //     },
-    //   ],
-    //   chart: {
-    //     sparkline: {
-    //       enabled: false,
-    //     },
-    //     type: "bar",
-    //     width: "100%",
-    //     height: 800,
-    //     toolbar: {
-    //       show: false,
-    //     }
-    //   },
-    //   fill: {
-    //     opacity: 1,
-    //   },
-    //   plotOptions: {
-    //     bar: {
-    //       horizontal: true,
-    //       columnWidth: "100%",
-    //       borderRadiusApplication: "end",
-    //       borderRadius: 6,
-    //       dataLabels: {
-    //         position: "top",
-    //       },
-    //     },
-    //   },
-    //   legend: {
-    //     show: true,
-    //     position: "bottom",
-    //   },
-    //   dataLabels: {
-    //     enabled: false,
-    //   },
-    //   tooltip: {
-    //     shared: true,
-    //     intersect: false,
-    //     formatter: function (value) {
-    //       return "" + value
-    //     }
-    //   },
-    //   xaxis: {
-    //     labels: {
-    //       show: true,
-    //       style: {
-    //         fontFamily: "Inter, sans-serif",
-    //         cssClass: 'text-xs font-normal fill-gray-500 dark:fill-gray-400'
-    //       },
-    //       formatter: function(value) {
-    //         return "" + value
-    //       }
-    //     },
-    //     categories: getNamaCabor(),
-    //     axisTicks: {
-    //       show: true,
-    //     },
-    //     axisBorder: {
-    //       show: true,
-    //     },
-    //   },
-    //   yaxis: {
-    //     labels: {
-    //       show: true,
-    //       style: {
-    //         fontFamily: "Inter, sans-serif",
-    //         cssClass: 'text-lg font-bold'
-    //       }
-    //     }
-    //   },
-    //   grid: {
-    //     show: true,
-    //     strokeDashArray: 4,
-    //     padding: {
-    //       left: 2,
-    //       right: 2,
-    //       top: -20
-    //     },
-    //   },
-    //   fill: {
-    //     opacity: 1,
-    //   }
-    // }
+    const optionsColumn = {
+      colors: ["#1A56DB", "#FDBA8C", "#DDD"],
+      series: [
+        {
+          name: "Emas",
+          color: "#FDBA8C",
+          data: getTotalMedaliPerCabor(data, 'emas'),
+        },
+        {
+          name: "Perak",
+          data: getTotalMedaliPerCabor(data, 'perak'),
+          color: "#16BDCA",
+        },
+        {
+          name: "Perunggu",
+          data: getTotalMedaliPerCabor(data, 'perunggu'),
+          color: "#9061F9",
+        },
+      ],
+      chart: {
+        sparkline: {
+          enabled: false,
+        },
+        type: "bar",
+        width: "100%",
+        height: 800,
+        toolbar: {
+          show: false,
+        }
+      },
+      fill: {
+        opacity: 1,
+      },
+      plotOptions: {
+        bar: {
+          horizontal: true,
+          columnWidth: "100%",
+          borderRadiusApplication: "end",
+          borderRadius: 6,
+          dataLabels: {
+            position: "top",
+          },
+        },
+      },
+      legend: {
+        show: true,
+        position: "bottom",
+      },
+      dataLabels: {
+        enabled: false,
+      },
+      tooltip: {
+        shared: true,
+        intersect: false,
+        formatter: function (value) {
+          return "" + value
+        }
+      },
+      xaxis: {
+        labels: {
+          show: true,
+          style: {
+            fontFamily: "Inter, sans-serif",
+            cssClass: 'text-xs font-normal fill-gray-500 dark:fill-gray-400'
+          },
+          formatter: function(value) {
+            return "" + value
+          }
+        },
+        categories: getNamaCabor(),
+        axisTicks: {
+          show: true,
+        },
+        axisBorder: {
+          show: true,
+        },
+      },
+      yaxis: {
+        labels: {
+          show: true,
+          style: {
+            fontFamily: "Inter, sans-serif",
+            cssClass: 'text-lg font-bold'
+          }
+        }
+      },
+      grid: {
+        show: true,
+        strokeDashArray: 4,
+        padding: {
+          left: 2,
+          right: 2,
+          top: -20
+        },
+      },
+      fill: {
+        opacity: 1,
+      }
+    }
 
-    // if(document.getElementById(" column chart perolehan medali belumcolumn-chart") ) {
-    //   const chart = new ApexCharts(document.getElementById("column-chart"), optionsColumn);
-    //   chart.render();
-    // }
+    if(document.getElementById("column-chart") ) {
+        chartMedali.value = new ApexCharts(document.getElementById("column-chart"), optionsColumn);
+
+        chartMedali.value.render();
+    }
 
     const getChartOptionsPiePekerjaan = () => {
       return {

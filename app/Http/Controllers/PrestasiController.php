@@ -2,6 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Atlet;
+use App\Models\Cabor;
+use App\Models\Event;
+use App\Models\FasePertandingan;
+use App\Models\NomorPertandingan;
 use App\Models\Prestasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -32,11 +37,12 @@ class PrestasiController extends Controller
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'emas' => 'required',
-            'perak' => 'required',
-            'perunggu' => 'required',
             'atlet_id' => 'required',
-            'event_id' => 'required',
+            'cabor'=> 'required',
+            'event' => 'required',
+            'nomor_pertandingan' => 'required',
+            'medali' => 'required',
+            'fase' => 'required'
         ]);
 
         if ($validator->fails()) {
@@ -44,11 +50,12 @@ class PrestasiController extends Controller
         }
 
         Prestasi::create([
-            'emas' => $request->emas,
-            'perak' => $request->perak,
-            'perunggu' => $request->perunggu,
             'atlet_id' => $request->atlet_id,
-            'event_id' => $request->event_id,
+            'event_id' => $request->event,
+            'nomor_pertandingan_id' => $request->nomor_pertandingan,
+            'medali' => $request->medali,
+            'cabor_id' => $request->cabor,
+            'fase_id' => $request->fase
         ]);
 
         return back()->with('success', 'Prestasi berhasil ditambahkan');
@@ -60,9 +67,33 @@ class PrestasiController extends Controller
     public function show(Prestasi $prestasi)
     {
         $prestasi = Prestasi::orderBy('created_at', 'desc')->with('cabor', 'event', 'nomor_pertandingan')->get();
+        $event = Event::orderBy('created_at', 'desc')->get();
+        $cabor = Cabor::orderBy('created_at', 'desc')->get();
+        $nomorPertandingan = NomorPertandingan::orderBy('created_at', 'desc')->get();
+        $fase = FasePertandingan::orderBy('created_at', 'desc')->get();
+        $atlet = Atlet::orderBy('created_at', 'desc')->with('profil')->with('cabor')->get();
         return Inertia::render('Achievement', [
-            'data' => $prestasi
+            'data' => $prestasi,
+            'event' => $event,
+            'cabor' => $cabor,
+            // 'nomorPertandingan' => $nomorPertandingan,
+            'fase' => $fase,
+            // 'atlet' => $atlet,
         ]);
+    }
+
+    public function getNomorPertandingan($eventId, $caborId)
+    {
+        $nomorPertandingan = NomorPertandingan::where('event_id', $eventId)->where('cabor_id', $caborId)->get();
+
+        return response()->json($nomorPertandingan);
+    }
+
+    public function getAtlet($caborId)
+    {
+        $atlet = Atlet::where('cabor_id', $caborId)->with('profil')->get();
+
+        return response()->json($atlet);
     }
 
     /**

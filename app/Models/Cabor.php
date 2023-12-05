@@ -19,6 +19,7 @@ class Cabor extends Model
         'tanggal_sk',
         'masa_bakti',
         'foto',
+        'tipe'
     ];
 
     public function pengurus_provinsi_cabor()

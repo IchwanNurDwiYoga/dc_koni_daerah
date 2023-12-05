@@ -68,6 +68,7 @@ class CaborController extends Controller
             'nomor_sk' => $request->nomor_sk,
             'tanggal_sk' => $request->tanggal_sk,
             'masa_bakti' => $request->masa_bakti,
+            'tipe'=> $request->tipe,
             'foto' => $foto
         ]);
 

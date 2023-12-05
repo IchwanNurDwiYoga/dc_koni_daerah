@@ -7,6 +7,7 @@ use App\Http\Controllers\PengurusKoniController;
 use App\Http\Controllers\AtletController;
 use App\Http\Controllers\CaborController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\NomorPertandinganController;
 use App\Http\Controllers\PelatihController;
 use App\Http\Controllers\PengurusProvinsiCaborController;
 use App\Http\Controllers\PrestasiController;
@@ -98,6 +99,20 @@ Route::middleware('auth')->group(function(){
     Route::delete('/achievement/{id}', [PrestasiController::class, 'destroy'])->name('achievement.destroy');
     Route::delete('/achievement', [PrestasiController::class, 'destroySelected'])->name('achievement.destroySelected');
     Route::delete('/trunc/achievement', [PrestasiController::class, 'destroyAll'])->name('achievement.destroyAll');
+    Route::get('/getNomorPertandingan/{eventId}/{caborId}', [PrestasiController::class, 'getNomorPertandingan'])->name('getNomorPertandingan');
+    Route::get('/getAtlet/{caborId}', [PrestasiController::class, 'getAtlet'])->name('getAtlet');
 
     Route::get('/facility', [SarprasController::class, 'show'])->name('facility');
+
+    Route::get('/setEvent/{id}', [HomeController::class, 'getTotalMedali'])->name('setEvent');
+    Route::get('/getTopFive/{id}', [HomeController::class, 'getTopFive'])->name('getTopFive');
+    Route::get('/getTopFiveRecent/', [HomeController::class, 'getTopFiveRecent'])->name('getTopFiveRecent');
+
+    Route::get('/match', [NomorPertandinganController::class, 'show'])->name('match');
+    Route::post('/match', [NomorPertandinganController::class, 'store'])->name('match.store');
+    Route::put('/match/{id}', [NomorPertandinganController::class, 'update'])->name('match.update');
+    Route::delete('/match/{id}', [NomorPertandinganController::class, 'destroy'])->name('match.destroy');
+    Route::delete('/match', [NomorPertandinganController::class, 'destroySelected'])->name('match.destroySelected');
+    Route::delete('/trunc/match', [NomorPertandinganController::class, 'destroyAll'])->name('match.destroyAll');
+
 });

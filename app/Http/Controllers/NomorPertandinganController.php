@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cabor;
+use App\Models\Event;
+use App\Models\NomorPertandingan;
 use App\Models\Prestasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -32,36 +35,44 @@ class NomorPertandinganController extends Controller
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'emas' => 'required',
-            'perak' => 'required',
-            'perunggu' => 'required',
-            'atlet_id' => 'required',
+            'cabor_id'=> 'required',
             'event_id' => 'required',
+            'nomor' => 'required',
+            'gender' => 'required',
+            'keterangan' => 'required'
+        ]);
+
+        $validator = Validator::make($request->all(), [
         ]);
 
         if ($validator->fails()) {
             return back()->withErrors($validator->errors());
         }
 
-        Prestasi::create([
-            'emas' => $request->emas,
-            'perak' => $request->perak,
-            'perunggu' => $request->perunggu,
-            'atlet_id' => $request->atlet_id,
+
+        NomorPertandingan::create([
             'event_id' => $request->event_id,
+            'cabor_id' => $request->cabor_id,
+            'nomor' => $request->nomor,
+            'gender' => $request->gender,
+            'keterangan' => $request->keterangan
         ]);
 
-        return back()->with('success', 'Prestasi berhasil ditambahkan');
+        return back()->with('success', 'Nomor pertandingan berhasil ditambahkan');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Prestasi $prestasi)
+    public function show(NomorPertandingan $nomorPertandingan)
     {
-        $prestasi = Prestasi::orderBy('created_at', 'desc')->get();
-        return Inertia::render('Achievement', [
-            'data' => $prestasi
+        $event = Event::orderBy('created_at', 'desc')->get();
+        $cabor = Cabor::orderBy('created_at', 'desc')->get();
+        $nomorPertandingan = NomorPertandingan::orderBy('created_at', 'desc')->with('cabor', 'event')->get();
+        return Inertia::render('MatchNumber', [
+            'data' => $nomorPertandingan,
+            'event' => $event,
+            'cabor' => $cabor,
         ]);
     }
 
@@ -78,14 +89,13 @@ class NomorPertandinganController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $prestasi = Prestasi::find($id);
+        $nomorPertandingan = NomorPertandingan::find($id);
 
         $validator = Validator::make($request->all(), [
-            'data.emas' => 'required ',
-            'data.perak' => 'required',
-            'data.perunggu' => 'required',
-            'data.atlet_id' => 'required',
+            'data.nomor' => 'required ',
             'data.event_id' => 'required',
+            'data.cabor_id' => 'required',
+            'data.gender' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -94,15 +104,15 @@ class NomorPertandinganController extends Controller
             return back()->withErrors($validator->errors());
         }
 
-        $prestasi->update([
-            'emas' => $request->data['emas'],
-            'perak' => $request->data['perak'],
-            'perunggu' => $request->data['perunggu'],
-            'atlet_id' => $request->data['atlet_id'],
+        $nomorPertandingan->update([
+            'nomor' => $request->data['nomor'],
             'event_id' => $request->data['event_id'],
+            'cabor_id' => $request->data['cabor_id'],
+            'gender' => $request->data['gender'],
+            'keterangan' => $request->data['keterangan'],
         ]);
 
-        return back()->with('success', 'Prestasi berhasil diubah');
+        return back()->with('success', 'Nomor pertandingan berhasil diubah');
     }
 
     /**
@@ -110,25 +120,25 @@ class NomorPertandinganController extends Controller
      */
     public function destroy($id)
     {
-        Prestasi::destroy($id);
+        NomorPertandingan::destroy($id);
 
-        return back()->with('success', 'Prestasi berhasil dihapus');
+        return back()->with('success', 'Nomor pertandingan berhasil dihapus');
     }
 
     public function destroySelected(Request $request)
     {
         $ids = $request->ids;
 
-        Prestasi::whereIn('id', $ids)->delete();
+        NomorPertandingan::whereIn('id', $ids)->delete();
 
-        return response()->json(['success' => "Prestasi berhasil dihapus"]);
+        return response()->json(['success' => "Nomor Pertandingan berhasil dihapus"]);
     }
 
     public function destroyAll()
     {
-        DB::table('prestasi')->delete();
+        DB::table('nomor_pertandingan')->delete();
 
-        return back()->with('success', 'Semua prestasi berhasil dihapus');
+        return back()->with('success', 'Semua nomor pertandingan berhasil dihapus');
     }
 }
 

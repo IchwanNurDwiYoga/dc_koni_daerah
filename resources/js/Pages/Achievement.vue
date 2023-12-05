@@ -40,14 +40,6 @@
                         <div
                             class="w-full md:w-auto flex flex-col md:flex-row space-y-2 md:space-y-0 items-stretch md:items-center justify-end md:space-x-3 flex-shrink-0"
                             >
-                            <!-- TODO : tambahkan nomor pertandingan disini -->
-                            <!-- - TODO:  <04-12-23, > - -->
-                            <button
-                                class="flex items-center justify-center text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800"
-                                >
-                                <IconPlus class="w-4 h-4 mr-1.5" />
-                                Tambah Nomor Pertandingan
-                            </button>
                             <button
                                 @click="createModal"
                                 type="button"
@@ -433,36 +425,209 @@
                         <div class="grid gap-4 mb-4 sm:grid-cols-2">
                             <div>
                                 <label
-                                    for="nama"
-                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                    >Nama Event</label
-                                >
-                                <input
-                                    type="text"
-                                    name="nama"
-                                    id="nama"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    placeholder="Masukkan nama event"
-                                    v-model="form.nama"
-                                    required=""
-                                    />
-                            </div>
-                            <div>
-                                <label
                                     for="event"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
-                                    Pilih Jenis Event
+                                    Pilih Event
+                                </label>
+
+                                <button id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch1" data-dropdown-placement="bottom"
+                                    class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" type="button">
+                                    {{form.event == '' ? 'Pilih event' : eventNama}}
+                                    <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                </button>
+
+                                <!-- Dropdown menu -->
+                                <div id="dropdownSearch1" class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                                    <div class="p-3">
+                                      <label for="input-group-search" class="sr-only">Cari</label>
+                                      <div class="relative">
+                                        <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                          <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                                          </svg>
+                                        </div>
+                                        <input v-model="cariEvent" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari event">
+                                      </div>
+                                    </div>
+                                    <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
+                                      <li v-for="item in filteredEvent">
+                                        <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                          <!-- <input id="checkbox-item-11" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"> -->
+                                          <!-- <label for="checkbox-item-11" class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">Bonnie Green</label> -->
+                                          <button
+                                            @click="changeEvent($event, item)"
+                                            class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300"
+                                              >
+                                                {{item.nama}}
+                                          </button>
+                                        </div>
+                                      </li>
+                                    </ul>
+                                  <!--   <a href="#" class="flex items-center p-3 text-sm font-medium text-red-600 border-t border-gray-200 rounded-b-lg bg-gray-50 dark:border-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-red-500 hover:underline"> -->
+                                  <!--     <svg class="w-4 h-4 me-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 18"> -->
+                                  <!--       <path d="M6.5 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM8 10H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Zm11-3h-6a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2Z"/> -->
+                                  <!--     </svg> -->
+                                  <!--     Delete user -->
+                                  <!-- </a> -->
+                                </div>
+
+                                <!-- <select -->
+                                <!--     v-model="form.event" -->
+                                <!--     @change="changeEvent($event)" -->
+                                <!--     id="event" -->
+                                <!--     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" -->
+                                <!--     required -->
+                                <!--     > -->
+                                <!--     <option value="" disabled>Pilih event</option> -->
+                                <!--     <option -->
+                                <!--         v-for="item in event" -->
+                                <!--         :key="item.id" -->
+                                <!--         :value="item.id" -->
+                                <!--         > -->
+                                <!--         {{item.nama}} -->
+                                <!--     </option> -->
+                                <!-- </select> -->
+                            </div>
+                            <div>
+                                <label
+                                    for="cabor"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih Cabor
+                                </label>
+
+                                <button
+                                    :disabled="form.event == ''"
+                                    id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch2" data-dropdown-placement="bottom"
+                                    class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    :class="{
+                                        'disabled-link': form.event == ''
+                                    }"
+                                    type="button">
+                                    {{form.cabor == '' ? 'Pilih cabor' : caborNama}}
+                                    <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                </button>
+
+                                <!-- Dropdown menu -->
+                                <div id="dropdownSearch2" class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                                    <div class="p-3">
+                                      <label for="input-group-search" class="sr-only">Cari</label>
+                                      <div class="relative">
+                                        <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                          <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                                          </svg>
+                                        </div>
+                                        <input v-model="cariCabor" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari cabor">
+                                      </div>
+                                    </div>
+                                    <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
+                                      <li v-for="item in filteredCabor">
+                                        <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                          <!-- <input id="checkbox-item-11" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"> -->
+                                          <!-- <label for="checkbox-item-11" class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">Bonnie Green</label> -->
+                                          <button
+                                            @click="changeCabor($event, item)"
+                                            class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300"
+                                              >
+                                                {{item.nama}}
+                                          </button>
+                                        </div>
+                                      </li>
+                                    </ul>
+                                  <!--   <a href="#" class="flex items-center p-3 text-sm font-medium text-red-600 border-t border-gray-200 rounded-b-lg bg-gray-50 dark:border-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-red-500 hover:underline"> -->
+                                  <!--     <svg class="w-4 h-4 me-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 18"> -->
+                                  <!--       <path d="M6.5 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM8 10H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Zm11-3h-6a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2Z"/> -->
+                                  <!--     </svg> -->
+                                  <!--     Delete user -->
+                                  <!-- </a> -->
+                                </div>
+                                <!-- <select -->
+                                <!--     :disabled="form.event == ''" -->
+                                <!--     v-model="form.cabor" -->
+                                <!--     @change="changeCabor($event)" -->
+                                <!--     id="cabor" -->
+                                <!--     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" -->
+                                <!--     required -->
+                                <!--     > -->
+                                <!--     <option value="" disabled>Pilih cabor</option> -->
+                                <!--     <option -->
+                                <!--         v-for="item in cabor" -->
+                                <!--         :key="item.id" -->
+                                <!--         :value="item.id" -->
+                                <!--         > -->
+                                <!--         {{item.nama}} -->
+                                <!--     </option> -->
+                                <!-- </select> -->
+                            </div>
+                            <div>
+                                <label
+                                    for="nomor-pertandingan"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih Nomor Pertandingan
                                 </label>
                                 <select
-                                    v-model="form.jenis"
-                                    id="jenis"
+                                    :disabled="form.cabor == '' || form.event == '' || nomorPertandingan.length == 0"
+                                    v-model="form.nomor_pertandingan"
+                                    id="nomor_pertandingan"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     required
                                     >
-                                    <option value="" disabled>Pilih jenis event</option>
+                                    <option value="" disabled>
+                                        {{ nomorPertandingan.length == 0 ? 'Nomor pertandingan tidak tersedia' : 'Pilih nomor pertandingan'}}
+                                    </option>
                                     <option
-                                        v-for="item in eventType"
+                                        v-for="item in nomorPertandingan"
+                                        :key="item.id"
+                                        :value="item.id"
+                                        >
+                                        {{item.nomor }} - {{item.gender}}
+                                    </option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
+                                    for="fase"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih Fase
+                                </label>
+                                <select
+                                    :disabled="form.nomor_pertandingan == '' || form.cabor == '' || form.event == ''"
+                                    v-model="form.fase"
+                                    id="fase"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih fase</option>
+                                    <option
+                                        v-for="item in fase"
+                                        :key="item.id"
+                                        :value="item.id"
+                                        >
+                                        {{item.fase}}
+                                    </option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
+                                    for="medali"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih medali
+                                </label>
+                                <select
+                                    :disabled="form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == ''"
+                                    v-model="form.medali"
+                                    id="medali"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih medali</option>
+                                    <option
+                                        v-for="item in ['EMAS', 'PERAK', 'PERUNGGU']"
                                         :key="item"
                                         :value="item"
                                         >
@@ -472,68 +637,80 @@
                             </div>
                             <div>
                                 <label
-                                    for="tanggal-mulai"
+                                    for="atlet"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
-                                    Tanggal Mulai
+                                    Pilih Atlet
                                 </label>
-                                <input
-                                    v-model="form.tanggal_mulai"
-                                    type="date"
-                                    name="tanggal_mulai"
-                                    id="tanggal-mulai"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    placeholder="Pilih tanggal mulai"
-                                    required=""
-                                    />
+
+                                <button
+                                    @click="resetAtlet"
+                                    :disabled="form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == ''"
+                                    id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch3" data-dropdown-placement="bottom"
+                                    class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    :class="{
+                                        'disabled-link': form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == ''
+                                    }"
+                                    type="button">
+                                    {{form.atlet_id == '' ? 'Pilih atlet' : selectedAtlet.length + ` atlet dipilih`}}
+                                    <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                </button>
+
+                                <!-- Dropdown menu -->
+                                <div id="dropdownSearch3" class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                                    <div class="p-3">
+                                      <label for="input-group-search" class="sr-only">Cari</label>
+                                      <div class="relative">
+                                        <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                          <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                                          </svg>
+                                        </div>
+                                        <input v-model="cariAtlet" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari atlet">
+                                      </div>
+                                    </div>
+                                    <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
+                                      <li v-for="item in filteredAtlet">
+                                        <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                            <input :id="`checkbox-atlet-${item.id}`"
+                                            type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500">
+                                          <label
+                                              :for="`checkbox-atlet-${item.id}`"
+                                              class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">{{item.profil.nama}}</label>
+                                          <!-- <button -->
+                                          <!--   @click="changeCabor($event, item)" -->
+                                          <!--   class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300" -->
+                                          <!--     > -->
+                                          <!--       {{item.nama}} -->
+                                          <!-- </button> -->
+                                        </div>
+                                      </li>
+                                    </ul>
+                                    <button
+                                        @click="addAtlet($event)"
+                                        class="flex w-full items-center p-3 text-sm font-medium text-green-600 border-t border-gray-200 rounded-b-lg bg-gray-50 dark:border-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-red-500 hover:underline">
+                                        <IconUserPlus class="w-4 h-4 me-2" />
+                                      Tambah atlet
+                                  </button>
+                                </div>
+                                <!-- <select -->
+                                <!--     :disabled="form.event == ''" -->
+                                <!--     v-model="form.cabor" -->
+                                <!--     @change="changeCabor($event)" -->
+                                <!--     id="cabor" -->
+                                <!--     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" -->
+                                <!--     required -->
+                                <!--     > -->
+                                <!--     <option value="" disabled>Pilih cabor</option> -->
+                                <!--     <option -->
+                                <!--         v-for="item in cabor" -->
+                                <!--         :key="item.id" -->
+                                <!--         :value="item.id" -->
+                                <!--         > -->
+                                <!--         {{item.nama}} -->
+                                <!--     </option> -->
+                                <!-- </select> -->
                             </div>
-                            <div>
-                                <label
-                                    for="tanggal-selesai"
-                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                    >
-                                    Tanggal Selesai
-                                </label>
-                                <input
-                                    v-model="form.tanggal_selesai"
-                                    type="date"
-                                    name="tanggal_selesai"
-                                    id="tanggal-selesai"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    placeholder="Pilih tanggal selesai"
-                                    required=""
-                                    />
-                            </div>
-                            <div class="sm:col-span-2">
-                                <label
-                                    for="lokasi"
-                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                    >
-                                    Lokasi
-                                </label>
-                                <textarea
-                                    required
-                                    v-model="form.lokasi"
-                                    id="lokasi"
-                                    rows="4"
-                                    class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    placeholder="Masukkan lokasi"
-                                    >
-                                </textarea>
-                            </div>
-                        </div>
-                        <div class="mb-4">
-                            <span
-                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                >
-                                Foto
-                            </span>
-                            <PhotoUploader
-                                id="upload-foto"
-                                @input="upFoto($event)"
-                                :isDestroyed="isDestroyed"
-                                >
-                            </PhotoUploader>
                         </div>
                         <div
                             class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4"
@@ -949,12 +1126,34 @@ import {
 } from '@tabler/icons-vue';
 import PhotoUploader from './PhotoUploader.vue';
 import Pagination from './Pagination.vue';
+import axios from 'axios';
+import {IconUserPlus} from '@tabler/icons-vue';
 
 const props = defineProps({
     data: {
         type: Array,
         required: true
     },
+    event: {
+        type: Array,
+        required: true
+    },
+    cabor: {
+        type: Array,
+        required: true
+    },
+    // nomorPertandingan: {
+    //     type: Array,
+    //     required: true
+    // },
+    fase: {
+        type: Array,
+        required: true
+    },
+    // atlet: {
+    //     type: Array,
+    //     required: true
+    // },
 })
 
 onMounted(() => {
@@ -1000,6 +1199,141 @@ const filterByEventType = (eventType) => {
         }
     }
 }
+
+const eventSelected = ref('')
+const caborSelected = ref('')
+const nomorPertandingan = ref([])
+const eventNama = ref('')
+const caborNama = ref('')
+const nomorPertandinganNama = ref('')
+const faseNama = ref('')
+const atlet = ref([])
+const selectedAtlet = ref([])
+
+
+const changeEvent = (event, item) => {
+    // dont submit form when button click changeEvent
+    event.preventDefault()
+
+    eventSelected.value = item.id
+    form.event = item.id
+    eventNama.value = item.nama
+    form.cabor = ''
+    caborSelected.value = ''
+    caborNama.value = ''
+    form.nomor_pertandingan = ''
+    nomorPertandingan.value = ''
+    nomorPertandinganNama.value = ''
+    form.fase = ''
+    faseNama.value = ''
+    form.medali = ''
+    form.atlet_id = ''
+
+
+
+    // close dropdown
+    const dropdown = document.querySelector('#dropdownSearch1')
+    dropdown.classList.remove('show')
+    dropdown.classList.add('hidden')
+
+    console.log(eventSelected.value)
+}
+
+const changeCabor = (event,item) => {
+    event.preventDefault()
+    caborSelected.value = item.id
+    form.cabor = item.id
+    caborNama.value = item.nama
+    form.nomor_pertandingan = ''
+    nomorPertandingan.value = ''
+    nomorPertandinganNama.value = ''
+    form.fase = ''
+    faseNama.value = ''
+    form.medali = ''
+    form.atlet_id = ''
+
+    // remove all checked checkbox-atlet
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
+    checkboxes.forEach((checkbox) => {
+        checkbox.checked = false
+    })
+
+
+
+    const dropdown = document.querySelector('#dropdownSearch2')
+    dropdown.classList.remove('show')
+    dropdown.classList.add('hidden')
+    axios.get(`/getNomorPertandingan/${eventSelected.value}/${caborSelected.value}`)
+        .then((response) => {
+            console.log(response.data)
+            nomorPertandingan.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+
+    axios.get(`/getAtlet/${caborSelected.value}`)
+        .then((response) => {
+            console.log(response.data)
+            atlet.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+
+}
+
+const resetAtlet = (event) => {
+    event.preventDefault()
+    form.atlet_id = ''
+    selectedAtlet.value = []
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
+    checkboxes.forEach((checkbox) => {
+        checkbox.checked = false
+    })
+}
+
+const addAtlet = (event) => {
+    event.preventDefault()
+    const dropdown = document.querySelector('#dropdownSearch3')
+    dropdown.classList.remove('show')
+    dropdown.classList.add('hidden')
+
+    // get all checked checkbox-atlet and push to array
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
+    checkboxes.forEach((checkbox) => {
+        if(checkbox.checked){
+            selectedAtlet.value.push(parseInt(checkbox.id.split('-')[2]))
+        }
+    })
+    form.atlet_id = selectedAtlet.value
+}
+
+const cariEvent = ref('')
+const cariCabor = ref('')
+const cariAtlet = ref('')
+
+const filteredAtlet = computed(() => {
+    return atlet.value.filter((item) => {
+        console.log(item)
+        return item.profil.nama.toLowerCase().includes(cariAtlet.value.toLowerCase())
+    })
+})
+
+
+const filteredCabor = computed(() => {
+    return props.cabor.filter((item) => {
+        return item.nama.toLowerCase().includes(cariCabor.value.toLowerCase())
+    })
+})
+
+
+const filteredEvent = computed(() => {
+    return props.event.filter((item) => {
+        return item.nama.toLowerCase().includes(cariEvent.value.toLowerCase())
+    })
+})
+
 
 const filteredData = computed(() => {
     const start = (currentPage.value - 1) * perPage.value
@@ -1064,12 +1398,12 @@ const onPageChanged = (page) => {
 }
 
 const form = reactive({
-    nama: '',
-    jenis: '',
-    lokasi: '',
-    tanggal_mulai: '',
-    tanggal_selesai: '',
-    foto: '',
+    event: '',
+    cabor: '',
+    nomor_pertandingan: '',
+    fase: '',
+    medali: '',
+    atlet_id: '',
 })
 
 const initDrawer = (targetEl) => {
@@ -1178,7 +1512,7 @@ const editData = () => {
     }
 
 
-    router.post(`/event/${selectedData.value.id}`,
+    router.post(`/achievement/${selectedData.value.id}`,
         {
             _method: 'PUT',
             data: editedData
@@ -1197,7 +1531,7 @@ const editData = () => {
 }
 
 const deleteData = (id) => {
-    router.delete(`/event/${id}`, {
+    router.delete(`/achievement/${id}`, {
         onSuccess: () => {
             closeModal()
             if (drawer.value) {
@@ -1213,7 +1547,7 @@ const deleteData = (id) => {
 }
 
 function submitData(){
-    router.post('/event/', form,
+    router.post('/achievement/', form,
         {
             onSuccess: () => {
                 console.log('Data berhasil ditambahkan')
@@ -1279,7 +1613,7 @@ function deleteSelectedData(){
 }
 
 function deleteAllData(){
-    router.delete('/trunc/event/', {
+    router.delete('/trunc/achievement/', {
         onSuccess: () => {
             closeModal()
             if (drawer.value) {

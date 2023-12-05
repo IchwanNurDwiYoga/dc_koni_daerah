@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('event_id')->constrained('event');
             $table->foreignId('cabor_id')->constrained('cabor');
             $table->foreignId('nomor_pertandingan_id')->constrained('nomor_pertandingan');
-            // $table->foreignId('fase_id')->constrained('fase');
+            $table->foreignId('fase_id')->constrained('fase_pertandingan');
             $table->enum('medali', ['EMAS', 'PERAK', 'PERUNGGU'])->nullable();
             $table->jsonb('atlet_id')->comment('Atlet ids');
             $table->boolean('is_verified')->default(false);
