@@ -160,7 +160,7 @@ class PrestasiController extends Controller
 
         Prestasi::whereIn('id', $ids)->delete();
 
-        returnt to_route('achievement')->with('success', 'Prestasi berhasil dihapus');
+        return to_route('achievement')->with('success', 'Prestasi berhasil dihapus');
     }
 
     public function destroyAll()
