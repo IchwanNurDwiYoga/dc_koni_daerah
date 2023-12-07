@@ -159,7 +159,7 @@ class PrestasiController extends Controller
 
         Prestasi::whereIn('id', $ids)->delete();
 
-        return response()->json(['success' => "Prestasi berhasil dihapus"]);
+        return back()->with(['success' => "Prestasi berhasil dihapus"]);
     }
 
     public function destroyAll()

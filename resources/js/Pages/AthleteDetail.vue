@@ -302,7 +302,7 @@ const closeModal = () => {
 }
 function submitData(){
     form.value.atlet_id = document.getElementById('atlet_id').value
-    router.post('/achievement/', form.value,
+    router.post('/achievement', form.value,
         {
             onSuccess: () => {
                 console.log('Data berhasil ditambahkan')

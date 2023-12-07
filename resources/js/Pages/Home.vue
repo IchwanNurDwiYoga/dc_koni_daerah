@@ -548,7 +548,7 @@ onMounted(() => {
 const topFiveAthlete = ref([])
 
 const getTopFiveRecent = () =>{
-    axios.get(`/getTopFiveRecent/`)
+    axios.get(`/getTopFiveRecent`)
         .then((response) => {
             console.log(response.data)
             topFiveAthlete.value = response.data

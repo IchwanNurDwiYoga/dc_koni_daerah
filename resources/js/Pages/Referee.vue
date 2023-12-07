@@ -1265,7 +1265,7 @@ const deleteData = (id) => {
 }
 
 function submitData(){
-    router.post('/referee/', form,
+    router.post('/referee', form,
         {
             onSuccess: () => {
                 console.log('Data berhasil ditambahkan')
@@ -1312,7 +1312,7 @@ function handleCheckboxClick(event, id){
 }
 
 function deleteSelectedData(){
-    router.delete('/referee/', {
+    router.delete('/referee', {
         data: {
             ids: idCheckedArray.value
         },
@@ -1331,7 +1331,7 @@ function deleteSelectedData(){
 }
 
 function deleteAllData(){
-    router.delete('/trunc/referee/', {
+    router.delete('/trunc/referee', {
         onSuccess: () => {
             closeModal()
             if (drawer.value) {
