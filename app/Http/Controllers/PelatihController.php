@@ -131,11 +131,15 @@ class PelatihController extends Controller
                 unlink($image_path);
             }
             $image = $request->data['foto'];
-            foreach ($image as $uploadedFile) {
-                $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/pelatih');
-                $uploadedFile->move($destinationPath, $name);
-                $foto = '/assets/img/pelatih' . '/' . $name;
+            if ($image) {
+                foreach ($image as $uploadedFile) {
+                    $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
+                    $destinationPath = public_path('/assets/img/pelatih');
+                    $uploadedFile->move($destinationPath, $name);
+                    $foto = '/assets/img/pelatih' . '/' . $name;
+                }
+            }else{
+                $foto = 'https://via.placeholder.com/150';
             }
         } else {
             $foto = $pelatih->profil->foto;

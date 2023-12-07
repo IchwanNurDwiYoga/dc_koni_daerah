@@ -147,11 +147,15 @@ class PengurusProvinsiCaborController extends Controller
                 unlink($image_path);
             }
             $image = $request->data['foto'];
-            foreach ($image as $uploadedFile) {
-                $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/pengurus_provinsi_cabor');
-                $uploadedFile->move($destinationPath, $name);
-                $foto = '/assets/img/pengurus_provinsi_cabor' . '/' . $name;
+            if ($image) {
+                foreach ($image as $uploadedFile) {
+                    $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
+                    $destinationPath = public_path('/assets/img/pengurus_provinsi_cabor');
+                    $uploadedFile->move($destinationPath, $name);
+                    $foto = '/assets/img/pengurus_provinsi_cabor' . '/' . $name;
+                }
+            }else{
+                $foto = 'https://via.placeholder.com/150';
             }
         } else {
             $foto = $pengurusProvinsiCabor->profil->foto;
@@ -163,11 +167,15 @@ class PengurusProvinsiCaborController extends Controller
                 unlink($image_path);
             }
             $image = $request->data['foto_ktp'];
-            foreach ($image as $uploadedFile) {
-                $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/pengurus_provinsi_cabor');
-                $uploadedFile->move($destinationPath, $name);
-                $foto_ktp = '/assets/img/pengurus_provinsi_cabor' . '/' . $name;
+            if ($image) {
+                foreach ($image as $uploadedFile) {
+                    $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
+                    $destinationPath = public_path('/assets/img/pengurus_provinsi_cabor');
+                    $uploadedFile->move($destinationPath, $name);
+                    $foto_ktp = '/assets/img/pengurus_provinsi_cabor' . '/' . $name;
+                }
+            }else{
+                $foto_ktp = 'https://via.placeholder.com/300x200';
             }
         } else {
             $foto_ktp = $pengurusProvinsiCabor->profil->foto_ktp;

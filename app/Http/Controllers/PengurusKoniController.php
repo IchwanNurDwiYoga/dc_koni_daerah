@@ -146,11 +146,15 @@ class PengurusKoniController extends Controller
                 unlink($image_path);
             }
             $image = $request->data['foto'];
-            foreach ($image as $uploadedFile) {
-                $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/pengurus_koni');
-                $uploadedFile->move($destinationPath, $name);
-                $foto = '/assets/img/pengurus_koni' . '/' . $name;
+            if ($image) {
+                foreach ($image as $uploadedFile) {
+                    $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
+                    $destinationPath = public_path('/assets/img/pengurus_koni');
+                    $uploadedFile->move($destinationPath, $name);
+                    $foto = '/assets/img/pengurus_koni' . '/' . $name;
+                }
+            }else{
+                $foto = 'https://via.placeholder.com/150';
             }
         } else {
             $foto = $pengurusKoni->profil->foto;
@@ -162,11 +166,15 @@ class PengurusKoniController extends Controller
                 unlink($image_path);
             }
             $image = $request->data['foto_ktp'];
-            foreach ($image as $uploadedFile) {
-                $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/pengurus_koni');
-                $uploadedFile->move($destinationPath, $name);
-                $foto_ktp = '/assets/img/pengurus_koni' . '/' . $name;
+                if ($image) {
+                foreach ($image as $uploadedFile) {
+                    $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
+                    $destinationPath = public_path('/assets/img/pengurus_koni');
+                    $uploadedFile->move($destinationPath, $name);
+                    $foto_ktp = '/assets/img/pengurus_koni' . '/' . $name;
+                }
+            }else{
+                $foto_ktp = 'https://via.placeholder.com/300x200';
             }
         } else {
             $foto_ktp = $pengurusKoni->profil->foto_ktp;
