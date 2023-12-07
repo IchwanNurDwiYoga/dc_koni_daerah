@@ -435,7 +435,7 @@
                             <span
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
-                                Foto
+                                Logo
                             </span>
                             <PhotoUploader
                                 id="upload-foto"
@@ -513,7 +513,7 @@
                             <span
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
-                                <b>Foto</b>
+                                <b>Logo</b>
                             </span>
                             <div v-if="!isPhotoRemoved" class="grid grid-cols-3 gap-4 mb-4">
                                 <div
