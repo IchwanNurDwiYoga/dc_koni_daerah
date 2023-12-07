@@ -54,8 +54,6 @@ class AtletController extends Controller
             'provinsi' => 'required',
             'pendidikan_terakhir' => 'required',
             'golongan_darah' => 'required',
-            'foto' => 'required',
-            'foto_ktp' => 'required',
             'kondisi_kesehatan' => 'required',
             'cabor_id' => 'required',
         ]);
@@ -151,7 +149,10 @@ class AtletController extends Controller
         $atlet = [];
 
         foreach ($profil as $item) {
-            array_push($atlet, Atlet::orderBy('created_at', 'DESC')->with('cabor')->with('profil')->where('profil_id', $item->id)->first());
+            $search = Atlet::orderBy('created_at', 'DESC')->with('cabor')->with('profil')->where('profil_id', $item->id)->first();
+            if ($search) {
+                array_push($atlet, $search);
+            }
         }
 
         return response()->json([
@@ -212,8 +213,6 @@ class AtletController extends Controller
             'data.provinsi' => 'required',
             'data.pendidikan_terakhir' => 'required',
             'data.golongan_darah' => 'required',
-            'data.foto' => 'required',
-            'data.foto_ktp' => 'required',
             'data.kondisi_kesehatan' => 'required',
             'data.cabor_id' => 'required',
         ]);
@@ -233,12 +232,17 @@ class AtletController extends Controller
                 unlink($image_path);
             }
             $image = $request->data['foto'];
-            foreach ($image as $uploadedFile) {
-                $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/atlet');
-                $uploadedFile->move($destinationPath, $name);
-                $foto = '/assets/img/atlet' . '/' . $name;
+            if ($image) {
+                foreach ($image as $uploadedFile) {
+                    $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
+                    $destinationPath = public_path('/assets/img/atlet');
+                    $uploadedFile->move($destinationPath, $name);
+                    $foto = '/assets/img/atlet' . '/' . $name;
+                }
+            } else {
+                $foto = 'https://via.placeholder.com/150';
             }
+
         } else {
             $foto = $atlet->profil->foto;
         }
@@ -249,11 +253,15 @@ class AtletController extends Controller
                 unlink($image_path);
             }
             $image = $request->data['foto_ktp'];
-            foreach ($image as $uploadedFile) {
-                $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/atlet');
-                $uploadedFile->move($destinationPath, $name);
-                $foto_ktp = '/assets/img/atlet' . '/' . $name;
+            if ($image) {
+                foreach ($image as $uploadedFile) {
+                    $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
+                    $destinationPath = public_path('/assets/img/atlet');
+                    $uploadedFile->move($destinationPath, $name);
+                    $foto_ktp = '/assets/img/atlet' . '/' . $name;
+                }
+            } else {
+                $foto_ktp = 'https://via.placeholder.com/300x200';
             }
         } else {
             $foto_ktp = $atlet->profil->foto_ktp;
@@ -300,6 +308,9 @@ class AtletController extends Controller
         $image_path = public_path() . $image->profil->foto;
         $image_path_ktp = public_path() . $image->profil->foto_ktp;
 
+        Atlet::destroy($id);
+        Profil::destroy($image->profil_id);
+
         if (file_exists($image_path)) {
             unlink($image_path);
         }
@@ -307,9 +318,6 @@ class AtletController extends Controller
         if (file_exists($image_path_ktp)) {
             unlink($image_path_ktp);
         }
-
-        Atlet::destroy($id);
-        Profil::destroy($image->profil_id);
 
         return to_route('athlete')->with('success', 'Data berhasil dihapus');
     }
