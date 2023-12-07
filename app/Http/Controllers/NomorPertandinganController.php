@@ -151,7 +151,7 @@ class NomorPertandinganController extends Controller
             }
         }
 
-        return response()->json(['success' => "Nomor Pertandingan berhasil dihapus"]);
+        return back()->with(['success' => "Nomor Pertandingan berhasil dihapus"]);
     }
 
     public function destroyAll()
