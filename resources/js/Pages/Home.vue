@@ -538,12 +538,11 @@ onMounted(() => {
   isComponentMounted.value = true
   renderCharts()
   getTopFiveRecent()
-  // if (usePage().props.athlete.length == 0) {
-  //     chartKosong.value = true
-  // }
-  // todo masih error karena ada athlete, tapi belum ada prestasi
-  let data = getTotalMedaliPerCabor()
-  console.log(data)
+
+  // todo masih error karena ada athlete, tapi belum ada prestasi (done?)
+  if (usePage().props.recentEvent.length == 0) {
+      chartKosong.value = true
+  }
 })
 
 const topFiveAthlete = ref([])
