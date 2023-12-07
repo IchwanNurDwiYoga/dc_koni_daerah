@@ -140,7 +140,7 @@
 
                     <div class="flex justify-center mb-3">
                         <div class="flex justify-center items-center">
-                            <h5 class="text-xl font-bold leading-none text-gray-900 dark:text-white pr-1">Grafik Pelatih per Cabor</h5>
+                            <h5 class="text-xl text-center font-bold leading-none text-gray-900 dark:text-white pr-1">Grafik Pelatih per Cabor</h5>
                         </div>
                     </div>
 
@@ -160,7 +160,7 @@
 
                     <div class="flex justify-center mb-3">
                         <div class="flex justify-center items-center">
-                            <h5 class="text-xl font-bold leading-none text-gray-900 dark:text-white pr-1">Grafik Wasit per Cabor</h5>
+                            <h5 class="text-xl text-center font-bold leading-none text-gray-900 dark:text-white pr-1">Grafik Wasit per Cabor</h5>
                         </div>
                     </div>
 
@@ -180,13 +180,14 @@
                     <div class="flex justify-center items-center w-full">
                         <div class="flex-col items-center">
                             <div class="flex items-center mb-1">
-                                <h5 class="text-xl font-bold leading-none text-gray-900 dark:text-white mr-1">Grafik Atlet berdasarkan Pendidikan</h5>
+                                <h5 class="text-center text-xl font-bold leading-none text-gray-900 dark:text-white mr-1">Grafik Atlet berdasarkan Pendidikan</h5>
                             </div>
                         </div>
                     </div>
 
                     <!-- Line Chart -->
-                    <div class="py-6" id="pendidikan-pie-chart"></div>
+                    <div v-if="athlete.length != 0" class="py-6" id="pendidikan-pie-chart"></div>
+                    <div v-else class="flex justify-center items-center h-32"> Belum ada data </div>
                 </div>
             </div>
 
@@ -197,13 +198,14 @@
                     <div class="flex justify-center items-center w-full">
                         <div class="flex-col items-center">
                             <div class="flex items-center mb-1">
-                                <h5 class="text-xl font-bold leading-none text-gray-900 dark:text-white mr-1">Grafik Atlet berdasarkan Pekerjaan</h5>
+                                <h5 class="text-xl text-center font-bold leading-none text-gray-900 dark:text-white mr-1">Grafik Atlet berdasarkan Pekerjaan</h5>
                             </div>
                         </div>
                     </div>
 
                     <!-- Line Chart -->
-                    <div class="py-6" id="pekerjaan-pie-chart"></div>
+                    <div v-if="athlete.length != 0" class="py-6" id="pekerjaan-pie-chart"></div>
+                    <div v-else class="flex justify-center items-center h-32"> Belum ada data </div>
                 </div>
             </div>
             <div
@@ -339,40 +341,22 @@
                             </div>
                             <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
                                 <li>
-                                    <div v-for="event in filteredEvent" class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
-                                        <!-- <input id="checkbox-item-11" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"> -->
+                                    <div v-if="filteredEvent.length != 0" v-for="event in filteredEvent" class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
                                         <button @click="setEvent(event)" class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">
                                             {{event.nama}}
                                         </button>
                                     </div>
+                                    <div v-else class="flex h-32 justify-center items-center">
+                                        Belum ada event
+                                    </div>
                                 </li>
                             </ul>
                         </div>
-                        <!-- Button -->
-                        <!-- <button -->
-                        <!--     id="dropdownDefaultButton" -->
-                        <!--     data-dropdown-toggle="caborDropdown" -->
-                        <!--     data-dropdown-placement="bottom" -->
-                        <!--     class="my-8 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-900 text-center inline-flex items-center dark:hover:text-white" -->
-                        <!--     type="button"> -->
-                        <!--     Pilih Event -->
-                        <!--     <svg class="w-2.5 m-2.5 ml-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6"> -->
-                        <!--         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/> -->
-                        <!--     </svg> -->
-                        <!-- </button> -->
-                        <!-- Dropdown menu -->
-                        <!-- <div id="caborDropdown" class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700"> -->
-                        <!--     <ul class="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownDefaultButton"> -->
-                        <!--         <li v-for="event in allEvent" > -->
-                        <!--             <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">{{event.nama}}</a> -->
-                        <!--         </li> -->
-                        <!--     </ul> -->
-                        <!-- </div> -->
                     </div>
                 </div>
                 <!-- - TODO:  <04-12-23, column chart perolehan medali belum > - -->
                 <div v-show="!chartKosong" id="column-chart" class="mt-10"></div>
-                <div class="flex justify-center items-center mt-6" v-if="chartKosong">Tidak ada data perolehan pada event ini</div>
+                <div class="flex justify-center items-center mt-6" v-if="chartKosong">Tidak ada data perolehan</div>
 
 
             </div>
@@ -387,6 +371,7 @@
                     </h4>
 <div class="grid grid-cols-1 items-center border-gray-200 border-b dark:border-gray-700 justify-between">
                     <div class="flex justify-between items-center pt-5">
+                        <!-- - TODO:  <06-12-23, filter by cabor> - -->
                         <!-- Button -->
                         <!-- <button -->
                         <!--     id="dropdownSearchButton1" -->
@@ -553,6 +538,12 @@ onMounted(() => {
   isComponentMounted.value = true
   renderCharts()
   getTopFiveRecent()
+  // if (usePage().props.athlete.length == 0) {
+  //     chartKosong.value = true
+  // }
+  // todo masih error karena ada athlete, tapi belum ada prestasi
+  let data = getTotalMedaliPerCabor()
+  console.log(data)
 })
 
 const topFiveAthlete = ref([])
@@ -674,7 +665,6 @@ const setEvent = (event) => {
 }
 
 const getPendidikanAtlet = () => {
-    const total = usePage().props.athlete.length
     const data = pendidikan.value.map((pendidikan) => {
         const totalPendidikan = usePage().props.athlete.filter((atlet) => {
             return atlet.profil.pendidikan_terakhir === pendidikan.nama
@@ -707,7 +697,7 @@ const getPekerjaanAtlet = () => {
     })
 }
 
-// - TODO:  <05-12-23, masih error, ketika ditambah cabor baru, karena cabor baru belum punya prestasi, sedangkan ia mencetak record berdasarkan presatsi> -
+// - TODO:  <05-12-23, masih error, ketika ditambah cabor baru, karena cabor baru belum punya prestasi, sedangkan ia mencetak record berdasarkan presatsi> - (done)
 
 const getTotalMedaliPerCabor = (data, medal) => {
     return usePage().props.sports.map((sport) => {
