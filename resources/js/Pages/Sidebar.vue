@@ -1,5 +1,5 @@
 <template>
-    <div class="fixed group left-0 top-0 z-20 min-h-screen h-screen lg:w-[calc(14rem)] border-r border-gray-300/40 bg-white w-[calc(3.73rem)] hover:w-56 hover:shadow-2xl">
+    <div class="fixed group left-0 top-0 z-20 min-h-screen h-screen lg:w-[calc(14rem)] border-r border-gray-300/40 bg-white w-[calc(3.73rem)] hover:w-56 hover:shadow-2xl overflow-y-auto">
         <div class="flex flex-col justify-between">
             <div>
                 <div class="h-16 flex items-center border-b">
