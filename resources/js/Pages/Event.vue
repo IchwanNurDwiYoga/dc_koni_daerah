@@ -246,7 +246,8 @@
                                             <label for="checkbox-all" class="sr-only">checkbox</label>
                                         </div>
                                     </th>
-                                    <th scope="col" class="p-4">Nama Event</th>
+                                    <th scope="col" class="p-4">Logo Event</th>
+                                    <th scope="col" colspan="3" class="p-4">Nama Event</th>
                                     <th scope="col" class="p-4">Lokasi Event</th>
                                     <th scope="col" class="p-4">Tanggal</th>
                                     <th scope="col" class="p-4">Aksi</th>
@@ -282,14 +283,19 @@
                                     </td>
                                     <th
                                         scope="row"
-                                        class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                                         >
-                                        <div class="flex items-center mr-3">
                                             <img
                                                 :src="field.foto"
                                                 :alt="field.nama"
                                                 class="h-8 w-auto mr-3"
                                                 />
+                                    </th>
+                                    <th
+                                        scope="row"
+                                        colspan="3"
+                                        class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                                        >
+                                        <div class="flex items-center mr-3">
                                                 {{field.nama}}
                                         </div>
                                     </th>
@@ -492,7 +498,7 @@
                             <span
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
-                                Foto
+                                Foto/logo
                             </span>
                             <PhotoUploader
                                 id="upload-foto"
@@ -570,7 +576,7 @@
                             <span
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
-                                <b>Foto</b>
+                                <b>Foto/logo</b>
                             </span>
                             <div v-if="!isPhotoRemoved" class="grid grid-cols-3 gap-4 mb-4">
                                 <div
