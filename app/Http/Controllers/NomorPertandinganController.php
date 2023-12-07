@@ -39,7 +39,6 @@ class NomorPertandinganController extends Controller
             'event_id' => 'required',
             'nomor' => 'required',
             'gender' => 'required',
-            'keterangan' => 'required'
         ]);
 
         $validator = Validator::make($request->all(), [
@@ -49,14 +48,17 @@ class NomorPertandinganController extends Controller
             return back()->withErrors($validator->errors());
         }
 
-
-        NomorPertandingan::create([
-            'event_id' => $request->event_id,
-            'cabor_id' => $request->cabor_id,
-            'nomor' => $request->nomor,
-            'gender' => $request->gender,
-            'keterangan' => $request->keterangan
-        ]);
+        try {
+            NomorPertandingan::create([
+                'event_id' => $request->event_id,
+                'cabor_id' => $request->cabor_id,
+                'nomor' => $request->nomor,
+                'gender' => $request->gender,
+                'keterangan' => $request->keterangan
+            ]);
+        } catch (\Throwable $th) {
+            return back()->with('error', $th->getMessage());
+        }
 
         return back()->with('success', 'Nomor pertandingan berhasil ditambahkan');
     }
@@ -120,7 +122,15 @@ class NomorPertandinganController extends Controller
      */
     public function destroy($id)
     {
-        NomorPertandingan::destroy($id);
+        try {
+            NomorPertandingan::destroy($id);
+        } catch (\Throwable $th) {
+            if ($th->getCode() == 23000) {
+                return back()->with('error', 'Nomor pertandingan tidak dapat dihapus karena sedang digunakan');
+            }else{
+                return back()->with('error', 'Ada kesalahan saat menghapus nomor pertandingan');
+            }
+        }
 
         return back()->with('success', 'Nomor pertandingan berhasil dihapus');
     }
@@ -129,14 +139,32 @@ class NomorPertandinganController extends Controller
     {
         $ids = $request->ids;
 
-        NomorPertandingan::whereIn('id', $ids)->delete();
+        foreach ($ids as $id) {
+            try {
+                NomorPertandingan::destroy($id);
+            } catch (\Throwable $th) {
+                if ($th->getCode() == 23000) {
+                    return back()->with('error', 'Nomor pertandingan tidak dapat dihapus karena sedang digunakan');
+                }else{
+                    return back()->with('error', 'Ada kesalahan saat menghapus nomor pertandingan');
+                }
+            }
+        }
 
         return response()->json(['success' => "Nomor Pertandingan berhasil dihapus"]);
     }
 
     public function destroyAll()
     {
-        DB::table('nomor_pertandingan')->delete();
+        try {
+            DB::table('nomor_pertandingan')->delete();
+        } catch (\Throwable $th) {
+            if ($th->getCode() == 23000) {
+                return back()->with('error', 'Nomor pertandingan tidak dapat dihapus karena sedang digunakan');
+            }else{
+                return back()->with('error', 'Ada kesalahan saat menghapus nomor pertandingan');
+            }
+        }
 
         return back()->with('success', 'Semua nomor pertandingan berhasil dihapus');
     }
