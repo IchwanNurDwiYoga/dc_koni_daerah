@@ -19,3 +19,11 @@ yarn-error.log
 /.vscode
 composer.lock
 package-lock.json
+/public/assets/img/atlet/*.*
+/public/assets/img/cabor/*.*
+/public/assets/img/event/*.*
+/public/assets/img/pelatih/*.*
+/public/assets/img/pengurus_koni/*.*
+/public/assets/img/pengurus_provinsi_cabor/*.*
+/public/assets/img/venue/*.*
+/public/assets/img/wasit/*.*
