@@ -112,7 +112,7 @@ class HomeController extends Controller
 
     public function getRecentEvent()
     {
-            return Event::where('tanggal_selesai', '<=', date('Y-m-d'))->orderBy('tanggal_selesai', 'desc')->first();
+            return Event::where('tanggal_mulai', '<=', date('Y-m-d'))->orderBy('tanggal_selesai', 'desc')->first();
     }
 
     public function getPrestasi($id=null)
@@ -154,7 +154,11 @@ class HomeController extends Controller
                 $prestasi = Prestasi::where('event_id', $id)
                     ->where('cabor_id', $caborId)
                     ->get();
-            } else {
+            } elseif ($this->getRecentEvent()===null ){
+                // If there is no recent event, return empty array
+                return [];
+            }
+            else {
                 // Otherwise, get all prestasi for the most recent event
                 $recentEvent = $this->getRecentEvent();
                 $prestasi = Prestasi::where('event_id', $recentEvent->id)
