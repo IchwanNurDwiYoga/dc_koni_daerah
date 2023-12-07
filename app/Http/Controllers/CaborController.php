@@ -126,11 +126,15 @@ class CaborController extends Controller
                 unlink($image_path);
             }
             $image = $request->data['foto'];
-            foreach ($image as $uploadedFile) {
-                $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/cabor');
-                $uploadedFile->move($destinationPath, $name);
-                $foto = '/assets/img/cabor' . '/' . $name;
+            if ($image) {
+                foreach ($image as $uploadedFile) {
+                    $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
+                    $destinationPath = public_path('/assets/img/cabor');
+                    $uploadedFile->move($destinationPath, $name);
+                    $foto = '/assets/img/cabor' . '/' . $name;
+                }
+            }else{
+                $foto = 'https://via.placeholder.com/150';
             }
         } else {
             $foto = $cabor->foto;
@@ -158,11 +162,20 @@ class CaborController extends Controller
         $image = Cabor::find($id);
         $image_path = public_path() . $image->foto;
 
+
+        try {
+            Cabor::destroy($id);
+        } catch (\Throwable $th) {
+            if ($th->getCode() == 23000) {
+                return to_route('sports')->with('error', 'Data gagal dihapus karena sedang digunakan');
+            }else{
+                return to_route('sports')->with('error', 'Ada kesalahan saat menghapus data');
+            }
+        }
+
         if (file_exists($image_path)) {
             unlink($image_path);
         }
-
-        Cabor::destroy($id);
 
         return to_route('sports')->with('success', 'Data berhasil dihapus');
     }
@@ -173,6 +186,16 @@ class CaborController extends Controller
 
         foreach ($ids as $id) {
             $image = Cabor::find($id);
+            try {
+                Cabor::destroy($id);
+            } catch (\Throwable $th) {
+                if ($th->getCode() == 23000) {
+                    return to_route('sports')->with('error', 'Data terpilih gagal dihapus karena sedang digunakan');
+                }else{
+                    return to_route('sports')->with('error', 'Ada kesalahan saat menghapus data');
+                }
+            }
+
             $image_path = public_path() . $image->foto;
 
             if (file_exists($image_path)) {
@@ -180,14 +203,20 @@ class CaborController extends Controller
             }
         }
 
-        Cabor::whereIn('id', $ids)->delete();
-
         return to_route('sports')->with('success', 'Data terpilih berhasil dihapus');
     }
 
     public function destroyAll()
     {
-        DB::table('cabor')->delete();
+        try {
+            DB::table('cabor')->delete();
+        } catch (\Throwable $th) {
+            if ($th->getCode() == 23000) {
+                return to_route('sports')->with('error', 'Data gagal dikosongkan karena sedang digunakan');
+            }else{
+                return to_route('sports')->with('error', 'Ada kesalahan saat menghapus data');
+            }
+        }
 
         $files = glob(public_path('/assets/img/cabor/*'));
         foreach ($files as $file) {

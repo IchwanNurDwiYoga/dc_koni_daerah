@@ -122,11 +122,15 @@ class EventController extends Controller
                 unlink($image_path);
             }
             $image = $request->data['foto'];
-            foreach ($image as $uploadedFile) {
-                $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/event');
-                $uploadedFile->move($destinationPath, $name);
-                $foto = '/assets/img/event' . '/' . $name;
+            if ($image) {
+                foreach ($image as $uploadedFile) {
+                    $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
+                    $destinationPath = public_path('/assets/img/event');
+                    $uploadedFile->move($destinationPath, $name);
+                    $foto = '/assets/img/event' . '/' . $name;
+                }
+            }else{
+                $foto = 'https://via.placeholder.com/150';
             }
         } else {
             $foto = $event->foto;
@@ -152,11 +156,19 @@ class EventController extends Controller
         $image = Event::find($id);
         $image_path = public_path() . $image->foto;
 
+        try {
+            Event::destroy($id);
+        } catch (\Throwable $th) {
+            if($th->getCode() == 23000){
+                return to_route('event')->with('error', 'Data tidak dapat dihapus karena terkait dengan data lain');
+            }else{
+                return to_route('event')->with('error', 'Ada kesalahan saat menghapus data');
+            }
+        }
+
         if (file_exists($image_path)) {
             unlink($image_path);
         }
-
-        Event::destroy($id);
 
         return to_route('event')->with('success', 'Data berhasil dihapus');
     }
@@ -167,6 +179,18 @@ class EventController extends Controller
 
         foreach ($ids as $id) {
             $image = Event::find($id);
+
+
+            try {
+                Event::destroy($id);
+            } catch (\Throwable $th) {
+                if($th->getCode() == 23000){
+                    return to_route('event')->with('error', 'Data tidak dapat dihapus karena terkait dengan data lain');
+                }else{
+                    return to_route('event')->with('error', 'Ada kesalahan saat menghapus data');
+                }
+            }
+
             $image_path = public_path() . $image->foto;
 
             if (file_exists($image_path)) {
@@ -174,14 +198,20 @@ class EventController extends Controller
             }
         }
 
-        Event::whereIn('id', $ids)->delete();
-
         return to_route('event')->with('success', 'Data terpilih berhasil dihapus');
     }
 
     public function destroyAll()
     {
-        DB::table('event')->delete();
+        try {
+            DB::table('event')->delete();
+        } catch (\Throwable $th) {
+            if($th->getCode() == 23000){
+                return to_route('event')->with('error', 'Data tidak dapat dihapus karena terkait dengan data lain');
+            }else{
+                return to_route('event')->with('error', 'Ada kesalahan saat menghapus data');
+            }
+        }
 
         $files = glob(public_path('/assets/img/event/*'));
         foreach ($files as $file) {
