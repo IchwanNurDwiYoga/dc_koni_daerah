@@ -45,7 +45,7 @@ class NomorPertandinganController extends Controller
         ]);
 
         if ($validator->fails()) {
-            return back()->withErrors($validator->errors());
+            return to_route('match')->with('error', $validator->errors()->first());
         }
 
         try {
@@ -57,7 +57,7 @@ class NomorPertandinganController extends Controller
                 'keterangan' => $request->keterangan
             ]);
         } catch (\Throwable $th) {
-            return back()->with('error', $th->getMessage());
+            return to_route('match')->with('error', 'Ada kesalahan saat menambahkan nomor pertandingan');
         }
 
         return back()->with('success', 'Nomor pertandingan berhasil ditambahkan');
@@ -103,7 +103,7 @@ class NomorPertandinganController extends Controller
         $validator->getTranslator()->setLocale('id');
 
         if ($validator->fails()) {
-            return back()->withErrors($validator->errors());
+            return to_route('match')->with('error', $validator->errors()->first());
         }
 
         $nomorPertandingan->update([
@@ -114,7 +114,7 @@ class NomorPertandinganController extends Controller
             'keterangan' => $request->data['keterangan'],
         ]);
 
-        return back()->with('success', 'Nomor pertandingan berhasil diubah');
+        return to_route('match')->with('success', 'Nomor pertandingan berhasil diubah');
     }
 
     /**
@@ -126,13 +126,13 @@ class NomorPertandinganController extends Controller
             NomorPertandingan::destroy($id);
         } catch (\Throwable $th) {
             if ($th->getCode() == 23000) {
-                return back()->with('error', 'Nomor pertandingan tidak dapat dihapus karena sedang digunakan');
+                return to_route('match')->with('error', 'Nomor pertandingan tidak dapat dihapus karena sedang digunakan');
             }else{
-                return back()->with('error', 'Ada kesalahan saat menghapus nomor pertandingan');
+                return to_route('match')->with('error', 'Ada kesalahan saat menghapus nomor pertandingan');
             }
         }
 
-        return back()->with('success', 'Nomor pertandingan berhasil dihapus');
+        return to_route('match')->with('success', 'Nomor pertandingan berhasil dihapus');
     }
 
     public function destroySelected(Request $request)
@@ -144,14 +144,14 @@ class NomorPertandinganController extends Controller
                 NomorPertandingan::destroy($id);
             } catch (\Throwable $th) {
                 if ($th->getCode() == 23000) {
-                    return back()->with('error', 'Nomor pertandingan tidak dapat dihapus karena sedang digunakan');
+                    return to_route('match')->with('error', 'Nomor pertandingan tidak dapat dihapus karena sedang digunakan');
                 }else{
-                    return back()->with('error', 'Ada kesalahan saat menghapus nomor pertandingan');
+                    return to_route('match')->with('error', 'Ada kesalahan saat menghapus nomor pertandingan');
                 }
             }
         }
 
-        return back()->with(['success' => "Nomor Pertandingan berhasil dihapus"]);
+        return to_route('match')->with('success', 'Nomor pertandingan berhasil dihapus');
     }
 
     public function destroyAll()
@@ -160,13 +160,13 @@ class NomorPertandinganController extends Controller
             DB::table('nomor_pertandingan')->delete();
         } catch (\Throwable $th) {
             if ($th->getCode() == 23000) {
-                return back()->with('error', 'Nomor pertandingan tidak dapat dihapus karena sedang digunakan');
+                return to_route('match')->with('error', 'Nomor pertandingan tidak dapat dihapus karena sedang digunakan');
             }else{
-                return back()->with('error', 'Ada kesalahan saat menghapus nomor pertandingan');
+                return to_route('match')->with('error', 'Ada kesalahan saat menghapus nomor pertandingan');
             }
         }
 
-        return back()->with('success', 'Semua nomor pertandingan berhasil dihapus');
+        return to_route('match')->with('success', 'Nomor pertandingan berhasil dihapus');
     }
 }
 

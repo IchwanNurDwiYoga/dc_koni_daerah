@@ -46,7 +46,7 @@ class PrestasiController extends Controller
         ]);
 
         if ($validator->fails()) {
-            return back()->withErrors($validator->errors());
+            return to_route('achievement')->with('error', $validator->errors()->first());
         }
 
         Prestasi::create([
@@ -58,7 +58,7 @@ class PrestasiController extends Controller
             'fase_id' => $request->fase
         ]);
 
-        return back()->with('success', 'Prestasi berhasil ditambahkan');
+        return to_route('achievement')->with('success', 'Prestasi berhasil ditambahkan');
     }
 
     /**
@@ -99,7 +99,8 @@ class PrestasiController extends Controller
     public function getAtletAwarded($atlet_id)
     {
         $atlet = Atlet::whereIn('id', $atlet_id)->with('profil')->get();
-        dd($atlet);
+        // dd($atlet);
+        // todo ?
         return $atlet;
     }
 
@@ -129,7 +130,7 @@ class PrestasiController extends Controller
         $validator->getTranslator()->setLocale('id');
 
         if ($validator->fails()) {
-            return back()->withErrors($validator->errors());
+            return to_route('achievement')->with('error', $validator->errors()->first());
         }
 
         $prestasi->update([
@@ -140,7 +141,7 @@ class PrestasiController extends Controller
             'event_id' => $request->data['event_id'],
         ]);
 
-        return back()->with('success', 'Prestasi berhasil diubah');
+        return to_route('achievement')->with('success', 'Prestasi berhasil diubah');
     }
 
     /**
@@ -150,7 +151,7 @@ class PrestasiController extends Controller
     {
         Prestasi::destroy($id);
 
-        return back()->with('success', 'Prestasi berhasil dihapus');
+        return to_route('achievement')->with('success', 'Prestasi berhasil dihapus');
     }
 
     public function destroySelected(Request $request)
@@ -159,13 +160,13 @@ class PrestasiController extends Controller
 
         Prestasi::whereIn('id', $ids)->delete();
 
-        return back()->with(['success' => "Prestasi berhasil dihapus"]);
+        returnt to_route('achievement')->with('success', 'Prestasi berhasil dihapus');
     }
 
     public function destroyAll()
     {
         DB::table('prestasi')->delete();
 
-        return back()->with('success', 'Semua prestasi berhasil dihapus');
+        return to_route('achievement')->with(['success' => "Semua prestasi berhasil dihapus"]);
     }
 }
