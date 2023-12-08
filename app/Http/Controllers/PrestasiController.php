@@ -41,7 +41,6 @@ class PrestasiController extends Controller
             'cabor'=> 'required',
             'event' => 'required',
             'nomor_pertandingan' => 'required',
-            'medali' => 'required',
             'fase' => 'required'
         ]);
 
@@ -98,10 +97,8 @@ class PrestasiController extends Controller
 
     public function getAtletAwarded($atlet_id)
     {
-        $atlet = Atlet::whereIn('id', $atlet_id)->with('profil')->get();
-        // dd($atlet);
-        // todo ?
-        return $atlet;
+        $atlet = Atlet::where('id', $atlet_id)->with('profil')->get();
+        return response()->json($atlet);
     }
 
     /**

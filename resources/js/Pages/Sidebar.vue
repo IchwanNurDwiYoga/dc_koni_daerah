@@ -103,6 +103,21 @@
                         </li>
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
+                                href="/phase"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('phase'),
+                                    'hover:text-sky-600': !route().current('phase')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconLayersSubtract class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Fase Pertandingan</span>
+                                </div>
+                            </Link>
+                        </li>
+                        <li class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link
                                 href="/athlete"
                                 method="GET"
                                 class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
@@ -206,6 +221,37 @@
                                 </div>
                             </Link>
                         </li>
+                        <li class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link
+                                href="/training"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('training'),
+                                    'hover:text-sky-600': !route().current('training')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconTrafficCone class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Diklat</span>
+                                </div>
+                            </Link>
+                        </li>
+                        <li class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link
+                                href="/funds"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('funds'),
+                                    'hover:text-sky-600': !route().current('funds')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconBusinessplan class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Pembinaan</span>
+                                </div>
+                            </Link>
+                        </li>
+
                     </ul>
                 </div>
             </div>
@@ -215,6 +261,9 @@
 
 <script>
 import { Link } from '@inertiajs/vue3';
+import {IconBusinessplan} from '@tabler/icons-vue';
+import {IconLayersSubtract} from '@tabler/icons-vue';
+import {IconTrafficCone} from '@tabler/icons-vue';
 import {IconCategory} from '@tabler/icons-vue';
 import {
     IconBuildingWarehouse,
@@ -247,7 +296,10 @@ export default {
     IconCalendarEvent,
     IconBuildingWarehouse,
     IconAward,
-    IconCategory
+    IconCategory,
+    IconTrafficCone,
+    IconBusinessplan,
+    IconLayersSubtract
 },
     data() {
         return {

@@ -7,6 +7,7 @@ use App\Http\Controllers\PengurusKoniController;
 use App\Http\Controllers\AtletController;
 use App\Http\Controllers\CaborController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\FasePertandinganController;
 use App\Http\Controllers\NomorPertandinganController;
 use App\Http\Controllers\PelatihController;
 use App\Http\Controllers\PengurusProvinsiCaborController;
@@ -121,5 +122,12 @@ Route::middleware('auth')->group(function(){
     Route::delete('/match/{id}', [NomorPertandinganController::class, 'destroy'])->name('match.destroy');
     Route::delete('/match', [NomorPertandinganController::class, 'destroySelected'])->name('match.destroySelected');
     Route::delete('/trunc/match', [NomorPertandinganController::class, 'destroyAll'])->name('match.destroyAll');
+
+    Route::get('/phase', [FasePertandinganController::class, 'show'])->name('phase');
+    Route::post('/phase', [FasePertandinganController::class, 'store'])->name('phase.store');
+    Route::put('/phase/{id}', [FasePertandinganController::class, 'update'])->name('phase.update');
+    Route::delete('/phase/{id}', [FasePertandinganController::class, 'destroy'])->name('phase.destroy');
+    Route::delete('/phase', [FasePertandinganController::class, 'destroySelected'])->name('phase.destroySelected');
+    Route::delete('/trunc/phase', [FasePertandinganController::class, 'destroyAll'])->name('phase.destroyAll');
 
 });

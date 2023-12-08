@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Atlet;
 use App\Models\Cabor;
 use App\Models\Event;
+use App\Models\FasePertandingan;
+use App\Models\NomorPertandingan;
+use App\Models\Pelatih;
 use App\Models\Prestasi;
 use App\Models\Profil;
 use Illuminate\Http\Request;
@@ -168,13 +171,20 @@ class AtletController extends Controller
         $id = intval($id);
 
         $prestasi = Prestasi::whereJsonContains('atlet_id', $id)->with('event', 'cabor', 'nomor_pertandingan')->get();
-
-        $event = Event::all();
+        $pelatih = Pelatih::where('cabor_id', $atlet->cabor_id)->with('cabor', 'profil')->get();
+        $event = Event::orderBy('created_at', 'desc')->get();
+        $cabor = Cabor::orderBy('created_at', 'desc')->get();
+        $nomorPertandingan = NomorPertandingan::orderBy('created_at', 'desc')->get();
+        $fase = FasePertandingan::orderBy('created_at', 'desc')->get();
 
         return Inertia::render('AthleteDetail', [
             'data' => $atlet,
             'event' => $event,
             'prestasi' => $prestasi,
+            'pelatih' => $pelatih,
+            'cabor' => $cabor,
+            'nomorPertandingan' => $nomorPertandingan,
+            'fase' => $fase,
         ]);
     }
 

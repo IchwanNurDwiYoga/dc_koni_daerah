@@ -1,6 +1,6 @@
 <script setup>
-import { Head, router, usePage } from '@inertiajs/vue3';
-import { ref, computed, onMounted } from 'vue';
+import { Head, router, usePage, Link } from '@inertiajs/vue3';
+import { ref, computed, reactive, onMounted } from 'vue';
 import Layout from '../Layouts/App.vue'
 import Pagination from './Pagination.vue';
 import { initFlowbite } from 'flowbite';
@@ -8,24 +8,26 @@ import {
     IconFileDescription,
     IconClipboardHeart,
     IconPlus,
-    IconX
+    IconX,
+IconChevronDown
 } from '@tabler/icons-vue';
 import {IconInfoCircle} from '@tabler/icons-vue';
 import {IconHeartRateMonitor} from '@tabler/icons-vue';
 import ApexCharts from 'apexcharts';
 import {IconBusinessplan} from '@tabler/icons-vue';
+import {IconUserPlus} from '@tabler/icons-vue';
+import axios from 'axios';
 
 const title = 'Detail Atlet'
 
 const totalPages = computed(() => {
-    // return Math.ceil(usePage().props.data.prestasi.length / perPage.value)
-    return 1
+    return Math.ceil(usePage().props.prestasi.length / perPage.value)
 })
-console.log(usePage().props.data)
+
 const onPageChanged = (page) => {
     currentPage.value = page
 }
-const perPage = ref(2)
+const perPage = ref(5)
 const currentPage = ref(1)
 
 const isComponentMounted = ref(false)
@@ -41,25 +43,193 @@ const filteredPrestasiData = computed(() => {
     const start = (currentPage.value - 1) * perPage.value
     const end = currentPage.value * perPage.value
     return data.slice(start, end)
-    // return usePage().props.data.prestasi
 })
 
-defineProps({
+const props = defineProps({
     data: Object,
     event: Object,
     prestasi: Object,
+    pelatih: Object,
+    cabor: Object,
+    nomorPertandingan: Object,
+    fase: Object,
 })
 
 const selectedData = ref(null)
 const isKtpShowed = ref(false)
 const modal = ref(null)
-const form = ref({
-    emas: '',
-    perak: '',
-    perunggu: '',
-    event_id: '',
+const form = reactive({
+    event: '',
+    cabor: '',
+    nomor_pertandingan: '',
+    fase: '',
+    medali: '',
     atlet_id: '',
 })
+
+
+
+const eventSelected = ref('')
+const caborSelected = ref('')
+const nomorPertandingan = ref([])
+const eventNama = ref('')
+const caborNama = ref('')
+const nomorPertandinganNama = ref('')
+const faseNama = ref('')
+const atlet = ref([])
+const selectedAtlet = ref([])
+
+
+const selectedEventNama = ref('')
+const selectedCaborNama = ref('')
+const selectedNomorPertandinganNama = ref('')
+const selectedFaseNama = ref('')
+const selectedAtletNama = ref([])
+
+const changeEvent = (event, item) => {
+    // dont submit form when button click changeEvent
+    event.preventDefault()
+
+    eventSelected.value = item.id
+    form.event = item.id
+    eventNama.value = item.nama
+    form.cabor = props.data.cabor_id
+    caborSelected.value = ''
+    caborNama.value = ''
+    form.nomor_pertandingan = ''
+    nomorPertandingan.value = ''
+    nomorPertandinganNama.value = ''
+    form.fase = ''
+    faseNama.value = ''
+    form.medali = ''
+    form.atlet_id = [props.data.id]
+
+    // close dropdown
+    const dropdown = document.querySelector('#dropdownSearch1')
+    dropdown.classList.remove('show')
+    dropdown.classList.add('hidden')
+
+    axios.get(`/getNomorPertandingan/${eventSelected.value}/${props.data.cabor_id}`)
+        .then((response) => {
+            console.log(response.data)
+            nomorPertandingan.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+    console.log(eventSelected.value)
+}
+
+const changeCabor = (event,item) => {
+    event.preventDefault()
+    caborSelected.value = item.id
+    form.cabor = item.id
+    caborNama.value = item.nama
+    form.nomor_pertandingan = ''
+    nomorPertandingan.value = ''
+    nomorPertandinganNama.value = ''
+    form.fase = ''
+    faseNama.value = ''
+    form.medali = ''
+    form.atlet_id = ''
+
+    // remove all checked checkbox-atlet
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
+    checkboxes.forEach((checkbox) => {
+        checkbox.checked = false
+    })
+
+    const dropdown = document.querySelector('#dropdownSearch2')
+    dropdown.classList.remove('show')
+    dropdown.classList.add('hidden')
+    axios.get(`/getNomorPertandingan/${eventSelected.value}/${caborSelected.value}`)
+        .then((response) => {
+            console.log(response.data)
+            nomorPertandingan.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+
+    axios.get(`/getAtlet/${caborSelected.value}`)
+        .then((response) => {
+            console.log(response.data)
+            atlet.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+
+}
+
+const getAtletAwarded = (atlet_id) => {
+    selectedAtletNama.value = []
+    for(let i = 0; i < atlet_id.length; i++){
+        console.log(atlet_id[i])
+        axios.get(`/getAtletAwarded/${atlet_id[i]}`)
+            .then((response) => {
+                console.log(response.data[0])
+                selectedAtletNama.value.push(response.data[0])
+            })
+            .catch((error) => {
+                console.log(error)
+            })
+    }
+}
+
+const resetAtlet = (event) => {
+    event.preventDefault()
+    form.atlet_id = ''
+    selectedAtlet.value = []
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
+    checkboxes.forEach((checkbox) => {
+        checkbox.checked = false
+    })
+}
+
+const addAtlet = (event) => {
+    event.preventDefault()
+    const dropdown = document.querySelector('#dropdownSearch3')
+    dropdown.classList.remove('show')
+    dropdown.classList.add('hidden')
+
+    // get all checked checkbox-atlet and push to array
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
+    checkboxes.forEach((checkbox) => {
+        if(checkbox.checked){
+            selectedAtlet.value.push(parseInt(checkbox.id.split('-')[2]))
+        }
+    })
+    form.atlet_id = selectedAtlet.value
+}
+
+const cariEvent = ref('')
+const cariCabor = ref('')
+const cariAtlet = ref('')
+
+const filteredAtlet = computed(() => {
+    return atlet.value.filter((item) => {
+        console.log(item)
+        return item.profil.nama.toLowerCase().includes(cariAtlet.value.toLowerCase())
+    })
+})
+
+
+const filteredCabor = computed(() => {
+    return props.cabor.filter((item) => {
+        return item.nama.toLowerCase().includes(cariCabor.value.toLowerCase())
+    })
+})
+
+
+const filteredEvent = computed(() => {
+    return props.event.filter((item) => {
+        return item.nama.toLowerCase().includes(cariEvent.value.toLowerCase())
+    })
+})
+
+
+
 const initModal = (targetEl) => {
     modal.value = new Modal(targetEl, {
         backdropClass: 'bg-gray-900 bg-opacity-50',
@@ -301,8 +471,7 @@ const closeModal = () => {
     }
 }
 function submitData(){
-    form.value.atlet_id = document.getElementById('atlet_id').value
-    router.post('/achievement', form.value,
+    router.post('/achievement', form,
         {
             onSuccess: () => {
                 console.log('Data berhasil ditambahkan')
@@ -331,47 +500,50 @@ function submitData(){
                                 :src="data.profil.foto"
                                 :alt="data.profil.nama">
                             </div>
-                            <h1 class="text-gray-900 font-bold text-xl leading-8 my-1">{{data.profil.nama}}</h1>
+                            <h1 class="text-gray-900 font-bold text-xl leading-8 mt-4 mb-6 my-1">{{data.profil.nama}}</h1>
                             <div>
-                                <h3 class="text-gray-600 font-lg text-semibold leading-6">{{data.cabor.nama}}</h3>
+                                <!-- <h3 class="text-gray-600 font-lg text-semibold leading-6">{{data.cabor.nama}}</h3> -->
                                 <img :src="data.cabor.foto" :alt="data.cabor.nama" class="h-auto w-full mt-6">
                             </div>
-                            <!-- <p class="text-sm text-gray-500 hover:text-gray-600 leading-6"> -->
-                            <!--     {{data.cabor.nama}} -->
-                            <!-- </p> -->
-                            <!-- <ul -->
-                            <!--     class="bg-gray-100 text-gray-600 hover:text-gray-700 hover:shadow py-2 px-3 mt-3 divide-y rounded shadow-sm"> -->
-                                <!-- <li class="flex items-center py-3"> -->
-                                <!--     <span>Status</span> -->
-                                <!--     <span class="ml-auto"><span -->
-                                <!--             class="bg-sky-500 py-1 px-2 rounded text-white text-sm">{{data.status}}</span></span> -->
-                                <!-- </li> -->
-                                <!-- <li class="flex items-center py-3"> -->
-                                <!--     <span>Cabor</span> -->
-                                <!--     <span class="ml-auto">{{data.cabor.nama}}</span> -->
-                                <!-- </li> -->
-                            <!-- </ul> -->
+                            <p class="mt-10 font-bold text-sm text-gray-500 hover:text-gray-600 leading-6">
+                                {{data.cabor.nama}}
+                            </p>
+                            <p class="mt-6 font-bold text-sm text-gray-500 hover:text-gray-600 leading-6">
+                                Pelatih :
+                            </p>
+                            <div
+                                v-for="pel in pelatih"
+                                class="mt-1 text-sm text-gray-500 hover:text-gray-600 leading-6"
+                                >
+                                <Link
+                                    href=""
+                                    >
+                                    <p>
+                                        - {{pel.profil.nama}}
+                                    </p>
+                                </Link>
+                            </div>
+                            <ul
+                                class="bg-gray-100 text-gray-600 hover:text-gray-700 hover:shadow py-2 px-3 mt-10 divide-y rounded shadow-sm">
+                                <li class="flex items-center py-3">
+                                    <span>Status</span>
+                                    <span class="ml-auto">
+                                        <span
+                                            v-if="data.is_aktif"
+                                            class="bg-sky-500 py-1 px-2 rounded text-white text-sm">
+                                            Aktif
+                                        </span>
+                                        <span
+                                            v-else
+                                            class="bg-red-500 py-1 px-2 rounded text-white text-sm">
+                                            Tidak Aktif
+                                        </span>
+                                    </span>
+                                </li>
+                            </ul>
                         </div>
                         <!-- End of profile card -->
                         <div class="my-4"></div>
-                        <!-- Friends card -->
-                        <!-- <div class="bg-white p-3 hover:shadow"> -->
-                        <!--     <div class="flex items-center space-x-3 font-semibold text-gray-900 text-xl leading-8"> -->
-                        <!--         <span class="text-sky-500"> -->
-                        <!--             <IconUser /> -->
-                        <!--         </span> -->
-                        <!--         <span>Similar Profiles</span> -->
-                        <!--     </div> -->
-                        <!--     <div class="grid grid-cols-3"> -->
-                        <!--         <div class="text-center my-2"> -->
-                        <!--             <img class="h-16 w-16 rounded-full mx-auto" -->
-                        <!--             src="" -->
-                        <!--             alt=""> -->
-                        <!--             <a href="#" class="text-main-color"></a> -->
-                        <!--         </div> -->
-                        <!--     </div> -->
-                        <!-- </div> -->
-                        <!-- End of friends card -->
                     </div>
                     <!-- Right Side -->
                     <div class="w-full md:w-9/12 mx-2 h-64">
@@ -480,7 +652,7 @@ function submitData(){
                         <!-- Experience and education -->
                         <div class="bg-white p-3 shadow-sm rounded-sm">
                             <div class="grid grid-cols-6">
-                                <div class="xl:col-span-4 col-span-6 grid grid-cols-6">
+                                <div class="xl:col-span-8 col-span-8 grid grid-cols-6">
                                     <div class="col-span-5 flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
                                         <span clas="text-green-500">
                                             <IconFileDescription />
@@ -496,15 +668,7 @@ function submitData(){
                                             <IconPlus class="w-4 h-4 mr-1.5" />
                                         </button>
                                     </div>
-                                    <div class="col-span-6" v-if="filteredPrestasiData != 0">
-                                        <!-- <ul v-for="prestasi in data.prestasi" class="mt-2 list-inside space-y-2"> -->
-                                        <!--     <li> -->
-                                        <!--         <div class="text-sky-600">{{prestasi.event.nama}}</div> -->
-                                        <!--         <div class="text-yellow-500 text-xs">Emas : {{prestasi.emas}} medali</div> -->
-                                        <!--         <div class="text-gray-500 text-xs">Perak : {{prestasi.perak}} medali</div> -->
-                                        <!--         <div class="text-orange-500 text-xs">Perunggu : {{prestasi.perunggu}} medali</div> -->
-                                        <!--     </li> -->
-                                        <!-- </ul> -->
+                                    <div class="col-span-6 overflow-x-auto" v-if="filteredPrestasiData != 0">
                                         <table>
                                             <thead class="border-b">
                                                 <tr>
@@ -567,8 +731,8 @@ function submitData(){
                                         Tidak ada data prestasi
                                     </div>
                                 </div>
-                                <div class="grid grid-rows-2 col-span-2">
-                                    <div class="ml-16 col-span-2 mt-8 xl:mt-0">
+                                <div class="my-8 grid col-span-8">
+                                    <div class="col-span-2 mt-8 xl:mt-0">
                                         <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
                                             <span clas="text-green-500">
                                                 <IconClipboardHeart />
@@ -583,13 +747,13 @@ function submitData(){
                                                 </li>
                                             </ul>
                                         </div>
-                                        <div v-else class="text-gray-400">
+                                        <div v-else class="text-gray-400 items-center justify-center text-center">
                                             Belum ada data MCU
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-span-6  mt-8">
-                                    <div class="ml-16 col-span-2 mt-8 xl:mt-0">
+                                    <div class="col-span-2 mt-8 xl:mt-0">
                                         <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
                                             <span clas="text-green-500">
                                                 <IconHeartRateMonitor />
@@ -612,7 +776,7 @@ function submitData(){
                                     </div>
                                 </div>
                                 <div class="col-span-6  mt-8">
-                                    <div class="ml-16 col-span-2 mt-8 xl:mt-0">
+                                    <div class="col-span-2 mt-8 xl:mt-0">
                                         <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
                                             <span clas="text-green-500">
                                                 <IconBusinessplan />
@@ -756,77 +920,213 @@ function submitData(){
                                     >
                                     Pilih Event
                                 </label>
-                                    <select
-                                        v-model="form.event_id"
-                                        id="jenis"
-                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        required
-                                        >
-                                        <option value="" disabled>Pilih event</option>
-                                        <option
-                                        v-for="item in event"
+
+                                <button id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch1" data-dropdown-placement="bottom"
+                                    class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" type="button">
+                                    {{form.event == '' ? 'Pilih event' : eventNama}}
+                                    <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                </button>
+
+                                <!-- Dropdown menu -->
+                                <div id="dropdownSearch1" class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                                    <div class="p-3">
+                                      <label for="input-group-search" class="sr-only">Cari</label>
+                                      <div class="relative">
+                                        <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                          <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                                          </svg>
+                                        </div>
+                                        <input v-model="cariEvent" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari event">
+                                      </div>
+                                    </div>
+                                    <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
+                                      <li v-for="item in filteredEvent">
+                                        <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                          <button
+                                            @click="changeEvent($event, item)"
+                                            class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300"
+                                              >
+                                                {{item.nama}}
+                                          </button>
+                                        </div>
+                                      </li>
+                                    </ul>
+                                </div>
+
+                            </div>
+                            <!-- <div> -->
+                            <!--     <label -->
+                            <!--         for="cabor" -->
+                            <!--         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white" -->
+                            <!--         > -->
+                            <!--         Pilih Cabor -->
+                            <!--     </label> -->
+                            <!---->
+                            <!--     <button -->
+                            <!--         :disabled="form.event == ''" -->
+                            <!--         id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch2" data-dropdown-placement="bottom" -->
+                            <!--         class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" -->
+                            <!--         :class="{ -->
+                            <!--             'disabled-link': form.event == '' -->
+                            <!--         }" -->
+                            <!--         type="button"> -->
+                            <!--         {{form.cabor == '' ? 'Pilih cabor' : caborNama}} -->
+                            <!--         <IconChevronDown class="w-4 h-4 ml-1.5" /> -->
+                            <!--     </button> -->
+                            <!---->
+                            <!--     <div id="dropdownSearch2" class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700"> -->
+                            <!--         <div class="p-3"> -->
+                            <!--           <label for="input-group-search" class="sr-only">Cari</label> -->
+                            <!--           <div class="relative"> -->
+                            <!--             <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none"> -->
+                            <!--               <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20"> -->
+                            <!--                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/> -->
+                            <!--               </svg> -->
+                            <!--             </div> -->
+                            <!--             <input v-model="cariCabor" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari cabor"> -->
+                            <!--           </div> -->
+                            <!--         </div> -->
+                            <!--         <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton"> -->
+                            <!--           <li v-for="item in filteredCabor"> -->
+                            <!--             <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600"> -->
+                            <!--               <button -->
+                            <!--                 @click="changeCabor($event, item)" -->
+                            <!--                 class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300" -->
+                            <!--                   > -->
+                            <!--                     {{item.nama}} -->
+                            <!--               </button> -->
+                            <!--             </div> -->
+                            <!--           </li> -->
+                            <!--         </ul> -->
+                            <!--     </div> -->
+                            <!-- </div> -->
+                            <div>
+                                <label
+                                    for="nomor-pertandingan"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih Nomor Pertandingan
+                                </label>
+                                <select
+                                    :disabled="form.event == '' || nomorPertandingan.length == 0"
+                                    v-model="form.nomor_pertandingan"
+                                    id="nomor_pertandingan"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>
+                                        {{ nomorPertandingan.length == 0 ? 'Nomor pertandingan tidak tersedia' : 'Pilih nomor pertandingan'}}
+                                    </option>
+                                    <option
+                                        v-for="item in nomorPertandingan"
                                         :key="item.id"
                                         :value="item.id"
                                         >
-                                        {{item.nama}}
-                                        </option>
-                                    </select>
+                                        {{item.nomor }} - {{item.gender}}
+                                    </option>
+                                </select>
                             </div>
                             <div>
                                 <label
-                                    for="emas"
+                                    for="fase"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
-                                    Emas
+                                    Pilih Fase
                                 </label>
-                                    <input
-                                    v-model="form.emas"
-                                    type="number"
-                                    name="emas"
-                                    id="emas"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    placeholder="Masukkan jumlah perolehan emas"
-                                    required=""
-                                    />
+                                <select
+                                    :disabled="form.nomor_pertandingan == '' || form.event == ''"
+                                    v-model="form.fase"
+                                    id="fase"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih fase</option>
+                                    <option
+                                        v-for="item in fase"
+                                        :key="item.id"
+                                        :value="item.id"
+                                        >
+                                        {{item.fase}}
+                                    </option>
+                                </select>
                             </div>
                             <div>
                                 <label
-                                    for="perak"
+                                    for="medali"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
-                                    Perak
+                                    Pilih medali
                                 </label>
-                                    <input
-                                    v-model="form.perak"
-                                    type="number"
-                                    name="perak"
-                                    id="perak"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    placeholder="Masukkan jumlah perolehan perak"
-                                    required=""
-                                    />
-
-                            </div>
-                            <div>
-                                <label
-                                    for="perunggu"
-                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                <select
+                                    :disabled="form.nomor_pertandingan == '' ||  form.event == '' || form.fase == ''"
+                                    v-model="form.medali"
+                                    id="medali"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     >
-                                    Perunggu
-                                </label>
-                                    <input
-                                    v-model="form.perunggu"
-                                    type="number"
-                                    name="perunggu"
-                                    id="perunggu"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    placeholder="Masukkan jumlah perolehan perunggu"
-                                    required=""
-                                    />
+                                    <option value="" disabled>Pilih medali</option>
+                                    <option
+                                        v-for="item in ['EMAS', 'PERAK', 'PERUNGGU']"
+                                        :key="item"
+                                        :value="item"
+                                        >
+                                        {{item}}
+                                    </option>
+                                </select>
                             </div>
-                            <input type="number" :value="data.id" hidden name="atlet_id" id="atlet_id"/>
+                            <!-- <div> -->
+                            <!--     <label -->
+                            <!--         for="atlet" -->
+                            <!--         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white" -->
+                            <!--         > -->
+                            <!--         Pilih Atlet -->
+                            <!--     </label> -->
+                            <!---->
+                            <!--     <button -->
+                            <!--         @click="resetAtlet" -->
+                            <!--         :disabled="form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == ''" -->
+                            <!--         id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch3" data-dropdown-placement="bottom" -->
+                            <!--         class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" -->
+                            <!--         :class="{ -->
+                            <!--             'disabled-link': form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == '' -->
+                            <!--         }" -->
+                            <!--         type="button"> -->
+                            <!--         {{form.atlet_id == '' ? 'Pilih atlet' : selectedAtlet.length + ` atlet dipilih`}} -->
+                            <!--         <IconChevronDown class="w-4 h-4 ml-1.5" /> -->
+                            <!--     </button> -->
+                            <!---->
+                            <!--     <div id="dropdownSearch3" class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700"> -->
+                            <!--         <div class="p-3"> -->
+                            <!--           <label for="input-group-search" class="sr-only">Cari</label> -->
+                            <!--           <div class="relative"> -->
+                            <!--             <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none"> -->
+                            <!--               <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20"> -->
+                            <!--                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/> -->
+                            <!--               </svg> -->
+                            <!--             </div> -->
+                            <!--             <input v-model="cariAtlet" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari atlet"> -->
+                            <!--           </div> -->
+                            <!--         </div> -->
+                            <!--         <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton"> -->
+                            <!--           <li v-for="item in filteredAtlet"> -->
+                            <!--             <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600"> -->
+                            <!--                 <input :id="`checkbox-atlet-${item.id}`" -->
+                            <!--                 type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"> -->
+                            <!--               <label -->
+                            <!--                   :for="`checkbox-atlet-${item.id}`" -->
+                            <!--                   class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">{{item.profil.nama}}</label> -->
+                            <!--             </div> -->
+                            <!--           </li> -->
+                            <!--         </ul> -->
+                            <!--         <button -->
+                            <!--             @click="addAtlet($event)" -->
+                            <!--             class="flex w-full items-center p-3 text-sm font-medium text-green-600 border-t border-gray-200 rounded-b-lg bg-gray-50 dark:border-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-red-500 hover:underline"> -->
+                            <!--             <IconUserPlus class="w-4 h-4 me-2" /> -->
+                            <!--           Tambah atlet -->
+                            <!--       </button> -->
+                            <!--     </div> -->
+                            <!-- </div> -->
                         </div>
-
                         <div
                             class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4"
                             >
@@ -836,14 +1136,14 @@ function submitData(){
                                 >
                                 Simpan Data
                             </button>
-                                <button
-                                    type="button"
-                                    class="w-full justify-center sm:w-auto text-gray-500 inline-flex items-center bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-primary-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600"
-                                    @click="closeModal()"
-                                    >
-                                    <IconX class="w-4 h-4 mr-2 -ml-1" />
-                                    Discard
-                                </button>
+                            <button
+                                type="button"
+                                class="w-full justify-center sm:w-auto text-gray-500 inline-flex items-center bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-primary-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600"
+                                @click="closeModal()"
+                                >
+                                <IconX class="w-4 h-4 mr-2 -ml-1" />
+                                Discard
+                            </button>
                         </div>
                     </form>
                 </div>
@@ -866,5 +1166,12 @@ function submitData(){
 
 .border-main-color {
     border-color: var(--main-color);
+}
+
+
+.disabled-link {
+    pointer-events: none; /* Mencegah tautan diklik */
+    color: #ccc; /* Ganti warna untuk menunjukkan non-interactivity */
+    cursor: not-allowed; /* Ganti kursor saat hover */
 }
 </style>

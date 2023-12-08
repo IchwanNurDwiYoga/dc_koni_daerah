@@ -258,7 +258,7 @@
                             </thead>
                             <tbody>
                                 <tr v-if="filteredData.length === 0">
-                                    <td colspan="5" class="p-4 text-center">
+                                    <td colspan="9" class="p-4 text-center">
                                         <span  class="text-gray-400 dark:text-gray-300">
                                             {{search ? 'Prestasi tidak ditemukan' : 'Tidak ada data prestasi'}}
                                         </span>
@@ -339,16 +339,6 @@
                                         >
                                         <div class="flex items-center space-x-4">
                                             <!-- - TODO:  <05-12-23, tidak memakai edit> - -->
-                                            <!-- <button -->
-                                            <!--     @click="updateDrawer(field)" -->
-                                            <!--     id="btn-drawer-update" -->
-                                            <!--     type="button" -->
-                                            <!--     aria-controls="drawer-update-product" -->
-                                            <!--     class="py-2 px-3 flex items-center text-sm font-medium text-center text-white bg-primary-700 rounded-lg hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800" -->
-                                            <!--     > -->
-                                            <!--     <IconEdit class="w-4 h-4 mr-2 -ml-0.5" /> -->
-                                            <!--     Edit -->
-                                            <!-- </button> -->
                                             <button
                                                 @click="previewDrawer(field)"
                                                 id="btn-drawer-preview"
@@ -454,8 +444,6 @@
                                     <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
                                       <li v-for="item in filteredEvent">
                                         <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
-                                          <!-- <input id="checkbox-item-11" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"> -->
-                                          <!-- <label for="checkbox-item-11" class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">Bonnie Green</label> -->
                                           <button
                                             @click="changeEvent($event, item)"
                                             class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300"
@@ -465,30 +453,8 @@
                                         </div>
                                       </li>
                                     </ul>
-                                  <!--   <a href="#" class="flex items-center p-3 text-sm font-medium text-red-600 border-t border-gray-200 rounded-b-lg bg-gray-50 dark:border-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-red-500 hover:underline"> -->
-                                  <!--     <svg class="w-4 h-4 me-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 18"> -->
-                                  <!--       <path d="M6.5 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM8 10H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Zm11-3h-6a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2Z"/> -->
-                                  <!--     </svg> -->
-                                  <!--     Delete user -->
-                                  <!-- </a> -->
                                 </div>
 
-                                <!-- <select -->
-                                <!--     v-model="form.event" -->
-                                <!--     @change="changeEvent($event)" -->
-                                <!--     id="event" -->
-                                <!--     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" -->
-                                <!--     required -->
-                                <!--     > -->
-                                <!--     <option value="" disabled>Pilih event</option> -->
-                                <!--     <option -->
-                                <!--         v-for="item in event" -->
-                                <!--         :key="item.id" -->
-                                <!--         :value="item.id" -->
-                                <!--         > -->
-                                <!--         {{item.nama}} -->
-                                <!--     </option> -->
-                                <!-- </select> -->
                             </div>
                             <div>
                                 <label
@@ -526,8 +492,6 @@
                                     <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
                                       <li v-for="item in filteredCabor">
                                         <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
-                                          <!-- <input id="checkbox-item-11" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"> -->
-                                          <!-- <label for="checkbox-item-11" class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">Bonnie Green</label> -->
                                           <button
                                             @click="changeCabor($event, item)"
                                             class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300"
@@ -537,30 +501,7 @@
                                         </div>
                                       </li>
                                     </ul>
-                                  <!--   <a href="#" class="flex items-center p-3 text-sm font-medium text-red-600 border-t border-gray-200 rounded-b-lg bg-gray-50 dark:border-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-red-500 hover:underline"> -->
-                                  <!--     <svg class="w-4 h-4 me-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 18"> -->
-                                  <!--       <path d="M6.5 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM8 10H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Zm11-3h-6a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2Z"/> -->
-                                  <!--     </svg> -->
-                                  <!--     Delete user -->
-                                  <!-- </a> -->
                                 </div>
-                                <!-- <select -->
-                                <!--     :disabled="form.event == ''" -->
-                                <!--     v-model="form.cabor" -->
-                                <!--     @change="changeCabor($event)" -->
-                                <!--     id="cabor" -->
-                                <!--     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" -->
-                                <!--     required -->
-                                <!--     > -->
-                                <!--     <option value="" disabled>Pilih cabor</option> -->
-                                <!--     <option -->
-                                <!--         v-for="item in cabor" -->
-                                <!--         :key="item.id" -->
-                                <!--         :value="item.id" -->
-                                <!--         > -->
-                                <!--         {{item.nama}} -->
-                                <!--     </option> -->
-                                <!-- </select> -->
                             </div>
                             <div>
                                 <label
@@ -624,7 +565,6 @@
                                     v-model="form.medali"
                                     id="medali"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    required
                                     >
                                     <option value="" disabled>Pilih medali</option>
                                     <option
@@ -678,12 +618,6 @@
                                           <label
                                               :for="`checkbox-atlet-${item.id}`"
                                               class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">{{item.profil.nama}}</label>
-                                          <!-- <button -->
-                                          <!--   @click="changeCabor($event, item)" -->
-                                          <!--   class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300" -->
-                                          <!--     > -->
-                                          <!--       {{item.nama}} -->
-                                          <!-- </button> -->
                                         </div>
                                       </li>
                                     </ul>
@@ -694,23 +628,6 @@
                                       Tambah atlet
                                   </button>
                                 </div>
-                                <!-- <select -->
-                                <!--     :disabled="form.event == ''" -->
-                                <!--     v-model="form.cabor" -->
-                                <!--     @change="changeCabor($event)" -->
-                                <!--     id="cabor" -->
-                                <!--     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" -->
-                                <!--     required -->
-                                <!--     > -->
-                                <!--     <option value="" disabled>Pilih cabor</option> -->
-                                <!--     <option -->
-                                <!--         v-for="item in cabor" -->
-                                <!--         :key="item.id" -->
-                                <!--         :value="item.id" -->
-                                <!--         > -->
-                                <!--         {{item.nama}} -->
-                                <!--     </option> -->
-                                <!-- </select> -->
                             </div>
                         </div>
                         <div
@@ -936,11 +853,12 @@
                     </dt>
                     <dd class="flex items-center text-gray-500 dark:text-gray-400">
                         <ul>
-                            <li v-for="(item) in selectedAtletNama[0]" :key="item.id">
+                            <li v-for="(item) in selectedAtletNama" :key="item.id">
 
                                 <Link
                                     :href="`/athlete/detail/${item.id}`"
-                                    class="grid grid-cols-8 col-span-8 p-2 font-medium rounded-md hover:bg-gray-100 hover:text-black"
+                                    @click="closeDrawer()"
+                                    class="grid font-medium rounded-md hover:bg-gray-100 hover:text-black"
                                 >
                                     {{item['profil']['nama']}}
                                 </Link>
@@ -1204,10 +1122,6 @@ const selectedNomorPertandinganNama = ref('')
 const selectedFaseNama = ref('')
 const selectedAtletNama = ref([])
 
-
-
-
-
 const changeEvent = (event, item) => {
     // dont submit form when button click changeEvent
     event.preventDefault()
@@ -1225,8 +1139,6 @@ const changeEvent = (event, item) => {
     faseNama.value = ''
     form.medali = ''
     form.atlet_id = ''
-
-
 
     // close dropdown
     const dropdown = document.querySelector('#dropdownSearch1')
@@ -1255,8 +1167,6 @@ const changeCabor = (event,item) => {
         checkbox.checked = false
     })
 
-
-
     const dropdown = document.querySelector('#dropdownSearch2')
     dropdown.classList.remove('show')
     dropdown.classList.add('hidden')
@@ -1283,10 +1193,11 @@ const changeCabor = (event,item) => {
 const getAtletAwarded = (atlet_id) => {
     selectedAtletNama.value = []
     for(let i = 0; i < atlet_id.length; i++){
-        axios.get(`/getAtlet/${atlet_id[i]}`)
+        console.log(atlet_id[i])
+        axios.get(`/getAtletAwarded/${atlet_id[i]}`)
             .then((response) => {
-                console.log(response.data)
-                selectedAtletNama.value.push(response.data)
+                console.log(response.data[0])
+                selectedAtletNama.value.push(response.data[0])
             })
             .catch((error) => {
                 console.log(error)
