@@ -51,10 +51,10 @@ class FasePertandinganController extends Controller
                 'fase' => $request->fase,
             ]);
         } catch (\Throwable $th) {
-            return to_route('match')->with('error', 'Ada kesalahan saat menambahkan fase pertandingan');
+            return to_route('phase')->with('error', 'Ada kesalahan saat menambahkan fase pertandingan');
         }
 
-        return back()->with('success', 'Fase pertandingan berhasil ditambahkan');
+        return to_route('phase')->with('success', 'Fase pertandingan berhasil ditambahkan');
     }
 
     /**
