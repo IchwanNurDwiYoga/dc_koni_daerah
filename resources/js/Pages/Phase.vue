@@ -1016,11 +1016,7 @@ const editFoto = (event) => {
 
 const editData = () => {
     editedData = {
-        nomor: selectedData.value.nomor,
-        event_id: selectedData.value.event_id,
-        cabor_id: selectedData.value.cabor_id,
-        gender: selectedData.value.gender,
-        keterangan: selectedData.value.keterangan
+        fase: selectedData.value.fase
     }
 
 

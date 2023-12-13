@@ -9,7 +9,7 @@
                         >
                         <div class="flex-1 flex items-center space-x-2">
                             <h5>
-                                <span class="text-gray-500">Semua prestasi: </span>
+                                <span class="text-gray-500">Semua nomor pertandingan: </span>
                                 <span class="dark:text-white">{{data.length}}</span>
                             </h5>
                         </div>
@@ -525,7 +525,7 @@
                                     >
                                     <option value="" disabled>Pilih sport gender</option>
                                     <option
-                                        v-for="item in ['PUTRA', 'PUTRI', 'TERBUKA']"
+                                        v-for="item in ['PUTRA', 'PUTRI', 'TERBUKA', 'CAMPURAN']"
                                         :key="item"
                                         :value="item"
                                         >

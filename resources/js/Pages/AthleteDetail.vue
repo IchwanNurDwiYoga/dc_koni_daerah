@@ -688,8 +688,8 @@ function submitData(){
                                                     <td class="border-b px-4 py-2">{{prestasi.cabor.nama}}</td>
                                                     <td class="border-b px-4 py-2">{{prestasi.nomor_pertandingan.gender}}</td>
                                                     <td class="border-b px-4 py-2">{{prestasi.nomor_pertandingan.nomor}}</td>
-                                                    <td class="border-b px-4 py-2">{{prestasi.nomor_pertandingan.keterangan}}</td>
-                                                    <td class="border-b px-4 py-2">{{prestasi.nomor_pertandingan.medali == null ? '-' : prestasi.nomor_pertandingan.medali}}</td>
+                                                    <td class="border-b px-4 py-2">{{prestasi.fase.fase}}</td>
+                                                    <td class="border-b px-4 py-2">{{prestasi.medali == null ? '-' : prestasi.medali}}</td>
                                                     <td class="border-b px-4 py-2">
                                                         <button
                                                             @click="deleteModal(prestasi)"
@@ -727,7 +727,7 @@ function submitData(){
                                                 />
                                         </nav>
                                     </div>
-                                    <div v-else class="col-span-6 text-gray-400">
+                                    <div v-else class="text-center col-span-6 text-gray-400">
                                         Tidak ada data prestasi
                                     </div>
                                 </div>

@@ -73,7 +73,6 @@ class PengurusKoniController extends Controller
 
         $profil = Profil::create([
             'nama' => $request->nama,
-            'jabatan' => $request->jabatan,
             'gelar_depan' => $request->gelar_depan,
             'gelar_belakang' => $request->gelar_belakang,
             'nik' => $request->nik,
@@ -125,10 +124,6 @@ class PengurusKoniController extends Controller
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
             'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
-            'data.jabatan' => 'required',
-            'data.foto' => 'required',
-            'data.foto_ktp' => 'required',
-            'data.jenis_kelamin' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -142,7 +137,7 @@ class PengurusKoniController extends Controller
 
         if ($request->data['is_photo_removed']) {
             $image_path = public_path() . $pengurusKoni->profil->foto;
-            if (file_exists($image_path)) {
+            if (file_exists($image_path && !is_dir($image_path))) {
                 unlink($image_path);
             }
             $image = $request->data['foto'];
@@ -162,7 +157,7 @@ class PengurusKoniController extends Controller
 
         if ($request->data['is_photo_ktp_removed']) {
             $image_path = public_path() . $pengurusKoni->profil->foto_ktp;
-            if (file_exists($image_path)) {
+            if (file_exists($image_path && !is_dir($image_path))) {
                 unlink($image_path);
             }
             $image = $request->data['foto_ktp'];
@@ -182,7 +177,6 @@ class PengurusKoniController extends Controller
 
         $profil->update([
             'nama' => $request->data['nama'],
-            'jabatan' => $request->data['jabatan'],
             'gelar_depan' => $request->data['gelar_depan'],
             'gelar_belakang' => $request->data['gelar_belakang'],
             'foto' => $foto,

@@ -324,7 +324,7 @@
                                         <span
                                             >
 
-                                            {{field.nomor_pertandingan.keterangan}}
+                                            {{field.fase.fase}}
                                         </span>
                                     </td>
                                     <td class="px-4 py-3">

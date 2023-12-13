@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Profil extends Model
 {
@@ -37,6 +39,24 @@ class Profil extends Model
         'foto',
         'foto_ktp',
     ];
+
+    protected $appends = ['foto_image'];
+
+
+    // /* TODO:  <14-12-23, mengubah penyimpanan menjadi Storage, supaya bisa di append ketika foto tidak ada maka menggunakan default foto> */
+    protected function fotoImage() : Attribute{
+        return new Attribute(
+            get : function(){
+                if (empty($this->foto)) {
+                    return asset('/img/profil.png');
+                }
+                if(Storage::exists($this->foto)){
+                    return Storage::url($this->foto);
+                }
+                return asset('/img/profil.png');
+            }
+        );
+    }
 
     public function atlet()
     {

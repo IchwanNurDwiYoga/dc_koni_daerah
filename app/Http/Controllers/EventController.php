@@ -37,7 +37,6 @@ class EventController extends Controller
             'lokasi' => 'required',
             'tanggal_mulai' => 'required | date',
             'tanggal_selesai' => 'required | date',
-            'foto' => 'required',
         ]);
 
         if ($validator->fails()) {
@@ -105,7 +104,6 @@ class EventController extends Controller
             'data.lokasi' => 'required',
             'data.tanggal_mulai' => 'required | date',
             'data.tanggal_selesai' => 'required | date',
-            'data.foto' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -118,7 +116,7 @@ class EventController extends Controller
 
         if ($request->data['is_photo_removed']) {
             $image_path = public_path() . $event->foto;
-            if (file_exists($image_path)) {
+            if (file_exists($image_path) && !is_dir($image_path)) {
                 unlink($image_path);
             }
             $image = $request->data['foto'];

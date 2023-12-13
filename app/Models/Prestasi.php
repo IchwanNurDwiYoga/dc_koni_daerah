@@ -39,7 +39,7 @@ class Prestasi extends Model
         return $this->belongsTo(NomorPertandingan::class);
     }
 
-    public function fase_pertandingan()
+    public function fase()
     {
         return $this->belongsTo(FasePertandingan::class);
     }

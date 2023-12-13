@@ -37,8 +37,6 @@ class CaborController extends Controller
             'kontak' => 'required',
             'nomor_sk' => 'required',
             'tanggal_sk' => 'required | date',
-            'masa_bakti' => 'required',
-            'foto' => 'required'
         ]);
 
         if ($validator->fails()) {
@@ -67,7 +65,6 @@ class CaborController extends Controller
             'kontak' => $request->kontak,
             'nomor_sk' => $request->nomor_sk,
             'tanggal_sk' => $request->tanggal_sk,
-            'masa_bakti' => $request->masa_bakti,
             'tipe'=> $request->tipe,
             'foto' => $foto
         ]);
@@ -108,8 +105,6 @@ class CaborController extends Controller
             'data.kontak' => 'required',
             'data.nomor_sk' => 'required',
             'data.tanggal_sk' => 'required | date',
-            'data.masa_bakti' => 'required',
-            'data.foto' => 'required'
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -122,7 +117,7 @@ class CaborController extends Controller
 
         if ($request->data['is_photo_removed']) {
             $image_path = public_path() . $cabor->foto;
-            if (file_exists($image_path)) {
+            if (file_exists($image_path) && !is_dir($image_path)) {
                 unlink($image_path);
             }
             $image = $request->data['foto'];
@@ -146,7 +141,6 @@ class CaborController extends Controller
             'kontak' => $request->data['kontak'],
             'nomor_sk' => $request->data['nomor_sk'],
             'tanggal_sk' => $request->data['tanggal_sk'],
-            'masa_bakti' => $request->data['masa_bakti'],
             'foto' => $foto
         ]);
 

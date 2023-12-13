@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('event_id')->constrained('event');
             $table->foreignId('cabor_id')->constrained('cabor');
             $table->string('nomor')->comment('Nomor pertandingan');
-            $table->enum('gender', ['PUTRA', 'PUTRI', 'TERBUKA'])->default('PUTRA')->comment('putra, putri, terbuka');
+            $table->enum('gender', ['PUTRA', 'PUTRI', 'TERBUKA', 'CAMPURAN'])->default('PUTRA')->comment('putra, putri, terbuka, campuran');
             $table->text('keterangan')->nullable();
             $table->timestamps();
         });

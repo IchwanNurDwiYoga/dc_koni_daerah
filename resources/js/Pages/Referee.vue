@@ -1171,7 +1171,7 @@ const previewDrawer = (field) => {
     selectedData.value = Object.assign({}, field.profil)
     selectedCaborData.value = Object.assign({}, field.cabor)
     selectedData.value.wasit_id = field.id
-    selectedData.value.email = field.email
+    selectedData.value.cabor_id = field.cabor.id
     const targetEl = document.querySelector('#drawer-read-product-advanced')
     const drawer = initDrawer(targetEl)
     drawer.show()
@@ -1191,7 +1191,6 @@ const updateDrawer = (field) => {
     selectedData.value = Object.assign({}, field.profil)
     selectedData.value.cabor_id = field.cabor.id
     selectedData.value.wasit_id = field.id
-    selectedData.value.email = field.email
     const targetEl = document.querySelector('#drawer-update-product')
     const drawer = initDrawer(targetEl)
     drawer.show()
@@ -1230,7 +1229,7 @@ const editData = () => {
     }
 
 
-    router.post(`/referee/${selectedData.value.id}`,
+    router.post(`/referee/${selectedData.value.wasit_id}`,
         {
             _method: 'PUT',
             data: editedData

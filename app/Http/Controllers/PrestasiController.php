@@ -65,7 +65,7 @@ class PrestasiController extends Controller
      */
     public function show(Prestasi $prestasi)
     {
-        $prestasi = Prestasi::orderBy('created_at', 'desc')->with('cabor', 'event', 'nomor_pertandingan')->get();
+        $prestasi = Prestasi::orderBy('created_at', 'desc')->with('cabor', 'event', 'nomor_pertandingan', 'fase')->get();
         $event = Event::orderBy('created_at', 'desc')->get();
         $cabor = Cabor::orderBy('created_at', 'desc')->get();
         $nomorPertandingan = NomorPertandingan::orderBy('created_at', 'desc')->get();
@@ -91,6 +91,7 @@ class PrestasiController extends Controller
     public function getAtlet($caborId)
     {
         $atlet = Atlet::where('cabor_id', $caborId)->with('profil')->get();
+        dd($atlet);
 
         return response()->json($atlet);
     }

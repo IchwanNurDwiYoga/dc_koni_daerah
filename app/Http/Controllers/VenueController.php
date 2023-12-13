@@ -40,7 +40,6 @@ class VenueController extends Controller
             'email' => 'required',
             'alamat' => 'required',
             'nomor_hp' => 'required',
-            'foto' => 'required',
         ]);
 
         if ($validator->fails()) {
@@ -113,7 +112,6 @@ class VenueController extends Controller
             'data.email' => 'required',
             'data.alamat' => 'required',
             'data.nomor_hp' => 'required',
-            'data.foto' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -126,7 +124,7 @@ class VenueController extends Controller
 
         if ($request->data['is_photo_removed']) {
             $image_path = public_path() . $venue->foto;
-            if (file_exists($image_path)) {
+            if (file_exists($image_path) && !is_dir($image_path)) {
                 unlink($image_path);
             }
             $image = $request->data['foto'];

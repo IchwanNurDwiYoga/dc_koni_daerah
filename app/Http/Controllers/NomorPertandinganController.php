@@ -60,7 +60,7 @@ class NomorPertandinganController extends Controller
             return to_route('match')->with('error', 'Ada kesalahan saat menambahkan nomor pertandingan');
         }
 
-        return back()->with('success', 'Nomor pertandingan berhasil ditambahkan');
+        return to_route('match')->with('success', 'Nomor pertandingan berhasil ditambahkan');
     }
 
     /**

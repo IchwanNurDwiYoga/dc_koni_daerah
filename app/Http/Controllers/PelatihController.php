@@ -36,7 +36,7 @@ class PelatihController extends Controller
         $validator = Validator::make($request->all(), [
             'nama' => 'required ',
             'nik' => 'required | unique:profil,nik',
-            'email' => 'required | unique:pelatih,email',
+            'email' => 'required | unique:profil,email',
             'cabor_id' => 'required'
         ]);
 
@@ -67,12 +67,12 @@ class PelatihController extends Controller
             'nik' => $request->nik,
             'nomor_hp' => $request->nomor_hp,
             'alamat' => $request->alamat,
+            'email' => $request->email,
             'foto' => $foto,
         ]);
 
         Pelatih::create([
             'profil_id' => $profil->id,
-            'email' => $request->email,
             'cabor_id' => $request->cabor_id
         ]);
 
@@ -112,9 +112,8 @@ class PelatihController extends Controller
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
             'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
-            'data.email' => 'required | unique:pelatih,email,' . $profil->id . ',id',
+            'data.email' => 'required | unique:profil,email,' . $profil->id . ',id',
             'data.cabor_id' => 'required',
-            'data.foto' => 'required'
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -127,7 +126,7 @@ class PelatihController extends Controller
 
         if ($request->data['is_photo_removed']) {
             $image_path = public_path() . $pelatih->profil->foto;
-            if (file_exists($image_path)) {
+            if (file_exists($image_path) && !is_dir($image_path)) {
                 unlink($image_path);
             }
             $image = $request->data['foto'];
@@ -150,12 +149,12 @@ class PelatihController extends Controller
             'nik' => $request->data['nik'],
             'nomor_hp' => $request->data['nomor_hp'],
             'alamat' => $request->data['alamat'],
+            'email' => $request->data['email'],
             'foto' => $foto,
         ]);
 
         $pelatih->update([
             'cabor_id' => $request->data['cabor_id'],
-            'email' => $request->data['email'],
         ]);
 
         return to_route('coach')->with('success', 'Data berhasil diubah');

@@ -36,7 +36,7 @@ class WasitController extends Controller
         $validator = Validator::make($request->all(), [
             'nama' => 'required ',
             'nik' => 'required | unique:profil,nik',
-            'email' => 'required | unique:wasit,email',
+            'email' => 'required | unique:profil,email',
             'cabor_id' => 'required'
         ]);
 
@@ -67,11 +67,11 @@ class WasitController extends Controller
             'nik' => $request->nik,
             'nomor_hp' => $request->nomor_hp,
             'alamat' => $request->alamat,
+            'email' => $request->email,
             'foto' => $foto,
         ]);
 
         Wasit::create([
-            'email' => $request->email,
             'profil_id' => $profil->id,
             'cabor_id' => $request->cabor_id
         ]);
@@ -111,7 +111,7 @@ class WasitController extends Controller
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
             'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
-            'data.email' => 'required | unique:wasit,email,' . $profil->id . ',id',
+            'data.email' => 'required | unique:profil,email,' . $profil->id . ',id',
             'data.cabor_id' => 'required'
         ]);
 
@@ -125,7 +125,7 @@ class WasitController extends Controller
 
         if ($request->data['is_photo_removed']) {
             $image_path = public_path() . $wasit->profil->foto;
-            if (file_exists($image_path)) {
+            if (file_exists($image_path) && !is_dir($image_path)) {
                 unlink($image_path);
             }
             $image = $request->data['foto'];
@@ -148,11 +148,11 @@ class WasitController extends Controller
             'nik' => $request->data['nik'],
             'nomor_hp' => $request->data['nomor_hp'],
             'alamat' => $request->data['alamat'],
+            'email' => $request->data['email'],
             'foto' => $foto,
         ]);
 
         $wasit->update([
-            'email' => $request->data['email'],
             'cabor_id' => $request->data['cabor_id']
         ]);
 

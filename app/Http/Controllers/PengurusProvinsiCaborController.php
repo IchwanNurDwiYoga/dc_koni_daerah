@@ -36,7 +36,6 @@ class PengurusProvinsiCaborController extends Controller
         $validator = Validator::make($request->all(), [
             'nama' => 'required',
             'nik' => 'required | unique:profil,nik',
-            'jabatan' => 'required',
             'cabor_id' => 'required'
         ]);
 
@@ -78,7 +77,6 @@ class PengurusProvinsiCaborController extends Controller
         $profil = Profil::create([
             'nama' => $request->nama,
             'nik' => $request->nik,
-            'jabatan' => $request->jabatan,
             'alamat' => $request->alamat == '' ? '-' : $request->alamat,
             'foto' => $foto,
             'foto_ktp' => $foto_ktp,
@@ -126,10 +124,7 @@ class PengurusProvinsiCaborController extends Controller
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
             'data.nik' => 'required | unique:profil,nik,' . $profil->id,
-            'data.jabatan' => 'required',
             'data.cabor_id' => 'required',
-            'data.foto' => 'required',
-            'data.foto_ktp' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -143,7 +138,7 @@ class PengurusProvinsiCaborController extends Controller
 
         if ($request->data['is_photo_removed']) {
             $image_path = public_path() . $pengurusProvinsiCabor->profil->foto;
-            if (file_exists($image_path)) {
+            if (file_exists($image_path && !is_dir($image_path))) {
                 unlink($image_path);
             }
             $image = $request->data['foto'];
@@ -163,7 +158,7 @@ class PengurusProvinsiCaborController extends Controller
 
         if ($request->data['is_photo_ktp_removed']) {
             $image_path = public_path() . $pengurusProvinsiCabor->profil->foto_ktp;
-            if (file_exists($image_path)) {
+            if (file_exists($image_path) && !is_dir($image_path)) {
                 unlink($image_path);
             }
             $image = $request->data['foto_ktp'];
@@ -185,7 +180,6 @@ class PengurusProvinsiCaborController extends Controller
         $profil->update([
             'nama' => $request->data['nama'],
             'nik' => $request->data['nik'],
-            'jabatan' => $request->data['jabatan'],
             'alamat' => $request->data['alamat'],
             'foto' => $foto,
             'foto_ktp' => $foto_ktp,

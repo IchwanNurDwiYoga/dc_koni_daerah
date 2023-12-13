@@ -170,7 +170,7 @@ class AtletController extends Controller
 
         $id = intval($id);
 
-        $prestasi = Prestasi::whereJsonContains('atlet_id', $id)->with('event', 'cabor', 'nomor_pertandingan')->get();
+        $prestasi = Prestasi::whereJsonContains('atlet_id', $id)->with('event', 'cabor', 'nomor_pertandingan', 'fase')->get();
         $pelatih = Pelatih::where('cabor_id', $atlet->cabor_id)->with('cabor', 'profil')->get();
         $event = Event::orderBy('created_at', 'desc')->get();
         $cabor = Cabor::orderBy('created_at', 'desc')->get();
@@ -238,7 +238,7 @@ class AtletController extends Controller
 
         if ($request->data['is_photo_removed']) {
             $image_path = public_path() . $atlet->profil->foto;
-            if (file_exists($image_path)) {
+            if (file_exists($image_path) && !is_dir($image_path)) {
                 unlink($image_path);
             }
             $image = $request->data['foto'];
@@ -259,7 +259,7 @@ class AtletController extends Controller
 
         if ($request->data['is_photo_ktp_removed']) {
             $image_path = public_path() . $atlet->profil->foto_ktp;
-            if (file_exists($image_path)) {
+            if (file_exists($image_path) && !is_dir($image_path)) {
                 unlink($image_path);
             }
             $image = $request->data['foto_ktp'];

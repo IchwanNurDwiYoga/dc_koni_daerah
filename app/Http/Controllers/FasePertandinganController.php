@@ -98,7 +98,7 @@ class FasePertandinganController extends Controller
             'fase' => $request->data['fase'],
         ]);
 
-        return to_route('phase')->with('success', 'Nomor pertandingan berhasil diubah');
+        return to_route('phase')->with('success', 'Fase pertandingan berhasil diubah');
     }
 
     /**
@@ -135,7 +135,7 @@ class FasePertandinganController extends Controller
             }
         }
 
-        return to_route('phase')->with('success', 'Nomor pertandingan berhasil dihapus');
+        return to_route('phase')->with('success', 'Fase pertandingan berhasil dihapus');
     }
 
     public function destroyAll()
