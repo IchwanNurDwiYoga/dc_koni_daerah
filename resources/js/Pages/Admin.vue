@@ -254,7 +254,6 @@
                                         </div>
                                     </th>
                                     <th scope="col" class="p-4">Nama</th>
-                                    <th scope="col" class="p-4">Jabatan</th>
                                     <th scope="col" class="p-4">Aksi</th>
                                 </tr>
                             </thead>
@@ -299,16 +298,6 @@
                                             {{field.profil.gelar_depan}} {{field.profil.nama}} {{field.profil.gelar_belakang}}
                                         </div>
                                     </th>
-                                    <td class="px-4 py-3">
-                                        <span
-                                            class="text-xs font-medium px-2 py-0.5 rounded"
-                                            :class="{
-                                                'bg-red-400 text-white': field.profil.jabatan == 'Ketua',
-                                                'bg-green-400 text-white': field.profil.jabatan !== 'Ketua'
-                                            }">
-                                                {{field.profil.jabatan}}
-                                        </span>
-                                    </td>
                                     <td
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                                         >

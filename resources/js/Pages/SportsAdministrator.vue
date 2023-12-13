@@ -255,7 +255,6 @@
                                     </th>
                                     <th scope="col" class="p-4">Nama Pengurus Provinsi</th>
                                     <th scope="col" class="p-4">Cabang Olahraga</th>
-                                    <th scope="col" class="p-4">Jabatan</th>
                                     <th scope="col" class="p-4">Masa Bakti</th>
                                     <th scope="col" class="p-4">Aksi</th>
                                 </tr>
@@ -306,16 +305,6 @@
                                             class="text-xs font-medium px-2 py-0.5 rounded"
                                             >
                                                 {{field.cabor.nama}}
-                                        </span>
-                                    </td>
-                                    <td class="px-4 py-3">
-                                        <span
-                                            class="text-xs font-medium px-2 py-0.5 rounded"
-                                            :class="{
-                                                'bg-red-400 text-white': field.profil.jabatan == 'Ketua',
-                                                'bg-green-400 text-white': field.profil.jabatan !== 'Ketua'
-                                            }">
-                                                {{field.profil.jabatan}}
                                         </span>
                                     </td>
                                     <td class="px-4 py-3">
