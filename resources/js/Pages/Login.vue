@@ -47,7 +47,7 @@
         </div>
         <div class="hidden lg:flex items-center justify-center bg-indigo-100 flex-1 h-screen">
             <div class="max-w-xs transform duration-200 hover:scale-110 cursor-pointer">
-                <img alt="illustration" src="/assets/img/svg/g56.svg">
+                <img alt="illustration" src="/assets/img/svg/run.svg">
             </div>
         </div>
     </div>
