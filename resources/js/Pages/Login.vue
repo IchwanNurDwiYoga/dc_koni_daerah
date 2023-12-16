@@ -1,43 +1,54 @@
 <template>
-    <div class="flex min-h-full flex-col justify-center px-6 py-52 lg:px-8">
-        <div class="sm:mx-auto sm:w-full sm:max-w-sm">
-            <img class="mx-auto h-20 w-auto" src="/images/koniriau.ico" alt="KONI Riau">
-            <h2 class="mt-5 text-center text-2xl font-bold leading-9 tracking-tight text-gray-900">
-                KONI Riau Data Center
-            </h2>
-        </div>
-        <div class="mt-7 sm:mx-auto sm:w-full sm:max-w-sm">
-            <form class="space-y-6" action="#" method="GET" @submit.prevent="submit">
-                <div>
-                    <label for="email" class="block text-sm font-medium leading-6 text-gray-900">Email</label>
-                    <div class="mt-2">
-                        <input v-model="form.email" id="email" name="email" type="email" autocomplete="email" required
-                            class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">
+    <div class="lg:flex">
+        <div class="lg:w-1/2 xl:max-w-screen-sm">
+            <div class="py-12 bg-indigo-100 lg:bg-white flex justify-center lg:justify-start lg:px-12">
+                <div class="cursor-pointer flex items-center">
+                    <div>
+                        <img class="mx-auto h-10 w-auto" src="/images/koniriau.ico" alt="logo">
+                    </div>
+                    <div class="text-2xl text-indigo-800 tracking-wide ml-2 font-semibold">{{appName}}</div>
+                </div>
+            </div>
+            <div class="mt-10 px-12 sm:px-24 md:px-48 lg:px-12 lg:mt-16 xl:px-24 xl:max-w-2xl">
+                <h2 class="text-center text-4xl text-indigo-900 font-display font-semibold lg:text-left xl:text-5xl
+                    xl:text-bold">Log in</h2>
+                <div class="mt-12">
+                    <form method="post" @submit.prevent="submit">
+                        <div>
+                            <div class="text-sm font-bold text-gray-700 tracking-wide">Email Address</div>
+                            <input v-model="form.email" id="email" name="email" type="email" autocomplete="off" class="w-full text-lg py-2 border-b border-gray-300 focus:outline-none focus:border-indigo-500" placeholder="nama@koniriau.org">
+                        </div>
+                        <div class="mt-8">
+                            <div class="flex justify-between items-center">
+                                <div class="text-sm font-bold text-gray-700 tracking-wide">
+                                    Password
+                                </div>
+                                <div>
+                                    <a class="text-xs font-display font-semibold text-indigo-600 hover:text-indigo-800
+                                        cursor-pointer">
+                                        Lupa password?
+                                    </a>
+                                </div>
+                            </div>
+                            <input v-model="form.password" id="password" name="password" type="password"
+                                   autocomplete="current-password" required class="w-full text-lg py-2 border-b border-gray-300 focus:outline-none focus:border-indigo-500" placeholder="Enter your password">
+                        </div>
                         <div v-if="form.errors.email" v-text="form.errors.email" class="text-red-700 text-xs mt-1"></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="flex items-center justify-between">
-                        <label for="password" class="block text-sm font-medium leading-6 text-gray-900">Password</label>
-                        <div class="text-sm">
-                            <a href="#" class="font-semibold text-indigo-600 hover:text-indigo-500">Lupa password?</a>
+                        <div class="mt-10">
+                            <button type="submit" class="bg-indigo-500 text-gray-100 p-4 w-full rounded-full tracking-wide
+                                font-semibold font-display focus:outline-none focus:shadow-outline hover:bg-indigo-600
+                                shadow-lg">
+                                Log In
+                            </button>
                         </div>
-                    </div>
-                    <div class="mt-2">
-                        <input v-model="form.password" id="password" name="password" type="password"
-                            autocomplete="current-password" required
-                            class="block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">
-                        <div v-if="form.errors.password" v-text="form.errors.password" class="text-red-700 text-xs mt-1">
-                        </div>
-                    </div>
+                    </form>
                 </div>
-                <div>
-                    <button type="submit"
-                        class="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
-                        Log In
-                    </button>
-                </div>
-            </form>
+            </div>
+        </div>
+        <div class="hidden lg:flex items-center justify-center bg-indigo-100 flex-1 h-screen">
+            <div class="max-w-xs transform duration-200 hover:scale-110 cursor-pointer">
+                <img alt="illustration" src="/assets/img/svg/run.svg">
+            </div>
         </div>
     </div>
 </template>
@@ -49,6 +60,12 @@ let form = useForm({
     email: '',
     password: '',
 });
+
+const props = defineProps({
+    appName: {
+        type: String
+    }
+})
 
 let submit = () => {
     form.post('/login');

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
@@ -14,13 +15,17 @@ class LoginController extends Controller
         if (Auth::check()) {
             return redirect()->route('home');
         }
-        return Inertia::render('Login');
+
+        $data = [
+            'appName' => strtoupper(config('app.name'))
+        ];
+        return Inertia::render('Login', $data);
     }
 
     /**
      * Handle an authentication attempt.
      */
-    public function authenticate(Request $request)
+    public function authenticate(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
             'email' => ['required', 'email'],
@@ -38,7 +43,8 @@ class LoginController extends Controller
         ])->onlyInput('email');
     }
 
-    public function logout(){
+    public function logout(): RedirectResponse
+    {
         Auth::logout();
 
         return redirect()->route('login');
