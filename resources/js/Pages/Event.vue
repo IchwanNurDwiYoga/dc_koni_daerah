@@ -285,7 +285,7 @@
                                         scope="row"
                                         >
                                             <img
-                                                :src="field.foto"
+                                                :src="field.foto_image"
                                                 :alt="field.nama"
                                                 class="h-8 w-auto mr-3"
                                                 />

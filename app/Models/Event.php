@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Event extends Model
 {
@@ -19,6 +21,24 @@ class Event extends Model
         'tanggal_selesai',
         'foto',
     ];
+
+    protected $appends = [
+        'foto_image',
+    ];
+
+    protected function fotoImage() : Attribute{
+        return new Attribute(
+            get : function(){
+                if (empty($this->foto)) {
+                    return asset('/img/profil.png');
+                }
+                if(Storage::exists('public/'. $this->foto)){
+                    return Storage::url($this->foto);
+                }
+                return asset('/img/profil.png');
+            }
+        );
+    }
 
     public function prestasi()
     {

@@ -163,7 +163,7 @@
                                         </div>
                                     </th>
                                     <th scope="col" class="p-4">Nama Cabor</th>
-                                    <th scope="col" class="p-4">Masa Bakti</th>
+                                    <th scope="col" class="p-4">Kontak</th>
                                     <th scope="col" class="p-4">Aksi</th>
                                 </tr>
                             </thead>
@@ -212,7 +212,7 @@
                                         <span
                                             class="text-xs font-medium px-2 py-0.5 rounded"
                                             >
-                                            {{field.masa_bakti}}
+                                            {{field.kontak}}
                                         </span>
                                     </td>
                                     <td

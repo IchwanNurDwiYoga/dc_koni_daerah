@@ -50,9 +50,9 @@ class EventController extends Controller
             $image = $request->file('foto');
             foreach ($image as $uploadedFile) {
                 $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/event');
+                $destinationPath = storage_path('app/public/event');
                 $uploadedFile->move($destinationPath, $name);
-                $foto = '/assets/img/event' . '/' . $name;
+                $foto = 'event' . '/' . $name;
             }
         } else {
             $foto = 'https://via.placeholder.com/150';

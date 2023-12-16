@@ -33,7 +33,7 @@ class LoginController extends Controller
             return redirect()->intended();
         }
 
-        return back()->withErrors([
+        return to_route('login')->withErrors([
             'email' => 'Email atau password salah.',
         ])->onlyInput('email');
     }
