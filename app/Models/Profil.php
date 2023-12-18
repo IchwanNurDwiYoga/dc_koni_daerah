@@ -40,7 +40,10 @@ class Profil extends Model
         'foto_ktp',
     ];
 
-    protected $appends = ['foto_image'];
+    protected $appends = [
+        'foto_image',
+        'fullname'
+    ];
 
 
     // /* TODO:  <14-12-23, mengubah penyimpanan menjadi Storage, supaya bisa di append ketika foto tidak ada maka menggunakan default foto> */
@@ -57,6 +60,23 @@ class Profil extends Model
             }
         );
     }
+
+    protected function fullname() : Attribute{
+        return new Attribute(
+            get : function(){
+                $fullname = $this->nama;
+                if(!empty($this->gelar_depan)){
+                    $fullname = $this->gelar_depan.'. '.$fullname;
+                }
+                if(!empty($this->gelar_belakang)){
+                    $fullname = $fullname.', '.$this->gelar_belakang;
+                }
+                return $fullname;
+            }
+        );
+    }
+
+
 
     public function atlet()
     {
