@@ -15,6 +15,10 @@ class Pembinaan extends Model
         'nominal',
     ];
 
+    protected $appends = [
+        'nominal_rupiah'
+    ];
+
     protected function nominalRupiah(): Attribute{
         return Attribute::make(
             get: function (string $value){

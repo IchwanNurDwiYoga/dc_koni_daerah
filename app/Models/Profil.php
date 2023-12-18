@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,6 +13,8 @@ class Profil extends Model
     use HasFactory;
 
     protected $table = 'profil';
+
+    const AGE_FORMAT = '%y TAHUN, %m BULAN, %d HARI';
 
     protected $fillable = [
         'nama',
@@ -40,7 +43,15 @@ class Profil extends Model
         'foto_ktp',
     ];
 
-    protected $appends = ['foto_image'];
+    protected $casts = [
+        'tanggal_lahir' => 'date'
+    ];
+
+    protected $appends = [
+        'foto_image',
+        'fullname',
+        'usia'
+    ];
 
 
     // /* TODO:  <14-12-23, mengubah penyimpanan menjadi Storage, supaya bisa di append ketika foto tidak ada maka menggunakan default foto> */
@@ -48,15 +59,43 @@ class Profil extends Model
         return new Attribute(
             get : function(){
                 if (empty($this->foto)) {
-                    return asset('/img/profil.png');
+                    return asset('/assets/img/profil.png');
                 }
                 if(Storage::exists($this->foto)){
                     return Storage::url($this->foto);
                 }
-                return asset('/img/profil.png');
+                return asset('/assets/img/profil.png');
             }
         );
     }
+
+    protected function fullname() : Attribute{
+        return new Attribute(
+            get : function(){
+                $fullname = $this->nama;
+                if(!empty($this->gelar_depan)){
+                    $fullname = $this->gelar_depan.'. '.$fullname;
+                }
+                if(!empty($this->gelar_belakang)){
+                    $fullname = $fullname.', '.$this->gelar_belakang;
+                }
+                return $fullname;
+            }
+        );
+    }
+
+    protected function usia() : Attribute{
+        return new Attribute(
+            get : function(){
+                if(empty($this->tanggal_lahir)){
+                    return 'Unknown';
+                }
+                return Carbon::parse($this->tanggal_lahir)->diff(now())->format(self::AGE_FORMAT);
+            }
+        );
+    }
+
+
 
     public function atlet()
     {
@@ -73,14 +112,15 @@ class Profil extends Model
         return $this->hasMany(PengurusProvinsiCabor::class);
     }
 
-    // protected static function boot()
-    // {
-    //     parent::boot();
-    //
-    //     static::deleting(function ($profil) {
-    //         $profil->atlet()->delete();
-    //         $profil->pengurus_koni()->delete();
-    //         $profil->pengurus_cabor()->delete();
-    //     });
-    // }
+    public static function pendidikanTerakhir(): array
+    {
+        return [
+            'SD',
+            'SMP',
+            'SMA',
+            'S1',
+            'S2',
+            'S3'
+        ];
+    }
 }

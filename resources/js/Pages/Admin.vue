@@ -291,7 +291,7 @@
                                         >
                                         <div class="flex items-center mr-3">
                                             <img
-                                                :src="field.profil.foto"
+                                                :src="field.profil.foto_image"
                                                 :alt="field.profil.nama"
                                                 class="h-8 w-auto mr-3"
                                                 />
