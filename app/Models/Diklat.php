@@ -16,6 +16,5 @@ class Diklat extends Model
         'satuan_durasi',
         'lokasi',
         'keterangan'
-
     ];
 }

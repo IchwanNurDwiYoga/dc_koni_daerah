@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Atlet extends Model
@@ -18,17 +20,17 @@ class Atlet extends Model
         'kondisi_kesehatan',
     ];
 
-    public function cabor()
+    public function cabor(): BelongsTo
     {
         return $this->belongsTo(Cabor::class);
     }
 
-    public function prestasi()
+    public function prestasi(): HasMany
     {
         return $this->hasMany(Prestasi::class);
     }
 
-    public function profil()
+    public function profil(): BelongsTo
     {
         return $this->belongsTo(Profil::class);
     }
