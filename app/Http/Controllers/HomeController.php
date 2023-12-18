@@ -6,6 +6,7 @@ use App\Models\Atlet;
 use App\Models\Cabor;
 use App\Models\Event;
 use App\Models\Pelatih;
+use App\Models\Pembinaan;
 use App\Models\PengurusKoni;
 use App\Models\PengurusProvinsiCabor;
 use App\Models\Prestasi;
@@ -36,6 +37,10 @@ class HomeController extends Controller
             $recentEvent = [];
         }
 
+        $pembinaanPerTahun = $this->getTotalPembinaanPerTahun();
+
+        $totalPembinaan = $this->getTotalPembinaan();
+
         return Inertia::render('Home',[
             'sports' => $sports,
             'athlete' => $athlete,
@@ -47,13 +52,53 @@ class HomeController extends Controller
             'event' => $event,
             'totalMedali' => $totalMedali,
             'allEvent' => $allEvent,
-            'recentEvent' => $recentEvent
+            'recentEvent' => $recentEvent,
+            'pembinaanPerTahun' => $pembinaanPerTahun,
+            'totalPembinaan' => $totalPembinaan,
         ]);
     }
 
     public function getTopFiveRecent()
     {
         return $this->getTopFive(null);
+    }
+
+    public function getTotalPembinaanPerTahun()
+    {
+        // return data pembinaan per tahun buat format nya jadi
+        // [
+        //   ['tahun' => 2021,
+        //   'nominal' => 1000000],
+        // ]
+        $pembinaan = Pembinaan::all();
+        $pembinaanPerTahun = [];
+        foreach ($pembinaan as $pembinaanItem) {
+            $tahun = $pembinaanItem->tahun;
+            $nominal = $pembinaanItem->nominal;
+            if (isset($pembinaanPerTahun[$tahun])) {
+                $pembinaanPerTahun[$tahun] += $nominal;
+            }else{
+                $pembinaanPerTahun[$tahun] = $nominal;
+            }
+        }
+        $pembinaanPerTahun = collect($pembinaanPerTahun)->map(function ($item, $key) {
+            return [
+                'tahun' => $key,
+                'nominal' => $item
+            ];
+        });
+        // return as array
+        return $pembinaanPerTahun->values()->all();
+    }
+
+    public function getTotalPembinaan()
+    {
+        $pembinaan = Pembinaan::all();
+        $totalPembinaan = 0;
+        foreach ($pembinaan as $pembinaanItem) {
+            $totalPembinaan += $pembinaanItem->nominal;
+        }
+        return $totalPembinaan;
     }
 
     public function getTopFive($eventId)

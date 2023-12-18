@@ -585,7 +585,7 @@
                                     <div
                                         class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
                                         >
-                                        <img :src="selectedData.foto" alt="Foto" />
+                                        <img :src="selectedData.foto_image" alt="Foto" />
                                     </div>
 
                                     <button
@@ -734,7 +734,7 @@
                     <div
                         class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
                         >
-                        <img :src="selectedData.foto" alt="Foto" />
+                        <img :src="selectedData.foto_image" alt="Foto" />
                     </div>
                 </div>
                 <dl class="sm:mb-5">
@@ -1123,6 +1123,7 @@ const closeDrawer = () => {
     isPhotoRemoved.value = false
     isPhotoKtpRemoved.value = false
     selectedData.value = Object.assign({}, {})
+    editedPhoto.value = null
     drawer.value.hide()
 }
 
@@ -1138,6 +1139,8 @@ const editData = () => {
     let foto = null
 
     !isPhotoRemoved.value ? foto = selectedData.value.foto : foto = editedPhoto.value
+
+    console.log(isPhotoRemoved.value)
 
     editedData = {
         nama: selectedData.value.nama,

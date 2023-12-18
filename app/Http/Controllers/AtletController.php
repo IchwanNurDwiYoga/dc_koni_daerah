@@ -8,6 +8,7 @@ use App\Models\Event;
 use App\Models\FasePertandingan;
 use App\Models\NomorPertandingan;
 use App\Models\Pelatih;
+use App\Models\Pembinaan;
 use App\Models\Prestasi;
 use App\Models\Profil;
 use Illuminate\Http\Request;
@@ -176,6 +177,11 @@ class AtletController extends Controller
         $nomorPertandingan = NomorPertandingan::orderBy('created_at', 'desc')->get();
         $fase = FasePertandingan::orderBy('created_at', 'desc')->get();
 
+        $pembinaan = $this->getTotalPembinaanPerTahun($id);
+
+        $monitoring = $this->formatMonitoringData($this->getMedaliPerEvent($id));
+
+
         return Inertia::render('AthleteDetail', [
             'data' => $atlet,
             'event' => $event,
@@ -184,7 +190,128 @@ class AtletController extends Controller
             'cabor' => $cabor,
             'nomorPertandingan' => $nomorPertandingan,
             'fase' => $fase,
+            'pembinaan' => $pembinaan,
+            'monitoring' => $monitoring
         ]);
+    }
+
+    public function getMedaliPerEvent($id)
+    {
+        $prestasi = Prestasi::whereJsonContains('atlet_id', $id)->with('event', 'cabor', 'nomor_pertandingan', 'fase')->get();
+
+        $medaliPerEvent = [];
+        foreach ($prestasi as $prestasiItem) {
+            $event = $prestasiItem->event->nama;
+            $medali = $prestasiItem->medali;
+            if (isset($medaliPerEvent[$event])) {
+                $medaliPerEvent[$event][$medali] = isset($medaliPerEvent[$event][$medali]) ? $medaliPerEvent[$event][$medali] + 1 : 1;
+            } else {
+                $medaliPerEvent[$event] = [
+                    'EMAS' => 0,
+                    'PERAK' => 0,
+                    'PERUNGGU' => 0,
+                ];
+                $medaliPerEvent[$event][$medali] = 1;
+            }
+        }
+
+        $medaliPerEvent = array_map(function ($value, $key) {
+            return ['event' => $key, 'medali' => $value];
+        }, $medaliPerEvent, array_keys($medaliPerEvent));
+
+        return array_values($medaliPerEvent);
+    }
+
+    public function formatMonitoringData($data)
+    {
+        // ubah format getMedaliPerEvent data menjadi :
+        // [
+        //  [
+        //
+        //  'emas' =>
+        //    [
+        //    [
+        //      'x' => 'nama event',
+        //      'y' => 1
+        //    ],
+        //    [
+        //    'x' => 'nama event',
+        //    'y' => 0
+        //    ]
+        //  ],
+        //  [
+        //  'perak' => [
+        //      [
+        //          'x' => 'nama event',
+        //          'y' => 1
+        //      ],
+        //      [
+        //          'x' => 'nama event',
+        //          'y' => 0
+        //      ]
+        //      ]
+        //  ],
+        //  [
+        //  'perunggu' => [
+        //      [
+        //          'x' => 'nama event',
+        //          'y' => 1
+        //      ],
+        //      [
+        //          'x' => 'nama event',
+        //          'y' => 0
+        //      ]
+        //      ]
+        //  ],
+        //  ]
+        //
+
+
+        $medaliPerEvent = [];
+
+        foreach ($data as $dataItem) {
+            $medali = $dataItem['medali'];
+            $event = $dataItem['event'];
+            foreach ($medali as $medaliItem => $medaliValue) {
+                if (isset($medaliPerEvent[$medaliItem])) {
+                    array_push($medaliPerEvent[$medaliItem], ['x' => $event, 'y' => $medaliValue]);
+                } else {
+                    $medaliPerEvent[$medaliItem] = [];
+                    array_push($medaliPerEvent[$medaliItem], ['x' => $event, 'y' => $medaliValue]);
+                }
+            }
+        }
+
+        return array_values($medaliPerEvent);
+    }
+
+
+    public function getTotalPembinaanPerTahun($id)
+    {
+
+        // return data pembinaan per tahun buat format nya jadi
+        // [
+        //   ['tahun' => 2021,
+        //   'nominal' => 1000000],
+        // ]
+        $pembinaan = Pembinaan::where('atlet_id', $id)->with('atlet.profil')->get();
+        $pembinaanPerTahun = [];
+        foreach ($pembinaan as $pembinaanItem) {
+            $tahun = $pembinaanItem->tahun;
+            $nominal = $pembinaanItem->nominal;
+            if (isset($pembinaanPerTahun[$tahun])) {
+                $pembinaanPerTahun[$tahun] += $nominal;
+            } else {
+                $pembinaanPerTahun[$tahun] = $nominal;
+            }
+        }
+
+        $pembinaanPerTahun = array_map(function ($value, $key) {
+            return ['tahun' => $key, 'nominal' => $value];
+        }, $pembinaanPerTahun, array_keys($pembinaanPerTahun));
+
+        // return as array
+        return array_values($pembinaanPerTahun);
     }
 
     /**

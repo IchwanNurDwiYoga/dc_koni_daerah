@@ -53,6 +53,8 @@ const props = defineProps({
     cabor: Object,
     nomorPertandingan: Object,
     fase: Object,
+    pembinaan: Array,
+    monitoring: Array,
 })
 
 const selectedData = ref(null)
@@ -271,6 +273,19 @@ const deleteData = (id) => {
 }
 
 
+const getTotalPembinaanPerTahun = () => {
+    const tahun = props.pembinaan.map((item) => {
+        return item.tahun
+    })
+    const total = props.pembinaan.map((item) => {
+        return item.nominal
+    })
+    return {
+        tahun,
+        total
+    }
+}
+
 const renderCharts = () =>{
   if (isComponentMounted.value && typeof ApexCharts !== 'undefined'){
     let optionsDana = {
@@ -309,8 +324,8 @@ const renderCharts = () =>{
       },
       series: [
         {
-          name: "Gaji",
-          data: [120000000, 150000000, 180000000, 210000000, 240000000],
+          name: "Pembinaan",
+          data: getTotalPembinaanPerTahun().total,
           color: "#7E3AF2",
         },
       ],
@@ -321,7 +336,7 @@ const renderCharts = () =>{
         curve: 'smooth'
       },
       xaxis: {
-        categories: ['2020', '2021', '2022', '2023', '2024'],
+        categories: getTotalPembinaanPerTahun().tahun,
         labels: {
           show: true,
           style: {
@@ -352,32 +367,17 @@ const renderCharts = () =>{
             {
               name: "Emas",
               color: "#1A56DB",
-              data: [
-                { x: "Porwil 2021", y: 1 },
-                { x: "Porwil 2022", y: 3 },
-                { x: "Porwil 2023", y: 2 },
-                { x: "Porwil 2024", y: 0 },
-              ],
+              data: props.monitoring[0],
             },
             {
               name: "Perak",
               color: "#FDBA8C",
-              data: [
-                { x: "Porwil 2021", y: 2 },
-                { x: "Porwil 2022", y: 0 },
-                { x: "Porwil 2023", y: 3 },
-                { x: "Porwil 2024", y: 0 },
-              ],
+              data: props.monitoring[1],
             },
             {
               name: "Perunggu",
               color: "#B794F4",
-              data: [
-                { x: "Porwil 2021", y: 1 },
-                { x: "Porwil 2022", y: 1 },
-                { x: "Porwil 2023", y: 3 },
-                { x: "Porwil 2024", y: 4 },
-              ],
+              data: props.monitoring[2],
             },
           ],
           chart: {
@@ -752,7 +752,7 @@ function submitData(){
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-span-6  mt-8">
+                                <div class="col-span-6">
                                     <div class="col-span-2 mt-8 xl:mt-0">
                                         <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
                                             <span clas="text-green-500">
@@ -760,13 +760,8 @@ function submitData(){
                                             </span>
                                             <span class="tracking-wide">Monitoring Performa</span>
                                         </div>
-                                        <div v-if="data.monitoring">
-                                            <ul class="list-inside space-y-2">
-                                                <li>
-                                                    <div class="text-sky-600">MCU 1</div>
-                                                    <div class="text-gray-500 text-xs">2023</div>
-                                                </li>
-                                            </ul>
+                                        <div v-if="monitoring.length == 0" class="text-gray-400 items-center justify-center text-center">
+                                            Belum ada data monitoring
                                         </div>
                                         <div v-else class="text-gray-400">
                                             <div class="w-full bg-white  dark:bg-gray-800 p-4 md:p-6">
@@ -775,7 +770,7 @@ function submitData(){
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-span-6  mt-8">
+                                <div class="col-span-6 mt-8 mb-8">
                                     <div class="col-span-2 mt-8 xl:mt-0">
                                         <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
                                             <span clas="text-green-500">
@@ -783,57 +778,18 @@ function submitData(){
                                             </span>
                                             <span class="tracking-wide">Dana Pembinaan</span>
                                         </div>
-                                        <div v-if="data.monitoring">
-                                            <ul class="list-inside space-y-2">
-                                                <li>
-                                                    <div class="text-sky-600">MCU 1</div>
-                                                    <div class="text-gray-500 text-xs">2023</div>
-                                                </li>
-                                            </ul>
+                                        <div v-if="pembinaan.length == 0" class="text-gray-400 items-center justify-center text-center">
+                                            Belum ada data pembinaan
                                         </div>
                                         <div v-else class="text-gray-400">
                                             <div class="w-full bg-white  dark:bg-gray-800 p-4 md:p-6">
                                                 <div class="flex justify-between mb-5">
                                                     <div class="grid gap-4 grid-cols-2">
                                                     </div>
-                                                    <div>
-                                                        <button id="dropdownDefaultButton"
-                                                            data-dropdown-toggle="lastDaysdropdown"
-                                                            data-dropdown-placement="bottom" type="button" class="px-3 py-2 inline-flex items-center text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">Last week <svg class="w-2.5 h-2.5 ms-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
-                                                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
-                                                        </svg></button>
-                                                        <div id="lastDaysdropdown" class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700">
-                                                            <ul class="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownDefaultButton">
-                                                                <li>
-                                                                    <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Yesterday</a>
-                                                                </li>
-                                                                <li>
-                                                                    <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Today</a>
-                                                                </li>
-                                                                <li>
-                                                                    <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Last 7 days</a>
-                                                                </li>
-                                                                <li>
-                                                                    <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Last 30 days</a>
-                                                                </li>
-                                                                <li>
-                                                                    <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Last 90 days</a>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                    </div>
+
                                                 </div>
                                                 <div id="line-chart"></div>
                                                 <div class="grid grid-cols-1 items-center border-gray-200 border-t dark:border-gray-700 justify-between mt-2.5">
-                                                    <div class="pt-5">
-                                                        <a href="#" class="px-5 py-2.5 text-sm font-medium text-white inline-flex items-center bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-                                                            <svg class="w-3.5 h-3.5 text-white me-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 20">
-                                                                <path d="M14.066 0H7v5a2 2 0 0 1-2 2H0v11a1.97 1.97 0 0 0 1.934 2h12.132A1.97 1.97 0 0 0 16 18V2a1.97 1.97 0 0 0-1.934-2Zm-3 15H4.828a1 1 0 0 1 0-2h6.238a1 1 0 0 1 0 2Zm0-4H4.828a1 1 0 0 1 0-2h6.238a1 1 0 1 1 0 2Z"/>
-                                                                <path d="M5 5V.13a2.96 2.96 0 0 0-1.293.749L.879 3.707A2.98 2.98 0 0 0 .13 5H5Z"/>
-                                                            </svg>
-                                                            View full report
-                                                        </a>
-                                                    </div>
                                                 </div>
                                             </div>
                                         </div>

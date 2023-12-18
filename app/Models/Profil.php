@@ -59,12 +59,12 @@ class Profil extends Model
         return new Attribute(
             get : function(){
                 if (empty($this->foto)) {
-                    return asset('/assets/img/profil.png');
+                    return asset('/img/profil.png');
                 }
-                if(Storage::exists($this->foto)){
+                if(Storage::exists('public/'. $this->foto)){
                     return Storage::url($this->foto);
                 }
-                return asset('/assets/img/profil.png');
+                return asset('/img/profil.png');
             }
         );
     }
