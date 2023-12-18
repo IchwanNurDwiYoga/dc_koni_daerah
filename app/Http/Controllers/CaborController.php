@@ -50,9 +50,9 @@ class CaborController extends Controller
             $image = $request->file('foto');
             foreach ($image as $uploadedFile) {
                 $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/cabor');
+                $destinationPath = storage_path('app/public/cabor');
                 $uploadedFile->move($destinationPath, $name);
-                $foto = '/assets/img/cabor' . '/' . $name;
+                $foto = 'cabor' . '/' . $name;
             }
         } else {
             $foto = 'https://via.placeholder.com/150';
@@ -122,12 +122,12 @@ class CaborController extends Controller
             }
             $image = $request->data['foto'];
             if ($image) {
-                foreach ($image as $uploadedFile) {
-                    $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                    $destinationPath = public_path('/assets/img/cabor');
-                    $uploadedFile->move($destinationPath, $name);
-                    $foto = '/assets/img/cabor' . '/' . $name;
-                }
+            foreach ($image as $uploadedFile) {
+                $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
+                $destinationPath = storage_path('app/public/cabor');
+                $uploadedFile->move($destinationPath, $name);
+                $foto = 'cabor' . '/' . $name;
+            }
             }else{
                 $foto = 'https://via.placeholder.com/150';
             }

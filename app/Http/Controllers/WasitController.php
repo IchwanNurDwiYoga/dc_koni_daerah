@@ -51,12 +51,12 @@ class WasitController extends Controller
         if ($request->foto )
         {
             $image = $request->file('foto');
-            foreach ($image as $uploadedFile) {
-                $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/wasit');
-                $uploadedFile->move($destinationPath, $name);
-                $foto = '/assets/img/wasit' . '/' . $name;
-            }
+                foreach ($image as $uploadedFile) {
+                    $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
+                    $destinationPath = storage_path('app/public/wasit');
+                    $uploadedFile->move($destinationPath, $name);
+                    $foto = 'wasit' . '/' . $name;
+                }
         } else {
             $foto = 'https://via.placeholder.com/150';
         }
@@ -132,9 +132,9 @@ class WasitController extends Controller
             if ($image) {
                 foreach ($image as $uploadedFile) {
                     $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                    $destinationPath = public_path('/assets/img/wasit');
+                    $destinationPath = storage_path('app/public/wasit');
                     $uploadedFile->move($destinationPath, $name);
-                    $foto = '/assets/img/wasit' . '/' . $name;
+                    $foto = 'wasit' . '/' . $name;
                 }
             }else{
                 $foto = 'https://via.placeholder.com/150';

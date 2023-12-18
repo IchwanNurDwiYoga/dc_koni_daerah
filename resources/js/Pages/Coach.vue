@@ -292,7 +292,7 @@
                                         >
                                         <div class="flex items-center mr-3">
                                             <img
-                                                :src="field.profil.foto"
+                                                :src="field.profil.foto_image"
                                                 :alt="field.profil.nama"
                                                 class="h-8 w-auto mr-3"
                                                 />
@@ -592,7 +592,7 @@
                                     <div
                                         class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
                                         >
-                                        <img :src="selectedData.foto" alt="Foto" />
+                                        <img :src="selectedData.foto_image" alt="Foto" />
                                     </div>
 
                                     <button
@@ -757,7 +757,7 @@
                     <div
                         class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
                         >
-                        <img :src="selectedData.foto" alt="Foto" />
+                        <img :src="selectedData.foto_image" alt="Foto" />
                     </div>
                 </div>
                 <dl class="grid grid-cols-2 gap-4 mb-4">

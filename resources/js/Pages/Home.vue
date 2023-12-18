@@ -400,7 +400,7 @@
                             >
                             <div class="flex items-center col-span-3 gap-3 p-2.5 xl:p-5">
                                 <div class="flex-shrink-0">
-                                    <img :src="top.profil.foto" alt="football" class="w-22 h-16" />
+                                    <img :src="top.profil.foto_image" alt="football" class="w-22 h-16" />
                                 </div>
                             <p class="hidden font-medium sm:block">
                                 {{top.profil.nama}}

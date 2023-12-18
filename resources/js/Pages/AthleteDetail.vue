@@ -497,13 +497,13 @@ function submitData(){
                         <div class="bg-white p-3 border-t-4 border-sky-400">
                             <div class="image overflow-hidden">
                                 <img class="h-auto w-full mx-auto"
-                                :src="data.profil.foto"
+                                :src="data.profil.foto_image"
                                 :alt="data.profil.nama">
                             </div>
                             <h1 class="text-gray-900 font-bold text-xl leading-8 mt-4 mb-6 my-1">{{data.profil.nama}}</h1>
                             <div>
                                 <!-- <h3 class="text-gray-600 font-lg text-semibold leading-6">{{data.cabor.nama}}</h3> -->
-                                <img :src="data.cabor.foto" :alt="data.cabor.nama" class="h-auto w-full mt-6">
+                                <img :src="data.cabor.foto_image" :alt="data.cabor.nama" class="h-auto w-full mt-6">
                             </div>
                             <p class="mt-10 font-bold text-sm text-gray-500 hover:text-gray-600 leading-6">
                                 {{data.cabor.nama}}
@@ -641,7 +641,7 @@ function submitData(){
                                 Tampilkan KTP
                             </button>
                             <div v-if="isKtpShowed" class="flex justify-center">
-                                <img :src="data.profil.foto_ktp" :alt="data.profil.nik" class="h-auto">
+                                <img :src="data.profil.foto_ktp_image" :alt="data.profil.nik" class="h-auto">
                             </div>
                         </div>
                         <!-- End of about section -->

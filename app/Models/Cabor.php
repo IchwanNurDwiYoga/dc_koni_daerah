@@ -30,12 +30,12 @@ class Cabor extends Model
         return new Attribute(
             get : function(){
                 if (empty($this->foto)) {
-                    return asset('/img/profil.png');
+                    return asset('/img/koni.png');
                 }
-                if(Storage::exists($this->foto)){
+                if(Storage::exists('public/'. $this->foto)){
                     return Storage::url($this->foto);
                 }
-                return asset('/img/profil.png');
+                return asset('/img/koni.png');
             }
         );
     }

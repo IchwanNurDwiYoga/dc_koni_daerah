@@ -50,9 +50,9 @@ class PengurusKoniController extends Controller
             $image = $request->file('foto');
             foreach ($image as $uploadedFile) {
                 $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/pengurus_koni');
+                $destinationPath = storage_path('app/public/pengurus_koni');
                 $uploadedFile->move($destinationPath, $name);
-                $foto = '/assets/img/pengurus_koni' . '/' . $name;
+                $foto = 'pengurus_koni' . '/' . $name;
             }
         } else {
             $foto = 'https://via.placeholder.com/150';
@@ -63,9 +63,9 @@ class PengurusKoniController extends Controller
             $image = $request->file('foto_ktp');
             foreach ($image as $uploadedFile) {
                 $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/pengurus_koni');
+                $destinationPath = storage_path('app/public/pengurus_koni');
                 $uploadedFile->move($destinationPath, $name);
-                $foto_ktp = '/assets/img/pengurus_koni' . '/' . $name;
+                $foto_ktp = 'pengurus_koni' . '/' . $name;
             }
         } else {
             $foto_ktp = 'https://via.placeholder.com/300x200';
@@ -144,9 +144,9 @@ class PengurusKoniController extends Controller
             if ($image) {
                 foreach ($image as $uploadedFile) {
                     $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                    $destinationPath = public_path('/assets/img/pengurus_koni');
+                    $destinationPath = storage_path('app/public/pengurus_koni');
                     $uploadedFile->move($destinationPath, $name);
-                    $foto = '/assets/img/pengurus_koni' . '/' . $name;
+                    $foto = 'pengurus_koni' . '/' . $name;
                 }
             }else{
                 $foto = 'https://via.placeholder.com/150';
@@ -164,9 +164,9 @@ class PengurusKoniController extends Controller
                 if ($image) {
                 foreach ($image as $uploadedFile) {
                     $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
-                    $destinationPath = public_path('/assets/img/pengurus_koni');
+                    $destinationPath = storage_path('app/public/pengurus_koni');
                     $uploadedFile->move($destinationPath, $name);
-                    $foto_ktp = '/assets/img/pengurus_koni' . '/' . $name;
+                    $foto_ktp = 'pengurus_koni' . '/' . $name;
                 }
             }else{
                 $foto_ktp = 'https://via.placeholder.com/300x200';

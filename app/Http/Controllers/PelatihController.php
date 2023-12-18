@@ -53,9 +53,9 @@ class PelatihController extends Controller
             $image = $request->file('foto');
             foreach ($image as $uploadedFile) {
                 $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/pelatih');
+                $destinationPath = storage_path('app/public/pelatih');
                 $uploadedFile->move($destinationPath, $name);
-                $foto = '/assets/img/pelatih' . '/' . $name;
+                $foto = 'pelatih' . '/' . $name;
             }
         } else {
             $foto = 'https://via.placeholder.com/150';
@@ -133,9 +133,9 @@ class PelatihController extends Controller
             if ($image) {
                 foreach ($image as $uploadedFile) {
                     $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                    $destinationPath = public_path('/assets/img/pelatih');
+                    $destinationPath = storage_path('app/public/pelatih');
                     $uploadedFile->move($destinationPath, $name);
-                    $foto = '/assets/img/pelatih' . '/' . $name;
+                    $foto = 'pelatih' . '/' . $name;
                 }
             }else{
                 $foto = 'https://via.placeholder.com/150';

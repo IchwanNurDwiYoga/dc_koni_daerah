@@ -53,9 +53,9 @@ class PengurusProvinsiCaborController extends Controller
             $image = $request->file('foto');
             foreach ($image as $uploadedFile) {
                 $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/pengurus_provinsi_cabor');
+                $destinationPath = storage_path('app/public/pengurus_provinsi_cabor');
                 $uploadedFile->move($destinationPath, $name);
-                $foto = '/assets/img/pengurus_provinsi_cabor' . '/' . $name;
+                $foto = 'pengurus_provinsi_cabor' . '/' . $name;
             }
         } else {
             $foto = 'https://via.placeholder.com/150';
@@ -66,9 +66,9 @@ class PengurusProvinsiCaborController extends Controller
             $image = $request->file('foto_ktp');
             foreach ($image as $uploadedFile) {
                 $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/pengurus_provinsi_cabor');
+                $destinationPath = storage_path('app/public/pengurus_provinsi_cabor');
                 $uploadedFile->move($destinationPath, $name);
-                $foto_ktp = '/assets/img/pengurus_provinsi_cabor' . '/' . $name;
+                $foto_ktp = 'pengurus_provinsi_cabor' . '/' . $name;
             }
         } else {
             $foto_ktp = 'https://via.placeholder.com/300x200';
@@ -145,9 +145,9 @@ class PengurusProvinsiCaborController extends Controller
             if ($image) {
                 foreach ($image as $uploadedFile) {
                     $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                    $destinationPath = public_path('/assets/img/pengurus_provinsi_cabor');
+                    $destinationPath = storage_path('app/public/pengurus_provinsi_cabor');
                     $uploadedFile->move($destinationPath, $name);
-                    $foto = '/assets/img/pengurus_provinsi_cabor' . '/' . $name;
+                    $foto = 'pengurus_provinsi_cabor' . '/' . $name;
                 }
             }else{
                 $foto = 'https://via.placeholder.com/150';
@@ -165,9 +165,9 @@ class PengurusProvinsiCaborController extends Controller
             if ($image) {
                 foreach ($image as $uploadedFile) {
                     $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
-                    $destinationPath = public_path('/assets/img/pengurus_provinsi_cabor');
+                    $destinationPath = storage_path('app/public/pengurus_provinsi_cabor');
                     $uploadedFile->move($destinationPath, $name);
-                    $foto_ktp = '/assets/img/pengurus_provinsi_cabor' . '/' . $name;
+                    $foto_ktp = 'pengurus_provinsi_cabor' . '/' . $name;
                 }
             }else{
                 $foto_ktp = 'https://via.placeholder.com/300x200';

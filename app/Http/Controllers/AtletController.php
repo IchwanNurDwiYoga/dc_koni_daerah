@@ -76,9 +76,9 @@ class AtletController extends Controller
             $image = $request->file('foto');
             foreach ($image as $uploadedFile) {
                 $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/atlet');
+                $destinationPath = storage_path('app/public/atlet');
                 $uploadedFile->move($destinationPath, $name);
-                $foto = '/assets/img/atlet' . '/' . $name;
+                $foto = 'atlet' . '/' . $name;
             }
         } else {
             $foto = 'https://via.placeholder.com/150';
@@ -89,9 +89,9 @@ class AtletController extends Controller
             $image = $request->file('foto_ktp');
             foreach ($image as $uploadedFile) {
                 $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/atlet');
+                $destinationPath = storage_path('app/public/atlet');
                 $uploadedFile->move($destinationPath, $name);
-                $foto_ktp = '/assets/img/atlet' . '/' . $name;
+                $foto_ktp = 'atlet' . '/' . $name;
             }
         } else {
             $foto_ktp = 'https://via.placeholder.com/300x200';
@@ -371,9 +371,9 @@ class AtletController extends Controller
             if ($image) {
                 foreach ($image as $uploadedFile) {
                     $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                    $destinationPath = public_path('/assets/img/atlet');
+                    $destinationPath = storage_path('app/public/atlet');
                     $uploadedFile->move($destinationPath, $name);
-                    $foto = '/assets/img/atlet' . '/' . $name;
+                    $foto = 'atlet' . '/' . $name;
                 }
             } else {
                 $foto = 'https://via.placeholder.com/150';
@@ -392,9 +392,9 @@ class AtletController extends Controller
             if ($image) {
                 foreach ($image as $uploadedFile) {
                     $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
-                    $destinationPath = public_path('/assets/img/atlet');
+                    $destinationPath = storage_path('app/public/atlet');
                     $uploadedFile->move($destinationPath, $name);
-                    $foto_ktp = '/assets/img/atlet' . '/' . $name;
+                    $foto_ktp = 'atlet' . '/' . $name;
                 }
             } else {
                 $foto_ktp = 'https://via.placeholder.com/300x200';

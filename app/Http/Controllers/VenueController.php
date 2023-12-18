@@ -53,9 +53,9 @@ class VenueController extends Controller
             $image = $request->file('foto');
             foreach ($image as $uploadedFile) {
                 $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = public_path('/assets/img/venue');
+                $destinationPath = storage_path('app/public/venue');
                 $uploadedFile->move($destinationPath, $name);
-                $foto = '/assets/img/venue' . '/' . $name;
+                $foto = 'venue' . '/' . $name;
             }
         } else {
             $foto = 'https://via.placeholder.com/150';
@@ -131,9 +131,9 @@ class VenueController extends Controller
             if ($image) {
                 foreach ($image as $uploadedFile) {
                     $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                    $destinationPath = public_path('/assets/img/venue');
+                    $destinationPath = storage_path('app/public/venue');
                     $uploadedFile->move($destinationPath, $name);
-                    $foto = '/assets/img/venue' . '/' . $name;
+                    $foto = 'venue' . '/' . $name;
                 }
             }else{
                 $foto = 'https://via.placeholder.com/150';

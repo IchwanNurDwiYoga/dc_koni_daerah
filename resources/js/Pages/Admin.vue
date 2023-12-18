@@ -671,7 +671,7 @@
                                     <div
                                         class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
                                         >
-                                        <img :src="selectedData.foto" alt="Foto" />
+                                        <img :src="selectedData.foto_image" alt="Foto" />
                                     </div>
                                     <button
                                         type="button"
@@ -705,7 +705,7 @@
                                     <div
                                         class="col col-span-2 p-2 w-auto bg-gray-100 rounded-lg flex items-center justify-center"
                                         >
-                                        <img :src="selectedData.foto_ktp" alt="Foto KTP" />
+                                        <img :src="selectedData.foto_ktp_image" alt="Foto KTP" />
                                     </div>
                                     <button
                                         type="button"
@@ -934,12 +934,12 @@
                     <div
                         class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
                         >
-                        <img :src="selectedData.foto" alt="Foto" />
+                        <img :src="selectedData.foto_image" alt="Foto" />
                     </div>
                     <div
                         class="col col-span-2 p-2 w-auto bg-gray-100 rounded-lg flex items-center justify-center"
                         >
-                        <img :src="selectedData.foto_ktp" alt="Foto KTP" />
+                        <img :src="selectedData.foto_ktp_image" alt="Foto KTP" />
                     </div>
                 </div>
                 <dl class="grid grid-cols-2 gap-4 mb-4">

@@ -44,11 +44,12 @@ class Profil extends Model
     ];
 
     protected $casts = [
-        'tanggal_lahir' => 'date'
+        'tanggal_lahir'  => 'date:Y-m-d',
     ];
-
+    //
     protected $appends = [
         'foto_image',
+        'foto_ktp_image',
         'fullname',
         'usia'
     ];
@@ -65,6 +66,20 @@ class Profil extends Model
                     return Storage::url($this->foto);
                 }
                 return asset('/img/profil.png');
+            }
+        );
+    }
+
+    protected function fotoKtpImage() : Attribute{
+        return new Attribute(
+            get : function(){
+                if (empty($this->foto_ktp)) {
+                    return asset('/img/ktp.png');
+                }
+                if(Storage::exists('public/'. $this->foto_ktp)){
+                    return Storage::url($this->foto_ktp);
+                }
+                return asset('/img/ktp.png');
             }
         );
     }
