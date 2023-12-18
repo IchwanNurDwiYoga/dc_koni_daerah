@@ -91,7 +91,6 @@ class PrestasiController extends Controller
     public function getAtlet($caborId)
     {
         $atlet = Atlet::where('cabor_id', $caborId)->with('profil')->get();
-        dd($atlet);
 
         return response()->json($atlet);
     }

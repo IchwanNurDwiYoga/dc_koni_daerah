@@ -32,4 +32,14 @@ class Atlet extends Model
     {
         return $this->belongsTo(Profil::class);
     }
+
+    public function diklat()
+    {
+        return $this->hasMany(Diklat::class);
+    }
+
+    public function pembinaan()
+    {
+        return $this->hasMany(Pembinaan::class);
+    }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Atlet;
+use App\Models\Diklat;
 use App\Models\Sarpras;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -32,32 +34,39 @@ class DiklatController extends Controller
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'nama' => 'required',
+            'kegiatan' => 'required',
+            'atlet_id' => 'required',
+            'tanggal' => 'required',
+            'lokasi' => 'required',
         ]);
 
         if ($validator->fails()) {
-            return to_route('facility')->with('error', $validator->errors()->first());
+            return to_route('training')->with('error', $validator->errors()->first());
         }
 
-        Sarpras::create([
-            'nama' => $request->nama,
-            'tahun_pengadaan' => $request->tahun_pengadaan,
-            'jumlah' => $request->jumlah,
-            'kondisi_baik' => $request->kondisi_baik,
-            'kondisi_rusak' => $request->kondisi_rusak,
+        Diklat::create([
+            'kegiatan' => $request->kegiatan,
+            'atlet_id' => $request->atlet_id,
+            'tanggal' => $request->tanggal,
+            'durasi' => $request->durasi,
+            'lokasi' => $request->lokasi,
+            'keterangan' => $request->keterangan,
+            'satuan_durasi' => $request->satuan_durasi,
         ]);
 
-        return to_route('facility')->with('success', 'Data berhasil ditambahkan');
+        return to_route('training')->with('success', 'Data berhasil ditambahkan');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Sarpras $sarpras)
+    public function show(Diklat $diklat)
     {
-        $sarpras = Sarpras::orderBy('created_at', 'desc')->get();
-        return Inertia::render('Facility', [
-            'data' => $sarpras
+        $diklat = Diklat::orderBy('created_at', 'desc')->with('atlet.profil')->get();
+        $atlet = Atlet::with('profil')->get();
+        return Inertia::render('TrainingCamp', [
+            'data' => $diklat,
+            'atlet' => $atlet
         ]);
     }
 
@@ -74,27 +83,32 @@ class DiklatController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $sarpras = Sarpras::find($id);
+        $diklat = Diklat::find($id);
 
         $validator = Validator::make($request->all(), [
-            'data.nama' => 'required',
+            'data.kegiatan' => 'required',
+            'data.atlet_id' => 'required',
+            'data.tanggal' => 'required',
+            'data.lokasi' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
 
         if ($validator->fails()) {
-            return to_route('facility')->with('error', $validator->errors()->first());
+            return to_route('training')->with('error', $validator->errors()->first());
         }
 
-        $sarpras->update([
-            'nama' => $request->data['nama'],
-            'tahun_pengadaan' => $request->data['tahun_pengadaan'],
-            'jumlah' => $request->data['jumlah'],
-            'kondisi_baik' => $request->data['kondisi_baik'],
-            'kondisi_rusak' => $request->data['kondisi_rusak'],
+        $diklat->update([
+            'kegiatan' => $request->data['kegiatan'],
+            'atlet_id' => $request->data['atlet_id'],
+            'tanggal' => $request->data['tanggal'],
+            'durasi' => $request->data['durasi'],
+            'lokasi' => $request->data['lokasi'],
+            'keterangan' => $request->data['keterangan'],
+            'satuan_durasi' => $request->data['satuan_durasi'],
         ]);
 
-        return to_route('facility')->with('success', 'Data berhasil diubah');
+        return to_route('training')->with('success', 'Data berhasil diubah');
     }
 
     /**
@@ -102,25 +116,25 @@ class DiklatController extends Controller
      */
     public function destroy($id)
     {
-        Sarpras::destroy($id);
+        Diklat::destroy($id);
 
-        return to_route('facility')->with('success', 'Data berhasil dihapus');
+        return to_route('training')->with('success', 'Data berhasil dihapus');
     }
 
     public function destroySelected(Request $request)
     {
         $ids = $request->ids;
 
-        Sarpras::whereIn('id', $ids)->delete();
+        Diklat::whereIn('id', $ids)->delete();
 
-        return to_route('facility')->with('success', 'Data terpilih berhasil dihapus');
+        return to_route('training')->with('success', 'Data terpilih berhasil dihapus');
     }
 
     public function destroyAll()
     {
-        DB::table('sarana_prasarana')->delete();
+        DB::table('diklat')->delete();
 
-        return to_route('facility')->with('success', 'Data berhasil dikosongkan');
+        return to_route('training')->with('success', 'Data berhasil dikosongkan');
     }
 }
 

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Atlet;
+use App\Models\Pembinaan;
 use App\Models\Sarpras;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -32,22 +34,22 @@ class PembinaanController extends Controller
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'nama' => 'required',
+            'atlet_id' => 'required',
+            'tahun' => 'required',
+            'nominal' => 'required',
         ]);
 
         if ($validator->fails()) {
-            return to_route('facility')->with('error', $validator->errors()->first());
+            return to_route('fund')->with('error', $validator->errors()->first());
         }
 
-        Sarpras::create([
-            'nama' => $request->nama,
-            'tahun_pengadaan' => $request->tahun_pengadaan,
-            'jumlah' => $request->jumlah,
-            'kondisi_baik' => $request->kondisi_baik,
-            'kondisi_rusak' => $request->kondisi_rusak,
+        Pembinaan::create([
+            'atlet_id' => $request->atlet_id,
+            'tahun' => $request->tahun,
+            'nominal' => $request->nominal,
         ]);
 
-        return to_route('facility')->with('success', 'Data berhasil ditambahkan');
+        return to_route('fund')->with('success', 'Data berhasil ditambahkan');
     }
 
     /**
@@ -55,9 +57,11 @@ class PembinaanController extends Controller
      */
     public function show(Sarpras $sarpras)
     {
-        $sarpras = Sarpras::orderBy('created_at', 'desc')->get();
-        return Inertia::render('Facility', [
-            'data' => $sarpras
+        $pembinaan = Pembinaan::orderBy('created_at', 'desc')->with('atlet.profil')->get();
+        $atlet = Atlet::with('profil')->get();
+        return Inertia::render('Funds', [
+            'data' => $pembinaan,
+            'atlet' => $atlet,
         ]);
     }
 
@@ -74,27 +78,27 @@ class PembinaanController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $sarpras = Sarpras::find($id);
+        $pembinaan = Pembinaan::find($id);
 
         $validator = Validator::make($request->all(), [
-            'data.nama' => 'required',
+            'data.atlet_id' => 'required',
+            'data.tahun' => 'required',
+            'data.nominal' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
 
         if ($validator->fails()) {
-            return to_route('facility')->with('error', $validator->errors()->first());
+            return to_route('fund')->with('error', $validator->errors()->first());
         }
 
-        $sarpras->update([
-            'nama' => $request->data['nama'],
-            'tahun_pengadaan' => $request->data['tahun_pengadaan'],
-            'jumlah' => $request->data['jumlah'],
-            'kondisi_baik' => $request->data['kondisi_baik'],
-            'kondisi_rusak' => $request->data['kondisi_rusak'],
+        $pembinaan->update([
+            'atlet_id' => $request->data['atlet_id'],
+            'tahun' => $request->data['tahun'],
+            'nominal' => $request->data['nominal'],
         ]);
 
-        return to_route('facility')->with('success', 'Data berhasil diubah');
+        return to_route('fund')->with('success', 'Data berhasil diubah');
     }
 
     /**
@@ -102,25 +106,25 @@ class PembinaanController extends Controller
      */
     public function destroy($id)
     {
-        Sarpras::destroy($id);
+        Pembinaan::destroy($id);
 
-        return to_route('facility')->with('success', 'Data berhasil dihapus');
+        return to_route('fund')->with('success', 'Data berhasil dihapus');
     }
 
     public function destroySelected(Request $request)
     {
         $ids = $request->ids;
 
-        Sarpras::whereIn('id', $ids)->delete();
+        Pembinaan::whereIn('id', $ids)->delete();
 
-        return to_route('facility')->with('success', 'Data terpilih berhasil dihapus');
+        return to_route('fund')->with('success', 'Data terpilih berhasil dihapus');
     }
 
     public function destroyAll()
     {
-        DB::table('sarana_prasarana')->delete();
+        DB::table('pembinaan')->delete();
 
-        return to_route('facility')->with('success', 'Data berhasil dikosongkan');
+        return to_route('fund')->with('success', 'Data berhasil dikosongkan');
     }
 }
 

@@ -18,4 +18,9 @@ class Diklat extends Model
         'keterangan'
 
     ];
+
+    public function atlet()
+    {
+        return $this->belongsTo(Atlet::class);
+    }
 }

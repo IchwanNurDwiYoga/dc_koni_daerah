@@ -27,10 +27,6 @@ class HomeController extends Controller
         $event = Event::where('tanggal_mulai', '>=', date('Y-m-d'))->orderBy('tanggal_mulai')->take(3)->get();
         $allEvent = Event::all();
 
-        // $sortedTopFive = $this->getTopFiveAthlete();
-
-        $prestasi = $this->getPrestasi();
-
         $totalMedali = $this->getTotalMedali();
 
         $totalMedali = array_values($totalMedali);
@@ -49,8 +45,6 @@ class HomeController extends Controller
             'administrator' => $administrator,
             'sportsAdministrator' => $sportsAdministrator,
             'event' => $event,
-            // 'topFiveAthlete' => $sortedTopFive,
-            // 'prestasi' => $prestasi,
             'totalMedali' => $totalMedali,
             'allEvent' => $allEvent,
             'recentEvent' => $recentEvent
@@ -181,7 +175,6 @@ class HomeController extends Controller
                 }
             }
         }
-        // dd($totalMedals);
 
         // Return the total medals array
         return $totalMedals;

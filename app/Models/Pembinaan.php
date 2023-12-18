@@ -23,4 +23,8 @@ class Pembinaan extends Model
             }
         );
     }
+
+    public function atlet(){
+        return $this->belongsTo(Atlet::class);
+    }
 }

@@ -165,7 +165,6 @@ class AtletController extends Controller
 
     public function showDetail($id)
     {
-        // $atlet = Atlet::where('id', $id)->with('cabor')->with('profil')->with('prestasi')->with('prestasi.event')->first();
         $atlet = Atlet::where('id', $id)->with('cabor')->with('profil')->first();
 
         $id = intval($id);

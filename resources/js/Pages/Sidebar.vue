@@ -238,12 +238,12 @@
                         </li>
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
-                                href="/funds"
+                                href="/fund"
                                 method="GET"
                                 class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
                                 :class="{
-                                    'selected': route().current('funds'),
-                                    'hover:text-sky-600': !route().current('funds')
+                                    'selected': route().current('fund'),
+                                    'hover:text-sky-600': !route().current('fund')
                                 }">
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconBusinessplan class="h-7 w-7" />

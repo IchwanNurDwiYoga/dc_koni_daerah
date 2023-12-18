@@ -6,10 +6,12 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\PengurusKoniController;
 use App\Http\Controllers\AtletController;
 use App\Http\Controllers\CaborController;
+use App\Http\Controllers\DiklatController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FasePertandinganController;
 use App\Http\Controllers\NomorPertandinganController;
 use App\Http\Controllers\PelatihController;
+use App\Http\Controllers\PembinaanController;
 use App\Http\Controllers\PengurusProvinsiCaborController;
 use App\Http\Controllers\PrestasiController;
 use App\Http\Controllers\SarprasController;
@@ -129,5 +131,19 @@ Route::middleware('auth')->group(function(){
     Route::delete('/phase/{id}', [FasePertandinganController::class, 'destroy'])->name('phase.destroy');
     Route::delete('/phase', [FasePertandinganController::class, 'destroySelected'])->name('phase.destroySelected');
     Route::delete('/trunc/phase', [FasePertandinganController::class, 'destroyAll'])->name('phase.destroyAll');
+
+    Route::get('/training', [DiklatController::class, 'show'])->name('training');
+    Route::post('/training', [DiklatController::class, 'store'])->name('training.store');
+    Route::put('/training/{id}', [DiklatController::class, 'update'])->name('training.update');
+    Route::delete('/training/{id}', [DiklatController::class, 'destroy'])->name('training.destroy');
+    Route::delete('/training', [DiklatController::class, 'destroySelected'])->name('training.destroySelected');
+    Route::delete('/trunc/training', [DiklatController::class, 'destroyAll'])->name('training.destroyAll');
+
+    Route::get('/fund', [PembinaanController::class, 'show'])->name('fund');
+    Route::post('/fund', [PembinaanController::class, 'store'])->name('fund.store');
+    Route::put('/fund/{id}', [PembinaanController::class, 'update'])->name('fund.update');
+    Route::delete('/fund/{id}', [PembinaanController::class, 'destroy'])->name('fund.destroy');
+    Route::delete('/fund', [PembinaanController::class, 'destroySelected'])->name('fund.destroySelected');
+    Route::delete('/trunc/fund', [PembinaanController::class, 'destroyAll'])->name('fund.destroyAll');
 
 });
