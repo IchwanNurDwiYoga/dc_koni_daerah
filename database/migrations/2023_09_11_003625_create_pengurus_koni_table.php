@@ -14,6 +14,10 @@ return new class extends Migration
         Schema::create('pengurus_koni', function (Blueprint $table) {
             $table->id();
             $table->foreignId('profil_id')->constrained('profil');
+            $table->date('tanggal_mulai')->nullable();
+            $table->date('tanggal_akhir')->nullable();
+            $table->foreignId('unit_id')->nullable()->constrained('unit');
+            $table->foreignId('jabatan_id')->nullable()->constrained('jabatan');
             $table->boolean('is_aktif')->default(true);
             $table->timestamps();
         });

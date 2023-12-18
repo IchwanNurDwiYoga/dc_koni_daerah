@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PengurusKoni extends Model
 {
@@ -12,11 +13,27 @@ class PengurusKoni extends Model
     protected $table = 'pengurus_koni';
 
     protected $fillable = [
-        'profil_id'
+        'profil_id',
+        'tanggal_mulai',
+        'tanggal_akhir',
+        'unit_id',
+        'jabatan',
+        'is_aktif'
     ];
 
-    public function profil()
+    protected $casts = [
+        'tanggal_mulai' => 'date',
+        'tanggal_akhir' => 'date',
+        'is_aktif' => 'boolean',
+    ];
+
+    public function profil(): BelongsTo
     {
         return $this->belongsTo(Profil::class);
+    }
+
+    public function unit(): BelongsTo
+    {
+        return $this->belongsTo(Unit::class);
     }
 }
