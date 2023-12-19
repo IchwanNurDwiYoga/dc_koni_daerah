@@ -114,10 +114,10 @@
                                             class="py-2 font-light border-b border-gray-200 dark:border-gray-600"
                                             >
                                             <ul  class="space-y-2">
-                                                <li v-for="type in eventType" class="flex items-center">
+                                                <li v-for="type in cabor" class="flex items-center">
                                                     <input
-                                                        @change="filterByEventType(type)"
-                                                        :id="`checkbox-event-${type}`"
+                                                        @change="filterByEventType(type.nama)"
+                                                        :id="`checkbox-event-${type.id}`"
                                                         type="checkbox"
                                                         value=""
                                                         class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
@@ -126,7 +126,7 @@
                                                         for="apple"
                                                         class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100"
                                                         >
-                                                        {{type}}
+                                                        {{type.nama}}
                                                     </label>
                                                 </li>
                                             </ul>
@@ -816,12 +816,12 @@
                     <div
                         class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
                         >
-                        <img :src="selectedCaborNama.foto" alt="Foto" />
+                        <img :src="selectedCaborNama.foto_image" alt="Foto" />
                     </div>
                     <div
                         class="col col-span-2 p-2 w-auto bg-gray-100 rounded-lg flex items-center justify-center"
                         >
-                        <img :src="selectedEventNama.foto" alt="Foto Event" />
+                        <img :src="selectedEventNama.foto_image" alt="Foto Event" />
                     </div>
                 </div>
                 <dl class="sm:mb-5">
@@ -1263,17 +1263,17 @@ const filteredData = computed(() => {
     let data = []
     if (search.value && eventArray.value.length <= 0) {
         data = props.data.filter((item) => {
-            return item.nama.toLowerCase().includes(search.value.toLowerCase())
+            return item.event.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
     }else if(eventArray.value.length > 0 && !search.value){
         data = props.data.filter((item) => {
-            return eventArray.value.includes(item.jenis)
+            return eventArray.value.includes(item.cabor.nama)
         })
         totalFilteredData.value = data.length
     }else if(eventArray.value.length > 0 && search.value){
         data = props.data.filter((item) => {
-            return eventArray.value.includes(item.jenis) && item.nama.toLowerCase().includes(search.value.toLowerCase())
+            return eventArray.value.includes(item.cabor.nama) && item.event.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
     }else{

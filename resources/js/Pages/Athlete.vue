@@ -680,7 +680,7 @@
                                 </label>
                                 <input
                                     v-model="form.nomor_hp"
-                                    type="tel"
+                                    type="number"
                                     name="nomor_hp"
                                     id="nomor-hp"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
@@ -1146,7 +1146,7 @@
                                 <b>Nomor HP</b>
                             </label>
                             <input
-                                type="tel"
+                                type="number"
                                 id="nomor-hp"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.nomor_hp"
@@ -1776,7 +1776,7 @@ const filteredData = computed(() => {
     let data = []
     if (search.value && caborArray.value.length <= 0) {
         data = props.data.filter((item) => {
-            return item.nama.toLowerCase().includes(search.value.toLowerCase())
+            return item.profil.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
     }else if(caborArray.value.length > 0 && !search.value){
@@ -1786,7 +1786,7 @@ const filteredData = computed(() => {
         totalFilteredData.value = data.length
     }else if(caborArray.value.length > 0 && search.value){
         data = props.data.filter((item) => {
-            return caborArray.value.includes(item.cabor.nama) && item.nama.toLowerCase().includes(search.value.toLowerCase())
+            return caborArray.value.includes(item.cabor.nama) && item.profil.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
     }else{

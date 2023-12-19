@@ -1167,7 +1167,7 @@ const filteredData = computed(() => {
     let data = []
     if (search.value && eventArray.value.length <= 0) {
         data = props.data.filter((item) => {
-            return item.event.nama.toLowerCase().includes(search.value.toLowerCase())
+            return item.kegiatan.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
     }else if(eventArray.value.length > 0 && !search.value){
@@ -1179,7 +1179,7 @@ const filteredData = computed(() => {
         totalFilteredData.value = data.length
     }else if(eventArray.value.length > 0 && search.value){
         data = props.data.filter((item) => {
-            return eventArray.value.includes(item.jenis) && item.nama.toLowerCase().includes(search.value.toLowerCase())
+            return eventArray.value.includes(item.kegiatan) && item.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
     }else{

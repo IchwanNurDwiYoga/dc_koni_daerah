@@ -559,21 +559,26 @@ const pendidikan = ref([
     },
     {
         id: 4,
-        nama: 'S1',
+        nama: 'D3',
         total: 0,
     },
     {
         id: 5,
-        nama: 'S2',
+        nama: 'S1',
         total: 0,
     },
     {
         id: 6,
-        nama: 'S3',
+        nama: 'S2',
         total: 0,
     },
     {
         id: 7,
+        nama: 'S3',
+        total: 0,
+    },
+    {
+        id: 8,
         nama: 'Lainnya',
         total: 0,
     },
@@ -1063,7 +1068,7 @@ const renderCharts = (data) =>{
             }
           },
         },
-        labels: ["SD", "SMP", "SMA", "S1", "S2", "S3", "Lainnya"],
+        labels: ["SD", "SMP", "SMA", "D3", "S1", "S2", "S3", "Lainnya"],
         dataLabels: {
           enabled: true,
           style: {
