@@ -22,8 +22,8 @@ class Pembinaan extends Model
 
     protected function nominalRupiah(): Attribute{
         return new Attribute(
-            get: function (string $value){
-                $indonesia = number_format($value, 0, ',', '.');
+            get: function (){
+                $indonesia = number_format($this->nominal, 0, ',', '.');
                 return 'Rp '.$indonesia;
             }
         );
