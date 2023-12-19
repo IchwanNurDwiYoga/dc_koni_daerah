@@ -22,8 +22,8 @@ class PengurusKoni extends Model
     ];
 
     protected $casts = [
-        'tanggal_mulai' => 'date',
-        'tanggal_akhir' => 'date',
+        'tanggal_mulai' => 'date:Y-m-d',
+        'tanggal_akhir' => 'date:Y-m-d',
         'is_aktif' => 'boolean',
     ];
 

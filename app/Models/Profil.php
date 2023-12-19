@@ -60,12 +60,12 @@ class Profil extends Model
         return new Attribute(
             get : function(){
                 if (empty($this->foto)) {
-                    return asset('/img/profil.png');
+                    return asset('assets/img/profil.png');
                 }
                 if(Storage::exists('public/'. $this->foto)){
                     return Storage::url($this->foto);
                 }
-                return asset('/img/profil.png');
+                return asset('assets/img/profil.png');
             }
         );
     }
@@ -74,12 +74,12 @@ class Profil extends Model
         return new Attribute(
             get : function(){
                 if (empty($this->foto_ktp)) {
-                    return asset('/img/ktp.png');
+                    return asset('assets/img/ktp.png');
                 }
                 if(Storage::exists('public/'. $this->foto_ktp)){
                     return Storage::url($this->foto_ktp);
                 }
-                return asset('/img/ktp.png');
+                return asset('assets/img/ktp.png');
             }
         );
     }

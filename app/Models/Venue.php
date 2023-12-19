@@ -31,12 +31,12 @@ class Venue extends Model
         return new Attribute(
             get : function(){
                 if (empty($this->foto)) {
-                    return asset('/img/koni.png');
+                    return asset('assets/img/koni.png');
                 }
                 if(Storage::exists('public/'. $this->foto)){
                     return Storage::url($this->foto);
                 }
-                return asset('/img/koni.png');
+                return asset('assets/img/koni.png');
             }
         );
     }
