@@ -21,7 +21,7 @@ class Pembinaan extends Model
     ];
 
     protected function nominalRupiah(): Attribute{
-        return Attribute::make(
+        return new Attribute(
             get: function (string $value){
                 $indonesia = number_format($value, 0, ',', '.');
                 return 'Rp '.$indonesia;
