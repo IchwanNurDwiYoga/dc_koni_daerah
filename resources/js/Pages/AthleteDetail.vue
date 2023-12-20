@@ -24,11 +24,22 @@ const totalPages = computed(() => {
     return Math.ceil(usePage().props.prestasi.length / perPage.value)
 })
 
+const totalPagesDiklat = computed(() => {
+    return Math.ceil(usePage().props.diklat.length / perPageDiklat.value)
+})
+
+
 const onPageChanged = (page) => {
     currentPage.value = page
 }
+const onPageChangedDiklat = (page) => {
+    currentPageDiklatt.value = page
+}
 const perPage = ref(5)
 const currentPage = ref(1)
+
+const perPageDiklat = ref(5)
+const currentPageDiklat = ref(1)
 
 const isComponentMounted = ref(false)
 
@@ -45,6 +56,13 @@ const filteredPrestasiData = computed(() => {
     return data.slice(start, end)
 })
 
+const filteredDiklatData = computed(() => {
+    const data = usePage().props.diklat
+    const start = (currentPage.value - 1) * perPage.value
+    const end = currentPage.value * perPage.value
+    return data.slice(start, end)
+})
+
 const props = defineProps({
     data: Object,
     event: Object,
@@ -55,6 +73,7 @@ const props = defineProps({
     fase: Object,
     pembinaan: Array,
     monitoring: Array,
+    diklat: Array,
 })
 
 const selectedData = ref(null)
@@ -120,6 +139,11 @@ const changeEvent = (event, item) => {
             console.log(error)
         })
     console.log(eventSelected.value)
+}
+
+const dateFormat = (date) => {
+    const options = { year: 'numeric', month: 'long', day: 'numeric' }
+    return new Date(date).toLocaleDateString('id-ID', options)
 }
 
 const changeCabor = (event,item) => {
@@ -729,6 +753,83 @@ function submitData(){
                                     </div>
                                     <div v-else class="text-center col-span-6 text-gray-400">
                                         Tidak ada data prestasi
+                                    </div>
+                                </div>
+                                <div class="mt-6 xl:col-span-6 col-span-6 grid grid-cols-6">
+                                    <div class="col-span-5 flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
+                                        <span clas="text-green-500">
+                                            <IconFileDescription />
+                                        </span>
+                                        <span class="tracking-wide">Diklat</span>
+                                    </div>
+                                    <!-- <div class="flex items-center justify-center space-x-2 font-semibold text-gray-900 leading-8 mb-3"> -->
+                                    <!--     <button -->
+                                    <!--         @click="createModalDiklat" -->
+                                    <!--         type="button" -->
+                                    <!--         id="create-diklat-button" -->
+                                    <!--         > -->
+                                    <!--         <IconPlus class="w-4 h-4 mr-1.5" /> -->
+                                    <!--     </button> -->
+                                    <!-- </div> -->
+                                    <div class="col-span-6 overflow-x-auto" v-if="filteredDiklatData != 0">
+                                        <table>
+                                            <thead class="border-b">
+                                                <tr>
+                                                    <th class="px-4 py-2">Nama Kegiatan</th>
+                                                    <th class="px-4 py-2">Tanggal Pelaksanaan</th>
+                                                    <th class="px-4 py-2">Durasi Kegiatan</th>
+                                                    <th class="px-4 py-2">Lokasi Kegiatan</th>
+                                                    <th class="px-4 py-2">Keterangan</th>
+                                                    <!-- <th class="px-4 py-2">Aksi</th> -->
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- TODO prestasi -->
+                                                <tr v-for="diklat in filteredDiklatData" :key="diklat.id">
+                                                    <td class="border-b px-4 py-2">{{diklat.kegiatan}}</td>
+                                                    <td class="border-b px-4 py-2">{{dateFormat(diklat.tanggal)}}</td>
+                                                    <td class="border-b px-4 py-2">{{diklat.durasi}} {{diklat.satuan_durasi}}</td>
+                                                    <td class="border-b px-4 py-2">{{diklat.lokasi}}</td>
+                                                    <td class="border-b px-4 py-2">{{diklat.keterangan}}</td>
+                                                    <!-- <td class="border-b px-4 py-2"> -->
+                                                    <!--     <button -->
+                                                    <!--         @click="deleteModal(diklat)" -->
+                                                    <!--         type="button" -->
+                                                    <!--         id="create-product-button" -->
+                                                    <!--         > -->
+                                                    <!--         <IconX class="w-4 h-4 text-red-600 mr-1.5" /> -->
+                                                    <!--     </button> -->
+                                                    <!-- </td> -->
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <nav
+                                            class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-3 md:space-y-0 p-4"
+                                            aria-label="Table navigation"
+                                            >
+                                            <!-- TODO PRESTASI -->
+                                            <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
+                                                Menampilkan
+                                                <span class="font-semibold text-gray-900 dark:text-white">
+                                                    {{ filteredDiklatData.length?(currentPageDiklat - 1) * perPageDiklat + 1 : 0 }} - {{ filteredDiklatData.length ? (currentPageDiklat - 1) * perPageDiklat + filteredDiklatData.length : 0 }}
+
+                                                </span>
+                                                dari
+                                                <span class="font-semibold text-gray-900 dark:text-white">
+                                                    {{ diklat.length}}
+                                                </span>
+                                                data
+                                            </span>
+                                            <Pagination
+                                                :totalPages="totalPagesDiklat"
+                                                :perPage="perPageDiklat"
+                                                :currentPage="currentPageDiklat"
+                                                @pageChanged="onPageChangedDiklat"
+                                                />
+                                        </nav>
+                                    </div>
+                                    <div v-else class="text-center col-span-6 text-gray-400">
+                                        Tidak ada data diklat
                                     </div>
                                 </div>
                                 <div class="my-8 grid col-span-8">

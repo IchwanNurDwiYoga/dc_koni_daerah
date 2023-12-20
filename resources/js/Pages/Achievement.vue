@@ -253,6 +253,7 @@
                                     <th scope="col" class="p-4">Nomor Pertandingan</th>
                                     <th scope="col" class="p-4">Keterangan</th>
                                     <th scope="col" class="p-4">Medali</th>
+                                    <th scope="col" class="p-4">Status</th>
                                     <th scope="col" class="p-4">Aksi</th>
                                 </tr>
                             </thead>
@@ -334,6 +335,18 @@
                                             {{field.medali == null ? '-' : field.medali}}
                                         </span>
                                     </td>
+                                    <td class="px-4 py-3">
+                                        <span
+                                            v-if="field.is_verified"
+                                            >
+                                            <IconCheck class="w-5 h-5 text-green-500" />
+                                        </span>
+                                        <span
+                                            v-else
+                                            >
+                                            <IconQuestionMark class="w-5 h-5 text-yellow-500" />
+                                        </span>
+                                    </td>
                                     <td
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                                         >
@@ -348,6 +361,15 @@
                                                 >
                                                 <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
                                                 Preview
+                                            </button>
+                                            <button
+                                                @click="verifyModal(field)"
+                                                id="btn-drawer-preview-verify"
+                                                type="button"
+                                                class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-green-600 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+                                                >
+                                                <IconChecklist class="w-4 h-4 mr-2 -ml-0.5" />
+                                                Verifikasi
                                             </button>
                                             <button
                                                 @click="deleteModal(field)"
@@ -969,6 +991,46 @@
             </div>
             <!-- Delete Modal -->
             <div
+                id="verify-modal"
+                tabindex="-1"
+                class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full"
+                >
+                <div class="relative w-full h-auto max-w-md max-h-full">
+                    <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+                        <button
+                            type="button"
+                            @click="closeModal()"
+                            class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white"
+                            >
+                            <IconX class="w-5 h-5" />
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                        <div class="p-6 text-center">
+                            <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" />
+                            <h3
+                                class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400"
+                                >
+                                Apakah anda yakin untuk verifikasi data {{selectedData.nama}}?
+                            </h3>
+                            <button
+                                @click="verifiyData(selectedData.id)"
+                                type="button"
+                                class="text-white bg-green-600 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2"
+                                >
+                                Ya, saya yakin
+                            </button>
+                            <button
+                                @click="closeModal()"
+                                type="button"
+                                class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600"
+                                >
+                                Tidak, batalkan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div
                 id="delete-modal"
                 tabindex="-1"
                 class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full"
@@ -1028,11 +1090,14 @@ import {
     IconTrash,
     IconX,
     IconMapPinFilled,
+IconCheck,
 } from '@tabler/icons-vue';
 import PhotoUploader from './PhotoUploader.vue';
 import Pagination from './Pagination.vue';
 import axios from 'axios';
 import {IconUserPlus} from '@tabler/icons-vue';
+import {IconChecklist} from '@tabler/icons-vue';
+import {IconQuestionMark} from '@tabler/icons-vue';
 
 const props = defineProps({
     data: {
@@ -1376,6 +1441,13 @@ const closeModal = () => {
             form[key] = ''
         })
     }
+}
+
+const verifyModal = (field) => {
+    selectedData.value = Object.assign({}, field)
+    const targetEl = document.querySelector('#verify-modal')
+    const modal = initModal(targetEl)
+    modal.show()
 }
 
 const previewDrawer = (field) => {

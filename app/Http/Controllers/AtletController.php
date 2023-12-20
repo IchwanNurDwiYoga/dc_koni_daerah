@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Atlet;
 use App\Models\Cabor;
+use App\Models\Diklat;
 use App\Models\Event;
 use App\Models\FasePertandingan;
 use App\Models\NomorPertandingan;
@@ -176,6 +177,7 @@ class AtletController extends Controller
         $cabor = Cabor::orderBy('created_at', 'desc')->get();
         $nomorPertandingan = NomorPertandingan::orderBy('created_at', 'desc')->get();
         $fase = FasePertandingan::orderBy('created_at', 'desc')->get();
+        $diklat = Diklat::where('atlet_id', $id)->with('atlet.profil')->get();
 
         $pembinaan = $this->getTotalPembinaanPerTahun($id);
 
@@ -191,7 +193,8 @@ class AtletController extends Controller
             'nomorPertandingan' => $nomorPertandingan,
             'fase' => $fase,
             'pembinaan' => $pembinaan,
-            'monitoring' => $monitoring
+            'monitoring' => $monitoring,
+            'diklat' => $diklat,
         ]);
     }
 
