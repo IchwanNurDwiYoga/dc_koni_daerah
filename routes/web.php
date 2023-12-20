@@ -104,8 +104,8 @@ Route::middleware('auth')->group(function(){
     Route::delete('/trunc/achievement', [PrestasiController::class, 'destroyAll'])->name('achievement.destroyAll');
     Route::get('/getNomorPertandingan/{eventId}/{caborId}', [PrestasiController::class, 'getNomorPertandingan'])->name('getNomorPertandingan');
     Route::get('/getAtletAwarded/{atlet_id}', [PrestasiController::class, 'getAtletAwarded'])->name('getAtletAwarded');
-
     Route::get('/getAtlet/{caborId}', [PrestasiController::class, 'getAtlet'])->name('getAtlet');
+    Route::put('/achievement/verify/{id}', [PrestasiController::class, 'verify'])->name('achievement.verify');
 
     Route::get('/facility', [SarprasController::class, 'show'])->name('facility');
     Route::post('/facility', [SarprasController::class, 'store'])->name('facility.store');

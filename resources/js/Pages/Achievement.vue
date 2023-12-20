@@ -366,10 +366,14 @@
                                                 @click="verifyModal(field)"
                                                 id="btn-drawer-preview-verify"
                                                 type="button"
-                                                class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-green-600 hover:text-white focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+                                                class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+                                                :class="{
+                                                    'hover:bg-red-800 hover:text-white': field.is_verified,
+                                                    'hover:bg-green-600 hover:text-white': !field.is_verified
+                                                }"
                                                 >
                                                 <IconChecklist class="w-4 h-4 mr-2 -ml-0.5" />
-                                                Verifikasi
+                                                {{field.is_verified ? 'Batalkan verifikasi' : 'Verifikasi'}}
                                             </button>
                                             <button
                                                 @click="deleteModal(field)"
@@ -1010,12 +1014,16 @@
                             <h3
                                 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400"
                                 >
-                                Apakah anda yakin untuk verifikasi data {{selectedData.nama}}?
+                                {{ !selectedData.is_verified ? 'Apakah anda yakin memverifikasi data ini?' : 'Apakah anda yakin membatalkan verifikasi data ini?' }}
                             </h3>
                             <button
-                                @click="verifiyData(selectedData.id)"
+                                @click="verifyData(selectedData.id)"
                                 type="button"
-                                class="text-white bg-green-600 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2"
+                                class="text-white font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2"
+                                :class="{
+                                    'bg-green-600 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 ': !selectedData.is_verified,
+                                    'bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 ': selectedData.is_verified
+                                }"
                                 >
                                 Ya, saya yakin
                             </button>
@@ -1445,6 +1453,7 @@ const closeModal = () => {
 
 const verifyModal = (field) => {
     selectedData.value = Object.assign({}, field)
+    console.log(selectedData.value)
     const targetEl = document.querySelector('#verify-modal')
     const modal = initModal(targetEl)
     modal.show()
@@ -1494,6 +1503,27 @@ const upFoto = (event) => {
 
 const editFoto = (event) => {
     editedPhoto.value = event.value
+}
+
+const verifyData = (id) => {
+    router.post(`/achievement/verify/${id}`,
+        {
+            _method: 'PUT',
+            data: {
+                is_verified: !selectedData.value.is_verified
+            }
+        },
+        {
+            onSuccess: () => {
+                console.log('Data berhasil diverifikasi')
+                closeModal()
+            },
+            onError: (e) => {
+                console.log(e)
+                console.log('Data gagal diverifikasi')
+            }
+        }
+    )
 }
 
 const editData = () => {

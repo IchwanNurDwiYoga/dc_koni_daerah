@@ -101,6 +101,17 @@ class PrestasiController extends Controller
         return response()->json($atlet);
     }
 
+    public function verify(Request $request)
+    {
+        $prestasi = Prestasi::find($request->id);
+
+        $prestasi->update([
+            'is_verified' => $request->data['is_verified'],
+        ]);
+
+        return to_route('achievement')->with('success', 'Prestasi berhasil diverifikasi');
+    }
+
     /**
      * Show the form for editing the specified resource.
      */

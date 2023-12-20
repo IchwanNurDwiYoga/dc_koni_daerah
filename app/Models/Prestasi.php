@@ -17,11 +17,13 @@ class Prestasi extends Model
         'event_id',
         'nomor_pertandingan_id',
         'medali',
-        'fase_id'
+        'fase_id',
+        'is_verified'
     ];
 
     protected $casts = [
-        'atlet_id' => 'array'
+        'atlet_id' => 'array',
+        'is_verified' => 'boolean'
     ];
 
     public function cabor()
