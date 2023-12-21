@@ -41,6 +41,8 @@ class HomeController extends Controller
 
         $totalPembinaan = $this->getTotalPembinaan();
 
+        $cabor = Cabor::all();
+
         return Inertia::render('Home',[
             'sports' => $sports,
             'athlete' => $athlete,
@@ -55,7 +57,38 @@ class HomeController extends Controller
             'recentEvent' => $recentEvent,
             'pembinaanPerTahun' => $pembinaanPerTahun,
             'totalPembinaan' => $totalPembinaan,
+            'cabor' => $cabor,
         ]);
+    }
+
+    public function getTotalPembinaanPerCabor($caborId){
+        // get cabor id just from get atlet with cabor id first 
+        $atlet = Atlet::where('cabor_id', $caborId)->get();
+        $atletId = [];
+        foreach ($atlet as $atletItem) {
+            $atletId[] = $atletItem->id;
+        }
+        // get pembinaan with atlet id
+        $pembinaan = Pembinaan::whereIn('atlet_id', $atletId)->get();
+        $pembinaanPerTahun = [];
+        foreach ($pembinaan as $pembinaanItem) {
+            $tahun = $pembinaanItem->tahun;
+            $nominal = $pembinaanItem->nominal;
+            if (isset($pembinaanPerTahun[$tahun])) {
+                $pembinaanPerTahun[$tahun] += $nominal;
+            }else{
+                $pembinaanPerTahun[$tahun] = $nominal;
+            }
+        }
+        $pembinaanPerTahun = collect($pembinaanPerTahun)->map(function ($item, $key) {
+            return [
+                'tahun' => $key,
+                'nominal' => $item
+            ];
+        });
+
+        return $pembinaanPerTahun->values()->all();
+
     }
 
     public function getTopFiveRecent()

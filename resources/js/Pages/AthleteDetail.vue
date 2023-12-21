@@ -693,7 +693,7 @@ function submitData(){
                                         </button>
                                     </div>
                                     <div class="col-span-6 overflow-x-auto" v-if="filteredPrestasiData != 0">
-                                        <table>
+                                        <table class="m-auto w-full">
                                             <thead class="border-b">
                                                 <tr>
                                                     <th class="px-4 py-2">Event</th>
@@ -772,7 +772,7 @@ function submitData(){
                                     <!--     </button> -->
                                     <!-- </div> -->
                                     <div class="col-span-6 overflow-x-auto" v-if="filteredDiklatData != 0">
-                                        <table>
+                                        <table class="m-auto w-full">
                                             <thead class="border-b">
                                                 <tr>
                                                     <th class="px-4 py-2">Nama Kegiatan</th>

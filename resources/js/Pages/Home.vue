@@ -217,7 +217,7 @@
                 <div class="mb-4 flex justify-center items-center w-full">
                     <div class="flex-col items-center">
                         <div class="flex items-center mb-1">
-                            <h5 class="text-xl font-bold leading-none text-gray-900 dark:text-white mr-1">Data Dana Pembinaan</h5>
+                            <h5 class="text-xl font-bold leading-none text-gray-900 dark:text-white mr-1">Data Dana Pembinaan {{ selectedCabor.nama ? `Cabor ` + selectedCabor.nama : `Seluruh Cabor` }} </h5>
                         </div>
                     </div>
                 </div>
@@ -228,39 +228,41 @@
                                     <div data-popover id="clicks-info" role="tooltip" class="absolute z-10 invisible inline-block text-sm text-gray-500 transition-opacity duration-300 bg-white border border-gray-200 rounded-lg shadow-sm opacity-0 w-72 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-400">
                                     </div>
                                 </h5>
-                                <p class="text-gray-900 dark:text-white text-2xl leading-none font-bold">{{formatMoney(totalPembinaan)}}</p>
+                                <p class="text-gray-900 dark:text-white text-2xl leading-none font-bold">{{ formatMoney(totalPembinaanPerCabor) }}</p>
                             </div>
                         </div>
                         <!-- - TODO:  <19-12-23, filter pembinaan percabor> - -->
 
-                        <!-- <div> -->
-                        <!--     <button id="dropdownDefaultButton" -->
-                        <!--         data-dropdown-toggle="lastDaysdropdown" -->
-                        <!--         data-dropdown-placement="bottom" type="button" class="px-3 py-2 inline-flex items-center text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">Last week <svg class="w-2.5 h-2.5 ml-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6"> -->
-                        <!--             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/> -->
-                        <!--     </svg></button> -->
-                        <!--     <div id="lastDaysdropdown" class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700"> -->
-                        <!--         <ul class="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownDefaultButton"> -->
-                        <!--             <li> -->
-                        <!--                 <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Yesterday</a> -->
-                        <!--             </li> -->
-                        <!--             <li> -->
-                        <!--                 <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Today</a> -->
-                        <!--             </li> -->
-                        <!--             <li> -->
-                        <!--                 <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Last 7 days</a> -->
-                        <!--             </li> -->
-                        <!--             <li> -->
-                        <!--                 <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Last 30 days</a> -->
-                        <!--             </li> -->
-                        <!--             <li> -->
-                        <!--                 <a href="#" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Last 90 days</a> -->
-                        <!--             </li> -->
-                        <!--         </ul> -->
-                        <!--     </div> -->
-                        <!-- </div> -->
+                        <div>
+                            <button id="dropdownDefaultButton"
+                                data-dropdown-toggle="lastDaysdropdown"
+                                data-dropdown-placement="bottom" type="button" class="px-3 py-2 inline-flex items-center text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">Pilih cabor
+                                
+                                <svg class="w-2.5 h-2.5 ml-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+                                </svg>
+                            </button>
+                            <div id="lastDaysdropdown" class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700">
+                                <ul class="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownDefaultButton">
+                                    <li v-for="cab in cabor">
+                                        <button
+                                          @click="setCabor(cab)"
+                                          class="w-full px-4 py-2 text-sm text-left text-gray-700 hover:bg-gray-100 hover:text-blue-700 dark:text-gray-200 dark:hover:bg-gray-600 dark:hover:text-white">
+                                          {{cab.nama}}
+                                        </button>
+                                    </li>
+                                    
+                                </ul>
+                            </div>
+                        </div>
                     </div>
-                    <div id="line-chart"></div>
+                    <div 
+                      v-show="pembinaanPerTahun.length != 0 && !chartKosongCabor"
+                      id="line-chart">
+                    </div>
+                    <div 
+                    v-if="chartKosongCabor" class="flex justify-center items-center h-32"> Belum ada data pembinaan </div>
+
                     <!-- <div class="grid grid-cols-1 items-center border-gray-200 border-t dark:border-gray-700 justify-between mt-2.5"> -->
                     <!--     <div class="pt-5"> -->
                     <!--         <a href="#" class="px-5 py-2.5 text-sm font-medium text-white inline-flex items-center bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"> -->
@@ -501,6 +503,7 @@ const props = defineProps({
   recentEvent: Object,
   pembinaanPerTahun: Array,
   totalPembinaan: Number,
+  cabor: Array,
 })
 
 onMounted(() => {
@@ -513,6 +516,8 @@ onMounted(() => {
   if (usePage().props.recentEvent.length == 0) {
       chartKosong.value = true
   }
+
+  totalPembinaanPerCabor.value = props.totalPembinaan
 })
 
 const topFiveAthlete = ref([])
@@ -539,6 +544,9 @@ const getTopFiveAthlete = (event_id) =>{
 }
 
 const selectedEvent = ref({
+})
+
+const selectedCabor = ref({
 })
 
 const pendidikan = ref([
@@ -614,7 +622,47 @@ const changeCabor = (sport) => {
     // - TODO:  <05-12-23, filter by cabor> -
 }
 
+const chartPembinaan = ref(null)
+
 const chartKosong = ref(false)
+const chartKosongCabor = ref(false)
+
+const totalPembinaanPerCabor = ref(0)
+
+const setCabor = (cabor) =>{
+  axios.get(`/getTotalPembinaanPerCabor/${cabor.id}`)
+      .then((response) => {
+          selectedCabor.value = cabor
+          console.log(response.data)
+          if (response.data.length == 0 ) {
+              chartKosongCabor.value = true
+          }else{
+              chartKosongCabor.value = false
+          }
+
+          totalPembinaanPerCabor.value = response.data.reduce((total, pembinaan) => {
+              return total + pembinaan.nominal
+          }, 0)
+
+          console.log(totalPembinaanPerCabor.value)
+          chartPembinaan.value.updateOptions({
+              series: [{
+                  name: 'Pembinaan',
+                  data: response.data.map((pembinaan) => {
+                      return pembinaan.nominal
+                  }),
+              }],
+              xaxis: {
+                  categories: response.data.map((pembinaan) => {
+                      return pembinaan.tahun
+                  }),
+              },
+          })
+      })
+      .catch((error) => {
+          console.log(error)
+      })
+}
 
 const setEvent = (event) => {
     getTopFiveAthlete(event.id)
@@ -871,8 +919,8 @@ const renderCharts = (data) =>{
     }
 
     if (document.getElementById("line-chart") && typeof ApexCharts !== 'undefined') {
-      const chart = new ApexCharts(document.getElementById("line-chart"), options);
-      chart.render();
+      chartPembinaan.value = new ApexCharts(document.getElementById("line-chart"), options);
+      chartPembinaan.value.render();
     }
 
     const optionsColumn = {

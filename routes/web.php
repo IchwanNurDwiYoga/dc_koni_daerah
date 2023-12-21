@@ -117,6 +117,7 @@ Route::middleware('auth')->group(function(){
     Route::get('/setEvent/{id}', [HomeController::class, 'getTotalMedali'])->name('setEvent');
     Route::get('/getTopFive/{id}', [HomeController::class, 'getTopFive'])->name('getTopFive');
     Route::get('/getTopFiveRecent/', [HomeController::class, 'getTopFiveRecent'])->name('getTopFiveRecent');
+    Route::get('/getTotalPembinaanPerCabor/{id}', [HomeController::class, 'getTotalPembinaanPerCabor'])->name('getTotalPembinaanPerCabor');
 
     Route::get('/match', [NomorPertandinganController::class, 'show'])->name('match');
     Route::post('/match', [NomorPertandinganController::class, 'store'])->name('match.store');
