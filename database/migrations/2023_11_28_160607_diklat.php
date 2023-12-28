@@ -12,9 +12,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create($this->table, function (Blueprint $table){
+        Schema::create($this->table, function (Blueprint $table) {
             $table->id();
             $table->foreignId('atlet_id')->constrained('atlet');
+            // $table->bigInteger('linked_id')->unsigned()->nullable();
+            // $table->enum('linked_type', ['atlet', 'pelatih', 'wasit'])->nullable();
             $table->string('kegiatan');
             $table->date('tanggal')->comment('Tanggal pelaksanaan');
             $table->integer('durasi')->comment('Durasi kegiatan');

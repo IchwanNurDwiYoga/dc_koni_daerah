@@ -237,12 +237,12 @@
                             <button id="dropdownDefaultButton"
                                 data-dropdown-toggle="lastDaysdropdown"
                                 data-dropdown-placement="bottom" type="button" class="px-3 py-2 inline-flex items-center text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">Pilih cabor
-                                
+
                                 <svg class="w-2.5 h-2.5 ml-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
                                 </svg>
                             </button>
-                            <div id="lastDaysdropdown" class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700">
+                            <div id="lastDaysdropdown" class="z-50 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44 dark:bg-gray-700">
                                 <ul class="py-2 text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownDefaultButton">
                                     <li v-for="cab in cabor">
                                         <button
@@ -251,16 +251,16 @@
                                           {{cab.nama}}
                                         </button>
                                     </li>
-                                    
+
                                 </ul>
                             </div>
                         </div>
                     </div>
-                    <div 
+                    <div
                       v-show="pembinaanPerTahun.length != 0 && !chartKosongCabor"
                       id="line-chart">
                     </div>
-                    <div 
+                    <div
                     v-if="chartKosongCabor" class="flex justify-center items-center h-32"> Belum ada data pembinaan </div>
 
                     <!-- <div class="grid grid-cols-1 items-center border-gray-200 border-t dark:border-gray-700 justify-between mt-2.5"> -->
@@ -768,6 +768,11 @@ const getTotalPembinaanPerTahun = () => {
         return pembinaan.nominal
     })
 
+    // urutkan array tahun dari yang terkecil ke terbesar
+    tahun.sort((a, b) => {
+        return a - b
+    })
+
     return {
         tahun,
         nominal,
@@ -860,7 +865,7 @@ const renderCharts = (data) =>{
           enabled: false,
         },
         toolbar: {
-          show: false,
+          show: true,
         },
       },
       tooltip: {
@@ -868,9 +873,19 @@ const renderCharts = (data) =>{
         x: {
           show: false,
         },
+        y: {
+          formatter: function (value) {
+            return formatMoney(value)
+          },
+        },
       },
       dataLabels: {
         enabled: false,
+        offsetY: 0,
+        textAnchor: "middle",
+        formatter: function (value) {
+          return formatMoney(value)
+        },
       },
       stroke: {
         width: 6,
@@ -950,7 +965,7 @@ const renderCharts = (data) =>{
         width: "100%",
         height: 800,
         toolbar: {
-          show: false,
+          show: true,
         }
       },
       fill: {

@@ -203,6 +203,11 @@ const getAtletAwarded = (atlet_id) => {
     }
 }
 
+const formatMoney = (nominal) => {
+    console.log(nominal)
+    return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(nominal)
+}
+
 const resetAtlet = (event) => {
     event.preventDefault()
     form.atlet_id = ''
@@ -304,6 +309,10 @@ const getTotalPembinaanPerTahun = () => {
     const total = props.pembinaan.map((item) => {
         return item.nominal
     })
+
+    // urutkan tahun dari yang terkecil
+    tahun.sort((a, b) => a - b)
+
     return {
         tahun,
         total
@@ -322,13 +331,18 @@ const renderCharts = () =>{
           enabled: false,
         },
         toolbar: {
-          show: false,
+          show: true,
         },
       },
       tooltip: {
         enabled: true,
         x: {
           show: false,
+        },
+        y: {
+            formatter: function (seriesName) {
+              return formatMoney(seriesName);
+            },
         },
       },
       dataLabels: {
@@ -627,6 +641,10 @@ function submitData(){
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Status</div>
                                         <div class="px-4 py-2">{{data.profil.status}}</div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Pekerjaan</div>
+                                        <div class="px-4 py-2">{{data.profil.pekerjaan}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Tanggal Lahir</div>
