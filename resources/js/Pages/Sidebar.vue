@@ -148,6 +148,36 @@
                         </li>
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
+                                href="/training"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('training'),
+                                    'hover:text-sky-600': !route().current('training')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconTrafficCone class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Diklat</span>
+                                </div>
+                            </Link>
+                        </li>
+                        <li class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link
+                                href="/fund"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('fund'),
+                                    'hover:text-sky-600': !route().current('fund')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconBusinessplan class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Pembinaan</span>
+                                </div>
+                            </Link>
+                        </li>
+                        <li class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link
                                 href="/coach"
                                 method="GET"
                                 class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
@@ -218,36 +248,6 @@
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconBuildingWarehouse class="h-7 w-7" />
                                     <span class="group-hover:block hidden lg:block">Sarana & Prasarana</span>
-                                </div>
-                            </Link>
-                        </li>
-                        <li class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link
-                                href="/training"
-                                method="GET"
-                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                                :class="{
-                                    'selected': route().current('training'),
-                                    'hover:text-sky-600': !route().current('training')
-                                }">
-                                <div class="w-max flex items-center px-3 gap-4">
-                                    <IconTrafficCone class="h-7 w-7" />
-                                    <span class="group-hover:block hidden lg:block">Diklat</span>
-                                </div>
-                            </Link>
-                        </li>
-                        <li class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link
-                                href="/fund"
-                                method="GET"
-                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                                :class="{
-                                    'selected': route().current('fund'),
-                                    'hover:text-sky-600': !route().current('fund')
-                                }">
-                                <div class="w-max flex items-center px-3 gap-4">
-                                    <IconBusinessplan class="h-7 w-7" />
-                                    <span class="group-hover:block hidden lg:block">Pembinaan</span>
                                 </div>
                             </Link>
                         </li>

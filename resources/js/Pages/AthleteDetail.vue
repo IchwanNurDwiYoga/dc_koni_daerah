@@ -695,21 +695,21 @@ function submitData(){
                         <div class="bg-white p-3 shadow-sm rounded-sm">
                             <div class="grid grid-cols-6">
                                 <div class="xl:col-span-8 col-span-8 grid grid-cols-6">
-                                    <div class="col-span-5 flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
-                                        <span clas="text-green-500">
-                                            <IconFileDescription />
-                                        </span>
-                                        <span class="tracking-wide">Prestasi</span>
-                                    </div>
-                                    <div class="flex items-center justify-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
-                                        <button
-                                            @click="createModal"
-                                            type="button"
-                                            id="create-product-button"
-                                            >
-                                            <IconPlus class="w-4 h-4 mr-1.5" />
-                                        </button>
-                                    </div>
+                                    <!-- <div class="col-span-5 flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3"> -->
+                                    <!--     <span clas="text-green-500"> -->
+                                    <!--         <IconFileDescription /> -->
+                                    <!--     </span> -->
+                                    <!--     <span class="tracking-wide">Prestasi</span> -->
+                                    <!-- </div> -->
+                                    <!-- <div class="flex items-center justify-center space-x-2 font-semibold text-gray-900 leading-8 mb-3"> -->
+                                    <!--     <button -->
+                                    <!--         @click="createModal" -->
+                                    <!--         type="button" -->
+                                    <!--         id="create-product-button" -->
+                                    <!--         > -->
+                                    <!--         <IconPlus class="w-4 h-4 mr-1.5" /> -->
+                                    <!--     </button> -->
+                                    <!-- </div> -->
                                     <div class="col-span-6 overflow-x-auto" v-if="filteredPrestasiData != 0">
                                         <table class="m-auto w-full">
                                             <thead class="border-b">
@@ -720,7 +720,7 @@ function submitData(){
                                                     <th class="px-4 py-2">Nomor Pertandingan</th>
                                                     <th class="px-4 py-2">Fase</th>
                                                     <th class="px-4 py-2">Medali</th>
-                                                    <th class="px-4 py-2">Aksi</th>
+                                                    <!-- <th class="px-4 py-2">Aksi</th> -->
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -732,15 +732,15 @@ function submitData(){
                                                     <td class="border-b px-4 py-2">{{prestasi.nomor_pertandingan.nomor}}</td>
                                                     <td class="border-b px-4 py-2">{{prestasi.fase.fase}}</td>
                                                     <td class="border-b px-4 py-2">{{prestasi.medali == null ? '-' : prestasi.medali}}</td>
-                                                    <td class="border-b px-4 py-2">
-                                                        <button
-                                                            @click="deleteModal(prestasi)"
-                                                            type="button"
-                                                            id="create-product-button"
-                                                            >
-                                                            <IconX class="w-4 h-4 text-red-600 mr-1.5" />
-                                                        </button>
-                                                    </td>
+                                                    <!-- <td class="border-b px-4 py-2"> -->
+                                                    <!--     <button -->
+                                                    <!--         @click="deleteModal(prestasi)" -->
+                                                    <!--         type="button" -->
+                                                    <!--         id="create-product-button" -->
+                                                    <!--         > -->
+                                                    <!--         <IconX class="w-4 h-4 text-red-600 mr-1.5" /> -->
+                                                    <!--     </button> -->
+                                                    <!-- </td> -->
                                                 </tr>
                                             </tbody>
                                         </table>
