@@ -297,7 +297,7 @@ class AtletController extends Controller
         //   ['tahun' => 2021,
         //   'nominal' => 1000000],
         // ]
-        $pembinaan = Pembinaan::where('atlet_id', $id)->with('atlet.profil')->get();
+        $pembinaan = Pembinaan::where('atlet_id', $id)->with('atlet.profil')->orderBy('tahun')->get();
         $pembinaanPerTahun = [];
         foreach ($pembinaan as $pembinaanItem) {
             $tahun = $pembinaanItem->tahun;

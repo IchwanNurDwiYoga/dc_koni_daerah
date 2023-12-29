@@ -311,7 +311,7 @@ const getTotalPembinaanPerTahun = () => {
     })
 
     // urutkan tahun dari yang terkecil
-    tahun.sort((a, b) => a - b)
+    // tahun.sort((a, b) => a - b)
 
     return {
         tahun,

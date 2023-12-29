@@ -62,14 +62,14 @@ class HomeController extends Controller
     }
 
     public function getTotalPembinaanPerCabor($caborId){
-        // get cabor id just from get atlet with cabor id first 
+        // get cabor id just from get atlet with cabor id first
         $atlet = Atlet::where('cabor_id', $caborId)->get();
         $atletId = [];
         foreach ($atlet as $atletItem) {
             $atletId[] = $atletItem->id;
         }
         // get pembinaan with atlet id
-        $pembinaan = Pembinaan::whereIn('atlet_id', $atletId)->get();
+        $pembinaan = Pembinaan::whereIn('atlet_id', $atletId)->orderBy('tahun')->get();
         $pembinaanPerTahun = [];
         foreach ($pembinaan as $pembinaanItem) {
             $tahun = $pembinaanItem->tahun;
@@ -103,7 +103,7 @@ class HomeController extends Controller
         //   ['tahun' => 2021,
         //   'nominal' => 1000000],
         // ]
-        $pembinaan = Pembinaan::all();
+        $pembinaan = Pembinaan::all()->sortBy('tahun');
         $pembinaanPerTahun = [];
         foreach ($pembinaan as $pembinaanItem) {
             $tahun = $pembinaanItem->tahun;
@@ -126,7 +126,7 @@ class HomeController extends Controller
 
     public function getTotalPembinaan()
     {
-        $pembinaan = Pembinaan::all();
+        $pembinaan = Pembinaan::all()->sortBy('tahun');
         $totalPembinaan = 0;
         foreach ($pembinaan as $pembinaanItem) {
             $totalPembinaan += $pembinaanItem->nominal;
