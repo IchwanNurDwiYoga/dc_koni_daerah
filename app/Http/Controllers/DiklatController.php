@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Atlet;
 use App\Models\Diklat;
+use App\Models\Pelatih;
 use App\Models\Sarpras;
+use App\Models\Wasit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -35,7 +37,8 @@ class DiklatController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'kegiatan' => 'required',
-            'atlet_id' => 'required',
+            'peserta_id' => 'required',
+            'status_peserta' => 'required',
             'tanggal' => 'required',
             'lokasi' => 'required',
         ]);
@@ -46,7 +49,8 @@ class DiklatController extends Controller
 
         Diklat::create([
             'kegiatan' => $request->kegiatan,
-            'atlet_id' => $request->atlet_id,
+            'peserta_id' => $request->peserta_id,
+            'status_peserta' => $request->status_peserta, // 'ATLET', 'PELATIH', 'WASIT
             'tanggal' => $request->tanggal,
             'durasi' => $request->durasi,
             'lokasi' => $request->lokasi,
@@ -63,10 +67,25 @@ class DiklatController extends Controller
     public function show(Diklat $diklat)
     {
         $diklat = Diklat::orderBy('created_at', 'desc')->with('atlet.profil')->get();
-        $atlet = Atlet::with('profil')->get();
+        $atlet = Atlet::with(['profil'])->get();
+        $pelatih = Pelatih::with(['profil'])->get();
+        $wasit = Wasit::with(['profil'])->get();
+
+        foreach ($diklat as $key => $value) {
+            if($value->status_peserta === 'ATLET'){
+                $value->nama = $atlet->where('id', $value->peserta_id)->first()->profil->nama;
+            } else if($value->status_peserta === 'PELATIH'){
+                $value->nama = $pelatih->where('id', $value->peserta_id)->first()->profil->nama;
+            } else if($value->status_peserta === 'WASIT'){
+                $value->nama = $wasit->where('id', $value->peserta_id)->first()->profil->nama;
+            }
+        }
+
         return Inertia::render('TrainingCamp', [
             'data' => $diklat,
-            'atlet' => $atlet
+            'atlet' => $atlet,
+            'pelatih' => $pelatih,
+            'wasit' => $wasit,
         ]);
     }
 
@@ -87,7 +106,8 @@ class DiklatController extends Controller
 
         $validator = Validator::make($request->all(), [
             'data.kegiatan' => 'required',
-            'data.atlet_id' => 'required',
+            'data.peserta_id' => 'required',
+            'data.status_peserta' => 'required',
             'data.tanggal' => 'required',
             'data.lokasi' => 'required',
         ]);
@@ -100,7 +120,8 @@ class DiklatController extends Controller
 
         $diklat->update([
             'kegiatan' => $request->data['kegiatan'],
-            'atlet_id' => $request->data['atlet_id'],
+            'peserta_id' => $request->data['peserta_id'],
+            'status_peserta' => $request->data['status_peserta'], // 'ATLET', 'PELATIH', 'WASIT
             'tanggal' => $request->data['tanggal'],
             'durasi' => $request->data['durasi'],
             'lokasi' => $request->data['lokasi'],

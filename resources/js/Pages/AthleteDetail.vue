@@ -695,12 +695,12 @@ function submitData(){
                         <div class="bg-white p-3 shadow-sm rounded-sm">
                             <div class="grid grid-cols-6">
                                 <div class="xl:col-span-8 col-span-8 grid grid-cols-6">
-                                    <!-- <div class="col-span-5 flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3"> -->
-                                    <!--     <span clas="text-green-500"> -->
-                                    <!--         <IconFileDescription /> -->
-                                    <!--     </span> -->
-                                    <!--     <span class="tracking-wide">Prestasi</span> -->
-                                    <!-- </div> -->
+                                    <div class="col-span-5 flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
+                                        <span clas="text-green-500">
+                                            <IconFileDescription />
+                                        </span>
+                                        <span class="tracking-wide">Prestasi</span>
+                                    </div>
                                     <!-- <div class="flex items-center justify-center space-x-2 font-semibold text-gray-900 leading-8 mb-3"> -->
                                     <!--     <button -->
                                     <!--         @click="createModal" -->

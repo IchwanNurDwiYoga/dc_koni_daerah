@@ -26,4 +26,8 @@ class Wasit extends Model
     {
         return $this->belongsTo(Profil::class);
     }
+    // public function diklat()
+    // {
+    //     return $this->hasMany(Diklat::class);
+    // }
 }

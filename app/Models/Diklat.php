@@ -9,13 +9,14 @@ class Diklat extends Model
     protected $table = 'diklat';
 
     protected $fillable = [
-        'atlet_id',
+        'peserta_id',
         'kegiatan',
         'tanggal',
         'durasi',
         'satuan_durasi',
         'lokasi',
-        'keterangan'
+        'keterangan',
+        'status_peserta'
     ];
 
     public function atlet()

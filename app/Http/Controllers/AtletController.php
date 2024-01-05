@@ -177,7 +177,9 @@ class AtletController extends Controller
         $cabor = Cabor::orderBy('created_at', 'desc')->get();
         $nomorPertandingan = NomorPertandingan::orderBy('created_at', 'desc')->get();
         $fase = FasePertandingan::orderBy('created_at', 'desc')->get();
-        $diklat = Diklat::where('atlet_id', $id)->with('atlet.profil')->get();
+        $diklat = Diklat::where('peserta_id', $id)->where('status_peserta', 'ATLET')->get();
+        // $diklat = Diklat::where('atlet_id', $id)->with('atlet.profil')->get();
+
 
         $pembinaan = $this->getTotalPembinaanPerTahun($id);
 

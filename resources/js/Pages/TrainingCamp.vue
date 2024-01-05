@@ -246,7 +246,8 @@
                                         </div>
                                     </th>
                                     <th scope="col" class="p-4">Nama Kegiatan</th>
-                                    <th scope="col" class="p-4">Atlet</th>
+                                    <th scope="col" class="p-4">Nama Peserta</th>
+                                    <th scope="col" class="p-4">Status</th>
                                     <th scope="col" class="p-4">Tanggal</th>
                                     <th scope="col" class="p-4">Durasi</th>
                                     <th scope="col" class="p-4">Lokasi</th>
@@ -294,7 +295,13 @@
                                         <span
                                             >
 
-                                            {{field.atlet.profil.nama}}
+                                            {{field.nama}}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span
+                                            >
+                                            {{ field.status_peserta }}
                                         </span>
                                     </td>
                                     <td class="px-4 py-3">
@@ -416,15 +423,39 @@
                         <div class="grid gap-4 mb-4 sm:grid-cols-2">
                             <div>
                                 <label
+                                    for="event"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih Jenis Peserta
+                                </label>
+                                <select
+                                    v-model="form.status_peserta"
+                                    @change="changeTypeDiklat($event)"
+                                    id="jenis"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih jenis peserta</option>
+                                    <option
+                                        v-for="item in ['ATLET', 'PELATIH', 'WASIT']"
+                                        :key="item"
+                                        :value="item"
+                                        >
+                                        {{item}}
+                                    </option>
+                                </select>
+                            </div>
+                            <div >
+                                <label
                                     for="atlet"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
-                                    Pilih Atlet
+                                    Pilih Peserta
                                 </label>
 
-                                <button id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch1" data-dropdown-placement="bottom"
+                                <button :disabled="form.status_peserta == ''" id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch1" data-dropdown-placement="bottom"
                                     class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" type="button">
-                                    {{form.atlet_id == '' ? 'Pilih atlet' : atletNama}}
+                                    {{form.peserta_id == '' ? 'Pilih peserta' : pesertaNama}}
                                     <IconChevronDown class="w-4 h-4 ml-1.5" />
                                 </button>
 
@@ -437,11 +468,11 @@
                                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
                                                 </svg>
                                             </div>
-                                            <input v-model="cariAtlet" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari atlet">
+                                            <input v-model="cariPeserta" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari peserta">
                                         </div>
                                     </div>
                                     <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
-                                        <li v-for="item in filteredAtlet">
+                                        <li v-for="item in dropdownPeserta">
                                             <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
                                                 <button
                                                     @click="changeEvent($event, item)"
@@ -599,15 +630,39 @@
                     <div class="space-y-4 sm:col-span-3 sm:space-y-6">
                         <div>
                             <label
+                                for="event"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                Pilih Jenis Peserta
+                            </label>
+                            <select
+                                v-model="selectedData.status_peserta"
+                                @change="changeTypeDiklat($event)"
+                                id="jenis"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                required
+                                >
+                                <option value="" disabled>Pilih jenis peserta</option>
+                                <option
+                                    v-for="item in ['ATLET', 'PELATIH', 'WASIT']"
+                                    :key="item"
+                                    :value="item"
+                                    >
+                                    {{item}}
+                                </option>
+                            </select>
+                        </div>
+                        <div>
+                            <label
                                 for="atlet"
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
-                                Pilih Atlet
+                                Pilih Peserta
                             </label>
 
                             <button id="dropdownSearchButton2" data-dropdown-toggle="dropdownSearch2" data-dropdown-placement="bottom"
                                 class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" type="button">
-                                {{selectedAtlet.atlet_id == '' ? 'Pilih atlet' : atletNama}}
+                                {{selectedData.peserta_id == '' ? 'Pilih peserta' : pesertaNama}}
                                 <IconChevronDown class="w-4 h-4 ml-1.5" />
                             </button>
 
@@ -620,11 +675,11 @@
                                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
                                             </svg>
                                         </div>
-                                        <input v-model="selectedData.atlet_id" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari event">
+                                        <input type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari peserta">
                                     </div>
                                 </div>
                                 <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
-                                    <li v-for="item in filteredAtlet">
+                                    <li v-for="item in dropdownPeserta">
                                         <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
                                             <button
                                                 @click="changeEvent($event, item)"
@@ -793,9 +848,15 @@
                     </dd>
                 </dl>
                 <dl class="sm:mb-5">
-                    <dt class="mb-2 font-semibold leading-none text-gray-900 dark:text-white">Atlet</dt>
+                    <dt class="mb-2 font-semibold leading-none text-gray-900 dark:text-white">Peserta</dt>
                     <dd class="mb-4 font-light text-gray-500 sm:mb-5 dark:text-gray-400">
-                        {{selecetedAtletNama}}
+                        {{selectedPesertaNama}}
+                    </dd>
+                </dl>
+                <dl class="sm:mb-5">
+                    <dt class="mb-2 font-semibold leading-none text-gray-900 dark:text-white">Status</dt>
+                    <dd class="mb-4 font-light text-gray-500 sm:mb-5 dark:text-gray-400">
+                        {{selectedData.status_peserta}}
                     </dd>
                 </dl>
                 <div
@@ -985,7 +1046,13 @@ const props = defineProps({
     },
     atlet: {
         type: Array
-    }
+    },
+    pelatih: {
+        type: Array
+    },
+    wasit: {
+        type: Array
+    },
 })
 
 onMounted(() => {
@@ -1010,6 +1077,7 @@ const perPageItems = ref([5, 10, 25, 50 , 100])
 const isPhotoRemoved = ref(false)
 const isPhotoKtpRemoved = ref(false)
 const editedPhoto = ref(null)
+let typeDiklat = ref('')
 let editedData = useForm({
     nama: '',
     jenis: '',
@@ -1036,7 +1104,7 @@ const filterByEventType = (eventType) => {
 const eventSelected = ref('')
 const caborSelected = ref('')
 const nomorPertandingan = ref([])
-const atletNama = ref('')
+const pesertaNama = ref('')
 const caborNama = ref('')
 const nomorPertandinganNama = ref('')
 const faseNama = ref('')
@@ -1049,15 +1117,15 @@ const changeEvent = (event, item) => {
     event.preventDefault()
 
     eventSelected.value = item.id
-    form.atlet_id = item.id
-    atletNama.value = item.profil.nama
+    form.peserta_id = item.id
+    pesertaNama.value = item.profil.nama
     form.cabor_id = ''
     caborSelected.value = ''
     caborNama.value = ''
     form.nomor = ''
     nomorPertandingan.value = ''
     nomorPertandinganNama.value = ''
-    selectedData.value.atlet_id = item.id
+    selectedData.value.peserta_id = item.id
 
 
 
@@ -1112,6 +1180,27 @@ const changeCabor = (event,item) => {
 
 }
 
+const changeTypeDiklat = (event) => {
+    form.peserta_id = ''
+    selectedData.value.peserta_id = ''
+    pesertaNama.value = ''
+    switch (event.target.value) {
+        case 'ATLET':
+            typeDiklat.value = 'ATLET'
+            break;
+        case 'PELATIH':
+            typeDiklat.value = 'PELATIH'
+            break;
+        case 'WASIT':
+            typeDiklat.value = 'WASIT'
+            break;
+        default:
+            typeDiklat.value = ''
+            break;
+
+    }
+}
+
 const resetAtlet = (event) => {
     event.preventDefault()
     form.atlet_id = ''
@@ -1139,11 +1228,23 @@ const addAtlet = (event) => {
 }
 
 const cariCabor = ref('')
-const cariAtlet = ref('')
+const cariPeserta = ref('')
 
 const filteredAtlet = computed(() => {
     return props.atlet.filter((item) => {
-        return item.profil.nama.toLowerCase().includes(cariAtlet.value.toLowerCase())
+        return item.profil.nama.toLowerCase().includes(cariPeserta.value.toLowerCase())
+    })
+})
+
+const filteredWasit = computed(() => {
+    return props.wasit.filter((item) => {
+        return item.profil.nama.toLowerCase().includes(cariPeserta.value.toLowerCase())
+    })
+})
+
+const filteredPelatih = computed(() => {
+    return props.pelatih.filter((item) => {
+        return item.profil.nama.toLowerCase().includes(cariPeserta.value.toLowerCase())
     })
 })
 
@@ -1151,6 +1252,23 @@ const filteredCabor = computed(() => {
     return props.cabor.filter((item) => {
         return item.nama.toLowerCase().includes(cariCabor.value.toLowerCase())
     })
+})
+
+const dropdownPeserta =  computed(() => {
+    switch (typeDiklat.value) {
+        case 'ATLET':
+            return filteredAtlet.value
+            break;
+        case 'PELATIH':
+            return filteredPelatih.value
+            break;
+        case 'WASIT':
+            return filteredWasit.value
+            break;
+        default:
+            return []
+            break;
+    }
 })
 
 
@@ -1183,7 +1301,7 @@ const filteredData = computed(() => {
         })
         totalFilteredData.value = data.length
     }else{
-         data = props.data
+        data = props.data
     }
     return data.slice(start, end)
 })
@@ -1226,7 +1344,8 @@ const onPageChanged = (page) => {
 }
 
 const form = reactive({
-    atlet_id: '',
+    status_peserta: '',
+    peserta_id: '',
     kegiatan: '',
     tanggal: '',
     durasi: '',
@@ -1287,14 +1406,14 @@ const closeModal = () => {
 
 const selectedEventNama = ref('')
 const selectedCaborNama = ref('')
-const selecetedAtletNama = ref('')
+const selectedPesertaNama = ref('')
 
 const previewDrawer = (field) => {
     selectedData.value = Object.assign({}, field)
     //
     // selectedEventNama.value = field.event.nama
     // selectedCaborNama.value = field.cabor.nama
-    selecetedAtletNama.value = field.atlet.profil.nama
+    selectedPesertaNama.value = field.nama
 
     const targetEl = document.querySelector('#drawer-read-product-advanced')
     const drawer = initDrawer(targetEl)
@@ -1310,11 +1429,21 @@ const previewToUpdateDrawer = (field) => {
 }
 
 const updateDrawer = (field) => {
+    console.log(field)
     isPhotoRemoved.value = false
     isPhotoKtpRemoved.value = false
     selectedData.value = Object.assign({}, field)
-    selectedData.atlet_id = field.atlet.id
-    atletNama.value = field.atlet.profil.nama
+    if (field.status_peserta == 'ATLET') {
+        typeDiklat.value = 'ATLET'
+    }else if(field.status_peserta == 'PELATIH'){
+        typeDiklat.value = 'PELATIH'
+    }else if(field.status_peserta == 'WASIT'){
+        typeDiklat.value = 'WASIT'
+    }
+
+    pesertaNama.value = field.nama
+
+
     const targetEl = document.querySelector('#drawer-update-product')
     const drawer = initDrawer(targetEl)
     drawer.show()
@@ -1325,6 +1454,7 @@ const closeDrawer = () => {
     isPhotoRemoved.value = false
     isPhotoKtpRemoved.value = false
     selectedData.value = Object.assign({}, {})
+    pesertaNama.value = ''
     drawer.value.hide()
 }
 
@@ -1339,7 +1469,8 @@ const editFoto = (event) => {
 const editData = () => {
     editedData = {
         kegiatan: selectedData.value.kegiatan,
-        atlet_id: selectedData.value.atlet_id,
+        peserta_id: selectedData.value.peserta_id,
+        status_peserta: selectedData.value.status_peserta,
         lokasi: selectedData.value.lokasi,
         tanggal: selectedData.value.tanggal,
         durasi: selectedData.value.durasi,

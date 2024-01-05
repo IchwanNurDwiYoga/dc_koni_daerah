@@ -14,9 +14,9 @@ return new class extends Migration
     {
         Schema::create($this->table, function (Blueprint $table) {
             $table->id();
-            $table->foreignId('atlet_id')->constrained('atlet');
-            // $table->bigInteger('linked_id')->unsigned()->nullable();
-            // $table->enum('linked_type', ['atlet', 'pelatih', 'wasit'])->nullable();
+            // $table->foreignId('atlet_id')->constrained('atlet');
+            $table->bigInteger('peserta_id')->unsigned()->nullable();
+            $table->enum('status_peserta', ['ATLET', 'PELATIH', 'WASIT'])->nullable();
             $table->string('kegiatan');
             $table->date('tanggal')->comment('Tanggal pelaksanaan');
             $table->integer('durasi')->comment('Durasi kegiatan');
