@@ -887,9 +887,6 @@ const renderCharts = (data) =>{
           return formatMoney(value)
         },
       },
-      stroke: {
-        width: 6,
-      },
       grid: {
         show: true,
         strokeDashArray: 4,
@@ -910,7 +907,8 @@ const renderCharts = (data) =>{
         show: false
       },
       stroke: {
-        curve: 'smooth'
+        curve: 'smooth',
+        width: 6,
       },
       xaxis: {
         categories: getTotalPembinaanPerTahun().tahun,
@@ -967,9 +965,6 @@ const renderCharts = (data) =>{
         toolbar: {
           show: true,
         }
-      },
-      fill: {
-        opacity: 1,
       },
       plotOptions: {
         bar: {

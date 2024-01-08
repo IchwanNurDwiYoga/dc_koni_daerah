@@ -200,7 +200,7 @@ class HomeController extends Controller
         }
     }
 
-    public function getTotalMedali($id = null)
+    public function getTotalMedali($id = null): array
     {
         // Get all cabang olahraga
         $cabors = Cabor::all();

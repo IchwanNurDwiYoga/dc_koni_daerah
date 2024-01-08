@@ -37,7 +37,7 @@ Route::get('/login', [LoginController::class, 'login'])->name('login');
 Route::post('/login', [LoginController::class, 'authenticate']);
 Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
 
-Route::middleware('auth')->group(function(){
+Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::get('/', [HomeController::class, 'show'])->name('home');
     Route::get('/about', [AboutController::class, 'show'])->name('about');
 
