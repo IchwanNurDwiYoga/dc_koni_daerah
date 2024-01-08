@@ -158,12 +158,12 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
     Route::delete('/users', [UserController::class, 'destroySelected'])->name('users.destroySelected');
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
-    Route::post('/role-permission/assign-user2role', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');
-    Route::post('/role-permission/assign-user2role', [RolePermissionController::class, 'assignPermission2Roles'])->name('role-permission.assignPermission2Roles');
+    Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');
+    Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignPermission2Roles'])->name('role-permission.assignPermission2Roles');
 });
 
 Route::middleware(['auth'])->prefix('secret')->name('secret.')->group(function (){
     Route::get('/force-create', [RolePermissionController::class, 'forceCreate'])->name('forceCreate');
-    Route::get('/assign-user2role', [RolePermissionController::class, 'assignUser2Roles'])->name('assignUser2Roles');
+    Route::get('/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('assignUser2Roles');
     Route::get('/assign-permission2roles', [RolePermissionController::class, 'assignPermission2Roles'])->name('assignPermission2Roles');
 });
