@@ -37,7 +37,7 @@ class RolePermissionController extends Controller
 
             if(in_array('auth', $middlewares)) {
                 $list[] = [
-                    'name ' => $route->getName(),
+                    'name' => $route->getName(),
                     'guard_name' => 'web'
                 ];
             }
