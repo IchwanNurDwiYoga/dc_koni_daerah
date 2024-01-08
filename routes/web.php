@@ -160,5 +160,6 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
 
     Route::get('/secret/force-create', [RolePermissionController::class, 'forceCreate'])->name('secret.forceCreate');
-
+    Route::post('/role-permission/assign-user2role', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');
+    Route::post('/role-permission/assign-user2role', [RolePermissionController::class, 'assignPermission2Role'])->name('role-permission.assignPermission2Role');
 });

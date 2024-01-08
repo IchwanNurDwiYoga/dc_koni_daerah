@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Validator;
 use Inertia\Inertia;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 
 class RolePermissionController extends Controller
@@ -27,7 +28,7 @@ class RolePermissionController extends Controller
     {
     }
 
-    public function forceCreate(Request $request)
+    public function forceCreate(Request $request): \Illuminate\Http\JsonResponse
     {
         $allRoutes = Route::getRoutes();
         $list = [];
@@ -99,5 +100,80 @@ class RolePermissionController extends Controller
 
     public function destroyAll()
     {
+    }
+
+    public function assignUser2Roles(Request $request): \Illuminate\Http\JsonResponse
+    {
+        $roles = $request->input('roles');
+        $userId = $request->input('user_id');
+
+        $validator = Validator::make($request->all(), [
+            'roles' => 'required|array',
+            'user_id' => 'required|int'
+        ]);
+
+        if($validator->fails()){
+            return response()->json([
+                'message' => $validator->errors()->messages()
+            ], 401);
+        }
+
+        /*
+         * Check user
+         */
+        $user = User::query()
+            ->where('id', $userId)
+            ->first();
+
+        if (is_null($user)) {
+            return response()->json([
+                'message' => 'User not found'
+            ], 422);
+        }
+
+        /*
+         * Current roles
+         */
+        $currentRoles  = $user->roles()->pluck('name');
+        try {
+            /*
+             * Sync new roles
+             */
+            $user->syncRoles($roles);
+        } catch (\Exception $exception) {
+            /*
+             * restore old roles
+             */
+            $user->syncRoles($currentRoles);
+            return response()
+                ->json(['message' => 'Roles restored'], 422);
+        }
+
+        return response()->json([
+            'message' => 'OK'
+        ]);
+    }
+
+    public function assignPermission2Role(Request $request): \Illuminate\Http\JsonResponse
+    {
+        $request->validate([
+            'permission_id' => 'required',
+            'roles' => 'required|array'
+        ]);
+
+        $permissionId = $request->post('permission_id', 0);
+        $roles = $request->post('roles');
+
+        try {
+            $permission = Permission::findById($permissionId);
+            $permission->syncRoles($roles);
+        } catch (\Exception $exception) {
+            return response()->json([
+                'message' => $exception->getMessage()
+            ]);
+        }
+        return response()->json([
+            'data' => $permission->fresh(['roles', 'users'])
+        ]);
     }
 }
