@@ -251,7 +251,36 @@
                                 </div>
                             </Link>
                         </li>
-
+                        <li class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link
+                                href="/users"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('users'),
+                                    'hover:text-sky-600': !route().current('users')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconUser class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Users</span>
+                                </div>
+                            </Link>
+                        </li>
+                        <li class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link
+                                href="/roles"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('roles'),
+                                    'hover:text-sky-600': !route().current('roles')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconBrandOauth class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Roles</span>
+                                </div>
+                            </Link>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -262,6 +291,8 @@
 <script>
 import { Link } from '@inertiajs/vue3';
 import {IconBusinessplan} from '@tabler/icons-vue';
+import {IconUser} from '@tabler/icons-vue';
+import {IconBrandOauth} from '@tabler/icons-vue';
 import {IconLayersSubtract} from '@tabler/icons-vue';
 import {IconTrafficCone} from '@tabler/icons-vue';
 import {IconCategory} from '@tabler/icons-vue';
@@ -299,7 +330,9 @@ export default {
     IconCategory,
     IconTrafficCone,
     IconBusinessplan,
-    IconLayersSubtract
+    IconLayersSubtract,
+    IconUser,
+    IconBrandOauth
 },
     data() {
         return {

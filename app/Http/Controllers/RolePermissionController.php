@@ -1,0 +1,103 @@
+<?php
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Validator;
+use Inertia\Inertia;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\PermissionRegistrar;
+
+class RolePermissionController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+    }
+
+    public function forceCreate(Request $request)
+    {
+        $allRoutes = Route::getRoutes();
+        $list = [];
+
+        foreach ($allRoutes as $route) {
+            $middlewares = $route->gatherMiddleware() ?? [];
+
+            if(in_array('auth', $middlewares)) {
+                $list[] = [
+                    'name ' => $route->getName(),
+                    'guard_name' => 'web'
+                ];
+            }
+        }
+
+        Permission::query()->upsert(
+            $list,
+            ['name'],
+            ['guard_name']
+        );
+
+        app()->make(PermissionRegistrar::class)->forgetCachedPermissions();
+
+        return response()->json([
+            'message' => 'Permissions created successfully'
+        ]);
+
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(User $user)
+    {
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(User $user)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, $id)
+    {
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy($id)
+    {
+    }
+
+    public function destroySelected(Request $request)
+    {
+    }
+
+    public function destroyAll()
+    {
+    }
+}

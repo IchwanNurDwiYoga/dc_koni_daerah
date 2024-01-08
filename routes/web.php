@@ -17,6 +17,9 @@ use App\Http\Controllers\PrestasiController;
 use App\Http\Controllers\SarprasController;
 use App\Http\Controllers\VenueController;
 use App\Http\Controllers\WasitController;
+use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\RolePermissionController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -146,5 +149,16 @@ Route::middleware('auth')->group(function(){
     Route::delete('/fund/{id}', [PembinaanController::class, 'destroy'])->name('fund.destroy');
     Route::delete('/fund', [PembinaanController::class, 'destroySelected'])->name('fund.destroySelected');
     Route::delete('/trunc/fund', [PembinaanController::class, 'destroyAll'])->name('fund.destroyAll');
+
+    Route::get('/profile/{id}', [ProfilController::class, 'profile'])->name('profile');
+
+    Route::get('/users', [UserController::class, 'show'])->name('users');
+    Route::post('/users', [UserController::class, 'store'])->name('users.store');
+    Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+    Route::delete('/users', [UserController::class, 'destroySelected'])->name('users.destroySelected');
+    Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
+
+    Route::get('/secret/force-create', [RolePermissionController::class, 'forceCreate'])->name('secret.forceCreate');
 
 });
