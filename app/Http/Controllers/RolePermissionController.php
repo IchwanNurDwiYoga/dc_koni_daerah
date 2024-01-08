@@ -154,15 +154,15 @@ class RolePermissionController extends Controller
         ]);
     }
 
-    public function assignPermission2Role(Request $request): \Illuminate\Http\JsonResponse
+    public function assignPermission2Roles(Request $request): \Illuminate\Http\JsonResponse
     {
         $request->validate([
             'permission_id' => 'required',
             'roles' => 'required|array'
         ]);
 
-        $permissionId = $request->post('permission_id', 0);
-        $roles = $request->post('roles');
+        $permissionId = $request->input('permission_id', 0);
+        $roles = $request->input('roles');
 
         try {
             $permission = Permission::findById($permissionId);
