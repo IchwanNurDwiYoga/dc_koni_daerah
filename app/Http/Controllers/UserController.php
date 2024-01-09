@@ -60,7 +60,12 @@ class UserController extends Controller
      */
     public function show(User $user)
     {
-        $user = User::all();
+        $user = User::query()
+            ->with([
+                'roles',
+                'permissions'
+            ])
+            ->get();
         return Inertia::render('UserManagement', [
             'data' => $user,
         ]);
