@@ -42,7 +42,7 @@
                             >
                             <button
                                 @click="createModal"
-                                v-if="$page.props.user.permissions.includes('event.create') || $page.props.auth.user.username === 'Admin'"
+                                v-if="$page.props.user.permissions.includes('event.store') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                 type="button"
                                 id="create-product-button"
                                 class="flex items-center justify-center text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800"
@@ -180,7 +180,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="flex items-center space-x-3 w-full md:w-auto">
+                            <div
+                                v-if="$page.props.user.permissions.includes('event.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="flex items-center space-x-3 w-full md:w-auto">
                                 <button
                                     :disabled="filteredData.length == 0"
                                     id="actionsDropdownButton"
@@ -320,7 +322,7 @@
                                         >
                                         <div class="flex items-center space-x-4">
                                             <button
-                                                v-if="$page.props.user.permissions.includes('event.update') || $page.props.auth.user.username === 'Admin'"
+                                                v-if="$page.props.user.permissions.includes('event.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                                 @click="updateDrawer(field)"
                                                 id="btn-drawer-update"
                                                 type="button"
@@ -341,7 +343,7 @@
                                                 Preview
                                             </button>
                                             <button
-                                                v-if="$page.props.user.permissions.includes('event.destroy') || $page.props.auth.user.username === 'Admin'"
+                                                v-if="$page.props.user.permissions.includes('event.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                                 @click="deleteModal(field)"
                                                 type="button"
                                                 class="flex items-center text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 py-2 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
@@ -761,7 +763,7 @@
                 </div>
                 <div class="flex bottom-0 left-0 justify-center pb-4 space-x-4 w-full">
                     <button
-                        v-if="$page.props.user.permissions.includes('event.update') || $page.props.auth.user.username === 'Admin'"
+                        v-if="$page.props.user.permissions.includes('event.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
                         type="button"
                         class="text-white w-full inline-flex items-center justify-center bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
                         @click="previewToUpdateDrawer(selectedData)"
@@ -770,7 +772,7 @@
                         Edit
                     </button>
                     <button
-                        v-if="$page.props.user.permissions.includes('event.destroy') || $page.props.auth.user.username === 'Admin'"
+                        v-if="$page.props.user.permissions.includes('event.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
                         type="button"
                         class="inline-flex w-full items-center text-white justify-center bg-red-600 hover:bg-red-700 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-red-500 dark:hover:bg-red-600 dark:focus:ring-red-900"
                         @click="deleteModal(selectedData)"
