@@ -41,6 +41,7 @@
                             class="w-full md:w-auto flex flex-col md:flex-row space-y-2 md:space-y-0 items-stretch md:items-center justify-end md:space-x-3 flex-shrink-0"
                             >
                             <button
+                                v-if="$page.props.user.permissions.includes('users.create') || $page.props.auth.user.username === 'Admin'"
                                 @click="createModal"
                                 type="button"
                                 id="create-product-button"
@@ -303,6 +304,7 @@
                                                 type="button"
                                                 aria-controls="drawer-update-product"
                                                 class="py-2 px-3 flex items-center text-sm font-medium text-center text-white bg-primary-700 rounded-lg hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
+                                                v-if="$page.props.user.permissions.includes('users.update') || $page.props.auth.user.username === 'Admin'"
                                                 >
                                                 <IconEdit class="w-4 h-4 mr-2 -ml-0.5" />
                                                 Edit
@@ -318,6 +320,7 @@
                                                 Preview
                                             </button>
                                             <button
+                                                v-if="$page.props.user.permissions.includes('users.destroy') || $page.props.auth.user.username === 'Admin'"
                                                 @click="deleteModal(field)"
                                                 type="button"
                                                 class="flex items-center text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 py-2 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"

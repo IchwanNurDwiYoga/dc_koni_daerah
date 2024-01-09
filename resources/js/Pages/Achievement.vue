@@ -42,6 +42,7 @@
                             >
                             <button
                                 @click="createModal"
+                                v-if="$page.props.user.permissions.includes('achievement.create') || $page.props.auth.user.username === 'Admin'"
                                 type="button"
                                 id="create-product-button"
                                 class="flex items-center justify-center text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800"
@@ -363,6 +364,7 @@
                                                 Preview
                                             </button>
                                             <button
+                                                v-if="$page.props.user.permissions.includes('achievement.update') || $page.props.auth.user.username === 'Admin'"
                                                 @click="verifyModal(field)"
                                                 id="btn-drawer-preview-verify"
                                                 type="button"
@@ -376,6 +378,7 @@
                                                 {{field.is_verified ? 'Batalkan verifikasi' : 'Verifikasi'}}
                                             </button>
                                             <button
+                                                v-if="$page.props.user.permissions.includes('achievement.destroy') || $page.props.auth.user.username === 'Admin'"
                                                 @click="deleteModal(field)"
                                                 type="button"
                                                 class="flex items-center text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 py-2 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
