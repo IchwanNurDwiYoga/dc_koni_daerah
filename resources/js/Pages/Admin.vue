@@ -141,7 +141,7 @@
                             <!--         </div> -->
                             <!--     </div> -->
                             <!-- </div> -->
-                            <div disabled="" class="flex items-center space-x-3 w-full md:w-auto">
+                            <div  class="flex items-center space-x-3 w-full md:w-auto">
                                 <button
                                     :disabled="filteredData.length == 0"
                                     id="perPageAction"
