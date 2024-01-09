@@ -250,6 +250,7 @@
                                     </th>
                                     <th scope="col" class="p-4">Nama User</th>
                                     <th scope="col" class="p-4">Email</th>
+                                    <th scope="col" class="p-4">Roles</th>
                                     <th scope="col" class="p-4">Aksi</th>
                                 </tr>
                             </thead>
@@ -293,6 +294,11 @@
                                         <span
                                             >
                                             {{field.email}}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span v-for="role in field.roles" >
+                                            {{role.name}}
                                         </span>
                                     </td>
                                     <td
@@ -642,8 +648,8 @@
                 </dl>
                 <dl class="sm:mb-5">
                     <dt class="mb-2 font-semibold leading-none text-gray-900 dark:text-white">Roles User</dt>
-                    <dd class="mb-4 font-light text-gray-500 sm:mb-5 dark:text-gray-400">
-                        {{selectedData.roles}}
+                    <dd class="mb-4 font-light text-gray-500 sm:mb-5 dark:text-gray-400" v-for="role in selectedData.roles">
+                        {{role.name}}
                     </dd>
                 </dl>
 
