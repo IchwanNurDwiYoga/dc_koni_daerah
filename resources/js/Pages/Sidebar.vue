@@ -116,7 +116,7 @@
                                 </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('phase') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                        <li v-if="$page.props.user.permissions.includes('athlete') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
                                 href="/athlete"
                                 method="GET"
