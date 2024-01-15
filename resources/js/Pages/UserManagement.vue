@@ -297,8 +297,8 @@
                                         </span>
                                     </td>
                                     <td class="px-4 py-3">
-                                        <span v-for="role in field.roles" >
-                                            {{role.name}}
+                                        <span v-for="role in field.roles">
+                                            <span class="bg-blue-100 text-blue-800 text-2xs font-semibold ml-2 px-1.5 py-0.5 rounded dark:bg-gray-700 dark:text-blue-400 border border-blue-100 dark:border-blue-400"> {{role.name}}</span>
                                         </span>
                                     </td>
                                     <td

@@ -102,7 +102,7 @@ class RolePermissionController extends Controller
     {
     }
 
-    public function assignUser2Roles(Request $request): \Illuminate\Http\JsonResponse
+    public function assignUser2Roles(Request $request): \Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse
     {
         $roles = $request->input('roles');
         $userId = $request->input('user_id');
@@ -145,13 +145,10 @@ class RolePermissionController extends Controller
              * restore old roles
              */
             $user->syncRoles($currentRoles);
-            return response()
-                ->json(['message' => 'Roles restored'], 422);
+            return to_route('users')->with('success', 'Roles restored');
         }
 
-        return response()->json([
-            'message' => 'OK'
-        ]);
+        return to_route('users')->with('success', 'Roles berhasil ditambahkan');
     }
 
     public function assignPermission2Roles(Request $request): \Illuminate\Http\JsonResponse
