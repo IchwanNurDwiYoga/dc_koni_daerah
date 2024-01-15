@@ -328,6 +328,16 @@
                                                 Preview
                                             </button>
                                             <button
+                                                @click="createModalAssignRoles(field)"
+                                                id="btn-drawer-assignroles"
+                                                type="button"
+                                                aria-controls="drawer-read-product-advanced"
+                                                class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+                                            >
+                                                <IconUserPlus class="w-4 h-4 mr-2 -ml-0.5" />
+                                                Roles
+                                            </button>
+                                            <button
                                                 v-if="$page.props.user.permissions.includes('users.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                                 @click="deleteModal(field)"
                                                 type="button"
@@ -461,9 +471,7 @@
                             <div>
                                 <label
                                     for="roles"
-                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                    >Add Roles</label
-                                >
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Add Roles</label>
                                 <input
                                     type="text"
                                     name="roles"
@@ -494,6 +502,72 @@
                         </div>
                     </form>
                 </div>
+                </div>
+            </div>
+            <div
+                id="assign-roles-modal"
+                tabindex="-1"
+                aria-hidden="true"
+                class="hidden mt-4 overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] md:h-full"
+            >
+                <div class="relative w-full max-w-3xl h-full md:h-full">
+                    <!-- Modal content -->
+                    <div class="relative p-4 bg-white rounded-lg shadow dark:bg-gray-800 sm:p-5">
+                        <!-- Modal header -->
+                        <div class="flex justify-between items-center pb-4 mb-4 rounded-t border-b sm:mb-5 dark:border-gray-600">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                                Assign Roles
+                            </h3>
+                            <button
+                                @click="closeModal"
+                                type="button"
+                                class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white"
+                            >
+                                <IconX class="w-5 h-5" />
+                                <span class="sr-only">Close modal</span>
+                            </button>
+                        </div>
+                        <!-- Modal body -->
+                        <form @submit.prevent="submitAssignRoles">
+                            <div class="grid gap-4 mb-4 sm:grid-cols-2">
+                                <div>
+                                    <div class="flex items-center mb-3">
+                                        <input id="assign-roles-standard" checked v-model="formAssignRoles.roles" type="checkbox" value="standard" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                        <label for="assign-roles-standard" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Standard (default)</label>
+                                    </div>
+                                    <div class="flex items-center mb-3">
+                                        <input id="assign-roles-cabor" v-model="formAssignRoles.roles" type="checkbox" value="cabor" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                        <label for="assign-roles-cabor" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Cabor</label>
+                                    </div>
+                                    <div class="flex items-center mb-3">
+                                        <input id="assign-roles-binpres" v-model="formAssignRoles.roles" type="checkbox" value="binpres" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                        <label for="assign-roles-binpres" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Binpres</label>
+                                    </div>
+                                    <div class="flex items-center mb-3">
+                                        <input id="assign-roles-manager" v-model="formAssignRoles.roles" type="checkbox" value="manager" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                        <label for="assign-roles-manager" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Manager (All access)</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
+                                <button
+                                    type="submit"
+                                    class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
+                                >
+                                    Simpan Data
+                                </button>
+                                <button
+                                    type="button"
+                                    class="w-full justify-center sm:w-auto text-gray-500 inline-flex items-center bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-primary-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600"
+                                    @click="closeModal()"
+                                >
+                                    <IconX class="w-4 h-4 mr-2 -ml-1" />
+                                    Discard
+                                </button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
             <!-- drawer component -->
@@ -1072,35 +1146,13 @@ const cariEvent = ref('')
 const cariCabor = ref('')
 const cariAtlet = ref('')
 
-const filteredAtlet = computed(() => {
-    return atlet.value.filter((item) => {
-        console.log(item)
-        return item.profil.nama.toLowerCase().includes(cariAtlet.value.toLowerCase())
-    })
-})
-
-
-const filteredCabor = computed(() => {
-    return props.cabor.filter((item) => {
-        return item.nama.toLowerCase().includes(cariCabor.value.toLowerCase())
-    })
-})
-
-
-const filteredEvent = computed(() => {
-    return props.event.filter((item) => {
-        return item.nama.toLowerCase().includes(cariEvent.value.toLowerCase())
-    })
-})
-
-
 const filteredData = computed(() => {
     const start = (currentPage.value - 1) * perPage.value
     const end = start + perPage.value
     let data = []
     if (search.value && eventArray.value.length <= 0) {
         data = props.data.filter((item) => {
-            return item.event.nama.toLowerCase().includes(search.value.toLowerCase())
+            return item.name.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
     }else if(eventArray.value.length > 0 && !search.value){
@@ -1110,7 +1162,7 @@ const filteredData = computed(() => {
         totalFilteredData.value = data.length
     }else if(eventArray.value.length > 0 && search.value){
         data = props.data.filter((item) => {
-            return eventArray.value.includes(item.cabor.nama) && item.event.nama.toLowerCase().includes(search.value.toLowerCase())
+            return eventArray.value.includes(item.cabor.nama) && item.name.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
     }else{
@@ -1167,6 +1219,11 @@ const form = reactive({
     roles: '',
 })
 
+const formAssignRoles = reactive({
+    roles: ref([]),
+    user_id: 0
+})
+
 const initDrawer = (targetEl) => {
     isDestroyed.value = false
     drawer.value = new Drawer(targetEl, {
@@ -1200,6 +1257,14 @@ const createModal = () => {
     modal.show()
 }
 
+const createModalAssignRoles = (field) => {
+    selectedData.value = Object.assign({}, field)
+    formAssignRoles.user_id = selectedData.value.id
+    const targetEl = document.querySelector('#assign-roles-modal')
+    const modal = initModal(targetEl)
+    modal.show()
+}
+
 const deleteModal = (field) =>{
     selectedData.value = Object.assign({}, field)
     const targetEl = document.querySelector('#delete-modal')
@@ -1220,7 +1285,6 @@ const closeModal = () => {
 
 const verifyModal = (field) => {
     selectedData.value = Object.assign({}, field)
-    console.log(selectedData.value)
     const targetEl = document.querySelector('#verify-modal')
     const modal = initModal(targetEl)
     modal.show()
@@ -1358,6 +1422,20 @@ function submitData(){
         {
             onSuccess: () => {
                 console.log('Data berhasil ditambahkan')
+                closeModal()
+            },
+            onError: (e) => {
+                console.log(e)
+                console.log('Data gagal ditambahkan')
+            }
+        }
+    )
+}
+
+function submitAssignRoles(){
+    router.post('/role-permission/assign-user2roles', formAssignRoles,
+        {
+            onSuccess: () => {
                 closeModal()
             },
             onError: (e) => {
