@@ -256,6 +256,8 @@
                                         </div>
                                     </th>
                                     <th scope="col" class="p-4">Nama</th>
+                                    <th scope="col" class="p-4">Jabatan</th>
+                                    <th scope="col" class="p-4">Bidang</th>
                                     <th scope="col" class="p-4">Aksi</th>
                                 </tr>
                             </thead>
@@ -300,6 +302,16 @@
                                             {{field.profil.gelar_depan}} {{field.profil.nama}} {{field.profil.gelar_belakang}}
                                         </div>
                                     </th>
+                                    <td
+                                        class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                                        >
+                                        {{field.jabatan.nama}}
+                                    </td>
+                                    <td
+                                        class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                                        >
+                                        {{field.unit.nama}}
+                                    </td>
                                     <td
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                                         >
@@ -458,6 +470,30 @@
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                         placeholder="Masukkan gelar belakang"
                                         />
+                            </div>
+                            <div>
+                                <label
+                                    for="jabatan"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Jabatan
+                                </label>
+                                    <select v-model="form.jabatan_id" id="jabatan" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" required>
+                                        <option value="" disabled>Pilih jabatan</option>
+                                        <option v-for="jab in jabatan" :key="jab.id" :value="jab.id">{{jab.nama}}</option>
+                                    </select>
+                            </div>
+                            <div>
+                                <label
+                                    for="unit"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Jabatan
+                                </label>
+                                    <select v-model="form.unit_id" id="unit" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" required>
+                                        <option value="" disabled>Pilih bidang</option>
+                                        <option v-for="un in unit" :key="un.id" :value="un.id">{{un.nama}}</option>
+                                    </select>
                             </div>
                             <div>
                                 <label
@@ -781,6 +817,18 @@
                         </div>
                         <div>
                             <label
+                                for="jabatan"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Jabatan</b>
+                            </label>
+                            <select v-model="selectedData.jabatan_id" id="jabatan" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" required>
+                                <option value="" disabled>Pilih jabatan</option>
+                                <option v-for="jab in jabatan" :key="jab.id" :value="jab.id">{{jab.nama}}</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label
                                 for="jenis-kelamin"
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
@@ -1016,6 +1064,30 @@
                         <dt
                             class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
                             >
+                            Jabatan
+                        </dt>
+                        <dd class="text-gray-500 dark:text-gray-400">
+                            {{selectedJabatanNama}}
+                        </dd>
+                    </div>
+                    <div
+                        class="p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 dark:border-gray-600"
+                        >
+                        <dt
+                            class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
+                            >
+                            Bidang
+                        </dt>
+                        <dd class="text-gray-500 dark:text-gray-400">
+                            {{selectedUnitNama}}
+                        </dd>
+                    </div>
+                    <div
+                        class="p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 dark:border-gray-600"
+                        >
+                        <dt
+                            class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
+                            >
                             Tanggal Lahir
                         </dt>
                         <dd class="text-gray-500 dark:text-gray-400">
@@ -1224,7 +1296,15 @@ const props = defineProps({
     data: {
         type: Array,
         required: true
-    }
+    },
+    jabatan: {
+        type: Array,
+        required: true
+    },
+    unit: {
+        type: Array,
+        required: true
+    },
 })
 
 onMounted(() => {
@@ -1265,6 +1345,8 @@ let editedData = useForm({
 })
 let jabatanArray = ref([])
 const isAllJabatanShowed = ref(false)
+const selectedJabatanNama = ref('')
+const selectedUnitNama = ref('')
 
 const jabatanItems = computed(()=>{
     const items = []
@@ -1354,7 +1436,8 @@ const form = reactive({
     alamat: '',
     foto: '',
     foto_ktp: '',
-    jabatan: '',
+    jabatan_id: '',
+    unit_id: '',
     gelar_depan: '',
     gelar_belakang: '',
     jenis_kelamin: '',
@@ -1421,6 +1504,10 @@ const closeModal = () => {
 const previewDrawer = (field) => {
     selectedData.value = Object.assign({}, field.profil)
     selectedData.value.pengurus_id = field.id
+    selectedData.value.jabatan_id = field.jabatan.id
+    selectedData.value.unit_id = field.unit.id
+    selectedJabatanNama.value = field.jabatan.nama
+    selectedUnitNama.value = field.unit.nama
     const targetEl = document.querySelector('#drawer-read-product-advanced')
     const drawer = initDrawer(targetEl)
     drawer.show()
@@ -1429,6 +1516,9 @@ const previewDrawer = (field) => {
 const previewToUpdateDrawer = (field) => {
     closeDrawer()
     selectedData.value = Object.assign({}, field)
+    selectedData.value.jabatan_id = field.jabatan_id
+    selectedData.value.unit_id = field.unit_id
+    console.log(selectedData.value)
     const targetEl = document.querySelector('#drawer-update-product')
     const drawer = initDrawer(targetEl)
     drawer.show()
@@ -1438,6 +1528,8 @@ const updateDrawer = (field) => {
     isPhotoRemoved.value = false
     isPhotoKtpRemoved.value = false
     selectedData.value = Object.assign({}, field.profil)
+    selectedData.value.jabatan_id = field.jabatan.id
+    selectedData.value.unit_id = field.unit.id
     selectedData.value.pengurus_id = field.id
     const targetEl = document.querySelector('#drawer-update-product')
     const drawer = initDrawer(targetEl)
@@ -1483,6 +1575,8 @@ const editData = () => {
         jabatan: selectedData.value.jabatan,
         gelar_depan: selectedData.value.gelar_depan,
         gelar_belakang: selectedData.value.gelar_belakang,
+        jabatan_id: selectedData.value.jabatan_id,
+        unit_id: selectedData.value.unit_id,
         jenis_kelamin: selectedData.value.jenis_kelamin,
         nik: selectedData.value.nik,
         nomor_hp: selectedData.value.nomor_hp,

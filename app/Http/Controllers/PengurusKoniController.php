@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Jabatan;
 use App\Models\PengurusKoni;
 use App\Models\Profil;
+use App\Models\Unit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Inertia\Inertia;
@@ -34,6 +36,8 @@ class PengurusKoniController extends Controller
         $validator = Validator::make($request->all(), [
             'nama' => 'required',
             'nik' => 'required | unique:profil,nik',
+            'jabatan_id' => 'required',
+            'unit_id' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -88,6 +92,8 @@ class PengurusKoniController extends Controller
 
         PengurusKoni::create([
             'profil_id' => $profil->id,
+            'unit_id' => $request->unit_id,
+            'jabatan_id' => $request->jabatan_id,
         ]);
 
         return to_route('admin')->with('success', 'Data berhasil ditambahkan');
@@ -98,10 +104,14 @@ class PengurusKoniController extends Controller
      */
     public function show()
     {
-        $pengurusKoni = PengurusKoni::orderBy('created_at', 'DESC')->with('profil')->get();
+        $pengurusKoni = PengurusKoni::orderBy('created_at', 'DESC')->with('profil', 'jabatan', 'unit')->get();
+        $jabatan = Jabatan::all();
+        $unit = Unit::all();
 
         return Inertia::render('Admin', [
             'data' => $pengurusKoni,
+            'jabatan' => $jabatan,
+            'unit' => $unit,
         ]);
     }
 
@@ -124,6 +134,8 @@ class PengurusKoniController extends Controller
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
             'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
+            'data.jabatan_id' => 'required',
+            'data.unit_id' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -188,6 +200,11 @@ class PengurusKoniController extends Controller
             'foto_ktp' => $foto_ktp,
             'nik' => $request->data['nik'],
             'pendidikan_terakhir' => $request->data['pendidikan_terakhir'],
+        ]);
+
+        $pengurusKoni->update([
+            'unit_id' => $request->data['unit_id'],
+            'jabatan_id' => $request->data['jabatan_id'],
         ]);
 
         return to_route('admin')->with('success', 'Data berhasil diubah');
