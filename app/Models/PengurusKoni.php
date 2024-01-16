@@ -17,7 +17,7 @@ class PengurusKoni extends Model
         'tanggal_mulai',
         'tanggal_akhir',
         'unit_id',
-        'jabatan',
+        'jabatan_id',
         'is_aktif'
     ];
 
@@ -35,5 +35,10 @@ class PengurusKoni extends Model
     public function unit(): BelongsTo
     {
         return $this->belongsTo(Unit::class);
+    }
+
+    public function jabatan(): BelongsTo
+    {
+        return $this->belongsTo(Jabatan::class);
     }
 }
