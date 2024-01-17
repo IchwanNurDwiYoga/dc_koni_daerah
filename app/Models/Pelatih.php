@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Pelatih extends Model
 {
@@ -26,8 +27,8 @@ class Pelatih extends Model
     {
         return $this->belongsTo(Profil::class);
     }
-    // public function diklat()
-    // {
-    //     return $this->hasMany(Diklat::class);
-    // }
+    public function diklat(): HasMany
+    {
+        return $this->hasMany(Diklat::class, 'peserta_id');
+    }
 }

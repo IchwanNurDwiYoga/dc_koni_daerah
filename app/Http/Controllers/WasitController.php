@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cabor;
+use App\Models\Diklat;
 use App\Models\Profil;
 use App\Models\Wasit;
 use Illuminate\Http\Request;
@@ -84,8 +85,14 @@ class WasitController extends Controller
      */
     public function show(Wasit $wasit)
     {
-        $wasit = Wasit::orderBy('created_at', 'DESC')->with('cabor')->with('profil')->get();
+        $wasit = Wasit::query()
+            ->orderBy('created_at', 'DESC')
+            ->with('cabor')
+            ->with('profil')
+            ->with('diklat')
+            ->get();
         $cabor= Cabor::all();
+
         return Inertia::render('Referee', [
             'data' => $wasit,
             'cabor' => $cabor

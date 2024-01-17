@@ -84,7 +84,12 @@ class PelatihController extends Controller
      */
     public function show(Pelatih $pelatih)
     {
-        $pelatih = Pelatih::orderBy('created_at', 'DESC')->with('profil')->with('cabor')->get();
+        $pelatih = Pelatih::query()
+            ->orderBy('created_at', 'DESC')
+            ->with('profil')
+            ->with('cabor')
+            ->with('diklat')
+            ->get();
         $cabor = Cabor::all();
 
         return Inertia::render('Coach', [

@@ -19,6 +19,11 @@ class Diklat extends Model
         'status_peserta'
     ];
 
+    protected $casts = [
+        'durasi' => 'int',
+        'tanggal' => 'date'
+    ];
+
     public function atlet()
     {
         return $this->belongsTo(Atlet::class);

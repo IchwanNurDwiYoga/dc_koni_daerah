@@ -258,6 +258,7 @@
                                     </th>
                                     <th scope="col" class="p-4">Nama Wasit</th>
                                     <th scope="col" class="p-4">Cabang Olahraga</th>
+                                    <th scope="col" class="p-4">Jumlah diklat</th>
                                     <th scope="col" class="p-4">Aksi</th>
                                 </tr>
                             </thead>
@@ -307,6 +308,11 @@
                                             class="text-xs font-medium px-2 py-0.5 rounded"
                                             >
                                                 {{field.cabor.nama}}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span>
+                                            <span class="bg-blue-100 text-blue-800 text-2xs font-semibold ml-2 px-1.5 py-0.5 rounded dark:bg-gray-700 dark:text-blue-400 border border-blue-100 dark:border-blue-400"> {{field.diklat.length}} diklat</span>
                                         </span>
                                     </td>
                                     <td
@@ -820,6 +826,27 @@
                         <span>{{selectedData.alamat}}</span>
                     </dd>
                 </div>
+                <div
+                    class="col-span-2 mb-5 p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 sm:col-span-1 dark:border-gray-600"
+                >
+                    <dt
+                        class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
+                    >
+                        Diklat
+                    </dt>
+                    <dd class="flex items-center text-gray-500 dark:text-gray-400">
+                        <div v-if="selectedDiklatData.length">
+                            <ol class="max-w-md space-y-1 text-gray-500 list-decimal list-inside dark:text-gray-400">
+                                <li v-for="diklat in selectedDiklatData">
+                                    <span class="font-semibold text-gray-900 dark:text-white">{{diklat.kegiatan}}</span> pada <span class="font-semibold text-gray-900 dark:text-white">{{diklat.tanggal}}</span> [{{diklat.durasi}} {{diklat.satuan_durasi}}]
+                                </li>
+                            </ol>
+                        </div>
+                        <div v-else>
+                            <em>Tidak ada diklat</em>
+                        </div>
+                    </dd>
+                </div>
                 <div class="flex bottom-0 left-0 justify-center pb-4 space-x-4 w-full">
                     <button
                         v-if="$page.props.user.permissions.includes('referee.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
@@ -1033,6 +1060,7 @@ let editedData = useForm({
 let caborArray = ref([])
 const isAllCaborShowed = ref(false)
 const selectedCaborData = ref({})
+const selectedDiklatData = ref([])
 
 const caborItems = computed(() => {
     const items = props.cabor
@@ -1177,6 +1205,7 @@ const closeModal = () => {
 const previewDrawer = (field) => {
     selectedData.value = Object.assign({}, field.profil)
     selectedCaborData.value = Object.assign({}, field.cabor)
+    selectedDiklatData.value = Object.assign([], field.diklat)
     selectedData.value.wasit_id = field.id
     selectedData.value.cabor_id = field.cabor.id
     const targetEl = document.querySelector('#drawer-read-product-advanced')
