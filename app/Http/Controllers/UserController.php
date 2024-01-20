@@ -62,6 +62,7 @@ class UserController extends Controller
     public function show(User $user)
     {
         $user = User::query()
+            ->whereNot('email', 'admin@koniriau.org')
             ->with([
                 'roles',
                 'permissions'
