@@ -529,24 +529,24 @@
                         </div>
                         <!-- Modal body -->
                         <form @submit.prevent="submitAssignRoles">
-                            <div class="grid gap-4 mb-4 sm:grid-cols-2">
+                            <div class="flex items-center p-4 mb-4 text-sm text-blue-800 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400" role="alert">
+                                <svg class="flex-shrink-0 inline w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+                                </svg>
+                                <span class="sr-only">Hak akses</span>
                                 <div>
-                                    <div class="flex items-center mb-3">
-                                        <input id="assign-roles-standard" checked v-model="formAssignRoles.roles" type="checkbox" value="standard" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                                        <label for="assign-roles-standard" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Standard (default)</label>
+                                    User dapat memiliki beberapa role sekaligus. User yang diizinkan mengakses sistem, setidaknya memiliki hak akses <span class="font-medium">standard (default)</span>
+                                </div>
+                            </div>
+                            <div class="grid gap-4 mb-4 sm:grid-cols-2">
+                                <div v-if="roles.length">
+                                    <div class="flex items-center mb-3" v-for="role in roles">
+                                        <input :id="'assign-roles-'+role.name" v-model="formAssignRoles.roles" type="checkbox" :value="role.name" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                        <label :for="'assign-roles-'+role.name" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">{{role.description ?? role.name}}</label>
                                     </div>
-                                    <div class="flex items-center mb-3">
-                                        <input id="assign-roles-cabor" v-model="formAssignRoles.roles" type="checkbox" value="cabor" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                                        <label for="assign-roles-cabor" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Cabor</label>
-                                    </div>
-                                    <div class="flex items-center mb-3">
-                                        <input id="assign-roles-binpres" v-model="formAssignRoles.roles" type="checkbox" value="binpres" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                                        <label for="assign-roles-binpres" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Binpres</label>
-                                    </div>
-                                    <div class="flex items-center mb-3">
-                                        <input id="assign-roles-manager" v-model="formAssignRoles.roles" type="checkbox" value="manager" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
-                                        <label for="assign-roles-manager" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">Manager (All access)</label>
-                                    </div>
+                                </div>
+                                <div v-else>
+                                    <em>Hak akses belum ditentukan</em>
                                 </div>
                             </div>
                             <div
@@ -948,26 +948,9 @@ const props = defineProps({
         type: Array,
         required: true
     },
-    // event: {
-    //     type: Array,
-    //     required: true
-    // },
-    // cabor: {
-    //     type: Array,
-    //     required: true
-    // },
-    // nomorPertandingans: {
-    //     type: Array,
-    //     required: true
-    // },
-    // fase: {
-    //     type: Array,
-    //     required: true
-    // },
-    // atlet: {
-    //     type: Array,
-    //     required: true
-    // },
+    roles: {
+        type: Array
+    }
 })
 
 onMounted(() => {
@@ -994,6 +977,7 @@ const isPhotoKtpRemoved = ref(false)
 const editedPhoto = ref(null)
 const confirmPassword = ref('')
 const error = ref('')
+
 let editedData = useForm({
     nama: '',
     jenis: '',

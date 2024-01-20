@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Inertia\Inertia;
+use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
@@ -66,8 +67,13 @@ class UserController extends Controller
                 'permissions'
             ])
             ->get();
+        $roles = Role::query()
+            ->orderBy('name')
+            ->get(['name', 'description'])
+            ->toArray();
         return Inertia::render('UserManagement', [
             'data' => $user,
+            'roles' => $roles
         ]);
     }
 
