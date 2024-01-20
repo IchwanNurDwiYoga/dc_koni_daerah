@@ -552,7 +552,9 @@
                             <div
                                 class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
                                 <button
+                                    :disabled="!isEnableToAssignRole"
                                     type="submit"
+                                    :class="{'cursor-not-allowed': !isEnableToAssignRole}"
                                     class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
                                 >
                                     Simpan Data
@@ -1043,6 +1045,11 @@ const changeEvent = (event, item) => {
     console.log(eventSelected.value)
 }
 
+
+const isEnableToAssignRole = computed(() => {
+    return formAssignRoles.roles.length > 0
+})
+
 const changeCabor = (event,item) => {
     event.preventDefault()
     caborSelected.value = item.id
@@ -1204,7 +1211,7 @@ const form = reactive({
 })
 
 const formAssignRoles = reactive({
-    roles: ref([]),
+    roles: [],
     user_id: 0
 })
 
@@ -1244,6 +1251,10 @@ const createModal = () => {
 const createModalAssignRoles = (field) => {
     selectedData.value = Object.assign({}, field)
     formAssignRoles.user_id = selectedData.value.id
+    const currentRolesName = field.roles.map(function (value){
+        return value.name
+    })
+    formAssignRoles.roles = currentRolesName
     const targetEl = document.querySelector('#assign-roles-modal')
     const modal = initModal(targetEl)
     modal.show()
