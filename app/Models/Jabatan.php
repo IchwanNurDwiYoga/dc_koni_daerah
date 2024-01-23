@@ -11,4 +11,9 @@ class Jabatan extends Model
     protected $fillable = [
         'nama',
     ];
+
+    public function pengurusKoni()
+    {
+        return $this->hasMany(PengurusKoni::class);
+    }
 }

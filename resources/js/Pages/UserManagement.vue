@@ -725,7 +725,7 @@
                 <dl class="sm:mb-5">
                     <dt class="mb-2 font-semibold leading-none text-gray-900 dark:text-white">Roles User</dt>
                     <dd class="mb-4 font-light text-gray-500 sm:mb-5 dark:text-gray-400" v-for="role in selectedData.roles">
-                        {{role.name}}
+                        {{role.name}} ({{role.description}})
                     </dd>
                 </dl>
 

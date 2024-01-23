@@ -250,6 +250,7 @@
                                         </div>
                                     </th>
                                     <th scope="col" class="p-4">Nama</th>
+                                    <th scope="col" class="p-4">Cabang Olahraga</th>
                                     <th scope="col" class="p-4">Tahun Pengadaan </th>
                                     <th scope="col" class="p-4">Jumlah</th>
                                     <th scope="col" class="p-4">Kondisi Baik</th>
@@ -291,6 +292,14 @@
                                         >
                                         <div class="flex items-center mr-3">
                                                 {{field.nama}}
+                                        </div>
+                                    </th>
+                                    <th
+                                        scope="row"
+                                        class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                                        >
+                                        <div class="flex items-center mr-3">
+                                                {{field.cabor.nama}}
                                         </div>
                                     </th>
                                     <td class="px-4 py-3">
@@ -431,6 +440,17 @@
                             </div>
                             <div>
                                 <label
+                                    for="cabor"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >Cabang Olahraga</label
+                                >
+                                <select id="cabor" name="cabor" v-model="form.cabor_id" class="block w-full p-2.5 text-sm border border-gray-300 rounded-lg focus:ring-primary-600 focus:border-primary-600 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                                    <option value="" disabled selected>Pilih cabang olahraga</option>
+                                    <option v-for="cab in cabor" :key="cab.id" :value="cab.id">{{cab.nama}}</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
                                     for="tahun-pengadaan"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >Tahun Pengadaan</label
@@ -559,6 +579,21 @@
                         </div>
 
                     </div>
+                    <div class="space-y-4 sm:col-span-2 sm:space-y-6">
+                        <div>
+                            <label
+                                for="cabor"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Cabor</b>
+                            </label>
+                            <select id="cabor" name="cabor" v-model="selectedData.cabor_id" class="block w-full p-2.5 text-sm border border-gray-300 rounded-lg focus:ring-primary-600 focus:border-primary-600 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                                <option value="" disabled selected>Pilih cabang olahraga</option>
+                                <option v-for="cab in cabor" :key="cab.id" :value="cab.id">{{cab.nama}}</option>
+                            </select>
+                        </div>
+
+                    </div>
                     <div class="space-y-4 sm:space-y-6">
                         <div>
                             <label
@@ -660,6 +695,12 @@
                     <dt class="mb-2 font-semibold leading-none text-gray-900 dark:text-white">Nama pengadaan</dt>
                     <dd class="mb-4 font-light text-gray-500 sm:mb-5 dark:text-gray-400">
                         {{selectedData.nama}}
+                    </dd>
+                </dl>
+                <dl class="sm:mb-5">
+                    <dt class="mb-2 font-semibold leading-none text-gray-900 dark:text-white">Nama Cabang Olahraga</dt>
+                    <dd class="mb-4 font-light text-gray-500 sm:mb-5 dark:text-gray-400">
+                        {{selectedCaborNama}}
                     </dd>
                 </dl>
                 <dl class="sm:mb-5">
@@ -860,6 +901,10 @@ const props = defineProps({
         type: Array,
         required: true
     },
+    cabor: {
+        type: Array,
+        required: true
+    },
 })
 
 onMounted(() => {
@@ -871,6 +916,7 @@ const title = computed(() => {
 })
 
 const selectedData = ref({})
+const selectedCaborNama = ref('')
 const drawer = ref(null)
 const modal = ref(null)
 const isDestroyed = ref(false)
@@ -975,6 +1021,7 @@ const form = reactive({
     jumlah: '',
     kondisi_baik: '',
     kondisi_rusak: '',
+    cabor_id: '',
 })
 
 const initDrawer = (targetEl) => {
@@ -1030,8 +1077,7 @@ const closeModal = () => {
 
 const previewDrawer = (field) => {
     selectedData.value = Object.assign({}, field)
-
-
+    selectedCaborNama.value = field.cabor.nama
     const targetEl = document.querySelector('#drawer-read-product-advanced')
     const drawer = initDrawer(targetEl)
     drawer.show()
@@ -1040,6 +1086,7 @@ const previewDrawer = (field) => {
 const previewToUpdateDrawer = (field) => {
     closeDrawer()
     selectedData.value = Object.assign({}, field)
+    selectedCaborNama.value = field.cabor.nama
     const targetEl = document.querySelector('#drawer-update-product')
     const drawer = initDrawer(targetEl)
     drawer.show()
@@ -1077,6 +1124,7 @@ const editData = () => {
         jumlah: selectedData.value.jumlah,
         kondisi_baik: selectedData.value.kondisi_baik,
         kondisi_rusak: selectedData.value.kondisi_rusak,
+        cabor_id: selectedData.value.cabor_id,
     }
 
 

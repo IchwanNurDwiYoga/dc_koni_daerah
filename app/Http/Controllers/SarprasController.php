@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cabor;
 use App\Models\Sarpras;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -33,6 +34,7 @@ class SarprasController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'nama' => 'required',
+            'cabor_id' => 'required',
         ]);
 
         if ($validator->fails()) {
@@ -45,6 +47,7 @@ class SarprasController extends Controller
             'jumlah' => $request->jumlah,
             'kondisi_baik' => $request->kondisi_baik,
             'kondisi_rusak' => $request->kondisi_rusak,
+            'cabor_id' => $request->cabor_id,
         ]);
 
         return to_route('facility')->with('success', 'Data berhasil ditambahkan');
@@ -55,9 +58,11 @@ class SarprasController extends Controller
      */
     public function show(Sarpras $sarpras)
     {
-        $sarpras = Sarpras::orderBy('created_at', 'desc')->get();
+        $sarpras = Sarpras::orderBy('created_at', 'desc')->with('cabor')->get();
+        $cabor = Cabor::all();
         return Inertia::render('Facility', [
-            'data' => $sarpras
+            'data' => $sarpras,
+            'cabor' => $cabor
         ]);
     }
 
@@ -78,6 +83,7 @@ class SarprasController extends Controller
 
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
+            'data.cabor_id' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -92,6 +98,7 @@ class SarprasController extends Controller
             'jumlah' => $request->data['jumlah'],
             'kondisi_baik' => $request->data['kondisi_baik'],
             'kondisi_rusak' => $request->data['kondisi_rusak'],
+            'cabor_id' => $request->data['cabor_id'],
         ]);
 
         return to_route('facility')->with('success', 'Data berhasil diubah');
