@@ -17,5 +17,11 @@ class Sarpras extends Model
         'jumlah',
         'kondisi_baik',
         'kondisi_rusak',
+        'cabor_id'
     ];
+
+    public function cabor()
+    {
+        return $this->belongsTo(Cabor::class);
+    }
 }

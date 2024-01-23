@@ -64,4 +64,9 @@ class Cabor extends Model
     {
         return $this->hasMany(NomorPertandingan::class);
     }
+
+    public function sarpras()
+    {
+        return $this->hasMany(Sarpras::class);
+    }
 }

@@ -15,6 +15,7 @@ return new class extends Migration
         Schema::create($this->table, function (Blueprint $table){
             $table->id();
             $table->string('nama');
+            $table->foreignId('cabor_id')->constrained('cabor')->onDelete('cascade');
             $table->year('tahun_pengadaan');
             $table->integer('jumlah')->comment('Jumlah barang');
             $table->integer('kondisi_baik');
