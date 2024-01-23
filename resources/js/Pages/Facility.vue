@@ -579,7 +579,7 @@
                         </div>
 
                     </div>
-                    <div class="space-y-4 sm:col-span-2 sm:space-y-6">
+                    <div class="space-y-4 sm:space-y-6">
                         <div>
                             <label
                                 for="cabor"
@@ -592,9 +592,6 @@
                                 <option v-for="cab in cabor" :key="cab.id" :value="cab.id">{{cab.nama}}</option>
                             </select>
                         </div>
-
-                    </div>
-                    <div class="space-y-4 sm:space-y-6">
                         <div>
                             <label
                                 for="jumlah"
