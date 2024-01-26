@@ -402,33 +402,69 @@
                     </div>
                     <!-- Modal body -->
                     <form @submit.prevent="submitData">
+                        <div class="flex items-center p-4 mb-4 text-sm text-blue-800 border border-blue-300 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-400 dark:border-blue-800" role="alert">
+                            <svg class="flex-shrink-0 inline w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+                            </svg>
+                            <span class="sr-only">Info</span>
+                            <div>
+                                User yang dapat mengakses sistem harus terdata sebagai pengurus koni, pengurus cabor atau atlet
+                            </div>
+                        </div>
                         <div class="grid gap-4 mb-4 sm:grid-cols-2">
                             <div>
                                 <label
-                                    for="nama"
+                                    for="atlet"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                    >Nama</label
                                 >
-                                <input
-                                    type="text"
-                                    name="nama"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    placeholder="Masukkan nama user"
-                                    v-model="form.name"
-                                    required=""
-                                    />
+                                    Pilih Data
+                                </label>
+
+                                <button id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch1" data-dropdown-placement="bottom"
+                                        class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" type="button">
+                                    {{form.profil_id == '' ? 'Pilih data' : profilNama}}
+                                    <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                </button>
+
+                                <div id="dropdownSearch1" class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                                    <div class="p-3">
+                                        <label for="input-group-search" class="sr-only">Cari</label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                                <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                                                </svg>
+                                            </div>
+                                            <input v-model="cariProfil" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari data">
+                                        </div>
+                                    </div>
+                                    <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
+                                        <li v-for="item in filteredProfil">
+                                            <div class="flex items-start ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                                <button
+                                                    @click="changeEventFilter($event, item)"
+                                                    class="py-2 text-sm text-gray-900 dark:text-gray-300"
+                                                >
+                                                    {{item.nama}}
+                                                </button>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+
                             </div>
                             <div>
                                 <label
                                     for="email"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                    >Email</label
+                                    >Email (Auto)</label
                                 >
                                 <input
                                     type="email"
                                     name="email"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    placeholder="Masukkan email"
+                                    disabled
+                                    class="bg-gray-100 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 cursor-not-allowed dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                    placeholder="Email"
                                     v-model="form.email"
                                     required=""
                                     />
@@ -952,7 +988,10 @@ const props = defineProps({
     },
     roles: {
         type: Array
-    }
+    },
+    profiles: {
+        type: Array
+    },
 })
 
 onMounted(() => {
@@ -979,6 +1018,7 @@ const isPhotoKtpRemoved = ref(false)
 const editedPhoto = ref(null)
 const confirmPassword = ref('')
 const error = ref('')
+const profilNama = ref('')
 
 let editedData = useForm({
     nama: '',
@@ -1002,6 +1042,12 @@ const filterByEventType = (eventType) => {
     }
 }
 
+const filteredProfil = computed(() => {
+    return props.profiles.filter((item) => {
+        return item.nama.toLowerCase().includes(cariProfil.value.toLowerCase())
+    })
+})
+
 const eventSelected = ref('')
 const caborSelected = ref('')
 const nomorPertandingan = ref([])
@@ -1019,30 +1065,17 @@ const selectedNomorPertandinganNama = ref('')
 const selectedFaseNama = ref('')
 const selectedAtletNama = ref([])
 
-const changeEvent = (event, item) => {
+const changeEventFilter = (event, item) => {
     // dont submit form when button click changeEvent
     event.preventDefault()
-
-    eventSelected.value = item.id
-    form.event = item.id
-    eventNama.value = item.nama
-    form.cabor = ''
-    caborSelected.value = ''
-    caborNama.value = ''
-    form.nomor_pertandingan = ''
-    nomorPertandingan.value = ''
-    nomorPertandinganNama.value = ''
-    form.fase = ''
-    faseNama.value = ''
-    form.medali = ''
-    form.atlet_id = ''
-
+    form.profil_id = item.id
+    profilNama.value = item.nama
+    form.name = item.nama
+    form.email = item.email
     // close dropdown
     const dropdown = document.querySelector('#dropdownSearch1')
     dropdown.classList.remove('show')
     dropdown.classList.add('hidden')
-
-    console.log(eventSelected.value)
 }
 
 
@@ -1135,7 +1168,7 @@ const addAtlet = (event) => {
 
 const cariEvent = ref('')
 const cariCabor = ref('')
-const cariAtlet = ref('')
+const cariProfil = ref('')
 
 const filteredData = computed(() => {
     const start = (currentPage.value - 1) * perPage.value
@@ -1208,6 +1241,7 @@ const form = reactive({
     email: '',
     password: '',
     roles: '',
+    profil_id: ''
 })
 
 const formAssignRoles = reactive({

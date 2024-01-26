@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Models\Profil;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -72,9 +73,15 @@ class UserController extends Controller
             ->orderBy('name')
             ->get(['name', 'description'])
             ->toArray();
+
+        $profiles = Profil::query()
+            ->select(['id', 'nama', 'email'])
+            ->get();
+
         return Inertia::render('UserManagement', [
             'data' => $user,
-            'roles' => $roles
+            'roles' => $roles,
+            'profiles' => $profiles->toArray()
         ]);
     }
 
