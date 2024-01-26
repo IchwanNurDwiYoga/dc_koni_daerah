@@ -96,7 +96,7 @@ class ProfilController extends Controller
         $profil = Profil::find($id);
 
         $validator = Validator::make($request->all(), [
-            
+
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -106,7 +106,7 @@ class ProfilController extends Controller
         }
 
         $profil->update([
-            
+
         ]);
 
         return to_route('profile')->with('success', 'Profil berhasil diubah');
@@ -136,5 +136,22 @@ class ProfilController extends Controller
         DB::table('profil')->delete();
 
         return to_route('profile')->with(['success' => "Semua Profil berhasil dihapus"]);
+    }
+
+    public function asyncSearch(Request $request): \Illuminate\Http\JsonResponse
+    {
+        $keyword = $request->input('query');
+        $profil = Profil::query()
+            ->select(['nama', 'id', 'email'])
+            ->where('nama', 'like', '%'.$keyword.'%')
+            ->limit(25)
+            ->orderBy('nama')
+            ->get()
+            ->toArray();
+        $data = [];
+        if(!empty($profil)){
+            $data = $profil;
+        }
+        return response()->json($data);
     }
 }

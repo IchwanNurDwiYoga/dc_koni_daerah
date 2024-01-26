@@ -173,22 +173,5 @@ class UserController extends Controller
 
         return to_route('users')->with(['success' => "Semua user berhasil dihapus"]);
     }
-
-    public function asyncSearch(Request $request): \Illuminate\Http\JsonResponse
-    {
-        $keyword = $request->input('query');
-        $profil = Profil::query()
-            ->select(['nama', 'id', 'email'])
-            ->where('nama', 'like', '%'.$keyword.'%')
-            ->limit(25)
-            ->orderBy('nama')
-            ->get()
-            ->toArray();
-        $data = [];
-        if(!empty($profil)){
-            $data = $profil;
-        }
-        return response()->json($data);
-    }
 }
 

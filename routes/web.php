@@ -150,15 +150,15 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/fund', [PembinaanController::class, 'destroySelected'])->name('fund.destroySelected');
     Route::delete('/trunc/fund', [PembinaanController::class, 'destroyAll'])->name('fund.destroyAll');
 
-    Route::get('/profile/{id}', [ProfilController::class, 'profile'])->name('profile');
     Route::get('/profile', [ProfilController::class, 'show'])->name('profile.show');
+    Route::get('/profile/async-search', [ProfilController::class, 'asyncSearch'])->name('profile.async-search');
+    Route::get('/profile/{id}', [ProfilController::class, 'profile'])->name('profile');
 
     Route::get('/users', [UserController::class, 'show'])->name('users');
     Route::post('/users', [UserController::class, 'store'])->name('users.store');
     Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
     Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
     Route::delete('/users', [UserController::class, 'destroySelected'])->name('users.destroySelected');
-    Route::get('/users/async-search', [UserController::class, 'asyncSearch'])->name('users.async-search');
 
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');

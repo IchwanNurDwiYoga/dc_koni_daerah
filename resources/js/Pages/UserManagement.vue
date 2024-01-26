@@ -1049,7 +1049,7 @@ const searhProfilResult = ref([])
 const onSearch = () => {
     const query = cariProfil.value
     if(query.length >= 3){
-        axios.get(`/users/async-search?query=${query}`)
+        axios.get(`/profile/async-search?query=${query}`)
             .then((response) => {
                 searhProfilResult.value = response.data
             })
