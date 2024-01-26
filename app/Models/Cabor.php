@@ -69,4 +69,85 @@ class Cabor extends Model
     {
         return $this->hasMany(Sarpras::class);
     }
+
+    public static function getByRoleCabor()
+    {
+        $cabor = Cabor::query();
+
+        $caborId = self::getIdByRole();
+
+        if($caborId > 0){
+            /*
+             * Get Cabor ID
+             * and filter it
+             */
+            $cabor = $cabor
+                ->where('id', $caborId);
+        }else if($caborId === 0){
+            /*
+             * return empty data
+             */
+            $cabor->limit(0);
+        }
+        return $cabor;
+    }
+
+    /**
+     * @return int
+     * 0 -> Data not found
+     * 1 -> data found
+     * -1 -> show all data
+     */
+    public static function getIdByRole(): int
+    {
+        /*
+         * User's roles
+         */
+        $roles = request()
+            ->user()
+            ->roles();
+
+        /*
+         * Cek apakah user memiliki role 'cabor'
+         * Data harus sesuai cabor
+         */
+        $userRoles = $roles
+            ->pluck('name')
+            ->toArray();
+
+        if(in_array('cabor', $userRoles)){
+            /*
+             * Cek data profil
+             */
+            $profilId = request()->user()->profil_id;
+            $profil = Profil::query()
+                ->where('id', $profilId)
+                ->first();
+            if(is_null($profil)){
+                /*
+                 * Check if user is administrator
+                 */
+                if(request()->user()->email == 'admin@koniriau.org'){
+                    return -1;
+                }
+                return 0;
+            }
+
+            /*
+             * Cek pengurus cabor
+             */
+            $pengurusCabor = PengurusProvinsiCabor::query()
+                ->where('profil_id', $profilId)
+                ->first();
+            if(is_null($pengurusCabor)){
+                return 0;
+            }
+
+            /*
+             * Return cabor id
+             */
+            return $pengurusCabor->cabor_id;
+        }
+        return -1;
+    }
 }

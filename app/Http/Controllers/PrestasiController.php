@@ -67,17 +67,18 @@ class PrestasiController extends Controller
     {
         $prestasi = Prestasi::orderBy('created_at', 'desc')->with('cabor', 'event', 'nomor_pertandingan', 'fase')->get();
         $event = Event::orderBy('created_at', 'desc')->get();
-        $cabor = Cabor::orderBy('created_at', 'desc')->get();
+        $cabor = Cabor::getByRoleCabor()
+            ->orderBy('created_at', 'desc')
+            ->get();
         $nomorPertandingan = NomorPertandingan::orderBy('created_at', 'desc')->get();
         $fase = FasePertandingan::orderBy('created_at', 'desc')->get();
-        $atlet = Atlet::orderBy('created_at', 'desc')->with('profil')->with('cabor')->get();
+
         return Inertia::render('Achievement', [
             'data' => $prestasi,
             'event' => $event,
             'cabor' => $cabor,
             'nomorPertandingans' => $nomorPertandingan,
             'fase' => $fase,
-            // 'atlet' => $atlet,
         ]);
     }
 
@@ -90,7 +91,8 @@ class PrestasiController extends Controller
 
     public function getAtlet($caborId)
     {
-        $atlet = Atlet::where('cabor_id', $caborId)->with('profil')->get();
+        $atlet = Atlet::getByRoleCabor()
+            ->with('profil')->get();
 
         return response()->json($atlet);
     }

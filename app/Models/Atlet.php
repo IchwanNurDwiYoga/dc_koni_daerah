@@ -44,4 +44,26 @@ class Atlet extends Model
     {
         return $this->hasMany(Pembinaan::class);
     }
+
+    public static function getByRoleCabor()
+    {
+        $atlet = Atlet::query();
+
+        $caborId = Cabor::getIdByRole();
+
+        if($caborId > 0){
+            /*
+             * Get Cabor ID
+             * and filter it
+             */
+            $atlet = $atlet
+                ->where('cabor_id', $caborId);
+        }else if($caborId === 0){
+            /*
+             * return empty data
+             */
+            $atlet = $atlet->limit(0);
+        }
+        return $atlet;
+    }
 }

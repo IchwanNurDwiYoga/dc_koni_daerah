@@ -136,58 +136,15 @@ class AtletController extends Controller
      */
     public function show(Request $request, Atlet $atlet)
     {
-        /*
-         * Cek role user
-         * Jika user memiliki role "cabor"
-         * Atlet yang ditampilkan hanya di cabor itu saja
-         */
-        $atlet = Atlet::query()
+        $atlet = Atlet::getByRoleCabor()
             ->orderBy('created_at', 'DESC')
             ->with('cabor')
-            ->with('profil');
-        /*
-         * User's roles
-         */
-        $roles = $request
-            ->user()
-            ->roles();
-        /*
-         * Cek apakah user memiliki role 'cabor'
-         * Data harus sesuai cabor
-         */
-        $userRoles = $roles
-            ->pluck('name')
-            ->toArray();
-        if(in_array('cabor', $userRoles)){
-            /*
-             * Cek cabor apa?
-             */
-            $profilId = $request->user()->profil_id;
-            $profil = Profil::query()
-                ->where('id', $profilId)
-                ->first();
-            if(is_null($profil)){
-                abort(404);
-            }
-            /*
-             * Cek pengurus cabor
-             */
-            $pengurusCabor = PengurusProvinsiCabor::query()
-                ->where('profil_id', $profilId)
-                ->first();
-            if(is_null($pengurusCabor)){
-                abort(404);
-            }
-            /*
-             * Get Cabor ID
-             */
-            $caborId = $pengurusCabor->cabor_id;
-            $atlet = $atlet
-                ->where('cabor_id', $caborId);
-        }
+            ->with('profil')
+            ->get();
 
-        $atlet =  $atlet->get();
-        $cabor = Cabor::all();
+        $cabor = Cabor::getByRoleCabor()
+            ->orderBy('nama')
+            ->get();
 
         return Inertia::render('Athlete', [
             'data' => $atlet,
