@@ -151,6 +151,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/trunc/fund', [PembinaanController::class, 'destroyAll'])->name('fund.destroyAll');
 
     Route::get('/profile/{id}', [ProfilController::class, 'profile'])->name('profile');
+    Route::get('/profile', [ProfilController::class, 'show'])->name('profile.show');
 
     Route::get('/users', [UserController::class, 'show'])->name('users');
     Route::post('/users', [UserController::class, 'store'])->name('users.store');

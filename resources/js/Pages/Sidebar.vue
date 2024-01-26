@@ -266,6 +266,21 @@
                                 </div>
                             </Link>
                         </li>
+                        <li v-if="$page.props.user.permissions.includes('profile') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link
+                                href="/profile"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('profile.show'),
+                                    'hover:text-sky-600': !route().current('profile.show')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconUser class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Profil</span>
+                                </div>
+                            </Link>
+                        </li>
                         <!-- <li v-if="$page.props.user.permissions.includes('roles') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full"> -->
                         <!--     <Link -->
                         <!--         href="/roles" -->
