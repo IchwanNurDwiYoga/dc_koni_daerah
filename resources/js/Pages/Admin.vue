@@ -50,6 +50,14 @@
                                 <IconPlus class="w-4 h-4 mr-1.5" />
                                 Tambah pengurus
                             </button>
+
+                            <download-excel
+                                :data="data"
+                                :fields="excelFields"
+                                class="flex items-center justify-center text-white bg-green-700 pointer-type hover:bg-green-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800"
+                                >
+                                Export Excel
+                            </download-excel>
                             <!-- <button -->
                             <!--     :disabled="filteredData.length == 0" -->
                             <!--     id="filterDropdownButton" -->
@@ -488,7 +496,7 @@
                                     for="unit"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
-                                    Jabatan
+                                    Bidang
                                 </label>
                                     <select v-model="form.unit_id" id="unit" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" required>
                                         <option value="" disabled>Pilih bidang</option>
@@ -1389,7 +1397,7 @@ const filteredData = computed(() => {
         })
         totalFilteredData.value = data.length
     }else{
-         data = props.data
+        data = props.data
     }
     return data.slice(start, end)
 })
@@ -1446,6 +1454,39 @@ const form = reactive({
     pendidikan: '',
     tanggal_lahir: '',
     tempat_lahir: '',
+})
+
+const excelFields = ref({
+    "Nama": {
+        callback: (row) => {
+            let gelar_depan = row.profil.gelar_depan ? row.profil.gelar_depan : ""
+            let gelar_belakang = row.profil.gelar_belakang ? row.profil.gelar_belakang : ""
+            return gelar_depan + " " + row.profil.nama + " " + gelar_belakang
+        }
+    },
+    "NIK": "profil.nik",
+    "Jenis Kelamin": {
+        callback: (row) => {
+            return row.profil.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan'
+        }
+    },
+    "Nomor HP": "profil.nomor_hp",
+    "Pendidikan Terakhir": "profil.pendidikan_terakhir",
+    "Tempat Lahir": "profil.tempat_lahir",
+    "Tanggal Lahir": {
+        callback: (row) => {
+            return dateFormat(row.profil.tanggal_lahir)
+        }
+    },
+    "Alamat": "profil.alamat",
+    "Jabatan": "jabatan.nama",
+    "Unit": {
+        callback: (row) => {
+            return row.unit.nama + "(" + row.unit.keterangan + ")"
+        }
+    },
+    "Tanggal Mulai": "tanggal_mulai",
+    "Tanggal Selesai": "tanggal_selesai",
 })
 
 const initDrawer = (targetEl) => {
@@ -1749,6 +1790,9 @@ const resetFilter = () => {
     @apply absolute top-0 right-0 left-0 bottom-0 w-full block;
 }
 
+.pointer-type {
+    cursor: pointer;
+}
 .disabled-link {
     pointer-events: none; /* Mencegah tautan diklik */
     color: #ccc; /* Ganti warna untuk menunjukkan non-interactivity */

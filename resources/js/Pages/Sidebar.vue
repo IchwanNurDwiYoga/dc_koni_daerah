@@ -57,6 +57,21 @@
                                 </div>
                             </Link>
                         </li>
+                        <li v-if="$page.props.user.permissions.includes('sports') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link
+                                href="/sports"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('sports'),
+                                    'hover:text-sky-600': !route().current('sports')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconOlympics class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Cabor</span>
+                                </div>
+                            </Link>
+                        </li>
                         <li v-if="$page.props.user.permissions.includes('sports-admin') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
                                 href="/sports-admin"
@@ -71,18 +86,18 @@
                                 </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('sports') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                        <li v-if="$page.props.user.permissions.includes('event') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
-                                href="/sports"
+                                href="/event"
                                 method="GET"
                                 class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
                                 :class="{
-                                    'selected': route().current('sports'),
-                                    'hover:text-sky-600': !route().current('sports')
+                                    'selected': route().current('event'),
+                                    'hover:text-sky-600': !route().current('event')
                                 }">
                                 <div class="w-max flex items-center px-3 gap-4">
-                                    <IconOlympics class="h-7 w-7" />
-                                    <span class="group-hover:block hidden lg:block">Cabor</span>
+                                    <IconCalendarEvent class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Event</span>
                                 </div>
                             </Link>
                         </li>
@@ -218,21 +233,6 @@
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconBuildingEstate class="h-7 w-7" />
                                     <span class="group-hover:block hidden lg:block">Venue</span>
-                                </div>
-                            </Link>
-                        </li>
-                        <li v-if="$page.props.user.permissions.includes('event') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link
-                                href="/event"
-                                method="GET"
-                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                                :class="{
-                                    'selected': route().current('event'),
-                                    'hover:text-sky-600': !route().current('event')
-                                }">
-                                <div class="w-max flex items-center px-3 gap-4">
-                                    <IconCalendarEvent class="h-7 w-7" />
-                                    <span class="group-hover:block hidden lg:block">Event</span>
                                 </div>
                             </Link>
                         </li>
