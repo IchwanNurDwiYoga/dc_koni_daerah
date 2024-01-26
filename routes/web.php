@@ -157,6 +157,8 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
     Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
     Route::delete('/users', [UserController::class, 'destroySelected'])->name('users.destroySelected');
+    Route::get('/users/async-search', [UserController::class, 'asyncSearch'])->name('users.async-search');
+
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');
     Route::post('/role-permission/assign-permissoin2roles', [RolePermissionController::class, 'assignPermission2Roles'])->name('role-permission.assignPermission2Roles');

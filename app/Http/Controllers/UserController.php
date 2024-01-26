@@ -35,7 +35,8 @@ class UserController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'password' => 'required',
-            'profil_id' => 'required|int'
+            'profil_id' => 'required|int',
+            'email' => 'required'
         ]);
 
         if ($validator->fails()) {
@@ -69,8 +70,9 @@ class UserController extends Controller
 
         $user = User::create([
             'name' => $profil->nama,
-            'email' => $profil->email,
-            'password' => Hash::make($request->password)
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'profil_id' => $profilId
         ]);
 
         if(isset($request->roles)){
@@ -133,13 +135,13 @@ class UserController extends Controller
         if (isset($request->data['password'])) {
             $user->update([
                 'name' => $profil->nama,
-                'email' => $profil->email,
+                'email' => $request->data['email'],
                 'password' => $request->data['password']
             ]);
         }else{
             $user->update([
                 'name' => $profil->nama,
-                'email' => $profil->email,
+                'email' => $request->data['email'],
             ]);
         }
 
@@ -170,6 +172,23 @@ class UserController extends Controller
         DB::table('user')->delete();
 
         return to_route('users')->with(['success' => "Semua user berhasil dihapus"]);
+    }
+
+    public function asyncSearch(Request $request): \Illuminate\Http\JsonResponse
+    {
+        $keyword = $request->input('query');
+        $profil = Profil::query()
+            ->select(['nama', 'id', 'email'])
+            ->where('nama', 'like', '%'.$keyword.'%')
+            ->limit(25)
+            ->orderBy('nama')
+            ->get()
+            ->toArray();
+        $data = [];
+        if(!empty($profil)){
+            $data = $profil;
+        }
+        return response()->json($data);
     }
 }
 

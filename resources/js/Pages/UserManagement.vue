@@ -435,18 +435,18 @@
                                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
                                                 </svg>
                                             </div>
-                                            <input v-model="cariProfil" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari data">
+                                            <input autocomplete="off" v-model="cariProfil" @input="onSearch" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Ketik min 3 karakter">
                                         </div>
                                     </div>
                                     <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
-                                        <li v-for="item in filteredProfil">
+                                        <li v-for="item in searhProfilResult">
                                             <div class="flex items-start ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
-                                                <button
+                                                <a
                                                     @click="changeEventFilter($event, item)"
                                                     class="py-2 text-sm text-gray-900 dark:text-gray-300"
                                                 >
                                                     {{item.nama}}
-                                                </button>
+                                                </a>
                                             </div>
                                         </li>
                                     </ul>
@@ -457,13 +457,12 @@
                                 <label
                                     for="email"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                    >Email (Auto)</label
+                                    >Email (untuk masuk ke sistem)</label
                                 >
                                 <input
                                     type="email"
                                     name="email"
-                                    disabled
-                                    class="bg-gray-100 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 cursor-not-allowed dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Email"
                                     v-model="form.email"
                                     required=""
@@ -623,6 +622,9 @@
                     >
                     Edit Data
                 </h3>
+                <div class="p-4 mb-4 text-sm text-yellow-800 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300" role="alert">
+                    Nama user akan diupdate berdasarkan data profil
+                </div>
                     <button
                         @click="closeDrawer()"
                         type="button"
@@ -643,7 +645,8 @@
                         <input
                             type="text"
                             name="nama"
-                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                            disabled
+                            class="bg-gray-100 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 cursor-not-allowed dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500"
                             v-model="selectedData.name"
                             placeholder="Masukkan nama user"
                             required=""
@@ -1042,6 +1045,20 @@ const filterByEventType = (eventType) => {
     }
 }
 
+const searhProfilResult = ref([])
+const onSearch = () => {
+    const query = cariProfil.value
+    if(query.length >= 3){
+        axios.get(`/users/async-search?query=${query}`)
+            .then((response) => {
+                searhProfilResult.value = response.data
+            })
+            .catch((error) => {
+                console.log(error)
+            })
+    }
+}
+
 const filteredProfil = computed(() => {
     return props.profiles.filter((item) => {
         return item.nama.toLowerCase().includes(cariProfil.value.toLowerCase())
@@ -1072,6 +1089,7 @@ const changeEventFilter = (event, item) => {
     profilNama.value = item.nama
     form.name = item.nama
     form.email = item.email
+    cariProfil.value = ''
     // close dropdown
     const dropdown = document.querySelector('#dropdownSearch1')
     dropdown.classList.remove('show')
@@ -1240,7 +1258,7 @@ const form = reactive({
     name: '',
     email: '',
     password: '',
-    roles: '',
+    roles: 'default',
     profil_id: ''
 })
 
@@ -1405,6 +1423,7 @@ const editData = () => {
         name: selectedData.value.name,
         email: selectedData.value.email,
         password: selectedData.value.newPassword,
+        profil_id: selectedData.value.profil_id,
         roles: selectedData.value.roles,
     }
 
