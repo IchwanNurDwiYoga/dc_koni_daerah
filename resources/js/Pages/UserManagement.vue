@@ -1450,12 +1450,10 @@ function submitData(){
     router.post('/users', form,
         {
             onSuccess: () => {
-                console.log('Data berhasil ditambahkan')
                 closeModal()
             },
             onError: (e) => {
                 console.log(e)
-                console.log('Data gagal ditambahkan')
             }
         }
     )
