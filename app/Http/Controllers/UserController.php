@@ -34,19 +34,42 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'name' => 'required ',
-            'email' => 'required',
             'password' => 'required',
+            'profil_id' => 'required|int'
         ]);
 
         if ($validator->fails()) {
             return to_route('users')->with('error', $validator->errors()->first());
         }
 
+        $profilId = $request->input('profil_id', 0);
+
+        /*
+         * Get profil
+         */
+        $profil = Profil::query()
+            ->where('id', $profilId)
+            ->first();
+
+        if(is_null($profil)){
+            return to_route('users')->with('error', 'Profil tidak ditemukan');
+        }
+
+        /*
+         * Check existing data
+         */
+        $isUserExist = User::query()
+            ->where('profil_id', $profilId)
+            ->orWhere('email', $request->email)
+            ->exists();
+        if($isUserExist){
+            return to_route('users')->with('error', 'User sudah ada');
+        }
+
 
         $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
+            'name' => $profil->nama,
+            'email' => $profil->email,
             'password' => Hash::make($request->password)
         ]);
 
@@ -99,28 +122,24 @@ class UserController extends Controller
     public function update(Request $request, $id)
     {
         $user = User::find($id);
+        $profil = Profil::query()
+            ->where('id', $user->profil_id)
+            ->first();
 
-        $validator = Validator::make($request->all(), [
-            'data.name' => 'required',
-            'data.email' => 'required',
-        ]);
-
-        $validator->getTranslator()->setLocale('id');
-
-        if ($validator->fails()) {
-            return to_route('users')->with('error', $validator->errors()->first());
+        if(is_null($profil)){
+            return to_route('users')->with('error', 'Profil tidak ditemukan');
         }
 
         if (isset($request->data['password'])) {
             $user->update([
-                'name' => $request->data['name'],
-                'email' => $request->data['email'],
+                'name' => $profil->nama,
+                'email' => $profil->email,
                 'password' => $request->data['password']
             ]);
         }else{
             $user->update([
-                'name' => $request->data['name'],
-                'email' => $request->data['email'],
+                'name' => $profil->nama,
+                'email' => $profil->email,
             ]);
         }
 
