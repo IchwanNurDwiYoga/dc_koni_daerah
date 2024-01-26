@@ -90,7 +90,8 @@ class PelatihController extends Controller
             ->with('cabor')
             ->with('diklat')
             ->get();
-        $cabor = Cabor::all();
+        $cabor = Cabor::getByRoleCabor()
+            ->get();
 
         return Inertia::render('Coach', [
             'data' => $pelatih,

@@ -69,7 +69,9 @@ class NomorPertandinganController extends Controller
     public function show(NomorPertandingan $nomorPertandingan)
     {
         $event = Event::orderBy('created_at', 'desc')->get();
-        $cabor = Cabor::orderBy('created_at', 'desc')->get();
+        $cabor = Cabor::getByRoleCabor()
+            ->orderBy('created_at', 'desc')
+            ->get();
         $nomorPertandingan = NomorPertandingan::orderBy('created_at', 'desc')->with('cabor', 'event')->get();
         return Inertia::render('MatchNumber', [
             'data' => $nomorPertandingan,

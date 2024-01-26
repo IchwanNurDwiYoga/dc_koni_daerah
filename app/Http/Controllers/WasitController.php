@@ -91,7 +91,8 @@ class WasitController extends Controller
             ->with('profil')
             ->with('diklat')
             ->get();
-        $cabor= Cabor::all();
+        $cabor= Cabor::getByRoleCabor()
+            ->get();
 
         return Inertia::render('Referee', [
             'data' => $wasit,
