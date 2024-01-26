@@ -31,7 +31,7 @@ class UserController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): \Illuminate\Http\RedirectResponse
     {
         $validator = Validator::make($request->all(), [
             'password' => 'required',
@@ -75,9 +75,11 @@ class UserController extends Controller
             'profil_id' => $profilId
         ]);
 
-        if(isset($request->roles)){
-            $user->syncRoles($request->roles);
-        }
+        /*
+         * Assign default role
+         */
+        $defaultRole = config('permission.role_default');
+        $user->syncRoles($defaultRole);
 
         return to_route('users')->with('success', 'User berhasil ditambahkan');
     }

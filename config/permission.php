@@ -1,6 +1,10 @@
 <?php
 
 return [
+    /*
+     * Default user role
+     */
+    'role_default' => env('ROLE_DEFAULT', 'default'),
 
     'models' => [
 
