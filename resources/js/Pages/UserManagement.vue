@@ -506,7 +506,7 @@
                             <div>
                                 <label
                                     for="roles"
-                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Add Roles</label>
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Default role</label>
                                 <input
                                     type="text"
                                     name="roles"
