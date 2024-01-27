@@ -67,7 +67,7 @@ class DiklatController extends Controller
     public function show(Diklat $diklat)
     {
         $diklat = Diklat::getByRoleCabor()
-            ->rderBy('created_at', 'desc')
+            ->orderBy('created_at', 'desc')
             ->with('atlet.profil')->get();
 
         $atlet = Atlet::getByRoleCabor()
