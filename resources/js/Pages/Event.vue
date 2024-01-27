@@ -1147,8 +1147,6 @@ const editData = () => {
 
     !isPhotoRemoved.value ? foto = selectedData.value.foto : foto = editedPhoto.value
 
-    console.log(isPhotoRemoved.value)
-
     editedData = {
         nama: selectedData.value.nama,
         jenis: selectedData.value.jenis,
@@ -1167,12 +1165,10 @@ const editData = () => {
         },
         {
             onSuccess: () => {
-                console.log('Data berhasil diubah')
                 closeDrawer()
             },
             onError: (e) => {
                 console.log(e)
-                console.log('Data gagal diubah')
             }
         }
     )
@@ -1185,11 +1181,9 @@ const deleteData = (id) => {
             if (drawer.value) {
                 closeDrawer()
             }
-            console.log('Data berhasil dihapus')
         },
         onError: (e) => {
             console.log(e)
-            console.log('Data gagal dihapus')
         }
     })
 }
@@ -1198,12 +1192,10 @@ function submitData(){
     router.post('/event', form,
         {
             onSuccess: () => {
-                console.log('Data berhasil ditambahkan')
                 closeModal()
             },
             onError: (e) => {
                 console.log(e)
-                console.log('Data gagal ditambahkan')
             }
         }
     )
@@ -1251,11 +1243,9 @@ function deleteSelectedData(){
             if (drawer.value) {
                 closeDrawer()
             }
-            console.log('Data berhasil dihapus')
         },
         onError: (e) => {
             console.log(e)
-            console.log('Data gagal dihapus')
         }
     })
 }
@@ -1267,10 +1257,8 @@ function deleteAllData(){
             if (drawer.value) {
                 closeDrawer()
             }
-            console.log('Data berhasil dihapus')
         },
         onError: () => {
-            console.log('Data gagal dihapus')
         }
     })
 }

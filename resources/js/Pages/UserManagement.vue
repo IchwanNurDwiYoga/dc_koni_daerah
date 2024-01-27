@@ -1112,7 +1112,6 @@ const changeCabor = (event,item) => {
     dropdown.classList.add('hidden')
     axios.get(`/getNomorPertandingan/${eventSelected.value}/${caborSelected.value}`)
         .then((response) => {
-            console.log(response.data)
             nomorPertandingan.value = response.data
         })
         .catch((error) => {
@@ -1121,7 +1120,6 @@ const changeCabor = (event,item) => {
 
     axios.get(`/getAtlet/${caborSelected.value}`)
         .then((response) => {
-            console.log(response.data)
             atlet.value = response.data
         })
         .catch((error) => {
@@ -1133,10 +1131,8 @@ const changeCabor = (event,item) => {
 const getAtletAwarded = (atlet_id) => {
     selectedAtletNama.value = []
     for(let i = 0; i < atlet_id.length; i++){
-        console.log(atlet_id[i])
         axios.get(`/getAtletAwarded/${atlet_id[i]}`)
             .then((response) => {
-                console.log(response.data[0])
                 selectedAtletNama.value.push(response.data[0])
             })
             .catch((error) => {
@@ -1394,12 +1390,10 @@ const verifyData = (id) => {
         },
         {
             onSuccess: () => {
-                console.log('Data berhasil diverifikasi')
                 closeModal()
             },
             onError: (e) => {
                 console.log(e)
-                console.log('Data gagal diverifikasi')
             }
         }
     )

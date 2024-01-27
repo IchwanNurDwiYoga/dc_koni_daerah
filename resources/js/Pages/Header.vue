@@ -170,7 +170,6 @@ export default {
             })
             .then((response) => {
                 this.athletes = response.data['data']
-                console.log(this.athletes)
                 this.loader = false
             })
             .catch((error) => {

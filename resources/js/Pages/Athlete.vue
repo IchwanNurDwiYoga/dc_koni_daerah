@@ -1901,7 +1901,6 @@ const deleteModal = (field) =>{
     selectedData.value = Object.assign({}, field)
     field.atlet_id ?
         selectedData.value.atlet_id = field.atlet_id : selectedData.value.atlet_id = field.id
-    console.log(selectedData.value)
     const targetEl = document.querySelector('#delete-modal')
     const modal = initModal(targetEl)
     modal.show()
@@ -2020,12 +2019,10 @@ const editData = () => {
         },
         {
             onSuccess: () => {
-                console.log('Data berhasil diubah')
                 closeDrawer()
             },
             onError: (e) => {
                 console.log(e)
-                console.log('Data gagal diubah')
             }
         }
     )
@@ -2038,11 +2035,9 @@ const deleteData = (id) => {
             if (drawer.value) {
                 closeDrawer()
             }
-            console.log('Data berhasil dihapus')
         },
         onError: (e) => {
             console.log(e)
-            console.log('Data gagal dihapus')
         }
     })
 }
@@ -2051,12 +2046,10 @@ function submitData(){
     router.post('/athlete', form,
         {
             onSuccess: () => {
-                console.log('Data berhasil ditambahkan')
                 closeModal()
             },
             onError: (e) => {
                 console.log(e)
-                console.log('Data gagal ditambahkan')
             }
         }
     )
@@ -2104,11 +2097,9 @@ function deleteSelectedData(){
             if (drawer.value) {
                 closeDrawer()
             }
-            console.log('Data berhasil dihapus')
         },
         onError: (e) => {
             console.log(e)
-            console.log('Data gagal dihapus')
         }
     })
 }
@@ -2120,10 +2111,8 @@ function deleteAllData(){
             if (drawer.value) {
                 closeDrawer()
             }
-            console.log('Data berhasil dihapus')
         },
         onError: () => {
-            console.log('Data gagal dihapus')
         }
     })
 }

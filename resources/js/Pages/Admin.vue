@@ -1559,7 +1559,6 @@ const previewToUpdateDrawer = (field) => {
     selectedData.value = Object.assign({}, field)
     selectedData.value.jabatan_id = field.jabatan_id
     selectedData.value.unit_id = field.unit_id
-    console.log(selectedData.value)
     const targetEl = document.querySelector('#drawer-update-product')
     const drawer = initDrawer(targetEl)
     drawer.show()
@@ -1636,12 +1635,10 @@ const editData = () => {
         },
         {
             onSuccess: () => {
-                console.log('Data berhasil diubah')
                 closeDrawer()
             },
             onError: (e) => {
                 console.log(e)
-                console.log('Data gagal diubah')
             }
         }
     )
@@ -1654,11 +1651,9 @@ const deleteData = (id) => {
             if (drawer.value) {
                 closeDrawer()
             }
-            console.log('Data berhasil dihapus')
         },
         onError: (e) => {
             console.log(e)
-            console.log('Data gagal dihapus')
         }
     })
 }
@@ -1667,12 +1662,10 @@ function submitData(){
     router.post('/admin', form,
         {
             onSuccess: () => {
-                console.log('Data berhasil ditambahkan')
                 closeModal()
             },
             onError: (e) => {
                 console.log(e)
-                console.log('Data gagal ditambahkan')
             }
         }
     )
@@ -1720,11 +1713,9 @@ function deleteSelectedData(){
             if (drawer.value) {
                 closeDrawer()
             }
-            console.log('Data berhasil dihapus')
         },
         onError: (e) => {
             console.log(e)
-            console.log('Data gagal dihapus')
         }
     })
 }
@@ -1736,10 +1727,8 @@ function deleteAllData(){
             if (drawer.value) {
                 closeDrawer()
             }
-            console.log('Data berhasil dihapus')
         },
         onError: () => {
-            console.log('Data gagal dihapus')
         }
     })
 }

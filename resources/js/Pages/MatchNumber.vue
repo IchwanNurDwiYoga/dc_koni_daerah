@@ -1004,7 +1004,6 @@ const eventType = ref(['Kabupaten/kota', 'Provinsi', 'Nasional', 'Internasional'
 let eventArray = ref([])
 
 const filterByEventType = (eventType) => {
-    console.log(eventType, eventArray.value)
     if(!eventArray.value.includes(eventType)){
         eventArray.value.push(eventType)
     }else{
@@ -1046,8 +1045,6 @@ const changeEvent = (event, item) => {
     const dropdown = document.querySelector('#dropdownSearch1')
     dropdown.classList.remove('show')
     dropdown.classList.add('hidden')
-
-    console.log(eventSelected.value)
 }
 
 const changeCabor = (event,item) => {
@@ -1072,7 +1069,6 @@ const changeCabor = (event,item) => {
     dropdown.classList.add('hidden')
     axios.get(`/getNomorPertandingan/${eventSelected.value}/${caborSelected.value}`)
         .then((response) => {
-            console.log(response.data)
             nomorPertandingan.value = response.data
         })
         .catch((error) => {
@@ -1081,7 +1077,6 @@ const changeCabor = (event,item) => {
 
     axios.get(`/getAtlet/${caborSelected.value}`)
         .then((response) => {
-            console.log(response.data)
             atlet.value = response.data
         })
         .catch((error) => {
@@ -1122,7 +1117,6 @@ const cariAtlet = ref('')
 
 const filteredAtlet = computed(() => {
     return atlet.value.filter((item) => {
-        console.log(item)
         return item.profil.nama.toLowerCase().includes(cariAtlet.value.toLowerCase())
     })
 })
@@ -1156,7 +1150,6 @@ const filteredData = computed(() => {
             // - TODO:  <14-12-23, > -
             return eventArray.value.includes(item.cabor.nama)
         })
-        console.log(data)
         totalFilteredData.value = data.length
     }else if(eventArray.value.length > 0 && search.value){
         data = props.data.filter((item) => {
@@ -1328,12 +1321,10 @@ const editData = () => {
         },
         {
             onSuccess: () => {
-                console.log('Data berhasil diubah')
                 closeDrawer()
             },
             onError: (e) => {
                 console.log(e)
-                console.log('Data gagal diubah')
             }
         }
     )
@@ -1346,11 +1337,9 @@ const deleteData = (id) => {
             if (drawer.value) {
                 closeDrawer()
             }
-            console.log('Data berhasil dihapus')
         },
         onError: (e) => {
             console.log(e)
-            console.log('Data gagal dihapus')
         }
     })
 }
@@ -1359,12 +1348,10 @@ function submitData(){
     router.post('/match', form,
         {
             onSuccess: () => {
-                console.log('Data berhasil ditambahkan')
                 closeModal()
             },
             onError: (e) => {
                 console.log(e)
-                console.log('Data gagal ditambahkan')
             }
         }
     )
@@ -1412,11 +1399,9 @@ function deleteSelectedData(){
             if (drawer.value) {
                 closeDrawer()
             }
-            console.log('Data berhasil dihapus')
         },
         onError: (e) => {
             console.log(e)
-            console.log('Data gagal dihapus')
         }
     })
 }
@@ -1428,10 +1413,8 @@ function deleteAllData(){
             if (drawer.value) {
                 closeDrawer()
             }
-            console.log('Data berhasil dihapus')
         },
         onError: () => {
-            console.log('Data gagal dihapus')
         }
     })
 }

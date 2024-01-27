@@ -132,13 +132,11 @@ const changeEvent = (event, item) => {
 
     axios.get(`/getNomorPertandingan/${eventSelected.value}/${props.data.cabor_id}`)
         .then((response) => {
-            console.log(response.data)
             nomorPertandingan.value = response.data
         })
         .catch((error) => {
             console.log(error)
         })
-    console.log(eventSelected.value)
 }
 
 const dateFormat = (date) => {
@@ -170,7 +168,6 @@ const changeCabor = (event,item) => {
     dropdown.classList.add('hidden')
     axios.get(`/getNomorPertandingan/${eventSelected.value}/${caborSelected.value}`)
         .then((response) => {
-            console.log(response.data)
             nomorPertandingan.value = response.data
         })
         .catch((error) => {
@@ -179,7 +176,6 @@ const changeCabor = (event,item) => {
 
     axios.get(`/getAtlet/${caborSelected.value}`)
         .then((response) => {
-            console.log(response.data)
             atlet.value = response.data
         })
         .catch((error) => {
@@ -191,10 +187,8 @@ const changeCabor = (event,item) => {
 const getAtletAwarded = (atlet_id) => {
     selectedAtletNama.value = []
     for(let i = 0; i < atlet_id.length; i++){
-        console.log(atlet_id[i])
         axios.get(`/getAtletAwarded/${atlet_id[i]}`)
             .then((response) => {
-                console.log(response.data[0])
                 selectedAtletNama.value.push(response.data[0])
             })
             .catch((error) => {
@@ -204,7 +198,6 @@ const getAtletAwarded = (atlet_id) => {
 }
 
 const formatMoney = (nominal) => {
-    console.log(nominal)
     return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(nominal)
 }
 
@@ -240,7 +233,6 @@ const cariAtlet = ref('')
 
 const filteredAtlet = computed(() => {
     return atlet.value.filter((item) => {
-        console.log(item)
         return item.profil.nama.toLowerCase().includes(cariAtlet.value.toLowerCase())
     })
 })
@@ -290,12 +282,10 @@ const deleteData = (id) => {
     router.delete(`/achievement/${id}`,
         {
             onSuccess: () => {
-                console.log('Data berhasil dihapus')
                 closeModal()
             },
             onError: (e) => {
                 console.log(e)
-                console.log('Data gagal dihapus')
             }
         }
     )
@@ -512,12 +502,10 @@ function submitData(){
     router.post('/achievement', form,
         {
             onSuccess: () => {
-                console.log('Data berhasil ditambahkan')
                 closeModal()
             },
             onError: (e) => {
                 console.log(e)
-                console.log('Data gagal ditambahkan')
             }
         }
     )

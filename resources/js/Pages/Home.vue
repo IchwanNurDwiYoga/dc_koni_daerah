@@ -525,7 +525,6 @@ const topFiveAthlete = ref([])
 const getTopFiveRecent = () =>{
     axios.get(`/getTopFiveRecent`)
         .then((response) => {
-            console.log(response.data)
             topFiveAthlete.value = response.data
         })
         .catch((error) => {
@@ -535,7 +534,6 @@ const getTopFiveRecent = () =>{
 const getTopFiveAthlete = (event_id) =>{
     axios.get(`/getTopFive/${event_id}`)
         .then((response) => {
-            console.log(response.data)
             topFiveAthlete.value = response.data
         })
         .catch((error) => {
@@ -633,7 +631,6 @@ const setCabor = (cabor) =>{
   axios.get(`/getTotalPembinaanPerCabor/${cabor.id}`)
       .then((response) => {
           selectedCabor.value = cabor
-          console.log(response.data)
           if (response.data.length == 0 ) {
               chartKosongCabor.value = true
           }else{
@@ -644,7 +641,6 @@ const setCabor = (cabor) =>{
               return total + pembinaan.nominal
           }, 0)
 
-          console.log(totalPembinaanPerCabor.value)
           chartPembinaan.value.updateOptions({
               series: [{
                   name: 'Pembinaan',
@@ -700,8 +696,6 @@ const getPendidikanAtlet = () => {
             return atlet.profil.pendidikan_terakhir === pendidikan.nama
         }).length
 
-        console.log(totalPendidikan)
-
         return {
             ...pendidikan,
             total: totalPendidikan,
@@ -714,10 +708,6 @@ const getPendidikanAtlet = () => {
 const getPekerjaanAtlet = () => {
     const data = pekerjaan.value.map((pekerjaan) => {
         const totalPekerjaan = usePage().props.athlete.filter((atlet) => {
-        console.log(atlet.profil.pekerjaan === pekerjaan.nama)
-            return atlet.profil.pekerjaan === pekerjaan.nama
-        }).length
-
         return {
             ...pekerjaan,
             total: totalPekerjaan,
@@ -778,8 +768,6 @@ const getTotalPembinaanPerTahun = () => {
         nominal,
     }
 }
-
-console.log(getTotalPembinaanPerTahun())
 
 const getTotalMedaliPerCabor = (data, medal) => {
     return usePage().props.sports.map((sport) => {
@@ -849,7 +837,6 @@ const getTotalWasitPerCabor = () => {
 const chartMedali = ref(null)
 
 const formatMoney = (nominal) => {
-    console.log(nominal)
     return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(nominal)
 }
 
