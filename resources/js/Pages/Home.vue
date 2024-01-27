@@ -701,21 +701,21 @@ const getPendidikanAtlet = () => {
             total: totalPendidikan,
         }
     })
-
     return data
 }
 
 const getPekerjaanAtlet = () => {
     const data = pekerjaan.value.map((pekerjaan) => {
         const totalPekerjaan = usePage().props.athlete.filter((atlet) => {
-            return {
-                ...pekerjaan,
-                total: totalPekerjaan,
-            }
-        })
+            return atlet.profil.pekerjaan === pekerjaan.nama
+        }).length
 
-        return data
+        return {
+            ...pekerjaan,
+            total: totalPekerjaan,
+        }
     })
+    return data
 }
 
 
