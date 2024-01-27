@@ -47,7 +47,7 @@ class Atlet extends Model
 
     public static function getByRoleCabor()
     {
-        $atlet = Atlet::query();
+        $atlet = self::query();
 
         $caborId = Cabor::getIdByRole();
 

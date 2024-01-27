@@ -28,4 +28,26 @@ class Diklat extends Model
     {
         return $this->belongsTo(Atlet::class);
     }
+
+    public static function getByRoleCabor()
+    {
+        $diklat = self::query();
+
+        $caborId = Cabor::getIdByRole();
+
+        if($caborId > 0){
+            /*
+             * Get Cabor ID
+             * and filter it
+             */
+            $diklat = $diklat
+                ->where('cabor_id', $caborId);
+        }else if($caborId === 0){
+            /*
+             * return empty data
+             */
+            $diklat = $diklat->limit(0);
+        }
+        return $diklat;
+    }
 }

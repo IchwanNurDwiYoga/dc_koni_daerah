@@ -66,10 +66,19 @@ class DiklatController extends Controller
      */
     public function show(Diklat $diklat)
     {
-        $diklat = Diklat::orderBy('created_at', 'desc')->with('atlet.profil')->get();
-        $atlet = Atlet::with(['profil'])->get();
-        $pelatih = Pelatih::with(['profil'])->get();
-        $wasit = Wasit::with(['profil'])->get();
+        $diklat = Diklat::getByRoleCabor()
+            ->rderBy('created_at', 'desc')
+            ->with('atlet.profil')->get();
+
+        $atlet = Atlet::getByRoleCabor()
+            ->with(['profil'])
+            ->get();
+        $pelatih = Pelatih::getByRoleCabor()
+            ->with(['profil'])
+            ->get();
+        $wasit = Wasit::getByRoleCabor()
+            ->with(['profil'])
+            ->get();
 
         foreach ($diklat as $key => $value) {
             if($value->status_peserta === 'ATLET'){
