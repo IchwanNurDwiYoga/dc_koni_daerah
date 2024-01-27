@@ -708,31 +708,14 @@ const getPendidikanAtlet = () => {
 const getPekerjaanAtlet = () => {
     const data = pekerjaan.value.map((pekerjaan) => {
         const totalPekerjaan = usePage().props.athlete.filter((atlet) => {
-        return {
-            ...pekerjaan,
-            total: totalPekerjaan,
-        }
+            return {
+                ...pekerjaan,
+                total: totalPekerjaan,
+            }
+        })
+
+        return data
     })
-
-    return data
-
-
-
-    // return usePage().props.athlete.forEach((atlet) => {
-    //     const pekerjaanAtlet = atlet.profil.pekerjaan
-    //     const isExist = pekerjaan.value.find((pekerjaan) => {
-    //         return pekerjaan.nama === pekerjaanAtlet
-    //     })
-    //
-    //     if (isExist) {
-    //         isExist.total += 1
-    //     } else {
-    //         pekerjaan.value.push({
-    //             nama: pekerjaanAtlet,
-    //             total: 1,
-    //         })
-    //     }
-    // })
 }
 
 
