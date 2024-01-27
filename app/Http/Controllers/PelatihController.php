@@ -84,12 +84,13 @@ class PelatihController extends Controller
      */
     public function show(Pelatih $pelatih)
     {
-        $pelatih = Pelatih::query()
+        $pelatih = Pelatih::getByRoleCabor()
             ->orderBy('created_at', 'DESC')
             ->with('profil')
             ->with('cabor')
             ->with('diklat')
             ->get();
+
         $cabor = Cabor::getByRoleCabor()
             ->get();
 

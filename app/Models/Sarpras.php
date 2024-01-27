@@ -24,4 +24,27 @@ class Sarpras extends Model
     {
         return $this->belongsTo(Cabor::class);
     }
+
+    public static function getByRoleCabor()
+    {
+        $sarpras = self::query();
+
+        $caborId = Cabor::getIdByRole();
+
+        if($caborId > 0){
+            /*
+             * Get Cabor ID
+             * and filter it
+             */
+            $sarpras = $sarpras
+                ->where('cabor_id', $caborId);
+        }else if($caborId === 0){
+            /*
+             * return empty data
+             */
+            $sarpras = $sarpras->limit(0);
+        }
+        return $sarpras;
+    }
+
 }

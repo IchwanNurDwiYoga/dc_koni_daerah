@@ -65,12 +65,19 @@ class PrestasiController extends Controller
      */
     public function show(Prestasi $prestasi)
     {
-        $prestasi = Prestasi::orderBy('created_at', 'desc')->with('cabor', 'event', 'nomor_pertandingan', 'fase')->get();
+        $prestasi = Prestasi::getByRoleCabor()
+            ->orderBy('created_at', 'desc')
+            ->with('cabor', 'event', 'nomor_pertandingan', 'fase')
+            ->get();
+
         $event = Event::orderBy('created_at', 'desc')->get();
         $cabor = Cabor::getByRoleCabor()
             ->orderBy('created_at', 'desc')
             ->get();
-        $nomorPertandingan = NomorPertandingan::orderBy('created_at', 'desc')->get();
+
+        $nomorPertandingan = NomorPertandingan::getByRoleCabor()
+            ->orderBy('created_at', 'desc')->get();
+
         $fase = FasePertandingan::orderBy('created_at', 'desc')->get();
 
         return Inertia::render('Achievement', [

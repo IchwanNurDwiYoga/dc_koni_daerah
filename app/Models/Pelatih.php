@@ -31,4 +31,26 @@ class Pelatih extends Model
     {
         return $this->hasMany(Diklat::class, 'peserta_id');
     }
+
+    public static function getByRoleCabor()
+    {
+        $pelatih = self::query();
+
+        $caborId = Cabor::getIdByRole();
+
+        if($caborId > 0){
+            /*
+             * Get Cabor ID
+             * and filter it
+             */
+            $pelatih = $pelatih
+                ->where('cabor_id', $caborId);
+        }else if($caborId === 0){
+            /*
+             * return empty data
+             */
+            $pelatih = $pelatih->limit(0);
+        }
+        return $pelatih;
+    }
 }

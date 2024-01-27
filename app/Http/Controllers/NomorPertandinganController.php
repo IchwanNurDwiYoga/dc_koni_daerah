@@ -72,7 +72,11 @@ class NomorPertandinganController extends Controller
         $cabor = Cabor::getByRoleCabor()
             ->orderBy('created_at', 'desc')
             ->get();
-        $nomorPertandingan = NomorPertandingan::orderBy('created_at', 'desc')->with('cabor', 'event')->get();
+        $nomorPertandingan = NomorPertandingan::getByRoleCabor()
+            ->orderBy('created_at', 'desc')
+            ->with('cabor', 'event')
+            ->get();
+
         return Inertia::render('MatchNumber', [
             'data' => $nomorPertandingan,
             'event' => $event,

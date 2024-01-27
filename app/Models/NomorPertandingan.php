@@ -42,4 +42,26 @@ class NomorPertandingan extends Model
         return $this->hasMany(Prestasi::class);
     }
 
+    public static function getByRoleCabor()
+    {
+        $nomorPertandingan = self::query();
+
+        $caborId = Cabor::getIdByRole();
+
+        if($caborId > 0){
+            /*
+             * Get Cabor ID
+             * and filter it
+             */
+            $nomorPertandingan = $nomorPertandingan
+                ->where('cabor_id', $caborId);
+        }else if($caborId === 0){
+            /*
+             * return empty data
+             */
+            $nomorPertandingan = $nomorPertandingan->limit(0);
+        }
+        return $nomorPertandingan;
+    }
+
 }

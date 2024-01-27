@@ -85,12 +85,13 @@ class WasitController extends Controller
      */
     public function show(Wasit $wasit)
     {
-        $wasit = Wasit::query()
+        $wasit = Wasit::getByRoleCabor()
             ->orderBy('created_at', 'DESC')
             ->with('cabor')
             ->with('profil')
             ->with('diklat')
             ->get();
+
         $cabor= Cabor::getByRoleCabor()
             ->get();
 

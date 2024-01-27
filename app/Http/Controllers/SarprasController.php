@@ -58,8 +58,14 @@ class SarprasController extends Controller
      */
     public function show(Sarpras $sarpras)
     {
-        $sarpras = Sarpras::orderBy('created_at', 'desc')->with('cabor')->get();
-        $cabor = Cabor::all();
+        $sarpras = Sarpras::getByRoleCabor()
+            ->orderBy('created_at', 'desc')
+            ->with('cabor')
+            ->get();
+
+        $cabor = Cabor::getByRoleCabor()
+            ->get();
+
         return Inertia::render('Facility', [
             'data' => $sarpras,
             'cabor' => $cabor

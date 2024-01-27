@@ -45,4 +45,26 @@ class Prestasi extends Model
     {
         return $this->belongsTo(FasePertandingan::class);
     }
+
+    public static function getByRoleCabor()
+    {
+        $prestasi = self::query();
+
+        $caborId = Cabor::getIdByRole();
+
+        if($caborId > 0){
+            /*
+             * Get Cabor ID
+             * and filter it
+             */
+            $prestasi = $prestasi
+                ->where('cabor_id', $caborId);
+        }else if($caborId === 0){
+            /*
+             * return empty data
+             */
+            $prestasi = $prestasi->limit(0);
+        }
+        return $prestasi;
+    }
 }
