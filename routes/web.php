@@ -77,6 +77,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/coach/{id}', [PelatihController::class, 'destroy'])->name('coach.destroy');
     Route::delete('/coach', [PelatihController::class, 'destroySelected'])->name('coach.destroySelected');
     Route::delete('/trunc/coach', [PelatihController::class, 'destroyAll'])->name('coach.destroyAll');
+    Route::get('/coach/detail/{id}', [PelatihController::class, 'showDetail'])->name('coach.showDetail');
 
     Route::get('/sports-admin', [PengurusProvinsiCaborController::class, 'show'])->name('sports-admin');
     Route::post('/sports-admin', [PengurusProvinsiCaborController::class, 'store'])->name('sports-admin.store');

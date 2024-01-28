@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Atlet;
 use App\Models\Cabor;
+use App\Models\Diklat;
 use App\Models\Pelatih;
+use App\Models\Prestasi;
 use App\Models\Profil;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -97,6 +100,21 @@ class PelatihController extends Controller
         return Inertia::render('Coach', [
             'data' => $pelatih,
             'cabor' => $cabor
+        ]);
+    }
+
+    Public Function showDetail($id)
+    {
+        $pelatih = Pelatih::where('id', $id)->with('cabor')->with('profil')->first();
+        $id = intval($id);
+        $prestasi = Prestasi::where('pelatih_id', $id)->get();
+        $atlet = Atlet::where('pelatih_id', $pelatih->id)->where('cabor_id',)->with('cabor', 'profil')->get();
+        $diklat = Diklat::where('peserta_id', $id)->where('status_peserta', 'PELATIH')->get();
+        return Inertia::render('CoachDetail', [
+            'data' => $pelatih,
+            'atlet' => $atlet,
+            'diklat' => $diklat,
+            'prestasi' => $prestasi
         ]);
     }
 

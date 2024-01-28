@@ -331,7 +331,7 @@
                                                 Edit
                                             </button>
                                             <button
-                                                @click="previewDrawer(field)"
+                                                @click="pelatihDetail(field)"
                                                 id="btn-drawer-preview"
                                                 type="button"
                                                 aria-controls="drawer-read-product-advanced"
@@ -1210,6 +1210,10 @@ const previewDrawer = (field) => {
     const targetEl = document.querySelector('#drawer-read-product-advanced')
     const drawer = initDrawer(targetEl)
     drawer.show()
+}
+
+const pelatihDetail = (field) => {
+    router.get('coach/detail/'+field.id)
 }
 
 const previewToUpdateDrawer = (field) => {
