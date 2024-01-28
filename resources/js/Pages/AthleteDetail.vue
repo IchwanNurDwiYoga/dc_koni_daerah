@@ -536,6 +536,7 @@ function submitData(){
                             </p>
                             <p class="mt-6 font-bold text-sm text-gray-500 hover:text-gray-600 leading-6">
                                 Pelatih :
+                                <!-- {{ pelatih.profil.nama }} -->
                             </p>
                             <div
                                 v-for="pel in pelatih"

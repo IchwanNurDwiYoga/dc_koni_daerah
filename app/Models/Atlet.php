@@ -17,12 +17,17 @@ class Atlet extends Model
     protected $fillable = [
         'profil_id',
         'cabor_id',
+        'pelatih_id',
         'kondisi_kesehatan',
     ];
 
     public function cabor(): BelongsTo
     {
         return $this->belongsTo(Cabor::class);
+    }
+    public function pelatih(): BelongsTo
+    {
+        return $this->belongsTo(Pelatih::class);
     }
 
     public function prestasi(): HasMany

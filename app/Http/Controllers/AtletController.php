@@ -62,6 +62,7 @@ class AtletController extends Controller
             'golongan_darah' => 'required',
             'kondisi_kesehatan' => 'required',
             'cabor_id' => 'required',
+            'pelatih_id' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -126,6 +127,7 @@ class AtletController extends Controller
             'profil_id' => $profil->id,
             'kondisi_kesehatan' => $request->kondisi_kesehatan,
             'cabor_id' => $request->cabor_id,
+            'pelatih_id' => $request->pelatih_id,
         ]);
 
         return to_route('athlete')->with('success', 'Data berhasil ditambahkan');
@@ -146,9 +148,14 @@ class AtletController extends Controller
             ->orderBy('nama')
             ->get();
 
+        $pelatih = Pelatih::getByRoleCabor()
+                    ->with('profil')
+                    ->get();
+
         return Inertia::render('Athlete', [
             'data' => $atlet,
-            'cabor' => $cabor
+            'cabor' => $cabor,
+            'pelatih' => $pelatih
         ]);
     }
 
@@ -174,12 +181,13 @@ class AtletController extends Controller
 
     public function showDetail($id)
     {
-        $atlet = Atlet::where('id', $id)->with('cabor')->with('profil')->first();
+        $atlet = Atlet::where('id', $id)->with('cabor','pelatih')->with('profil')->first();
 
         $id = intval($id);
 
         $prestasi = Prestasi::whereJsonContains('atlet_id', $id)->with('event', 'cabor', 'nomor_pertandingan', 'fase')->get();
-        $pelatih = Pelatih::where('cabor_id', $atlet->cabor_id)->with('cabor', 'profil')->get();
+        // $pelatih = Pelatih::where('cabor_id', $atlet->cabor_id)->with('cabor', 'profil')->get();
+        $pelatih = Pelatih::where('id', $atlet->pelatih_id)->with('cabor', 'profil')->get();
         $event = Event::orderBy('created_at', 'desc')->get();
         $cabor = Cabor::orderBy('created_at', 'desc')->get();
         $nomorPertandingan = NomorPertandingan::orderBy('created_at', 'desc')->get();
