@@ -464,6 +464,209 @@
                             </div>
                             <div>
                                 <label
+                                    for="nomor-kartu-keluarga"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Nomor Kartu Keluarga
+                                </label>
+                                <input
+                                    v-model="form.nomor_kartu_keluarga"
+                                    type="number"
+                                    name="nomor_kartu_keluarga"
+                                    id="nomor-kartu-keluarga"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan Nomor Kartu Keluarga"
+                                    required=""
+                                    />
+                            </div>
+                            <div>
+                                <label
+                                    for="tempat-lahir"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Tempat Lahir
+                                </label>
+                                <input
+                                    v-model="form.tempat_lahir"
+                                    type="text"
+                                    name="tempat_lahir"
+                                    id="tempat-lahir"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan tempat lahir"
+                                    required=""
+                                    />
+                            </div>
+                            <div>
+                                <label
+                                    for="tanggal-lahir"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Tanggal Lahir
+                                </label>
+                                <input
+                                    v-model="form.tanggal_lahir"
+                                    type="date"
+                                    name="tanggal_lahir"
+                                    id="tanggal-lahir"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Pilih tanggal lahir"
+                                    required=""
+                                    />
+                            </div>
+                            <div>
+                                <label
+                                    for="jenis-kelamin"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih Jenis Kelamin
+                                </label>
+                                <select
+                                    v-model="form.jenis_kelamin"
+                                    id="jenis-kelamin"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih jenis kelamin</option>
+                                    <option
+                                        v-for="item in jenisKelamin"
+                                        :key="item.id"
+                                        :value="item.id"
+                                        >
+                                        {{item.nama}}
+                                    </option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
+                                    for="status"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih Status
+                                </label>
+                                <select
+                                    v-model="form.status"
+                                    id="status"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih status</option>
+                                    <option
+                                        v-for="item in status"
+                                        :key="item.id"
+                                        :value="item.id"
+                                        >
+                                        {{item.nama}}
+                                    </option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
+                                    for="agama"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih Agama
+                                </label>
+                                <select
+                                    v-model="form.agama"
+                                    id="agama"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih agama</option>
+                                    <option
+                                        v-for="item in agama"
+                                        :key="item.id"
+                                        :value="item.id"
+                                        >
+                                        {{item.nama}}
+                                    </option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
+                                    for="pekerjaan"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pekerjaan
+                                </label>
+                                <select
+                                    v-model="form.pekerjaan"
+                                    id="pekerjaan"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih pekerjaan</option>
+                                    <option
+                                        v-for="item in pekerjaan"
+                                        :key="item.id"
+                                        :value="item.id"
+                                        >
+                                        {{item.nama}}
+                                    </option>
+                                </select>
+                                <!-- <input
+                                    v-model="form.pekerjaan"
+                                    type="text"
+                                    name="pekerjaan"
+                                    id="pekerjaan"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan pekerjaan"
+                                    required=""
+                                    /> -->
+                            </div>
+                            <div>
+                                <label
+                                    for="tinggi"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Tinggi
+                                </label>
+                                <input
+                                    v-model="form.tinggi"
+                                    type="number"
+                                    name="tinggi"
+                                    id="tinggi"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan tinggi"
+                                    required=""
+                                    />
+                            </div>
+                            <div>
+                                <label
+                                    for="berat"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Berat
+                                </label>
+                                <input
+                                    v-model="form.berat"
+                                    type="number"
+                                    name="berat"
+                                    id="berat"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan berat"
+                                    required=""
+                                    />
+                            </div>
+                            <!-- <div>
+                                <label
+                                    for="kondisi-kesehatan"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Kondisi Kesehatan
+                                </label>
+                                <input
+                                    v-model="form.kondisi_kesehatan"
+                                    type="text"
+                                    name="kondisi_kesehatan"
+                                    id="kondisi-kesehatan"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan kondisi kesehatan"
+                                    required=""
+                                    />
+                            </div> -->
+                            <div>
+                                <label
                                     for="email"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
@@ -493,7 +696,112 @@
                                     id="nomor-hp"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan nomor HP"
+                                    required=""
                                     />
+                            </div>
+                            <div>
+                                <label
+                                    for="pendidikan-terakhir"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pendidikan Terakhir
+                                </label>
+                                <select
+                                    v-model="form.pendidikan_terakhir"
+                                    id="pendidikan-terakhir"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih pendidikan terakhir</option>
+                                    <option
+                                        v-for="item in ['SD', 'SMP', 'SMA', 'D3', 'S1', 'S2', 'S3', 'Lainnya']"
+                                        :key="item"
+                                        :value="item"
+                                        >
+                                        {{item}}
+                                    </option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
+                                    for="golongan-darah"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Golongan Darah
+                                </label>
+                                <!-- <input
+                                    v-model="form.golongan_darah"
+                                    type="text"
+                                    name="golongan_darah"
+                                    id="golongan-darah"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan golongan darah"
+                                    required=""
+                                    /> -->
+                                <select
+                                    v-model="form.golongan_darah"
+                                    id="golongan-darah"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih golongan darah</option>
+                                    <option
+                                        v-for="item in golonganDarah"
+                                        :key="item.id"
+                                        :value="item.id"
+                                        >
+                                        {{item.id}}
+                                    </option>
+                                </select>
+                            </div>
+                            <!-- <div>
+                            </div> -->
+                            <div>
+                                <label
+                                    for="provinsi"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih provinsi
+                                </label>
+                                <select
+                                    v-model="form.provinsi"
+                                    id="provinsi"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    @change="getCity($event.target.value)"
+                                    >
+                                    <option value="" disabled>Pilih provinsi</option>
+                                    <option
+                                        v-for="item in provinsi"
+                                        :key="item.id"
+                                        :value="item.name"
+                                        >
+                                        {{item.name}}
+                                    </option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
+                                    for="kabupaten"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih kabupaten
+                                </label>
+                                <select
+                                    v-model="form.kabupaten"
+                                    id="kabupaten"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih kabupaten</option>
+                                    <option
+                                        v-for="item in kota"
+                                        :key="item.id"
+                                        :value="item.name"
+                                        >
+                                        {{item.name}}
+                                    </option>
+                                </select>
                             </div>
                             <div class="sm:col-span-2">
                                 <label
@@ -503,6 +811,7 @@
                                     Alamat Lengkap
                                 </label>
                                 <textarea
+                                    required
                                     v-model="form.alamat"
                                     id="alamat"
                                     rows="4"
@@ -523,6 +832,28 @@
                                 @input="upFoto($event)"
                                 :isDestroyed="isDestroyed"
                                 >
+                            </PhotoUploader>
+                        </div>
+                        <div class="mb-4">
+                            <span
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                Foto KTP
+                            </span>
+                            <PhotoUploader
+                                id="upload-foto-ktp"
+                                @input="upFotoKtp($event)"
+                                :isDestroyed="isDestroyed"
+                                >
+                                <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                    <span class="font-semibold">
+                                        Klik untuk <i>upload</i> foto KTP anda
+                                    </span>
+                                    atau '<i>drag and drop</i>'
+                                </p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">
+                                    SVG, PNG, JPG atau GIF (MAX. 800x400px)
+                                </p>
                             </PhotoUploader>
                         </div>
                         <div
@@ -586,7 +917,7 @@
                                 id="nama"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.nama"
-                                placeholder="Masukkan nama pelatih"
+                                placeholder="Masukkan nama atlet"
                                 required=""
                                 />
                         </div>
@@ -624,6 +955,85 @@
                                     :isDestroyed="isDestroyed"
                                     />
                             </div>
+                        </div>
+                        <div class="mb-4">
+                            <span
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Foto KTP</b>
+                            </span>
+                            <div v-if="!isPhotoKtpRemoved" class="grid grid-cols-3 gap-4 mb-4">
+                                <div
+                                    class="relative p-2 bg-gray-100 rounded-lg  justify-center align-items-center flex"
+                                    >
+                                    <div
+                                        class="col col-span-2 p-2 w-auto bg-gray-100 rounded-lg flex items-center justify-center"
+                                        >
+                                        <img :src="selectedData.foto_ktp_image" alt="Foto KTP" />
+                                    </div>
+                                    <button
+                                        type="button"
+                                        @click="removeFotoKtp(selectedData.id)"
+                                        class="absolute text-red-600 dark:text-red-500 hover:text-red-500 dark:hover:text-red-400 bottom-1 left-1"
+                                        >
+                                        <IconTrash class="w-5 h-5" />
+                                        <span class="sr-only">Hapus foto KTP</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div v-else class="flex items-center justify-center w-full">
+                                <PhotoUploader
+                                    class="w-full"
+                                    id="edit-foto-ktp"
+                                    @input="editFotoKtp($event)"
+                                    :isDestroyed="isDestroyed"
+                                    />
+                            </div>
+                        </div>
+                        <div>
+                            <label
+                                for="provinsi"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Provinsi</b>
+                            </label>
+                            <select
+                                @change="getCity($event.target.value)"
+                                v-model="selectedData.provinsi"
+                                id="provinsi"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih provinsi</option>
+                                <option
+                                    v-for="item in provinsi"
+                                    :key="item.id"
+                                    :value="item.name"
+                                    >
+                                    {{item.name}}
+                                </option>
+                            </select>
+                        </div>
+                        <div>
+                            <label
+                                for="kabupaten"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Kabupaten</b>
+                            </label>
+                            <select
+                                v-model="selectedData.kabupaten"
+                                id="kabupaten"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih kabupaten</option>
+                                <option
+                                    v-for="item in kota"
+                                    :key="item.id"
+                                    :value="item.name"
+                                    >
+                                    {{item.name}}
+                                </option>
+                            </select>
                         </div>
                         <div class="relative">
                             <span
@@ -669,6 +1079,28 @@
                         </div>
                         <div>
                             <label
+                                for="jenis-kelamin"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Jenis Kelamin</b>
+                            </label>
+                            <select
+                                v-model="selectedData.jenis_kelamin"
+                                id="jenis-kelamin"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih jenis kelamin</option>
+                                <option
+                                    v-for="item in jenisKelamin"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{ item.nama }}
+                                </option>
+                            </select>
+                        </div>
+                        <div>
+                            <label
                                 for="nik"
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
@@ -681,6 +1113,23 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.nik"
                                 placeholder="Masukkan NIK"
+                                required=""
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="nomor-kartu-keluarga"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Nomor Kartu Keluarga</b>
+                            </label>
+                            <input
+                                type="number"
+                                name="nomor_kartu_keluarga"
+                                id="nomor-kartu-keluarga"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.no_kk"
+                                placeholder="Masukkan Nomor Kartu Keluarga"
                                 required=""
                                 />
                         </div>
@@ -716,6 +1165,220 @@
                                 required=""
                                 />
                         </div>
+                        <div>
+                            <label
+                                for="Tempat Lahir"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Tempat Lahir</b>
+                            </label>
+                            <input
+                                type="text"
+                                id="tempat-lahir"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.tempat_lahir"
+                                placeholder="Masukkan tempat lahir"
+                                required=""
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="tanggal-lahir"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Tanggal Lahir</b>
+                            </label>
+                            <input
+                                type="date"
+                                id="tanggal-lahir"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.tanggal_lahir"
+                                placeholder="Masukkan tanggal lahir"
+                                required=""
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="status"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Status</b>
+                            </label>
+                            <select
+                                v-model="selectedData.status"
+                                id="status"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih status</option>
+                                <option
+                                    v-for="item in status"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{item.nama}}
+                                </option>
+                            </select>
+                        </div>
+                        <div>
+                            <label
+                                for="agama"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Agama</b>
+                            </label>
+                            <select
+                                v-model="selectedData.agama"
+                                id="agama"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih agama</option>
+                                <option
+                                    v-for="item in agama"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{item.nama}}
+                                </option>
+                            </select>
+                        </div>
+                        <div>
+                            <label
+                                for="pekerjaan"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Pekerjaan</b>
+                            </label>
+                            <select
+                                v-model="selectedData.pekerjaan"
+                                id="pekerjaan"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5
+                                dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih pekerjaan</option>
+                                <option
+                                    v-for="item in pekerjaan"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{item.nama}}
+                                </option>
+                            </select>
+                            <!-- <input
+                                type="text"
+                                id="pekerjaan"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.pekerjaan"
+                                placeholder="Masukkan pekerjaan"
+                                required=""
+                                /> -->
+                        </div>
+                        <div>
+                            <label
+                                for="tinggi"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Tinggi</b>
+                            </label>
+                            <input
+                                type="number"
+                                id="tinggi"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.tinggi"
+                                placeholder="Masukkan tinggi"
+                                required=""
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="berat"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Berat</b>
+                            </label>
+                            <input
+                                type="number"
+                                id="berat"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.berat"
+                                placeholder="Masukkan berat"
+                                required=""
+                                />
+                        </div>
+                        <!-- <div>
+                            <label
+                                for="kondisi-kesehatan"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Kondisi Kesehatan</b>
+                            </label>
+                            <input
+                                type="text"
+                                id="kondisi-kesehatan"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.kondisi_kesehatan"
+                                placeholder="Masukkan kondisi kesehatan"
+                                required=""
+                                />
+                        </div> -->
+                        <div>
+                            <label
+                                for="pendidikan-terakhir"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Pendidikan Terakhir</b>
+                            </label>
+                            <select
+                                v-model="selectedData.pendidikan_terakhir"
+                                id="pendidikan-terakhir"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500
+                                focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400
+                                dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih pendidikan terakhir</option>
+                                <option
+                                    v-for="item in ['SD', 'SMP', 'SMA', 'D3', 'S1', 'S2', 'S3', 'Lainnya']"
+                                    :key="item"
+                                    :value="item"
+                                    >
+                                    {{item}}
+                                </option>
+
+                            </select>
+                        </div>
+                        <div>
+                            <label
+                                for="golongan-darah"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Golongan Darah</b>
+                            </label>
+                            <select
+                                v-model="selectedData.golongan_darah"
+                                id="golongan-darah"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500
+                                focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400
+                                dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih golongan darah</option>
+                                <option
+                                    v-for="item in golonganDarah"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{item.id}}
+                                </option>
+
+                            </select>
+                            <!-- <input
+                                type="text"
+                                id="golongan-darah"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.golongan_darah"
+                                placeholder="Masukkan golongan darah"
+                                required=""
+                                /> -->
+                        </div>
+
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-4 mt-6 sm:w-1/2">
@@ -1012,6 +1675,7 @@ import {
 } from '@tabler/icons-vue';
 import PhotoUploader from './PhotoUploader.vue';
 import Pagination from './Pagination.vue';
+import axios from 'axios';
 
 const props = defineProps({
     data: {
@@ -1026,7 +1690,37 @@ const props = defineProps({
 
 onMounted(() => {
     initFlowbite()
+    getProvince()
 })
+
+const getProvince = () => {
+    axios.get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json')
+        .then((response) => {
+            provinsi.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+}
+
+const getCity = (nama) => {
+    let idProvinsi = ''
+    provinsi.value.forEach((item) => {
+        if (item.name == nama) {
+            idProvinsi = item.id
+        }
+    })
+
+    form.kabupaten = ''
+    selectedData.value.kabupaten = ''
+    axios.get(`https://www.emsifa.com/api-wilayah-indonesia/api/regencies/${idProvinsi}.json`)
+        .then((response) => {
+            kota.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+}
 
 const title = computed(() => {
     return 'Pelatih'
@@ -1048,6 +1742,7 @@ const perPageItems = ref([5, 10, 25, 50 , 100])
 const isPhotoRemoved = ref(false)
 const isPhotoKtpRemoved = ref(false)
 const editedPhoto = ref(null)
+const editedPhotoKtp = ref(null)
 let editedData = useForm({
     nama: '',
     nik: '',
@@ -1060,6 +1755,41 @@ let editedData = useForm({
 let caborArray = ref([])
 const isAllCaborShowed = ref(false)
 const selectedCaborData = ref({})
+const jenisKelamin = ref([
+    { id: 'L', nama: 'Laki-laki' },
+    { id: 'P', nama: 'Perempuan' },
+]);
+const status = ref([
+    { id: 'Belum Menikah', nama: 'Belum Menikah' },
+    { id: 'Menikah', nama: 'Menikah' },
+])
+const agama = ref([
+    { id: 'Islam', nama: 'Islam' },
+    { id: 'Kristen', nama: 'Kristen' },
+    { id: 'Katolik', nama: 'Katolik' },
+    { id: 'Hindu', nama: 'Hindu' },
+    { id: 'Budha', nama: 'Budha' },
+    { id: 'Konghucu', nama: 'Konghucu' },
+    { id: 'Lainnya', nama: 'Lainnya' },
+])
+const pekerjaan = ref([
+    { id: 'Pelajar/Mahasiswa', nama: 'Pelajar/Mahasiswa' },
+    { id: 'PNS', nama: 'PNS' },
+    { id: 'TNI/Polri', nama: 'TNI/Polri' },
+    { id: 'Pegawai Swasta', nama: 'Pegawai Swasta' },
+    { id: 'Pegawai BUMN', nama: 'Pegawai BUMN' },
+    { id: 'Wiraswasta', nama: 'Wiraswasta' },
+    { id: 'Lainnya', nama: 'Lainnya' },
+])
+const golonganDarah = ref([
+    { id: 'A', nama: 'A' },
+    { id: 'B', nama: 'B' },
+    { id: 'AB', nama: 'AB' },
+    { id: 'O', nama: 'O' },
+])
+const provinsi = ref([])
+const kota = ref([])
+
 
 const caborItems = computed(() => {
     const items = props.cabor
@@ -1142,10 +1872,25 @@ const onPageChanged = (page) => {
 const form = reactive({
     nama: '',
     nik: '',
+    nomor_kartu_keluarga: '',
     email: '',
     nomor_hp: '',
     alamat: '',
+    tempat_lahir: '',
+    tanggal_lahir: '',
+    jenis_kelamin: '',
+    status: '',
+    agama: '',
+    pekerjaan: '',
+    golongan_darah: '',
+    tinggi: '',
+    tinggi: '',
+    kabupaten: '',
+    provinsi: '',
+    kondisi_kesehatan: '',
+    pendidikan_terakhir: '',
     foto: '',
+    foto_ktp: '',
     cabor_id: '',
 })
 
@@ -1227,6 +1972,7 @@ const previewToUpdateDrawer = (field) => {
 const updateDrawer = (field) => {
     isPhotoRemoved.value = false
     isPhotoKtpRemoved.value = false
+    getCity(field.profil.provinsi)
     selectedData.value = Object.assign({}, field.profil)
     selectedData.value.cabor_id = field.cabor.id
     selectedData.value.pelatih_id = field.id
@@ -1247,24 +1993,50 @@ const upFoto = (event) => {
     form.foto = event.value
 }
 
+const upFotoKtp = (event) => {
+    form.foto_ktp = event.value
+}
+
 const editFoto = (event) => {
     editedPhoto.value = event.value
 }
 
+const editFotoKtp = (event) => {
+    editedPhotoKtp.value = event.value
+}
+
 const editData = () => {
     let foto = null
+    let foto_ktp = null
 
     !isPhotoRemoved.value ? foto = selectedData.value.foto : foto = editedPhoto.value
+    !isPhotoKtpRemoved.value ? foto_ktp = selectedData.value.foto_ktp : foto_ktp = editedPhotoKtp.value
 
     editedData = {
         nama: selectedData.value.nama,
         nik: selectedData.value.nik,
+        no_kk: selectedData.value.no_kk,
         email: selectedData.value.email,
         nomor_hp: selectedData.value.nomor_hp,
         alamat: selectedData.value.alamat,
+        tempat_lahir: selectedData.value.tempat_lahir,
+        tanggal_lahir: selectedData.value.tanggal_lahir,
+        jenis_kelamin: selectedData.value.jenis_kelamin,
+        status: selectedData.value.status,
+        agama: selectedData.value.agama,
+        pekerjaan: selectedData.value.pekerjaan,
+        golongan_darah: selectedData.value.golongan_darah,
+        tinggi: selectedData.value.tinggi,
+        berat: selectedData.value.berat,
+        kabupaten: selectedData.value.kabupaten,
+        provinsi: selectedData.value.provinsi,
+        kondisi_kesehatan: selectedData.value.kondisi_kesehatan,
+        pendidikan_terakhir: selectedData.value.pendidikan_terakhir,
         foto: foto,
+        foto_ktp: foto_ktp,
         cabor_id: selectedData.value.cabor_id,
         is_photo_removed: isPhotoRemoved.value,
+        is_photo_ktp_removed: isPhotoKtpRemoved.value,
     }
 
 
@@ -1388,6 +2160,11 @@ const deleteAllModal = () => {
 const removeFoto = (id) => {
     delete selectedData.value.foto
     isPhotoRemoved.value = true
+}
+
+const removeFotoKtp = (id) => {
+    delete selectedData.value.foto_ktp
+    isPhotoKtpRemoved.value = true
 }
 
 const showAllCabor = () => {

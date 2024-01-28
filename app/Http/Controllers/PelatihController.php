@@ -37,10 +37,25 @@ class PelatihController extends Controller
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'nama' => 'required ',
+            'nama' => 'required',
             'nik' => 'required | unique:profil,nik',
-            'email' => 'required | unique:profil,email',
-            'cabor_id' => 'required'
+            'nomor_kartu_keluarga' => 'required | unique:profil,no_kk',
+            'tempat_lahir' => 'required',
+            'tanggal_lahir' => 'required',
+            'jenis_kelamin' => 'required',
+            'status' => 'required',
+            'agama' => 'required',
+            'pekerjaan' => 'required',
+            'tinggi' => 'required',
+            'berat' => 'required',
+            'email' => 'required',
+            'nomor_hp' => 'required',
+            'alamat' => 'required',
+            'kabupaten' => 'required',
+            'provinsi' => 'required',
+            'pendidikan_terakhir' => 'required',
+            'golongan_darah' => 'required',
+            'cabor_id' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -50,6 +65,7 @@ class PelatihController extends Controller
         }
 
         $foto = '';
+        $foto_ktp = '';
 
         if ($request->foto )
         {
@@ -64,14 +80,41 @@ class PelatihController extends Controller
             $foto = 'https://via.placeholder.com/150';
         }
 
+        if ($request->foto_ktp) {
+            $image = $request->file('foto_ktp');
+            foreach ($image as $uploadedFile) {
+                $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
+                $destinationPath = storage_path('app/public/pelatih');
+                $uploadedFile->move($destinationPath, $name);
+                $foto_ktp = 'pelatih' . '/' . $name;
+            }
+        } else {
+            $foto_ktp = 'https://via.placeholder.com/300x200';
+        }
+
+
 
         $profil = Profil::create([
             'nama' => $request->nama,
             'nik' => $request->nik,
+            'no_kk' => $request->nomor_kartu_keluarga,
+            'tempat_lahir' => $request->tempat_lahir,
+            'tanggal_lahir' => $request->tanggal_lahir,
+            'jenis_kelamin' => $request->jenis_kelamin,
+            'status' => $request->status,
+            'agama' => $request->agama,
+            'pekerjaan' => $request->pekerjaan,
+            'tinggi' => $request->tinggi,
+            'berat' => $request->berat,
+            'email' => $request->email,
             'nomor_hp' => $request->nomor_hp,
             'alamat' => $request->alamat,
-            'email' => $request->email,
+            'kabupaten' => $request->kabupaten,
+            'provinsi' => $request->provinsi,
+            'pendidikan_terakhir' => $request->pendidikan_terakhir,
+            'golongan_darah' => $request->golongan_darah,
             'foto' => $foto,
+            'foto_ktp' => $foto_ktp,
         ]);
 
         Pelatih::create([
@@ -108,7 +151,8 @@ class PelatihController extends Controller
         $pelatih = Pelatih::where('id', $id)->with('cabor')->with('profil')->first();
         $id = intval($id);
         $prestasi = Prestasi::where('pelatih_id', $id)->get();
-        $atlet = Atlet::where('pelatih_id', $pelatih->id)->where('cabor_id',)->with('cabor', 'profil')->get();
+        // $atlet = Atlet::where('pelatih_id', $pelatih->id)->where('cabor_id',)->with('cabor', 'profil')->get();
+        $atlet = Atlet::where('pelatih_id', $pelatih->id)->with('cabor', 'profil')->get();
         $diklat = Diklat::where('peserta_id', $id)->where('status_peserta', 'PELATIH')->get();
         return Inertia::render('CoachDetail', [
             'data' => $pelatih,
@@ -137,7 +181,22 @@ class PelatihController extends Controller
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
             'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
-            'data.email' => 'required | unique:profil,email,' . $profil->id . ',id',
+            'data.no_kk' => 'required | unique:profil,no_kk,' . $profil->id . ',id',
+            'data.tempat_lahir' => 'required',
+            'data.tanggal_lahir' => 'required',
+            'data.jenis_kelamin' => 'required',
+            'data.status' => 'required',
+            'data.agama' => 'required',
+            'data.pekerjaan' => 'required',
+            'data.tinggi' => 'required',
+            'data.berat' => 'required',
+            'data.email' => 'required',
+            'data.nomor_hp' => 'required',
+            'data.alamat' => 'required',
+            'data.kabupaten' => 'required',
+            'data.provinsi' => 'required',
+            'data.pendidikan_terakhir' => 'required',
+            'data.golongan_darah' => 'required',
             'data.cabor_id' => 'required',
         ]);
 
@@ -148,6 +207,7 @@ class PelatihController extends Controller
         }
 
         $foto = '';
+        $foto_ktp = '';
 
         if ($request->data['is_photo_removed']) {
             $image_path = public_path() . $pelatih->profil->foto;
@@ -169,13 +229,47 @@ class PelatihController extends Controller
             $foto = $pelatih->profil->foto;
         }
 
+        if ($request->data['is_photo_ktp_removed']) {
+            $image_path = public_path() . $pelatih->profil->foto_ktp;
+            if (file_exists($image_path) && !is_dir($image_path)) {
+                unlink($image_path);
+            }
+            $image = $request->data['foto_ktp'];
+            if ($image) {
+                foreach ($image as $uploadedFile) {
+                    $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
+                    $destinationPath = storage_path('app/public/pelatih');
+                    $uploadedFile->move($destinationPath, $name);
+                    $foto_ktp = 'pelatih' . '/' . $name;
+                }
+            } else {
+                $foto_ktp = 'https://via.placeholder.com/300x200';
+            }
+        } else {
+            $foto_ktp = $pelatih->profil->foto_ktp;
+        }
+
         $profil->update([
             'nama' => $request->data['nama'],
             'nik' => $request->data['nik'],
+            'no_kk' => $request->data['no_kk'],
+            'tempat_lahir' => $request->data['tempat_lahir'],
+            'tanggal_lahir' => $request->data['tanggal_lahir'],
+            'jenis_kelamin' => $request->data['jenis_kelamin'],
+            'status' => $request->data['status'],
+            'agama' => $request->data['agama'],
+            'pekerjaan' => $request->data['pekerjaan'],
+            'tinggi' => $request->data['tinggi'],
+            'berat' => $request->data['berat'],
+            'email' => $request->data['email'],
             'nomor_hp' => $request->data['nomor_hp'],
             'alamat' => $request->data['alamat'],
-            'email' => $request->data['email'],
+            'kabupaten' => $request->data['kabupaten'],
+            'provinsi' => $request->data['provinsi'],
+            'pendidikan_terakhir' => $request->data['pendidikan_terakhir'],
+            'golongan_darah' => $request->data['golongan_darah'],
             'foto' => $foto,
+            'foto_ktp' => $foto_ktp,
         ]);
 
         $pelatih->update([
