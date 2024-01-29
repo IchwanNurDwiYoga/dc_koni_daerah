@@ -347,7 +347,6 @@ class AtletController extends Controller
      */
     public function update(Request $request, $id)
     {
-        return response()->json($request);
         $atlet = Atlet::find($id);
         $profil = Profil::find($atlet->profil_id);
 
@@ -451,6 +450,7 @@ class AtletController extends Controller
         $atlet->update([
             'kondisi_kesehatan' => $request->data['kondisi_kesehatan'],
             'cabor_id' => $request->data['cabor_id'],
+            'pelatih_id' => $request->data['pelatih_id'],
         ]);
 
 
