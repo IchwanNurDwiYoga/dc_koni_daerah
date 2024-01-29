@@ -14,13 +14,24 @@
 
 const title = 'Detail Pelatih';
 
+const totalPages = computed(() => {
+    return Math.ceil(usePage().props.prestasi.length / perPage.value)
+})
+
 const totalPagesDiklat = computed(() => {
     return Math.ceil(usePage().props.diklat.length / perPageDiklat.value)
 })
 
+const onPageChanged = (page) => {
+    currentPage.value = page
+}
+
 const onPageChangedDiklat = (page) => {
     currentPageDiklat.value = page
 }
+
+const perPage = ref(5)
+const currentPage = ref(1)
 
 const perPageDiklat = ref(5)
 const currentPageDiklat = ref(1)
@@ -33,6 +44,13 @@ onMounted(() => {
     // renderCharts()
 })
 
+const filteredPrestasiData = computed(() => {
+    const data = usePage().props.prestasi
+    const start = (currentPage.value - 1) * perPage.value
+    const end = currentPage.value * perPage.value
+    return data.slice(start, end)
+})
+
 const filteredDiklatData = computed(() => {
     const data = usePage().props.diklat
     const start = (currentPageDiklat.value - 1) * perPageDiklat.value
@@ -40,11 +58,12 @@ const filteredDiklatData = computed(() => {
     return data.slice(start, end)
 });
 
-const props = defineProps({ data: Object, atlet: Object, diklat: Array });
+const props = defineProps({ data: Object, atlet: Object, diklat: Array, prestasi:{type: Array, require: true}, atlet2:Object });
 
 const selectedData = ref(null)
 const isKtpShowed = ref(false);
 
+const selectedAtletNama = ref([])
 const eventSelected = ref('')
 const caborSelected = ref('')
 const nomorPertandingan = ref([])
@@ -478,6 +497,19 @@ function submitData(){
     )
 }
 
+const getAtletAwarded = (atlet_id) => {
+    selectedAtletNama.value = []
+    for(let i = 0; i < atlet_id.length; i++){
+        axios.get(`/getAtletAwarded/${atlet_id[i]}`)
+            .then((response) => {
+                selectedAtletNama.value.push(response.data[0])
+            })
+            .catch((error) => {
+                console.log(error)
+            })
+    }
+}
+
 
 </script>
 <template>
@@ -633,11 +665,90 @@ function submitData(){
                     <div class="bg-white p-3 shadow-sm rounded-sm">
                         <div class="grid grid-cols-6">
                             <div class="xl:col-span-8 col-span-8 grid-cols-6">
-                                <div class="col-span-5 flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
-                                    <span class="text-green-500">
-                                        <IconFileDescription/>
-                                    </span>
-                                    <span class="tracking-wid">Prestasi</span>
+                                                                <div class="xl:col-span-8 col-span-8 grid grid-cols-6">
+                                    <div class="col-span-5 flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
+                                        <span clas="text-green-500">
+                                            <IconFileDescription />
+                                        </span>
+                                        <span class="tracking-wide">Prestasi</span>
+                                    </div>
+                                    <!-- <div class="flex items-center justify-center space-x-2 font-semibold text-gray-900 leading-8 mb-3"> -->
+                                    <!--     <button -->
+                                    <!--         @click="createModal" -->
+                                    <!--         type="button" -->
+                                    <!--         id="create-product-button" -->
+                                    <!--         > -->
+                                    <!--         <IconPlus class="w-4 h-4 mr-1.5" /> -->
+                                    <!--     </button> -->
+                                    <!-- </div> -->
+                                    <div class="col-span-6 overflow-x-auto" v-if="filteredPrestasiData != 0">
+                                        <table class="m-auto w-full">
+                                            <thead class="border-b">
+                                                <tr>
+                                                    <th class="px-4 py-2">Event</th>
+                                                    <th class="px-4 py-2">Cabor</th>
+                                                    <th class="px-4 py-2">Atlet</th>
+                                                    <th class="px-4 py-2">Sport Gender</th>
+                                                    <th class="px-4 py-2">Nomor Pertandingan</th>
+                                                    <th class="px-4 py-2">Fase</th>
+                                                    <th class="px-4 py-2">Medali</th>
+                                                    <!-- <th class="px-4 py-2">Aksi</th> -->
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- TODO prestasi -->
+                                                <tr v-for="prestasi in filteredPrestasiData" :key="prestasi.id">
+                                                    <td class="border-b px-4 py-2">{{prestasi.event.nama}}</td>
+                                                    <td class="border-b px-4 py-2">{{prestasi.cabor.nama}}</td>
+                                                    <td class="border-b px-4 py-2" >
+                                                        <ul v-for="atlet in prestasi.athletes">
+                                                            <li>{{atlet.profil.nama}}</li>
+                                                        </ul>
+                                                        </td>
+                                                    <td class="border-b px-4 py-2">{{prestasi.nomor_pertandingan.gender}}</td>
+                                                    <td class="border-b px-4 py-2">{{prestasi.nomor_pertandingan.nomor}}</td>
+                                                    <td class="border-b px-4 py-2">{{prestasi.fase.fase}}</td>
+                                                    <td class="border-b px-4 py-2">{{prestasi.medali == null ? '-' : prestasi.medali}}</td>
+                                                    <!-- <td class="border-b px-4 py-2"> -->
+                                                    <!--     <button -->
+                                                    <!--         @click="deleteModal(prestasi)" -->
+                                                    <!--         type="button" -->
+                                                    <!--         id="create-product-button" -->
+                                                    <!--         > -->
+                                                    <!--         <IconX class="w-4 h-4 text-red-600 mr-1.5" /> -->
+                                                    <!--     </button> -->
+                                                    <!-- </td> -->
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <nav
+                                            class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-3 md:space-y-0 p-4"
+                                            aria-label="Table navigation"
+                                            >
+                                            <!-- TODO PRESTASI -->
+                                            <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
+                                                Menampilkan
+                                                <span class="font-semibold text-gray-900 dark:text-white">
+                                                    {{ filteredPrestasiData.length?(currentPage - 1) * perPage + 1 : 0 }} - {{ filteredPrestasiData.length ? (currentPage - 1) * perPage + filteredPrestasiData.length : 0 }}
+
+                                                </span>
+                                                dari
+                                                <span class="font-semibold text-gray-900 dark:text-white">
+                                                    {{ prestasi.length}}
+                                                </span>
+                                                data
+                                            </span>
+                                            <Pagination
+                                                :totalPages="totalPages"
+                                                :perPage="perPage"
+                                                :currentPage="currentPage"
+                                                @pageChanged="onPageChanged"
+                                                />
+                                        </nav>
+                                    </div>
+                                    <div v-else class="text-center col-span-6 text-gray-400">
+                                        Tidak ada data prestasi
+                                    </div>
                                 </div>
                                 <div class="text-center col-span-6 text-gray-400">
                                     
@@ -713,6 +824,9 @@ function submitData(){
                                     <div class="text-center col-span-6 text-gray-400">
                                         Tidak ada data diklat
                                     </div>
+                                </div>
+                                <div class="">
+                                    
                                 </div>
                             </div>
                         </div>

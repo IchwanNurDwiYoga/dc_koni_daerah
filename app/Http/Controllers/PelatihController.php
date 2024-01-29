@@ -150,15 +150,23 @@ class PelatihController extends Controller
     {
         $pelatih = Pelatih::where('id', $id)->with('cabor')->with('profil')->first();
         $id = intval($id);
-        $prestasi = Prestasi::where('pelatih_id', $id)->get();
         // $atlet = Atlet::where('pelatih_id', $pelatih->id)->where('cabor_id',)->with('cabor', 'profil')->get();
         $atlet = Atlet::where('pelatih_id', $pelatih->id)->with('cabor', 'profil')->get();
+        $atlet2 = Atlet::with('cabor', 'profil');
+        $prestasi = Prestasi::where('pelatih_id', $id)->with('event', 'cabor', 'nomor_pertandingan', 'fase')->get();
+
+        foreach($prestasi as $key){
+            $key->athletes = Atlet::whereIn('id', $key->atlet_id)->with('profil', 'cabor')->get();
+        }
+
+        
         $diklat = Diklat::where('peserta_id', $id)->where('status_peserta', 'PELATIH')->get();
         return Inertia::render('CoachDetail', [
             'data' => $pelatih,
             'atlet' => $atlet,
             'diklat' => $diklat,
-            'prestasi' => $prestasi
+            'prestasi' => $prestasi,
+            'atlet2' => $atlet2
         ]);
     }
 
@@ -331,5 +339,19 @@ class PelatihController extends Controller
         }
 
         return to_route('coach')->with('success', 'Data berhasil dikosongkan');
+    }
+
+    public function getAtlet($caborId)
+    {
+        $atlet = Atlet::getByRoleCabor()
+            ->with('profil')->get();
+
+        return response()->json($atlet);
+    }
+
+    public function getAtletAwarded($atlet_id)
+    {
+        $atlet = Atlet::where('id', $atlet_id)->with('profil')->get();
+        return response()->json($atlet);
     }
 }

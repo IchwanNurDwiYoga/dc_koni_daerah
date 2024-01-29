@@ -33,7 +33,7 @@ const onPageChanged = (page) => {
     currentPage.value = page
 }
 const onPageChangedDiklat = (page) => {
-    currentPageDiklatt.value = page
+    currentPageDiklat.value = page
 }
 const perPage = ref(5)
 const currentPage = ref(1)
