@@ -347,6 +347,7 @@ class AtletController extends Controller
      */
     public function update(Request $request, $id)
     {
+        return response()->json($request);
         $atlet = Atlet::find($id);
         $profil = Profil::find($atlet->profil_id);
 
@@ -371,6 +372,7 @@ class AtletController extends Controller
             'data.golongan_darah' => 'required',
             'data.kondisi_kesehatan' => 'required',
             'data.cabor_id' => 'required',
+            'data.pelatih_id' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
