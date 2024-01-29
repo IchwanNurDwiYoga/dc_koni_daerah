@@ -7,6 +7,7 @@ use App\Models\Cabor;
 use App\Models\Event;
 use App\Models\FasePertandingan;
 use App\Models\NomorPertandingan;
+use App\Models\Pelatih;
 use App\Models\Prestasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -96,10 +97,12 @@ class PrestasiController extends Controller
         return response()->json($nomorPertandingan);
     }
 
-    public function getAtlet($caborId)
+    public function getAtlet($coachId)
     {
         $atlet = Atlet::getByRoleCabor()
-            ->with('profil')->get();
+        ->where('pelatih_id', $coachId)
+        ->with('profil')
+        ->get();
 
         return response()->json($atlet);
     }
@@ -108,6 +111,14 @@ class PrestasiController extends Controller
     {
         $atlet = Atlet::where('id', $atlet_id)->with('profil')->get();
         return response()->json($atlet);
+    }
+
+    public function getCoach($caborId)
+    {
+        $pelatih = Pelatih::getByRoleCabor()
+            ->with('profil')->where('cabor_id', $caborId)->get();
+
+        return response()->json($pelatih);
     }
 
     public function verify(Request $request)

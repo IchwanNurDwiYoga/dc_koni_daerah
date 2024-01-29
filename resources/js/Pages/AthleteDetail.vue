@@ -543,7 +543,7 @@ function submitData(){
                                 class="mt-1 text-sm text-gray-500 hover:text-gray-600 leading-6"
                                 >
                                 <Link
-                                    href=""
+                                    :href="`/coach/detail/${pel.id}`"
                                     >
                                     <p>
                                         - {{pel.profil.nama}}
