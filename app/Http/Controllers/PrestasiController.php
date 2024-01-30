@@ -37,6 +37,7 @@ class PrestasiController extends Controller
      */
     public function store(Request $request)
     {
+        // return response()->json($request);
         $validator = Validator::make($request->all(), [
             'atlet_id' => 'required',
             'pelatih_id' => 'required',
