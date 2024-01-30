@@ -39,6 +39,7 @@ class PrestasiController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'atlet_id' => 'required',
+            'pelatih_id' => 'required',
             'cabor'=> 'required',
             'event' => 'required',
             'nomor_pertandingan' => 'required',
@@ -51,6 +52,7 @@ class PrestasiController extends Controller
 
         Prestasi::create([
             'atlet_id' => $request->atlet_id,
+            'pelatih_id' => $request->pelatih_id,
             'event_id' => $request->event,
             'nomor_pertandingan_id' => $request->nomor_pertandingan,
             'medali' => $request->medali,
