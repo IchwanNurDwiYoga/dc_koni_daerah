@@ -1845,8 +1845,7 @@ const previewDrawer = (field) => {
 }
 
 const profileDetail = (field) => {
-    console.log(field)
-    // router.get('/profile/detail/' + field.id)
+    router.get('/profile/' + field.id)
 }
 
 const previewToUpdateDrawer = (field) => {

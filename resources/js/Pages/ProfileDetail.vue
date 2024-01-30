@@ -46,7 +46,6 @@ const isComponentMounted = ref(false)
 onMounted(() => {
     initFlowbite()
     isComponentMounted.value = true
-    renderCharts()
 })
 
 const filteredPrestasiData = computed(() => {
@@ -292,203 +291,6 @@ const deleteData = (id) => {
 }
 
 
-const getTotalPembinaanPerTahun = () => {
-    const tahun = props.pembinaan.map((item) => {
-        return item.tahun
-    })
-    const total = props.pembinaan.map((item) => {
-        return item.nominal
-    })
-
-    // urutkan tahun dari yang terkecil
-    // tahun.sort((a, b) => a - b)
-
-    return {
-        tahun,
-        total
-    }
-}
-
-const renderCharts = () =>{
-  if (isComponentMounted.value && typeof ApexCharts !== 'undefined'){
-    let optionsDana = {
-      chart: {
-        height: "100%",
-        maxWidth: "100%",
-        type: "line",
-        fontFamily: "Inter, sans-serif",
-        dropShadow: {
-          enabled: false,
-        },
-        toolbar: {
-          show: true,
-        },
-      },
-      tooltip: {
-        enabled: true,
-        x: {
-          show: false,
-        },
-        y: {
-            formatter: function (seriesName) {
-              return formatMoney(seriesName);
-            },
-        },
-      },
-      dataLabels: {
-        enabled: false,
-      },
-      stroke: {
-        width: 6,
-      },
-      grid: {
-        show: true,
-        strokeDashArray: 4,
-        padding: {
-          left: 2,
-          right: 2,
-          top: -26
-        },
-      },
-      series: [
-        {
-          name: "Pembinaan",
-          data: getTotalPembinaanPerTahun().total,
-          color: "#7E3AF2",
-        },
-      ],
-      legend: {
-        show: false
-      },
-      stroke: {
-        curve: 'smooth'
-      },
-      xaxis: {
-        categories: getTotalPembinaanPerTahun().tahun,
-        labels: {
-          show: true,
-          style: {
-            fontFamily: "Inter, sans-serif",
-            cssClass: 'text-xs font-normal fill-gray-500 dark:fill-gray-400'
-          }
-        },
-        axisBorder: {
-          show: false,
-        },
-        axisTicks: {
-          show: false,
-        },
-      },
-      yaxis: {
-        show: false,
-      },
-    }
-
-    if (document.getElementById("line-chart")) {
-      const chart = new ApexCharts(document.getElementById("line-chart"), optionsDana);
-      chart.render();
-    }
-
-    const options = {
-          colors: ["#1A56DB", "#FDBA8C"],
-          series: [
-            {
-              name: "Emas",
-              color: "#1A56DB",
-              data: props.monitoring[0],
-            },
-            {
-              name: "Perak",
-              color: "#FDBA8C",
-              data: props.monitoring[1],
-            },
-            {
-              name: "Perunggu",
-              color: "#B794F4",
-              data: props.monitoring[2],
-            },
-          ],
-          chart: {
-            type: "bar",
-            height: "320px",
-            fontFamily: "Inter, sans-serif",
-            toolbar: {
-              show: false,
-            },
-          },
-          plotOptions: {
-            bar: {
-              horizontal: false,
-              columnWidth: "70%",
-              borderRadiusApplication: "end",
-              borderRadius: 8,
-            },
-          },
-          tooltip: {
-            shared: true,
-            intersect: false,
-            style: {
-              fontFamily: "Inter, sans-serif",
-            },
-          },
-          states: {
-            hover: {
-              filter: {
-                type: "darken",
-                value: 1,
-              },
-            },
-          },
-          stroke: {
-            show: true,
-            width: 0,
-            colors: ["transparent"],
-          },
-          grid: {
-            show: false,
-            strokeDashArray: 4,
-            padding: {
-              left: 2,
-              right: 2,
-              top: -14
-            },
-          },
-          dataLabels: {
-            enabled: false,
-          },
-          legend: {
-            show: false,
-          },
-          xaxis: {
-            floating: false,
-            labels: {
-              show: true,
-              style: {
-                fontFamily: "Inter, sans-serif",
-                cssClass: 'text-xs font-normal fill-gray-500 dark:fill-gray-400'
-              }
-            },
-            axisBorder: {
-              show: false,
-            },
-            axisTicks: {
-              show: false,
-            },
-          },
-          yaxis: {
-            show: false,
-          },
-          fill: {
-            opacity: 1,
-          },
-        }
-
-        if(document.getElementById("column-chart")) {
-          const chart = new ApexCharts(document.getElementById("column-chart"), options);
-          chart.render();
-        }
-  }
-}
 
 const closeModal = () => {
     modal.value.hide()
@@ -513,8 +315,8 @@ function submitData(){
 
 </script>
 <template>
-    <Head :title="`${title} - ${data.profil.nama}`" />
-        <Layout :title="`${title} - ${data.profil.nama}`">
+    <Head :title="`${title} - ${data.nama}`" />
+        <Layout :title="`${title} - ${data.nama}`">
             <div class="container mx-auto my-5 p-5">
                 <div class="md:flex no-wrap md:-mx-2 ">
                     <!-- Left Side -->
@@ -523,50 +325,50 @@ function submitData(){
                         <div class="bg-white p-3 border-t-4 border-sky-400">
                             <div class="image overflow-hidden">
                                 <img class="h-auto w-full mx-auto"
-                                :src="data.profil.foto_image"
-                                :alt="data.profil.nama">
+                                :src="data.foto_image"
+                                :alt="data.nama">
                             </div>
-                            <h1 class="text-gray-900 font-bold text-xl leading-8 mt-4 mb-6 my-1">{{data.profil.nama}}</h1>
-                            <div>
+                            <h1 class="text-gray-900 font-bold text-xl leading-8 mt-4 mb-6 my-1">{{data.nama}}</h1>
+                            <!-- <div> -->
                                 <!-- <h3 class="text-gray-600 font-lg text-semibold leading-6">{{data.cabor.nama}}</h3> -->
-                                <img :src="data.cabor.foto_image" :alt="data.cabor.nama" class="h-auto w-full mt-6">
-                            </div>
-                            <p class="mt-10 font-bold text-sm text-gray-500 hover:text-gray-600 leading-6">
-                                {{data.cabor.nama}}
-                            </p>
-                            <p class="mt-6 font-bold text-sm text-gray-500 hover:text-gray-600 leading-6">
-                                Pelatih :
-                            </p>
-                            <div
-                                v-for="pel in pelatih"
-                                class="mt-1 text-sm text-gray-500 hover:text-gray-600 leading-6"
-                                >
-                                <Link
-                                    href=""
-                                    >
-                                    <p>
-                                        - {{pel.profil.nama}}
-                                    </p>
-                                </Link>
-                            </div>
-                            <ul
-                                class="bg-gray-100 text-gray-600 hover:text-gray-700 hover:shadow py-2 px-3 mt-10 divide-y rounded shadow-sm">
-                                <li class="flex items-center py-3">
-                                    <span>Status</span>
-                                    <span class="ml-auto">
-                                        <span
-                                            v-if="data.is_aktif"
-                                            class="bg-sky-500 py-1 px-2 rounded text-white text-sm">
-                                            Aktif
-                                        </span>
-                                        <span
-                                            v-else
-                                            class="bg-red-500 py-1 px-2 rounded text-white text-sm">
-                                            Tidak Aktif
-                                        </span>
-                                    </span>
-                                </li>
-                            </ul>
+                                <!-- <img :src="data.cabor.foto_image" :alt="data.cabor.nama" class="h-auto w-full mt-6"> -->
+                            <!-- </div> -->
+                            <!-- <p class="mt-10 font-bold text-sm text-gray-500 hover:text-gray-600 leading-6"> -->
+                            <!--     {{data.cabor.nama}} -->
+                            <!-- </p> -->
+                            <!-- <p class="mt-6 font-bold text-sm text-gray-500 hover:text-gray-600 leading-6"> -->
+                            <!--     Pelatih : -->
+                            <!-- </p> -->
+                            <!-- <div -->
+                            <!--     v-for="pel in pelatih" -->
+                            <!--     class="mt-1 text-sm text-gray-500 hover:text-gray-600 leading-6" -->
+                            <!--     > -->
+                            <!--     <Link -->
+                            <!--         href="" -->
+                            <!--         > -->
+                            <!--         <p> -->
+                            <!--             - {{pel.profil.nama}} -->
+                            <!--         </p> -->
+                            <!--     </Link> -->
+                            <!-- </div> -->
+                            <!-- <ul -->
+                            <!--     class="bg-gray-100 text-gray-600 hover:text-gray-700 hover:shadow py-2 px-3 mt-10 divide-y rounded shadow-sm"> -->
+                            <!--     <li class="flex items-center py-3"> -->
+                            <!--         <span>Status</span> -->
+                            <!--         <span class="ml-auto"> -->
+                            <!--             <span -->
+                            <!--                 v-if="data.is_aktif" -->
+                            <!--                 class="bg-sky-500 py-1 px-2 rounded text-white text-sm"> -->
+                            <!--                 Aktif -->
+                            <!--             </span> -->
+                            <!--             <span -->
+                            <!--                 v-else -->
+                            <!--                 class="bg-red-500 py-1 px-2 rounded text-white text-sm"> -->
+                            <!--                 Tidak Aktif -->
+                            <!--             </span> -->
+                            <!--         </span> -->
+                            <!--     </li> -->
+                            <!-- </ul> -->
                         </div>
                         <!-- End of profile card -->
                         <div class="my-4"></div>
@@ -590,302 +392,87 @@ function submitData(){
                                 <div class="grid md:grid-cols-2 text-sm">
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Nama Lengkap</div>
-                                        <div class="px-4 py-2">{{data.profil.nama}}</div>
+                                        <div class="px-4 py-2">{{data.nama}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">NIK</div>
-                                        <div class="px-4 py-2">{{data.profil.nik}}</div>
+                                        <div class="px-4 py-2">{{data.nik}}</div>
                                     </div>
-                                    <!-- <div class="grid grid-cols-2"> -->
-                                    <!--     <div class="px-4 py-2 font-semibold">Nomor Kartu Keluarga</div> -->
-                                    <!--     <div class="px-4 py-2">{{data.profil.no_kk}}</div> -->
-                                    <!-- </div> -->
-                                    <!-- <div class="grid grid-cols-2"> -->
-                                    <!--     <div class="px-4 py-2 font-semibold">Jenis Kelamin</div> -->
-                                    <!--     <div class="px-4 py-2">{{data.profil.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan'}}</div> -->
-                                    <!-- </div> -->
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Nomor Kartu Keluarga</div>
+                                        <div class="px-4 py-2">{{data.no_kk}}</div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Jenis Kelamin</div>
+                                        <div class="px-4 py-2">{{data.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan'}}</div>
+                                    </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Nomor HP</div>
-                                        <div class="px-4 py-2">{{ data.profil.nomor_hp }}</div>
+                                        <div class="px-4 py-2">{{ data.nomor_hp }}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Email</div>
                                         <div class="px-4 py-2">
-                                            <a class="text-blue-800" :href="`mailto:${data.profil.email}`">{{data.profil.email}}</a>
+                                            <a class="text-blue-800" :href="`mailto:${data.email}`">{{data.email}}</a>
                                         </div>
                                     </div>
-                                    <!-- <div class="grid grid-cols-2"> -->
-                                    <!--     <div class="px-4 py-2 font-semibold">Kabupaten</div> -->
-                                    <!--     <div class="px-4 py-2">{{data.profil.kabupaten}}</div> -->
-                                    <!-- </div> -->
-                                    <!-- <div class="grid grid-cols-2"> -->
-                                    <!--     <div class="px-4 py-2 font-semibold">Provinsi</div> -->
-                                    <!--     <div class="px-4 py-2">{{data.profil.provinsi}}</div> -->
-                                    <!-- </div> -->
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Kabupaten</div>
+                                        <div class="px-4 py-2">{{data.kabupaten}}</div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Provinsi</div>
+                                        <div class="px-4 py-2">{{data.provinsi}}</div>
+                                    </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Alamat Lengkap</div>
-                                        <div class="px-4 py-2">{{data.profil.alamat}}</div>
+                                        <div class="px-4 py-2">{{data.alamat}}</div>
                                     </div>
-                                    <!-- <div class="grid grid-cols-2"> -->
-                                    <!--     <div class="px-4 py-2 font-semibold">Status</div> -->
-                                    <!--     <div class="px-4 py-2">{{data.profil.status}}</div> -->
-                                    <!-- </div> -->
-                                    <!-- <div class="grid grid-cols-2"> -->
-                                    <!--     <div class="px-4 py-2 font-semibold">Pekerjaan</div> -->
-                                    <!--     <div class="px-4 py-2">{{data.profil.pekerjaan}}</div> -->
-                                    <!-- </div> -->
-                                    <!-- <div class="grid grid-cols-2"> -->
-                                    <!--     <div class="px-4 py-2 font-semibold">Tanggal Lahir</div> -->
-                                    <!--     <div class="px-4 py-2">{{data.profil.tanggal_lahir}}</div> -->
-                                    <!-- </div> -->
-                                    <!-- <div class="grid grid-cols-2"> -->
-                                    <!--     <div class="px-4 py-2 font-semibold">Tempat Lahir</div> -->
-                                    <!--     <div class="px-4 py-2">{{data.profil.tempat_lahir}}</div> -->
-                                    <!-- </div> -->
-                                    <!-- <div class="grid grid-cols-2"> -->
-                                    <!--     <div class="px-4 py-2 font-semibold">Tinggi Badan</div> -->
-                                    <!--     <div class="px-4 py-2">{{data.profil.tinggi}} cm</div> -->
-                                    <!-- </div> -->
-                                    <!-- <div class="grid grid-cols-2"> -->
-                                    <!--     <div class="px-4 py-2 font-semibold">Berat Badan</div> -->
-                                    <!--     <div class="px-4 py-2">{{data.profil.berat}} kg</div> -->
-                                    <!-- </div> -->
-                                    <!-- <div class="grid grid-cols-2"> -->
-                                    <!--     <div class="px-4 py-2 font-semibold">Kondisi Kesehatan</div> -->
-                                    <!--     <div class="px-4 py-2">{{data.kondisi_kesehatan}}</div> -->
-                                    <!-- </div> -->
-                                    <!-- <div class="grid grid-cols-2"> -->
-                                    <!--     <div class="px-4 py-2 font-semibold">Pendidikan terakhir</div> -->
-                                    <!--     <div class="px-4 py-2">{{data.profil.pendidikan_terakhir}}</div> -->
-                                    <!-- </div> -->
-                                    <!-- <div class="grid grid-cols-2"> -->
-                                    <!--     <div class="px-4 py-2 font-semibold">Golongan Darah</div> -->
-                                    <!--     <div class="px-4 py-2">{{data.profil.golongan_darah}}</div> -->
-                                    <!-- </div> -->
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Status</div>
+                                        <div class="px-4 py-2">{{data.status}}</div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Pekerjaan</div>
+                                        <div class="px-4 py-2">{{data.pekerjaan}}</div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Tanggal Lahir</div>
+                                        <div class="px-4 py-2">{{data.tanggal_lahir}}</div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Tempat Lahir</div>
+                                        <div class="px-4 py-2">{{data.tempat_lahir}}</div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Tinggi Badan</div>
+                                        <div class="px-4 py-2">{{data.tinggi}} cm</div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Berat Badan</div>
+                                        <div class="px-4 py-2">{{data.berat}} kg</div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Pendidikan terakhir</div>
+                                        <div class="px-4 py-2">{{data.pendidikan_terakhir}}</div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Golongan Darah</div>
+                                        <div class="px-4 py-2">{{data.golongan_darah}}</div>
+                                    </div>
                                 </div>
                             </div>
-                            <!-- <button -->
-                            <!--     class="block w-full text-sky-700 text-sm font-semibold rounded-lg hover:bg-gray-100 focus:outline-none focus:shadow-outline focus:bg-gray-100 hover:shadow-xs p-3 my-4" -->
-                            <!--     @click="isKtpShowed = !isKtpShowed" -->
-                            <!--     > -->
-                            <!--     Tampilkan KTP -->
-                            <!-- </button> -->
-                            <!-- <div v-if="isKtpShowed" class="flex justify-center"> -->
-                            <!--     <img :src="data.profil.foto_ktp_image" :alt="data.profil.nik" class="h-auto"> -->
-                            <!-- </div> -->
+                            <button
+                                class="block w-full text-sky-700 text-sm font-semibold rounded-lg hover:bg-gray-100 focus:outline-none focus:shadow-outline focus:bg-gray-100 hover:shadow-xs p-3 my-4"
+                                @click="isKtpShowed = !isKtpShowed"
+                                >
+                                Tampilkan KTP
+                            </button>
+                            <div v-if="isKtpShowed" class="flex justify-center">
+                                <img :src="data.foto_ktp_image" :alt="data.nik" class="h-auto">
+                            </div>
                         </div>
                         <!-- End of about section -->
-
-                        <div class="my-4"></div>
-
-                        <!-- - TODO:  <04-12-23, Belum fix untuk tambah prestasi> - -->
-                        <!-- Experience and education -->
-                        <div class="bg-white p-3 shadow-sm rounded-sm">
-                            <div class="grid grid-cols-6">
-                                <!-- <div class="xl:col-span-8 col-span-8 grid grid-cols-6"> -->
-                                <!--     <div class="col-span-5 flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3"> -->
-                                <!--         <span clas="text-green-500"> -->
-                                <!--             <IconFileDescription /> -->
-                                <!--         </span> -->
-                                <!--         <span class="tracking-wide">Prestasi</span> -->
-                                <!--     </div>  -->
-                                <!--     <div class="col-span-6 overflow-x-auto" v-if="filteredPrestasiData != 0"> -->
-                                <!--         <table class="m-auto w-full"> -->
-                                <!--             <thead class="border-b"> -->
-                                <!--                 <tr> -->
-                                <!--                     <th class="px-4 py-2">Event</th> -->
-                                <!--                     <th class="px-4 py-2">Cabor</th> -->
-                                <!--                     <th class="px-4 py-2">Sport Gender</th> -->
-                                <!--                     <th class="px-4 py-2">Nomor Pertandingan</th> -->
-                                <!--                     <th class="px-4 py-2">Fase</th> -->
-                                <!--                     <th class="px-4 py-2">Medali</th> -->
-                                <!--                 </tr> -->
-                                <!--             </thead> -->
-                                <!--             <tbody> -->
-                                <!--                 <tr v-for="prestasi in filteredPrestasiData" :key="prestasi.id"> -->
-                                <!--                     <td class="border-b px-4 py-2">{{prestasi.event.nama}}</td> -->
-                                <!--                     <td class="border-b px-4 py-2">{{prestasi.cabor.nama}}</td> -->
-                                <!--                     <td class="border-b px-4 py-2">{{prestasi.nomor_pertandingan.gender}}</td> -->
-                                <!--                     <td class="border-b px-4 py-2">{{prestasi.nomor_pertandingan.nomor}}</td> -->
-                                <!--                     <td class="border-b px-4 py-2">{{prestasi.fase.fase}}</td> -->
-                                <!--                     <td class="border-b px-4 py-2">{{prestasi.medali == null ? '-' : prestasi.medali}}</td> -->
-                                <!--                 </tr> -->
-                                <!--             </tbody> -->
-                                <!--         </table> -->
-                                <!--         <nav -->
-                                <!--             class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-3 md:space-y-0 p-4" -->
-                                <!--             aria-label="Table navigation" -->
-                                <!--             > -->
-                                <!--             <span class="text-sm font-normal text-gray-500 dark:text-gray-400"> -->
-                                <!--                 Menampilkan -->
-                                <!--                 <span class="font-semibold text-gray-900 dark:text-white"> -->
-                                <!--                     {{ filteredPrestasiData.length?(currentPage - 1) * perPage + 1 : 0 }} - {{ filteredPrestasiData.length ? (currentPage - 1) * perPage + filteredPrestasiData.length : 0 }} -->
-                                <!---->
-                                <!--                 </span> -->
-                                <!--                 dari -->
-                                <!--                 <span class="font-semibold text-gray-900 dark:text-white"> -->
-                                <!--                     {{ prestasi.length}} -->
-                                <!--                 </span> -->
-                                <!--                 data -->
-                                <!--             </span> -->
-                                <!--             <Pagination -->
-                                <!--                 :totalPages="totalPages" -->
-                                <!--                 :perPage="perPage" -->
-                                <!--                 :currentPage="currentPage" -->
-                                <!--                 @pageChanged="onPageChanged" -->
-                                <!--                 /> -->
-                                <!--         </nav> -->
-                                <!--     </div> -->
-                                <!--     <div v-else class="text-center col-span-6 text-gray-400"> -->
-                                <!--         Tidak ada data prestasi -->
-                                <!--     </div> -->
-                                <!-- </div> -->
-                                <div class="mt-6 xl:col-span-6 col-span-6 grid grid-cols-6">
-                                    <div class="col-span-5 flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
-                                        <span clas="text-green-500">
-                                            <IconFileDescription />
-                                        </span>
-                                        <span class="tracking-wide">Diklat</span>
-                                    </div>
-                                    <!-- <div class="flex items-center justify-center space-x-2 font-semibold text-gray-900 leading-8 mb-3"> -->
-                                    <!--     <button -->
-                                    <!--         @click="createModalDiklat" -->
-                                    <!--         type="button" -->
-                                    <!--         id="create-diklat-button" -->
-                                    <!--         > -->
-                                    <!--         <IconPlus class="w-4 h-4 mr-1.5" /> -->
-                                    <!--     </button> -->
-                                    <!-- </div> -->
-                                    <div class="col-span-6 overflow-x-auto" v-if="filteredDiklatData != 0">
-                                        <table class="m-auto w-full">
-                                            <thead class="border-b">
-                                                <tr>
-                                                    <th class="px-4 py-2">Nama Kegiatan</th>
-                                                    <th class="px-4 py-2">Tanggal Pelaksanaan</th>
-                                                    <th class="px-4 py-2">Durasi Kegiatan</th>
-                                                    <th class="px-4 py-2">Lokasi Kegiatan</th>
-                                                    <th class="px-4 py-2">Keterangan</th>
-                                                    <!-- <th class="px-4 py-2">Aksi</th> -->
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <!-- TODO prestasi -->
-                                                <tr v-for="diklat in filteredDiklatData" :key="diklat.id">
-                                                    <td class="border-b px-4 py-2">{{diklat.kegiatan}}</td>
-                                                    <td class="border-b px-4 py-2">{{dateFormat(diklat.tanggal)}}</td>
-                                                    <td class="border-b px-4 py-2">{{diklat.durasi}} {{diklat.satuan_durasi}}</td>
-                                                    <td class="border-b px-4 py-2">{{diklat.lokasi}}</td>
-                                                    <td class="border-b px-4 py-2">{{diklat.keterangan}}</td>
-                                                    <!-- <td class="border-b px-4 py-2"> -->
-                                                    <!--     <button -->
-                                                    <!--         @click="deleteModal(diklat)" -->
-                                                    <!--         type="button" -->
-                                                    <!--         id="create-product-button" -->
-                                                    <!--         > -->
-                                                    <!--         <IconX class="w-4 h-4 text-red-600 mr-1.5" /> -->
-                                                    <!--     </button> -->
-                                                    <!-- </td> -->
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                        <nav
-                                            class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-3 md:space-y-0 p-4"
-                                            aria-label="Table navigation"
-                                            >
-                                            <!-- TODO PRESTASI -->
-                                            <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
-                                                Menampilkan
-                                                <span class="font-semibold text-gray-900 dark:text-white">
-                                                    {{ filteredDiklatData.length?(currentPageDiklat - 1) * perPageDiklat + 1 : 0 }} - {{ filteredDiklatData.length ? (currentPageDiklat - 1) * perPageDiklat + filteredDiklatData.length : 0 }}
-
-                                                </span>
-                                                dari
-                                                <span class="font-semibold text-gray-900 dark:text-white">
-                                                    {{ diklat.length}}
-                                                </span>
-                                                data
-                                            </span>
-                                            <Pagination
-                                                :totalPages="totalPagesDiklat"
-                                                :perPage="perPageDiklat"
-                                                :currentPage="currentPageDiklat"
-                                                @pageChanged="onPageChangedDiklat"
-                                                />
-                                        </nav>
-                                    </div>
-                                    <div v-else class="text-center col-span-6 text-gray-400">
-                                        Tidak ada data diklat
-                                    </div>
-                                </div>
-                                <!-- <div class="my-8 grid col-span-8"> -->
-                                <!--     <div class="col-span-2 mt-8 xl:mt-0"> -->
-                                <!--         <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3"> -->
-                                <!--             <span clas="text-green-500"> -->
-                                <!--                 <IconClipboardHeart /> -->
-                                <!--             </span> -->
-                                <!--             <span class="tracking-wide">MCU</span> -->
-                                <!--         </div> -->
-                                <!--         <div v-if="data.mcu"> -->
-                                <!--             <ul class="list-inside space-y-2"> -->
-                                <!--                 <li> -->
-                                <!--                     <div class="text-sky-600">MCU 1</div> -->
-                                <!--                     <div class="text-gray-500 text-xs">2023</div> -->
-                                <!--                 </li> -->
-                                <!--             </ul> -->
-                                <!--         </div> -->
-                                <!--         <div v-else class="text-gray-400 items-center justify-center text-center"> -->
-                                <!--             Belum ada data MCU -->
-                                <!--         </div> -->
-                                <!--     </div> -->
-                                <!-- </div> -->
-                                <!-- <div class="col-span-6"> -->
-                                <!--     <div class="col-span-2 mt-8 xl:mt-0"> -->
-                                <!--         <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3"> -->
-                                <!--             <span clas="text-green-500"> -->
-                                <!--                 <IconHeartRateMonitor /> -->
-                                <!--             </span> -->
-                                <!--             <span class="tracking-wide">Monitoring Performa</span> -->
-                                <!--         </div> -->
-                                <!--         <div v-if="monitoring.length == 0" class="text-gray-400 items-center justify-center text-center"> -->
-                                <!--             Belum ada data monitoring -->
-                                <!--         </div> -->
-                                <!--         <div v-else class="text-gray-400"> -->
-                                <!--             <div class="w-full bg-white  dark:bg-gray-800 p-4 md:p-6"> -->
-                                <!--                 <div id="column-chart"></div> -->
-                                <!--             </div> -->
-                                <!--         </div> -->
-                                <!--     </div> -->
-                                <!-- </div> -->
-                                <!-- <div class="col-span-6 mt-8 mb-8"> -->
-                                <!--     <div class="col-span-2 mt-8 xl:mt-0"> -->
-                                <!--         <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3"> -->
-                                <!--             <span clas="text-green-500"> -->
-                                <!--                 <IconBusinessplan /> -->
-                                <!--             </span> -->
-                                <!--             <span class="tracking-wide">Dana Pembinaan</span> -->
-                                <!--         </div> -->
-                                <!--         <div v-if="pembinaan.length == 0" class="text-gray-400 items-center justify-center text-center"> -->
-                                <!--             Belum ada data pembinaan -->
-                                <!--         </div> -->
-                                <!--         <div v-else class="text-gray-400"> -->
-                                <!--             <div class="w-full bg-white  dark:bg-gray-800 p-4 md:p-6"> -->
-                                <!--                 <div class="flex justify-between mb-5"> -->
-                                <!--                     <div class="grid gap-4 grid-cols-2"> -->
-                                <!--                     </div> -->
-                                <!---->
-                                <!--                 </div> -->
-                                <!--                 <div id="line-chart"></div> -->
-                                <!--                 <div class="grid grid-cols-1 items-center border-gray-200 border-t dark:border-gray-700 justify-between mt-2.5"> -->
-                                <!--                 </div> -->
-                                <!--             </div> -->
-                                <!--         </div> -->
-                                <!--     </div> -->
-                                <!-- </div> -->
-
-                            </div>
-                            <!-- End of Experience and education grid -->
-                        </div>
-                        <!-- End of profile tab -->
                     </div>
                 </div>
             </div>
@@ -982,18 +569,18 @@ function submitData(){
                                         <input v-model="cariEvent" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari event">
                                       </div>
                                     </div>
-                                    <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
-                                      <li v-for="item in filteredEvent">
-                                        <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
-                                          <button
-                                            @click="changeEvent($event, item)"
-                                            class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300"
-                                              >
-                                                {{item.nama}}
-                                          </button>
-                                        </div>
-                                      </li>
-                                    </ul>
+                                    <!-- <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton"> -->
+                                    <!--   <li v-for="item in filteredEvent"> -->
+                                    <!--     <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600"> -->
+                                    <!--       <button -->
+                                    <!--         @click="changeEvent($event, item)" -->
+                                    <!--         class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300" -->
+                                    <!--           > -->
+                                    <!--             {{item.nama}} -->
+                                    <!--       </button> -->
+                                    <!--     </div> -->
+                                    <!--   </li> -->
+                                    <!-- </ul> -->
                                 </div>
 
                             </div>

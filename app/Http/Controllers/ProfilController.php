@@ -78,6 +78,14 @@ class ProfilController extends Controller
         ]);
     }
 
+    public function showById($id)
+    {
+        $profile = Profil::find($id);
+        return Inertia::render('ProfileDetail', [
+            'data' => $profile,
+        ]);
+    }
+
     /**
      * Show the form for editing the specified resource.
      */
