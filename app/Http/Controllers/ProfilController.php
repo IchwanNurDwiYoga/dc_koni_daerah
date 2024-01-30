@@ -44,8 +44,7 @@ class ProfilController extends Controller
             'nik' => $request->nik,
             'gelar_depan' => $request->gelar_depan,
             'gelar_belakang' => $request->gelar_belakang,
-            'jabatan' => $request->jabatan,
-            'no_kk' => $request->no_kk,
+            'no_kk' => $request->nomor_kartu_keluarga,
             'tempat_lahir' => $request->tempat_lahir,
             'tanggal_lahir' => $request->tanggal_lahir,
             'jenis_kelamin' => $request->jenis_kelamin,
@@ -54,7 +53,6 @@ class ProfilController extends Controller
             'pekerjaan' => $request->pekerjaan,
             'tinggi' => $request->tinggi,
             'berat' => $request->berat,
-            'kondisi_kesehatan' => $request->kondisi_kesehatan,
             'email' => $request->email,
             'nomor_hp' => $request->nomor_hp,
             'alamat' => $request->alamat,
@@ -66,7 +64,7 @@ class ProfilController extends Controller
             'foto_ktp' => $request->foto_ktp,
         ]);
 
-        return to_route('profile')->with('success', 'Profil berhasil ditambahkan');
+        return to_route('profile.show')->with('success', 'Profil berhasil ditambahkan');
     }
 
     /**
@@ -96,20 +94,42 @@ class ProfilController extends Controller
         $profil = Profil::find($id);
 
         $validator = Validator::make($request->all(), [
-
+            'data.nama' => 'required',
+            'data.nik' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
 
         if ($validator->fails()) {
-            return to_route('profile')->with('error', $validator->errors()->first());
+            return to_route('profile.show')->with('error', $validator->errors()->first());
         }
 
         $profil->update([
-
+            'nama' => $request->data['nama'],
+            'nik' => $request->data['nik'],
+            'gelar_depan' => $request->data['gelar_depan'],
+            'gelar_belakang' => $request->data['gelar_belakang'],
+            'no_kk' => $request->data['no_kk'],
+            'tempat_lahir' => $request->data['tempat_lahir'],
+            'tanggal_lahir' => $request->data['tanggal_lahir'],
+            'jenis_kelamin' => $request->data['jenis_kelamin'],
+            'status' => $request->data['status'],
+            'agama' => $request->data['agama'],
+            'pekerjaan' => $request->data['pekerjaan'],
+            'tinggi' => $request->data['tinggi'],
+            'berat' => $request->data['berat'],
+            'email' => $request->data['email'],
+            'nomor_hp' => $request->data['nomor_hp'],
+            'alamat' => $request->data['alamat'],
+            'kabupaten' => $request->data['kabupaten'],
+            'provinsi' => $request->data['provinsi'],
+            'pendidikan_terakhir' => $request->data['pendidikan_terakhir'],
+            'golongan_darah' => $request->data['golongan_darah'],
+            'foto' => $request->data['foto'],
+            'foto_ktp' => $request->data['foto_ktp'],
         ]);
 
-        return to_route('profile')->with('success', 'Profil berhasil diubah');
+        return to_route('profile.show')->with('success', 'Profil berhasil diubah');
     }
 
     /**
@@ -117,9 +137,13 @@ class ProfilController extends Controller
      */
     public function destroy($id)
     {
-        Profil::destroy($id);
+        try {
+            Profil::destroy($id);
+        } catch (\Throwable $th) {
+            return to_route('profile.show')->with('error', 'Profil gagal dihapus, periksa apa ada data yang terkait');
+        }
 
-        return to_route('profile')->with('success', 'Profil berhasil dihapus');
+        return to_route('profile.show')->with('success', 'Profil berhasil dihapus');
     }
 
     public function destroySelected(Request $request)
@@ -128,7 +152,7 @@ class ProfilController extends Controller
 
         Profil::whereIn('id', $ids)->delete();
 
-        return to_route('profile')->with('success', 'Profil berhasil dihapus');
+        return to_route('profile.show')->with('success', 'Profil berhasil dihapus');
     }
 
     public function destroyAll()

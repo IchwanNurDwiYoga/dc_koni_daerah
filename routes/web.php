@@ -154,6 +154,11 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::get('/profile', [ProfilController::class, 'show'])->name('profile.show');
     Route::get('/profile/async-search', [ProfilController::class, 'asyncSearch'])->name('profile.async-search');
     Route::get('/profile/{id}', [ProfilController::class, 'profile'])->name('profile');
+    Route::post('/profile', [ProfilController::class, 'store'])->name('profile.store');
+    Route::put('/profile/{id}', [ProfilController::class, 'update'])->name('profile.update');
+    Route::delete('/profile/{id}', [ProfilController::class, 'destroy'])->name('profile.destroy');
+    Route::delete('/profile', [ProfilController::class, 'destroySelected'])->name('profile.destroySelected');
+    Route::delete('/trunc/profile', [ProfilController::class, 'destroyAll'])->name('profile.destroyAll');
 
     Route::get('/users', [UserController::class, 'show'])->name('users');
     Route::post('/users', [UserController::class, 'store'])->name('users.store');
