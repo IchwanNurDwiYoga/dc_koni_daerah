@@ -276,26 +276,11 @@
                                     'hover:text-sky-600': !route().current('profile.show')
                                 }">
                                 <div class="w-max flex items-center px-3 gap-4">
-                                    <IconUser class="h-7 w-7" />
+                                    <IconUserCircle class="h-7 w-7" />
                                     <span class="group-hover:block hidden lg:block">Profil</span>
                                 </div>
                             </Link>
                         </li>
-                        <!-- <li v-if="$page.props.user.permissions.includes('roles') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full"> -->
-                        <!--     <Link -->
-                        <!--         href="/roles" -->
-                        <!--         method="GET" -->
-                        <!--         class="block py-3 w-[52px]  group-hover:w-full lg:w-full" -->
-                        <!--         :class="{ -->
-                        <!--             'selected': route().current('roles'), -->
-                        <!--             'hover:text-sky-600': !route().current('roles') -->
-                        <!--         }"> -->
-                        <!--         <div class="w-max flex items-center px-3 gap-4"> -->
-                        <!--             <IconBrandOauth class="h-7 w-7" /> -->
-                        <!--             <span class="group-hover:block hidden lg:block">Roles</span> -->
-                        <!--         </div> -->
-                        <!--     </Link> -->
-                        <!-- </li> -->
                     </ul>
                 </div>
             </div>
@@ -305,7 +290,7 @@
 
 <script>
 import { Link } from '@inertiajs/vue3';
-import {IconBusinessplan} from '@tabler/icons-vue';
+import {IconBusinessplan, IconUserCircle} from '@tabler/icons-vue';
 import {IconUser} from '@tabler/icons-vue';
 import {IconBrandOauth} from '@tabler/icons-vue';
 import {IconLayersSubtract} from '@tabler/icons-vue';
@@ -347,7 +332,8 @@ export default {
     IconBusinessplan,
     IconLayersSubtract,
     IconUser,
-    IconBrandOauth
+    IconBrandOauth,
+    IconUserCircle
 },
     data() {
         return {
