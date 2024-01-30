@@ -609,6 +609,30 @@
                             </div>
                             <div>
                                 <label
+                                    for="pelatih"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih Pelatih
+                                </label>
+                                <select
+                                    @change="getPelatih($event.target.value)"
+                                    :disabled="form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == ''"
+                                    v-model="form.pelatih_id"
+                                    id="pelatih"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    >
+                                    <option value="" disabled>Pilih Pelatih</option>
+                                    <option
+                                        v-for="item in filteredPelatih"
+                                        :key="item.id"
+                                        :value="item.id"
+                                        >
+                                        {{item.profil.nama}}
+                                    </option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
                                     for="atlet"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
@@ -617,11 +641,11 @@
 
                                 <button
                                     @click="resetAtlet"
-                                    :disabled="form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == ''"
+                                    :disabled="form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == '' || form.pelatih_id == ''"
                                     id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch3" data-dropdown-placement="bottom"
                                     class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     :class="{
-                                        'disabled-link': form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == ''
+                                        'disabled-link': form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == '' || form.pelatih_id == ''
                                     }"
                                     type="button">
                                     {{form.atlet_id == '' ? 'Pilih atlet' : selectedAtlet.length + ` atlet dipilih`}}
@@ -1185,11 +1209,13 @@ const filterByEventType = (eventType) => {
 
 const eventSelected = ref('')
 const caborSelected = ref('')
+const coachSelected = ref('')
 const nomorPertandingan = ref([])
 const eventNama = ref('')
 const caborNama = ref('')
 const nomorPertandinganNama = ref('')
 const faseNama = ref('')
+const pelatih = ref([])
 const atlet = ref([])
 const selectedAtlet = ref([])
 
@@ -1209,6 +1235,7 @@ const changeEvent = (event, item) => {
     eventNama.value = item.nama
     form.cabor = ''
     caborSelected.value = ''
+    coachSelected.value = ''
     caborNama.value = ''
     form.nomor_pertandingan = ''
     nomorPertandingan.value = ''
@@ -1216,6 +1243,7 @@ const changeEvent = (event, item) => {
     form.fase = ''
     faseNama.value = ''
     form.medali = ''
+    form.pelatih_id = ''
     form.atlet_id = ''
 
     // close dropdown
@@ -1227,6 +1255,7 @@ const changeEvent = (event, item) => {
 const changeCabor = (event,item) => {
     event.preventDefault()
     caborSelected.value = item.id
+    coachSelected.value = item.id
     form.cabor = item.id
     caborNama.value = item.nama
     form.nomor_pertandingan = ''
@@ -1254,7 +1283,15 @@ const changeCabor = (event,item) => {
             console.log(error)
         })
 
-    axios.get(`/getAtlet/${caborSelected.value}`)
+    axios.get(`/getCoach/${caborSelected.value}`)
+        .then((response) => {
+            pelatih.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+
+    axios.get(`/getAtlet/${coachSelected.value}`)
         .then((response) => {
             atlet.value = response.data
         })
@@ -1262,6 +1299,16 @@ const changeCabor = (event,item) => {
             console.log(error)
         })
 
+}
+
+const getPelatih = (item) => {
+    axios.get(`/getAtlet/${item}`)
+        .then((response) => {
+            atlet.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
 }
 
 const getAtletAwarded = (atlet_id) => {
@@ -1305,7 +1352,14 @@ const addAtlet = (event) => {
 
 const cariEvent = ref('')
 const cariCabor = ref('')
+const cariPelatih = ref('')
 const cariAtlet = ref('')
+
+const filteredPelatih = computed(() => {
+    return pelatih.value.filter((item) => {
+        return item.profil.nama.toLowerCase().includes(cariPelatih.value.toLowerCase())
+    })
+})
 
 const filteredAtlet = computed(() => {
     return atlet.value.filter((item) => {

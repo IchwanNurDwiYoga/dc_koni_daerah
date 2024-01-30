@@ -74,6 +74,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::get('/coach', [PelatihController::class, 'show'])->name('coach');
     Route::post('/coach', [PelatihController::class, 'store'])->name('coach.store');
     Route::put('/coach/{id}', [PelatihController::class, 'update'])->name('coach.update');
+    Route::get('/getCoach/{caborId}', [PrestasiController::class, 'getCoach'])->name('getCoach');
     Route::delete('/coach/{id}', [PelatihController::class, 'destroy'])->name('coach.destroy');
     Route::delete('/coach', [PelatihController::class, 'destroySelected'])->name('coach.destroySelected');
     Route::delete('/trunc/coach', [PelatihController::class, 'destroyAll'])->name('coach.destroyAll');

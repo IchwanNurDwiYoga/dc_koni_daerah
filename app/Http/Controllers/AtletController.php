@@ -371,6 +371,7 @@ class AtletController extends Controller
             'data.golongan_darah' => 'required',
             'data.kondisi_kesehatan' => 'required',
             'data.cabor_id' => 'required',
+            'data.pelatih_id' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -449,6 +450,7 @@ class AtletController extends Controller
         $atlet->update([
             'kondisi_kesehatan' => $request->data['kondisi_kesehatan'],
             'cabor_id' => $request->data['cabor_id'],
+            'pelatih_id' => $request->data['pelatih_id'],
         ]);
 
 

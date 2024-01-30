@@ -424,6 +424,7 @@
                                     Pilih Cabang Olahraga
                                 </label>
                                 <select
+                                    @change="getCabor($event.target.value)"
                                     v-model="form.cabor_id"
                                     id="cabor"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
@@ -454,7 +455,7 @@
                                     >
                                     <option value="" disabled>Pilih pelatih</option>
                                     <option
-                                        v-for="item in pelatih"
+                                        v-for="item in pelatihByCabor"
                                         :key="item.id"
                                         :value="item.id"
                                         >
@@ -1080,6 +1081,7 @@
                                 <b>Cabang Olahraga</b>
                             </label>
                             <select
+                                @change="getCabor($event.target.value)"
                                 v-model="selectedData.cabor_id"
                                 id="cabor"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
@@ -1091,6 +1093,28 @@
                                     :value="item.id"
                                     >
                                     {{ item.nama }}
+                                </option>
+                            </select>
+                        </div>
+                        <div>
+                            <label
+                                for="pelatih"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Pelatih</b>
+                            </label>
+                            <select
+                                v-model="selectedData.pelatih_id"
+                                id="pelatih"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih pelatih olahraga</option>
+                                <option
+                                    v-for="item in pelatihByCabor"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{ item.profil.nama }}
                                 </option>
                             </select>
                         </div>
@@ -1726,6 +1750,7 @@ const title = computed(() => {
     return 'Atlet'
 })
 
+const pelatihByCabor = ref({})
 const selectedData = ref({})
 const drawer = ref(null)
 const modal = ref(null)
@@ -1974,6 +1999,7 @@ const updateDrawer = (field) => {
     selectedData.value = Object.assign({}, field.profil)
     selectedData.value.cabor_id = field.cabor.id
     selectedData.value.atlet_id = field.id
+    selectedData.value.pelatih_id = field.pelatih_id
     selectedData.value.kondisi_kesehatan = field.kondisi_kesehatan
 
     const targetEl = document.querySelector('#drawer-update-product')
@@ -2035,6 +2061,7 @@ const editData = () => {
         foto: foto,
         foto_ktp: foto_ktp,
         cabor_id: selectedData.value.cabor_id,
+        pelatih_id: selectedData.value.pelatih_id,
         is_photo_removed: isPhotoRemoved.value,
         is_photo_ktp_removed: isPhotoKtpRemoved.value,
     }
@@ -2081,6 +2108,16 @@ function submitData(){
             }
         }
     )
+}
+
+const getCabor = (item) => {
+    axios.get(`/getCoach/${item}`)
+        .then((response) => {
+            pelatihByCabor.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
 }
 
 function checkAll(checkbox) {
