@@ -25,13 +25,13 @@
                 >
                     <ul>
                         <li>
-                            <a
-                                href="#"
+                            <Link
+                                :href="`/profile/${id}`"
                                 class="flex p-2 font-medium  rounded-md hover:bg-gray-100 hover:text-black"
                             >
                                 <IconUserCircle class="mr-2" />
                                 Profil
-                            </a>
+                            </Link>
                         </li>
                         <li class="border-t border-gray-300/40">
                             <Link
@@ -127,6 +127,9 @@ export default {
     computed: {
         username() {
             return this.$page.props.auth.user.username;
+        },
+        id() {
+            return this.$page.props.auth.user.id;
         },
     },
     methods: {

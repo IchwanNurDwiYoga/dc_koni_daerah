@@ -80,7 +80,20 @@ class ProfilController extends Controller
 
     public function showById($id)
     {
-        $profile = Profil::find($id);
+        if($id != auth()->user()->profil_id && !auth()->user()->hasRole('manager') && !auth()->user()->email == 'admin@koniriau.org'){
+            return back()->with('error', 'Anda tidak memiliki akses ke halaman ini');
+        }
+
+        try {
+            $profile = Profil::find($id);
+        } catch (\Throwable $th) {
+            return back()->with('error', 'Profil gagal ditemukan');
+        }
+
+        if (!$profile) {
+            return back()->with('error', 'Profil gagal ditemukan');
+        }
+
         return Inertia::render('ProfileDetail', [
             'data' => $profile,
         ]);
@@ -167,7 +180,7 @@ class ProfilController extends Controller
     {
         DB::table('profil')->delete();
 
-        return to_route('profile')->with(['success' => "Semua Profil berhasil dihapus"]);
+        return to_route('profile.show')->with(['success' => "Semua Profil berhasil dihapus"]);
     }
 
     public function asyncSearch(Request $request): \Illuminate\Http\JsonResponse

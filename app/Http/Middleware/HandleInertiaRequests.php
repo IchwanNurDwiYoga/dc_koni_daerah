@@ -42,6 +42,7 @@ class HandleInertiaRequests extends Middleware
                 'user' =>[
                     'username' => Auth::user()->name,
                     'email' => Auth::user()->email,
+                    'id' => Auth::user()->profil_id,
                 ]
             ] : null,
             'user.roles' => $request->user() ? $request->user()->roles->pluck('name') : [],

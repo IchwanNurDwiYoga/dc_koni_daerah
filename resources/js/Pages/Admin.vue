@@ -1782,6 +1782,7 @@ const resetFilter = () => {
 .pointer-type {
     cursor: pointer;
 }
+
 .disabled-link {
     pointer-events: none; /* Mencegah tautan diklik */
     color: #ccc; /* Ganti warna untuk menunjukkan non-interactivity */
