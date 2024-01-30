@@ -18,7 +18,8 @@ class Prestasi extends Model
         'nomor_pertandingan_id',
         'medali',
         'fase_id',
-        'is_verified'
+        'is_verified',
+        'pelatih_id'
     ];
 
     protected $casts = [
