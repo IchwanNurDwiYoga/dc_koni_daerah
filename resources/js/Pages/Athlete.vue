@@ -1995,6 +1995,7 @@ const updateDrawer = (field) => {
     isPhotoKtpRemoved.value = false
 
     getCity(field.profil.provinsi)
+    getCabor(field.cabor_id)
 
     selectedData.value = Object.assign({}, field.profil)
     selectedData.value.cabor_id = field.cabor.id
