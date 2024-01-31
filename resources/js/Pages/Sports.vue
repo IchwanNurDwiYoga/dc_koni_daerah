@@ -54,6 +54,8 @@
                             <download-excel
                                 :data="data"
                                 :fields="excelFields"
+                                type="xlsx"
+                                name="Data Cabor.xlsx"
                                 class="flex items-center justify-center text-white bg-green-700 pointer-type hover:bg-green-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800"
                                 >
                                 Export Excel
