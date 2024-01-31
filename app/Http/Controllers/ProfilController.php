@@ -80,18 +80,19 @@ class ProfilController extends Controller
 
     public function showById($id)
     {
-        if($id != auth()->user()->profil_id && !auth()->user()->hasRole('manager') && !auth()->user()->email == 'admin@koniriau.org'){
-            return back()->with('error', 'Anda tidak memiliki akses ke halaman ini');
-        }
 
         try {
             $profile = Profil::find($id);
         } catch (\Throwable $th) {
-            return back()->with('error', 'Profil gagal ditemukan');
+            return to_route('home')->with('error', 'Profil gagal ditemukan');
         }
 
         if (!$profile) {
-            return back()->with('error', 'Profil gagal ditemukan');
+            return to_route('home')->with('error', 'Profil gagal ditemukan');
+        }
+
+        if($id != auth()->user()->profil_id ){
+            return to_route('home')->with('error', 'Anda tidak memiliki akses ke halaman ini');
         }
 
         return Inertia::render('ProfileDetail', [
