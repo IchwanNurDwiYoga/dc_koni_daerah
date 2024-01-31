@@ -92,6 +92,11 @@ class ProfilController extends Controller
         }
 
         if($id != auth()->user()->profil_id ){
+            if(auth()->user()->hasRole('manager') || auth()->user()->email == 'admin@koniriau.org'){
+                return Inertia::render('ProfileDetail', [
+                    'data' => $profile,
+                ]);
+            }
             return to_route('home')->with('error', 'Anda tidak memiliki akses ke halaman ini');
         }
 
