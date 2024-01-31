@@ -50,6 +50,14 @@
                                 <IconPlus class="w-4 h-4 mr-1.5" />
                                 Tambah data diklat
                             </button>
+
+                            <download-excel
+                                :data="data"
+                                :fields="excelFields"
+                                class="flex items-center justify-center text-white bg-green-700 pointer-type hover:bg-green-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800"
+                                >
+                                Export Excel
+                            </download-excel>
                             <!-- <button -->
                             <!--     :disabled="filteredData.length == 0" -->
                             <!--     id="filterDropdownButton" -->
@@ -1117,6 +1125,20 @@ const faseNama = ref('')
 // const atlet = ref([])
 const selectedAtlet = ref([])
 
+const excelFields = ref({
+    "Nama Kegiatan" : "kegiatan",
+    "Nama Peserta" : "nama",
+    "Status Peserta" : "status_peserta",
+    "Tanggal" : "tanggal",
+    "Durasi" : {
+        callback: (row) => {
+            return row.durasi + " " + row.satuan_durasi
+        }
+    },
+    "Lokasi" : "lokasi",
+    "Keterangan" : "keterangan"
+})
+
 
 const changeEvent = (event, item) => {
     // dont submit form when button click changeEvent
@@ -1620,6 +1642,10 @@ const dateFormat = (date) => {
 <style scoped>
 .overlayed{
     @apply absolute top-0 right-0 left-0 bottom-0 w-full block;
+}
+
+.pointer-type {
+    cursor: pointer;
 }
 
 .disabled-link {

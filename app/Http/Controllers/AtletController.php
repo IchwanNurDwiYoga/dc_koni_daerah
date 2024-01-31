@@ -141,6 +141,7 @@ class AtletController extends Controller
         $atlet = Atlet::getByRoleCabor()
             ->orderBy('created_at', 'DESC')
             ->with('cabor')
+            ->with('pelatih', 'pelatih.profil')
             ->with('profil')
             ->get();
 

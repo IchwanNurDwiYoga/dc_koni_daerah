@@ -50,6 +50,15 @@
                                 <IconPlus class="w-4 h-4 mr-1.5" />
                                 Tambah data pembinaan
                             </button>
+
+                            <download-excel
+                                :data="data"
+                                :fields="excelFields"
+                                class="flex items-center justify-center text-white bg-green-700 pointer-type hover:bg-green-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800"
+                                >
+                                Export Excel
+                            </download-excel>
+
                             <div disabled="" class="flex items-center space-x-3 w-full md:w-auto">
                                 <button
                                     :disabled="filteredData.length == 0"
@@ -788,6 +797,13 @@ let editedData = useForm({
     tanggal_selesai: '',
     foto: '',
 })
+
+const excelFields = ref({
+    "Nama Atlet" : "atlet.profil.nama",
+    "Tahun" : "tahun",
+    "Nominal" : "nominal",
+})
+
 const eventType = ref(['Kabupaten/kota', 'Provinsi', 'Nasional', 'Internasional'])
 let eventArray = ref([])
 
@@ -1275,6 +1291,10 @@ const formatMoney = (value) => {
 <style scoped>
 .overlayed{
     @apply absolute top-0 right-0 left-0 bottom-0 w-full block;
+}
+
+.pointer-type {
+    cursor: pointer;
 }
 
 .disabled-link {

@@ -51,6 +51,14 @@
                                 Tambah cabang olahraga
                             </button>
 
+                            <download-excel
+                                :data="data"
+                                :fields="excelFields"
+                                class="flex items-center justify-center text-white bg-green-700 pointer-type hover:bg-green-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800"
+                                >
+                                Export Excel
+                            </download-excel>
+
                             <div disabled="" class="flex items-center space-x-3 w-full md:w-auto">
                                 <button
                                     :disabled="filteredData.length == 0"
@@ -968,6 +976,35 @@ let editedData = useForm({
     masa_bakti: '',
 })
 
+const excelFields = ref({
+    "Nama Cabang Olahraga": {
+        callback: (row) => {
+            return row.nama + ' (' + row.tipe + ')'
+        }
+    },
+    "Nomor SK": {
+        callback: (row) => {
+            return row.nomor_sk
+        }
+    },
+    "Tanggal SK": {
+        callback: (row) => {
+            return row.tanggal_sk
+        }
+    },
+    "Kontak": {
+        callback: (row) => {
+            return row.kontak
+        }
+    },
+    "Alamat": {
+        callback: (row) => {
+            return row.alamat
+        }
+    },
+
+})
+
 const filteredData = computed(() => {
     const start = (currentPage.value - 1) * perPage.value
     const end = start + perPage.value
@@ -1269,6 +1306,10 @@ const removeFoto = (id) => {
 <style scoped>
 .overlayed{
     @apply absolute top-0 right-0 left-0 bottom-0 w-full block;
+}
+
+.pointer-type {
+    cursor: pointer;
 }
 
 .disabled-link {

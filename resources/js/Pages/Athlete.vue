@@ -50,6 +50,14 @@
                                 <IconPlus class="w-4 h-4 mr-1.5" />
                                 Tambah atlet
                             </button>
+                            <download-excel
+                                :data="data"
+                                :fields="excelFields"
+                                class="flex items-center justify-center text-white bg-green-700 pointer-type hover:bg-green-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800"
+                                >
+                                Export Excel
+                            </download-excel>
+
                             <button
                                 :disabled="filteredData.length == 0"
                                 id="filterDropdownButton"
@@ -1813,6 +1821,34 @@ const golonganDarah = ref([
 const provinsi = ref([])
 const kota = ref([])
 
+const excelFields = ref({
+    "Nama Atlet": "profil.nama",
+    "NIK": "profil.nik",
+    "Nomor Kartu Keluarga": "profil.no_kk",
+    "Email": "profil.email",
+    "Nomor HP": "profil.nomor_hp",
+    "Alamat": "profil.alamat",
+    "Tempat Lahir": "profil.tempat_lahir",
+    "Tanggal Lahir": "profil.tanggal_lahir",
+    "Jenis Kelamin": "profil.jenis_kelamin",
+    "Status": "profil.status",
+    "Agama": "profil.agama",
+    "Pekerjaan": "profil.pekerjaan",
+    "Golongan Darah": "profil.golongan_darah",
+    "Tinggi": "profil.tinggi",
+    "Berat": "profil.berat",
+    "Kabupaten": "profil.kabupaten",
+    "Provinsi": "profil.provinsi",
+    "Kondisi Kesehatan": "kondisi_kesehatan",
+    "Pendidikan Terakhir": "profil.pendidikan_terakhir",
+    "Cabang Olahraga": "cabor.nama",
+    "Pelatih": {
+        callback: (row) => {
+            return row.pelatih.profil.nama
+        }
+    }
+})
+
 const caborItems = computed(() => {
     const items = props.cabor
     return isAllCaborShowed.value ?  items :  items.slice(0, 3)
@@ -2221,6 +2257,10 @@ const resetFilter = () => {
 <style scoped>
 .overlayed{
     @apply absolute top-0 right-0 left-0 bottom-0 w-full block;
+}
+
+.pointer-type {
+    cursor: pointer;
 }
 
 .disabled-link {
