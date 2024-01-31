@@ -1844,7 +1844,7 @@ const excelFields = ref({
     "Cabang Olahraga": "cabor.nama",
     "Pelatih": {
         callback: (row) => {
-            if(row.pelatih.profil)
+            if(row.pelatih)
                 return row.pelatih.profil.nama
             else
                 return ""
