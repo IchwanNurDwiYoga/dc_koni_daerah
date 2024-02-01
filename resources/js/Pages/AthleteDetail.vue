@@ -394,17 +394,17 @@ const renderCharts = () =>{
           series: [
             {
               name: "Emas",
-              color: "#1A56DB",
+              color: "#FFDF00",
               data: props.monitoring[0],
             },
             {
               name: "Perak",
-              color: "#FDBA8C",
+              color: "#a3a4a8",
               data: props.monitoring[1],
             },
             {
               name: "Perunggu",
-              color: "#B794F4",
+              color: "#b2511f",
               data: props.monitoring[2],
             },
           ],
@@ -762,6 +762,24 @@ function submitData(){
                                         Tidak ada data prestasi
                                     </div>
                                 </div>
+                                <div class="col-span-6">
+                                    <div class="col-span-2 mt-8 xl:mt-0">
+                                        <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
+                                            <span clas="text-green-500">
+                                                <IconHeartRateMonitor />
+                                            </span>
+                                            <span class="tracking-wide">Grafik Prestasi</span>
+                                        </div>
+                                        <div v-if="monitoring.length == 0" class="text-gray-400 items-center justify-center text-center">
+                                            Belum ada data monitoring
+                                        </div>
+                                        <div v-else class="text-gray-400">
+                                            <div class="w-full bg-white  dark:bg-gray-800 p-4 md:p-6">
+                                                <div id="column-chart"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="mt-6 xl:col-span-6 col-span-6 grid grid-cols-6">
                                     <div class="col-span-5 flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
                                         <span clas="text-green-500">
@@ -860,24 +878,7 @@ function submitData(){
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-span-6">
-                                    <div class="col-span-2 mt-8 xl:mt-0">
-                                        <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
-                                            <span clas="text-green-500">
-                                                <IconHeartRateMonitor />
-                                            </span>
-                                            <span class="tracking-wide">Monitoring Performa</span>
-                                        </div>
-                                        <div v-if="monitoring.length == 0" class="text-gray-400 items-center justify-center text-center">
-                                            Belum ada data monitoring
-                                        </div>
-                                        <div v-else class="text-gray-400">
-                                            <div class="w-full bg-white  dark:bg-gray-800 p-4 md:p-6">
-                                                <div id="column-chart"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                
                                 <div class="col-span-6 mt-8 mb-8">
                                     <div class="col-span-2 mt-8 xl:mt-0">
                                         <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
