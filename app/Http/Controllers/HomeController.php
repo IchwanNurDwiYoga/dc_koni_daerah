@@ -157,7 +157,7 @@ class HomeController extends Controller
             ->sortByDesc(function ($ath) {
                 return $ath['emas'] ?? 0;
             })
-            ->take(5)
+            // ->take(5)
             ->toArray();
 
         $athleteIds = array_keys($topFiveAthlete);
