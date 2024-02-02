@@ -259,6 +259,7 @@
                                         </div>
                                     </th>
                                     <th scope="col" class="p-4">Nama Event</th>
+                                    <th scope="col" class="p-4">Jenis Event</th>
                                     <th scope="col" class="p-4">Lokasi Event</th>
                                     <th scope="col" class="p-4">Cabang Olahraga</th>
                                     <th scope="col" class="p-4">Sport Gender</th>
@@ -305,6 +306,12 @@
                                                 {{field.event.nama}}
                                         </div>
                                     </th>
+                                    <td class="px-4 py-3">
+                                        <span
+                                            >
+                                            {{field.event.jenis}}
+                                        </span>
+                                    </td>
                                     <td class="px-4 py-3">
                                         <span
                                             >

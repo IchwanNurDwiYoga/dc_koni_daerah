@@ -704,6 +704,7 @@ function submitData(){
                                             <thead class="border-b">
                                                 <tr>
                                                     <th class="px-4 py-2">Event</th>
+                                                    <th class="px-4 py-2">Jenis Event</th>
                                                     <th class="px-4 py-2">Cabor</th>
                                                     <th class="px-4 py-2">Sport Gender</th>
                                                     <th class="px-4 py-2">Nomor Pertandingan</th>
@@ -716,6 +717,7 @@ function submitData(){
                                                 <!-- TODO prestasi -->
                                                 <tr v-for="prestasi in filteredPrestasiData" :key="prestasi.id">
                                                     <td class="border-b px-4 py-2">{{prestasi.event.nama}}</td>
+                                                    <td class="border-b px-4 py-2">{{prestasi.event.jenis}}</td>
                                                     <td class="border-b px-4 py-2">{{prestasi.cabor.nama}}</td>
                                                     <td class="border-b px-4 py-2">{{prestasi.nomor_pertandingan.gender}}</td>
                                                     <td class="border-b px-4 py-2">{{prestasi.nomor_pertandingan.nomor}}</td>
