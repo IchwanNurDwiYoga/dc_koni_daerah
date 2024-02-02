@@ -259,6 +259,7 @@
                                         </div>
                                     </th>
                                     <th scope="col" class="p-4">Logo Event</th>
+                                    <th scope="col" colspan="3" class="p-4">Jenis</th>
                                     <th scope="col" colspan="3" class="p-4">Nama Event</th>
                                     <th scope="col" class="p-4">Lokasi Event</th>
                                     <th scope="col" class="p-4">Tanggal</th>
@@ -301,6 +302,15 @@
                                                 :alt="field.nama"
                                                 class="h-8 w-auto mr-3"
                                                 />
+                                    </th>
+                                    <th
+                                        scope="row"
+                                        colspan="3"
+                                        class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                                        >
+                                        <div class="flex items-center mr-3">
+                                                {{field.jenis}}
+                                        </div>
                                     </th>
                                     <th
                                         scope="row"
