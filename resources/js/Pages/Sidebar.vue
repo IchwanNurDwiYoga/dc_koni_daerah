@@ -27,7 +27,7 @@
                                 </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('about') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                        <li v-if="$page.props.user.permissions.includes('about') || $page.props.auth.user.email === 'standard@koniriau.org' || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
                                 href="/about"
                                 method="GET"
@@ -42,7 +42,7 @@
                                 </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('admin') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                        <li v-if="$page.props.user.permissions.includes('admin') || $page.props.auth.user.email === 'standard@koniriau.org' ||$page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
                                 href="/admin"
                                 method="GET"
@@ -57,7 +57,7 @@
                                 </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('sports') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                        <li v-if="$page.props.user.permissions.includes('sports') || $page.props.auth.user.email === 'standard@koniriau.org' || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
                                 href="/sports"
                                 method="GET"
@@ -86,7 +86,7 @@
                                 </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('event') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                        <li v-if="$page.props.user.permissions.includes('event') ||$page.props.auth.user.email === 'standard@koniriau.org' || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
                                 href="/event"
                                 method="GET"
@@ -101,7 +101,7 @@
                                 </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('match') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                        <li v-if="$page.props.user.permissions.includes('match') ||$page.props.auth.user.email === 'standard@koniriau.org' || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
                                 href="/match"
                                 method="GET"
@@ -131,7 +131,7 @@
                                 </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('athlete') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                        <li v-if="$page.props.user.permissions.includes('athlete') ||$page.props.auth.user.email === 'standard@koniriau.org' || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
                                 href="/athlete"
                                 method="GET"
@@ -146,7 +146,7 @@
                                 </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('achievement') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                        <li v-if="$page.props.user.permissions.includes('achievement') ||$page.props.auth.user.email === 'standard@koniriau.org' || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
                                 href="/achievement"
                                 method="GET"
@@ -191,7 +191,7 @@
                                 </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('coach') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                        <li v-if="$page.props.user.permissions.includes('coach') ||$page.props.auth.user.email === 'standard@koniriau.org' || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
                                 href="/coach"
                                 method="GET"
@@ -206,7 +206,7 @@
                                 </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('referee') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                        <li v-if="$page.props.user.permissions.includes('referee') ||$page.props.auth.user.email === 'standard@koniriau.org' || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
                                 href="/referee"
                                 method="GET"
@@ -236,7 +236,7 @@
                                 </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('facility') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                        <li v-if="$page.props.user.permissions.includes('facility') ||$page.props.auth.user.email === 'standard@koniriau.org' || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
                                 href="/facility"
                                 method="GET"
