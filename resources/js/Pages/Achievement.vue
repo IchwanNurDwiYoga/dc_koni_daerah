@@ -615,7 +615,7 @@
                                     >
                                     <option value="" disabled>Pilih medali</option>
                                     <option
-                                        v-for="item in ['EMAS', 'PERAK', 'PERUNGGU']"
+                                        v-for="item in ['EMAS', 'PERAK', 'PERUNGGU', 'TIDAK ADA MEDALI']"
                                         :key="item"
                                         :value="item"
                                         >
@@ -699,6 +699,111 @@
                                       Tambah atlet
                                   </button>
                                 </div>
+                            </div>
+                            <div class=""></div>
+                            <div class="">
+                                <label 
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    for="peringkatAtlet">Peringkat Atlet
+                                </label>
+                                 <input
+                                    type="number"
+                                    name="peringkatAtlet"
+                                    id="peringkatAtlet"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan peringkatAtlet"
+                                    v-model="form.peringkatAtlet"
+                                    required=""
+                                    />
+                            </div>
+                            <div class="">
+                                <label 
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    for="peringkatLawan">Peringkat Lawan
+                                </label>
+                                 <input
+                                    type="number"
+                                    name="peringkatLawan"
+                                    id="peringkatLawan"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan peringkatLawan"
+                                    v-model="form.peringkatLawan"
+                                    required=""
+                                    />
+                            </div>
+                            <div class="">
+                                <label 
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    for="capaianAtlet">Capaian Atlet (waktu/jarak/beban)
+                                </label>
+                                 <input
+                                    type="number"
+                                    name="capaianAtlet"
+                                    id="capaianAtlet"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan capaianAtlet"
+                                    v-model="form.capaianAtlet"
+                                    />
+                            </div>
+                            <div class="">
+                                <label 
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    for="capaianLawan">Capaian Lawan (waktu/jarak/beban)
+                                </label>
+                                 <input
+                                    type="number"
+                                    name="capaianLawan"
+                                    id="capaianLawan"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan capaianLawan"
+                                    v-model="form.capaianLawan"
+                                    />
+                            </div>
+                            <div>
+                                <label
+                                    for="satuan"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih satuan
+                                </label>
+                                <select
+                                    :disabled="form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == ''"
+                                    v-model="form.satuan"
+                                    id="satuan"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    >
+                                    <option value="" disabled>Pilih Satuan</option>
+                                    <option
+                                        v-for="item in ['Menit', 'Detik', 'Kg', 'Meter']"
+                                        :key="item"
+                                        :value="item"
+                                        >
+                                        {{item}}
+                                    </option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
+                                    for="satuan"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih satuan
+                                </label>
+                                <select
+                                    :disabled="form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == ''"
+                                    v-model="form.satuan"
+                                    id="satuan"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    >
+                                    <option value="" disabled>Pilih Satuan</option>
+                                    <option
+                                        v-for="item in ['Menit', 'Detik', 'Kg', 'Meter']"
+                                        :key="item"
+                                        :value="item"
+                                        >
+                                        {{item}}
+                                    </option>
+                                </select>
                             </div>
                         </div>
                         <div
@@ -1274,6 +1379,13 @@ const selectedNomorPertandinganNama = ref('')
 const selectedFaseNama = ref('')
 const selectedAtletNama = ref([])
 
+const satuan = ref([
+    {id:'menit', nama:'menit'},
+    {id:'detik', nama:'detik'},
+    {id:'meter', nama:'meter'},
+    {id:'Kg', nama:'Kg'},
+])
+
 const changeEvent = (event, item) => {
     // dont submit form when button click changeEvent
     event.preventDefault()
@@ -1450,7 +1562,7 @@ const filteredData = computed(() => {
         })
         totalFilteredData.value = data.length
     }else{
-         data = props.data
+        data = props.data
     }
     return data.slice(start, end)
 })

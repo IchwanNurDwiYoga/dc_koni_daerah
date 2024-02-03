@@ -19,7 +19,12 @@ class Prestasi extends Model
         'medali',
         'fase_id',
         'is_verified',
-        'pelatih_id'
+        'pelatih_id',
+        'peringkat_atlet',
+        'peringkat_lawan',
+        'capaian_atlet',
+        'capaian_lawan',
+        'satuan'
     ];
 
     protected $casts = [

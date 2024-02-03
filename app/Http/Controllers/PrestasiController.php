@@ -44,7 +44,9 @@ class PrestasiController extends Controller
             'cabor'=> 'required',
             'event' => 'required',
             'nomor_pertandingan' => 'required',
-            'fase' => 'required'
+            'fase' => 'required',
+            'peringkatAtlet' =>'required',
+            'peringkatLawan' =>'required',
         ]);
 
         if ($validator->fails()) {
@@ -58,7 +60,12 @@ class PrestasiController extends Controller
             'nomor_pertandingan_id' => $request->nomor_pertandingan,
             'medali' => $request->medali,
             'cabor_id' => $request->cabor,
-            'fase_id' => $request->fase
+            'fase_id' => $request->fase,
+            'peringkat_atlet' => $request->peringkatAtlet,
+            'peringkat_lawan' => $request->peringkatLawan,
+            'capaian_atlet' => $request->capaianAtlet,
+            'capaian_Lawan' => $request->capaianLawan,
+            'satuan' => $request->satuan
         ]);
 
         return to_route('achievement')->with('success', 'Prestasi berhasil ditambahkan');
