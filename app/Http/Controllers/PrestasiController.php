@@ -83,7 +83,7 @@ class PrestasiController extends Controller
 
         $event = Event::orderBy('created_at', 'desc')->get();
         $cabor = Cabor::getByRoleCabor()
-            ->orderBy('created_at', 'desc')
+            ->orderBy('nama')
             ->get();
 
         $nomorPertandingan = NomorPertandingan::getByRoleCabor()

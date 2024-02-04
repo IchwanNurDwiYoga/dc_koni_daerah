@@ -15,7 +15,7 @@
                         </div>
                     </div>
                     <div
-                        class="flex flex-col md:flex-row items-stretch md:items-center md:space-x-3 space-y-3 md:space-y-0 justify-between mx-4 py-4 border-t dark:border-gray-700"
+                        class="flex flex-col md:flex-row items-stretch md:items-center md:space-x-3 space-y-3 md:space-y-0 justify-between mx-4 py-4 border-t dark:border-gray-700 overflow-x-auto"
                         >
                         <div class="w-full md:w-1/2">
                             <form class="flex items-center">
@@ -92,7 +92,6 @@
                                         </a>
                                     </div>
                                 </div>
-
                                 <div
                                     id="accordion-flush"
                                     data-accordion="collapse"
@@ -123,11 +122,13 @@
                                         <div
                                             class="py-2 font-light border-b border-gray-200 dark:border-gray-600"
                                             >
-                                            <ul  class="space-y-2">
-                                                <li v-for="type in cabor" class="flex items-center">
+                                            <!-- <ul  class="space-y-2 overflow-y-auto"> -->
+                                        <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200">
+
+                                                <li v-for="tipe in cabor" class="flex items-center">
                                                     <input
-                                                        @change="filterByEventType(type.nama)"
-                                                        :id="`checkbox-event-${type.id}`"
+                                                        @change="filterByEventType(tipe.nama)"
+                                                        :id="`checkbox-event-${tipe.id}`"
                                                         type="checkbox"
                                                         value=""
                                                         class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
@@ -136,13 +137,14 @@
                                                         for="apple"
                                                         class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100"
                                                         >
-                                                        {{type.nama}}
+                                                        {{tipe.nama}}
                                                     </label>
                                                 </li>
                                             </ul>
                                         </div>
                                     </div>
                                 </div>
+                                
                             </div>
                             <div disabled="" class="flex items-center space-x-3 w-full md:w-auto">
                                 <button
