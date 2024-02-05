@@ -9,6 +9,7 @@ use App\Http\Controllers\CaborController;
 use App\Http\Controllers\DiklatController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FasePertandinganController;
+use App\Http\Controllers\JenisEventController;
 use App\Http\Controllers\NomorPertandinganController;
 use App\Http\Controllers\PelatihController;
 use App\Http\Controllers\PembinaanController;
@@ -56,6 +57,14 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/trunc/athlete', [AtletController::class, 'destroyAll'])->name('athlete.destroyAll');
     Route::get('/athlete/search/', [AtletController::class, 'search'])->name('athlete.search');
     Route::get('/athlete/detail/{id}', [AtletController::class, 'showDetail'])->name('athlete.showDetail');
+
+    Route::get('/jenis-event',[JenisEventController::class, 'show'])->name('jenisEvent');
+    Route::post('/jenis-event',[JenisEventController::class, 'store'])->name('jenisEvent.store');
+    Route::put('/jenis-event/{id}', [JenisEventController::class, 'update'])->name('jenisEvent.update');
+    Route::delete('/jenis-event/{id}', [JenisEventController::class, 'destroy'])->name('jenisEvent.destroy');
+    Route::delete('/jenis-event', [JenisEventController::class, 'destroySelected'])->name('jenisEvent.destroySelected');
+    Route::delete('/trunc/jenis-event', [JenisEventController::class, 'destroyAll'])->name('jenisEvent.destroyAll');
+
 
     Route::get('/event', [EventController::class, 'show'])->name('event');
     Route::post('/event', [EventController::class, 'store'])->name('event.store');
