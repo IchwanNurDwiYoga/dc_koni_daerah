@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Models\JenisEvent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -77,9 +78,11 @@ class EventController extends Controller
     public function show(Event $event)
     {
         $event = Event::orderBy('created_at', 'desc')->get();
+        $jenis_event = JenisEvent::all();
 
         return Inertia::render('Event', [
-            'data' => $event
+            'data' => $event,
+            'jenis_event'=>$jenis_event
         ]);
     }
 

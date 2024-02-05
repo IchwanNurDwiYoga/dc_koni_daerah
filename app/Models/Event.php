@@ -50,4 +50,8 @@ class Event extends Model
         return $this->hasMany(NomorPertandingan::class);
     }
 
+    public function jenis_event(){
+        return $this->belongsTo(JenisEvent::class);
+    }
+
 }

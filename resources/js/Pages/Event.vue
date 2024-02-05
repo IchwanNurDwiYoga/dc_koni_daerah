@@ -108,7 +108,7 @@
                                             aria-expanded="true"
                                             aria-controls="category-body"
                                             >
-                                            <span>Cabang Olahraga</span>
+                                            <span>Jenis Event</span>
                                             <IconChevronDown
                                                 class="w-5 h-5 rotate-180 shrink-0"
                                                 data-accordion-icon=""
@@ -124,10 +124,10 @@
                                             class="py-2 font-light border-b border-gray-200 dark:border-gray-600"
                                             >
                                             <ul  class="space-y-2">
-                                                <li v-for="type in eventType" class="flex items-center">
+                                                <li v-for="tipe in jenis_event" class="flex items-center">
                                                     <input
-                                                        @change="filterByEventType(type)"
-                                                        :id="`checkbox-event-${type}`"
+                                                        @change="filterByEventType(tipe.nama)"
+                                                        :id="`checkbox-event-${tipe.nama}`"
                                                         type="checkbox"
                                                         value=""
                                                         class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
@@ -136,7 +136,7 @@
                                                         for="apple"
                                                         class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100"
                                                         >
-                                                        {{type}}
+                                                        {{tipe.nama}}
                                                     </label>
                                                 </li>
                                             </ul>
@@ -953,6 +953,10 @@ const props = defineProps({
         type: Array,
         required: true
     },
+    jenis_event: {
+        type: Object,
+        required: true
+    },
 })
 
 onMounted(() => {
@@ -987,14 +991,14 @@ let editedData = useForm({
 })
 
 const excelFields = ref({
-    "Nama Event" : "nama",
+    "Nama Event": "nama",
     "Jenis Event" : "jenis",
     "Lokasi" : "lokasi",
     "Tanggal Mulai" : "tanggal_mulai",
     "Tanggal Selesai" : "tanggal_selesai",
 })
 
-const eventType = ref(['Kabupaten/kota', 'Provinsi', 'Nasional', 'Internasional'])
+const eventType = ref({})
 let eventTypeArray = ref([])
 
 const filterByEventType = (eventType) => {
