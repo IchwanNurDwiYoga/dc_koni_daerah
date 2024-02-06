@@ -458,11 +458,11 @@
                                     >
                                     <option value="" disabled>Pilih jenis event</option>
                                     <option
-                                        v-for="item in eventType"
-                                        :key="item"
-                                        :value="item"
+                                        v-for="item in jenis_event"
+                                        :key="item.nama"
+                                        :value="item.nama"
                                         >
-                                        {{item}}
+                                        {{item.nama}}
                                     </option>
                                 </select>
                             </div>
@@ -665,11 +665,11 @@
                                 >
                                 <option value="" disabled>Pilih jenis event</option>
                                 <option
-                                    v-for="item in eventType"
-                                    :key="item"
-                                    :value="item"
+                                    v-for="item in jenis_event"
+                                    :key="item.nama"
+                                    :value="item.nama"
                                     >
-                                    {{ item }}
+                                    {{ item.nama }}
                                 </option>
                             </select>
                         </div>
