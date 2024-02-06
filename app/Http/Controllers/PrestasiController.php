@@ -6,6 +6,7 @@ use App\Models\Atlet;
 use App\Models\Cabor;
 use App\Models\Event;
 use App\Models\FasePertandingan;
+use App\Models\JenisEvent;
 use App\Models\NomorPertandingan;
 use App\Models\Pelatih;
 use App\Models\Prestasi;
@@ -85,6 +86,7 @@ class PrestasiController extends Controller
         $cabor = Cabor::getByRoleCabor()
             ->orderBy('nama')
             ->get();
+        $jenis_event = JenisEvent::all();
 
         $nomorPertandingan = NomorPertandingan::getByRoleCabor()
             ->orderBy('created_at', 'desc')->get();
@@ -97,6 +99,7 @@ class PrestasiController extends Controller
             'cabor' => $cabor,
             'nomorPertandingans' => $nomorPertandingan,
             'fase' => $fase,
+            'jenis_event'=>$jenis_event
         ]);
     }
 

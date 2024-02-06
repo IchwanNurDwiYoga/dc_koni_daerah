@@ -92,6 +92,50 @@
                                         </a>
                                     </div>
                                 </div>
+                                <div 
+                                    class="" id="acordion-flush"
+                                    data-accordion="collapse"
+                                    data-active-classes="text-black dark:text-white"
+                                    data-inactive-classes="text-gray-500 dark:text-gray-400">
+                                    <h2 id="category-heading-event-type">
+                                        <button 
+                                            type="button"
+                                            class="flex items-center justify-between w-full py-2 px-1.5 text-sm font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700"
+                                            data-accordion-target="#category-body-event-type"
+                                            aria-expanded="true"
+                                            aria-controls="category-body-event-type"
+                                        >
+                                            <span>Jenis Event</span>
+                                            <IconChevronDown
+                                                class="w-5 h-5 rotate-180 shrink-0"
+                                                data-accordion-icon=""
+                                                />
+                                        </button>
+                                    </h2>
+                                    <div class="hidden" id="category-body-event-type" aria-labelledby="category-heading-event-type">
+                                        <div 
+                                            class="py-2 font-light border-b border-gray-200 dark:border-gray-600"
+                                            >
+                                            <ul class="h-25 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200">
+                                                <li v-for="jenis in jenis_event">
+                                                    <input
+                                                        @change="filterByJenisEvent(jenis.nama)"
+                                                        :id="`checkbox-event-${jenis.nama}`"
+                                                        type="checkbox"
+                                                        value=""
+                                                        class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
+                                                        />
+                                                    <label
+                                                        for="apple"
+                                                        class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100"
+                                                        >
+                                                        {{jenis.nama}}
+                                                    </label>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div
                                     id="accordion-flush"
                                     data-accordion="collapse"
@@ -112,6 +156,8 @@
                                                 class="w-5 h-5 rotate-180 shrink-0"
                                                 data-accordion-icon=""
                                                 />
+                                            <IconCategoryPlus 
+                                            />
                                         </button>
                                     </h2>
                                     <div
@@ -127,7 +173,7 @@
 
                                                 <li v-for="tipe in cabor" class="flex items-center">
                                                     <input
-                                                        @change="filterByEventType(tipe.nama)"
+                                                        @change="filterByCabor(tipe.nama)"
                                                         :id="`checkbox-event-${tipe.id}`"
                                                         type="checkbox"
                                                         value=""
@@ -1257,7 +1303,8 @@ import Pagination from './Pagination.vue';
 import axios from 'axios';
 import {IconUserPlus} from '@tabler/icons-vue';
 import {IconChecklist} from '@tabler/icons-vue';
-import {IconQuestionMark} from '@tabler/icons-vue';
+import { IconQuestionMark } from '@tabler/icons-vue';
+
 
 const props = defineProps({
     data: {
@@ -1280,10 +1327,10 @@ const props = defineProps({
         type: Array,
         required: true
     },
-    // atlet: {
-    //     type: Array,
-    //     required: true
-    // },
+    jenis_event: {
+        type: Object,
+        required: true
+    },
 })
 
 onMounted(() => {
@@ -1348,14 +1395,28 @@ const excelFields = ref({
     }
 })
 
-const eventType = ref(['Kabupaten/kota', 'Provinsi', 'Nasional', 'Internasional'])
+const eventType = ref([])
 let eventArray = ref([])
+let jenisEventArray = ref([])
 
-const filterByEventType = (eventType) => {
-    if(!eventArray.value.includes(eventType)){
-        eventArray.value.push(eventType)
+const filterByJenisEvent = (type) => {
+    if(!eventType.value.includes(type)){
+        eventType.value.push(type)
+        console.log(eventType, type)
     }else{
-        const index = eventArray.value.indexOf(eventType)
+        const index = eventType.value.indexOf(type)
+        if (index > -1) {
+            eventType.value.splice(index, 1)
+        }
+        console.log(eventType, type)
+    }
+}
+
+const filterByCabor = (cabor) => {
+    if(!eventArray.value.includes(cabor)){
+        eventArray.value.push(cabor)
+    }else{
+        const index = eventArray.value.indexOf(cabor)
         if (index > -1) {
             eventArray.value.splice(index, 1)
         }
@@ -1513,6 +1574,7 @@ const addAtlet = (event) => {
 }
 
 const cariEvent = ref('')
+const cariJenisEvent = ref('')
 const cariCabor = ref('')
 const cariPelatih = ref('')
 const cariAtlet = ref('')
@@ -1543,30 +1605,63 @@ const filteredEvent = computed(() => {
     })
 })
 
+const filteredJenisEvent = computed(() => {
+    return props.jenis_event.filter((item) => {
+    return item.nama.toLowerCase().includes(cariJenisEvent.value.toLowerCase())
+    });
+});
+
 
 const filteredData = computed(() => {
+    console.log(eventType.value)
+    console.log(eventArray.value)
     const start = (currentPage.value - 1) * perPage.value
     const end = start + perPage.value
     let data = []
-    if (search.value && eventArray.value.length <= 0) {
+    // tanpa filter
+    if (search.value && eventArray.value.length <= 0 && eventType.value.length <= 0) {
         data = props.data.filter((item) => {
             return item.event.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
-    }else if(eventArray.value.length > 0 && !search.value){
+    // hanya filter by cabor 
+    }else if(eventArray.value.length > 0 && !search.value && eventType.value.length <= 0){
         data = props.data.filter((item) => {
             return eventArray.value.includes(item.cabor.nama)
         })
         totalFilteredData.value = data.length
-    }else if(eventArray.value.length > 0 && search.value){
+    // hanya filter jenis event
+    } else if (eventType.value.length > 0 && !search.value && eventArray.value.length <= 0) {
+        data = props.data.filter((item) => {
+            return eventType.value.includes(item.event.jenis)
+        })
+        totalFilteredData.value = data.length
+    }
+        // jenis dan cabor
+    else if (eventType.value.length > 0 && eventArray.value.length > 0 && !search.value) {
+        data = props.data.filter((item) => {
+            return eventArray.value.includes(item.cabor.nama) && eventType.value.includes(item.event.jenis)
+        })
+        totalFilteredData.value = data.length
+    }
+    // pencarian dan cabor
+    else if (eventArray.value.length > 0 && search.value) {
         data = props.data.filter((item) => {
             return eventArray.value.includes(item.cabor.nama) && item.event.nama.toLowerCase().includes(search.value.toLowerCase())
+        })
+        totalFilteredData.value = data.length
+    }
+    // pencarian dan jenis
+    else if (eventType.value.length > 0 && search.value) {
+        data = props.data.filter((item) => {
+            return eventType.value.includes(item.event.jenis) && item.event.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
     }else{
         data = props.data
     }
     return data.slice(start, end)
+
 })
 
 const totalPages = computed(() => {
