@@ -97,6 +97,7 @@
                                     data-accordion="collapse"
                                     data-active-classes="text-black dark:text-white"
                                     data-inactive-classes="text-gray-500 dark:text-gray-400">
+                                    <!-- Category -->
                                     <h2 id="category-heading-event-type">
                                         <button 
                                             type="button"
@@ -156,8 +157,6 @@
                                                 class="w-5 h-5 rotate-180 shrink-0"
                                                 data-accordion-icon=""
                                                 />
-                                            <IconCategoryPlus 
-                                            />
                                         </button>
                                     </h2>
                                     <div
