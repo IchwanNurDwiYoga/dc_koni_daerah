@@ -336,9 +336,9 @@
                 <div
                     class="rounded-lg shadow bg-white px-5 pt-6 pb-2.5 sm:px-7.5 xl:pb-1">
                     <h4 class="text-xl font-bold text-black dark:text-white">
-                        Top 5 Atlet Berprestasi berdasarkan Cabor pada {{selectedEvent.nama ? `Event ` + selectedEvent.nama : `Seluruh Event`}}
+                        Atlet Berprestasi berdasarkan Cabor pada {{selectedEvent.nama ? `Event ` + selectedEvent.nama : `Seluruh Event`}}
                     </h4>
-<div class="grid grid-cols-1 items-center border-gray-200 border-b dark:border-gray-700 justify-between">
+                    <div class="grid grid-cols-1 items-center border-gray-200 border-b dark:border-gray-700 justify-between">
                     <div class="flex justify-between items-center pt-5">
                         <!-- - TODO:  <06-12-23, filter by cabor> - -->
                         <!-- Button -->
@@ -983,9 +983,10 @@ const renderCharts = (data) =>{
       yaxis: {
         labels: {
           show: true,
-          style: {
+              style: {
+            
             fontFamily: "Inter, sans-serif",
-            cssClass: 'text-lg font-bold'
+            cssClass: 'text-lg font-bold',
           }
         }
       },
