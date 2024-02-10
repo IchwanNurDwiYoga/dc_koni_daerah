@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Atlet;
 use App\Models\Cabor;
 use App\Models\Event;
+use App\Models\JenisEvent;
 use App\Models\Pelatih;
 use App\Models\Pembinaan;
 use App\Models\PengurusKoni;
@@ -27,10 +28,13 @@ class HomeController extends Controller
         $sportsAdministrator = PengurusProvinsiCabor::with('cabor')->get();
         $event = Event::where('tanggal_mulai', '>=', date('Y-m-d'))->orderBy('tanggal_mulai')->take(3)->get();
         $allEvent = Event::all();
+        $jenis = JenisEvent::all();
 
         $totalMedali = $this->getTotalMedali();
+        $totalMedaliJenisEvent = $this->getTotalMedaliJenisEvent();
 
         $totalMedali = array_values($totalMedali);
+        $totalMedaliJenisEvent = array_values($totalMedaliJenisEvent);
 
         $recentEvent = $this->getRecentEvent();
         if (!isset($recentEvent)) {
@@ -53,11 +57,13 @@ class HomeController extends Controller
             'sportsAdministrator' => $sportsAdministrator,
             'event' => $event,
             'totalMedali' => $totalMedali,
+            'totalMedaliJenisEvent' => $totalMedaliJenisEvent,
             'allEvent' => $allEvent,
             'recentEvent' => $recentEvent,
             'pembinaanPerTahun' => $pembinaanPerTahun,
             'totalPembinaan' => $totalPembinaan,
             'cabor' => $cabor,
+            'jenisEvent' => $jenis
         ]);
     }
 
@@ -256,5 +262,54 @@ class HomeController extends Controller
 
         // Return the total medals array
         return $totalMedals;
+    }
+    public function getTotalMedaliJenisEvent($id = null): array
+    {
+        // Get all cabang olahraga
+        $events = Event::all();
+
+        // Initialize an array to store the total medals for each cabor
+        $totalMedals = [];
+
+        // Loop through all cabang olahraga
+        foreach ($events as $event) {
+            $eventId = $event->id;
+            $prestasis = Prestasi::with('cabor')
+            ->where('event_id', $event->id)
+            ->orderByDesc('cabor_id');
+            $prestasi = $prestasis->get();
+            // Initialize counters for each medal type
+            $totalMedals[$eventId] = [
+                'jenis_event' => $event->jenis,
+                'event' => $event->nama,
+                'cabor' => $prestasi,
+                'emas' => 0,
+                'perak' => 0,
+                'perunggu' => 0,
+            ];
+
+                // Loop through the Prestasi data and calculate total medals for each cabor
+                foreach ($prestasi as $prestasiItem) {
+                    switch ($prestasiItem->medali) {
+                        case 'EMAS':
+                            $totalMedals[$eventId]['emas']++;
+                            break;
+                        case 'PERAK':
+                            $totalMedals[$eventId]['perak']++;
+                            break;
+                        case 'PERUNGGU':
+                            $totalMedals[$eventId]['perunggu']++;
+                            break;
+                    }
+                }
+        }
+
+        $topEvent = collect($totalMedals)
+            ->sortByDesc(function ($ath) {
+                return $ath['emas'] ?? 0;
+            })
+            // ->take(5)
+            ->toArray();
+        return $topEvent;
     }
 }
