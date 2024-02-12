@@ -46,8 +46,6 @@ class PrestasiController extends Controller
             'event' => 'required',
             'nomor_pertandingan' => 'required',
             'fase' => 'required',
-            'peringkatAtlet' =>'required',
-            'peringkatLawan' =>'required',
         ]);
 
         if ($validator->fails()) {
