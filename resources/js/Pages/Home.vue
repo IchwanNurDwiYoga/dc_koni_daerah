@@ -453,9 +453,6 @@
                             <tr>
                                 <th scope="col" class="p-4" rowspan="2">Jenis Event</th>
                                 <th scope="col" class="p-4" rowspan="2">Event</th>
-                                <th scope="col" class="p-4 w-50" rowspan="2">Cabor</th>
-                                <!-- <th scope="col" class="p-4" rowspan="2">Event</th> -->
-                                <!-- <th scope="col" class="p-4" rowspan="2">Nomor Pertandingan</th> -->
                                 <th scope="col" class="p-4 w-64" colspan="3">Medali</th>
                             </tr>
                             <tr class="">
@@ -484,15 +481,6 @@
                                     <span class="text-sm font-medium px-2 py-0.5 rounded">
                                         {{top.event}}
                                     </span>
-                                </td>
-                                <td class="px-4 py-3">
-                                    <div class="h-16 overflow-y-auto">
-                                        <span class=" text-sm font-medium px-2 py-0.5 rounded">
-                                            <tr v-for="cabor in top.cabor">
-                                                {{ cabor.cabor.nama }}
-                                            </tr>
-                                        </span>
-                                    </div>
                                 </td>
                                 <td class="px-4 py-3">
                                     <span class="text-yellow-400 text-sm font-extrabold px-2 py-0.5 rounded">
