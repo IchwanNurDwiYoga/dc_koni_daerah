@@ -819,11 +819,11 @@
                                     >
                                     <option value="" disabled>Pilih Satuan</option>
                                     <option
-                                        v-for="item in ['Menit', 'Detik', 'Kg', 'Meter', 'Poin']"
-                                        :key="item"
-                                        :value="item"
+                                        v-for="item in satuan"
+                                        :key="item.nama"
+                                        :value="item.nama"
                                         >
-                                        {{item}}
+                                        {{item.nama}}
                                     </option>
                                 </select>
                             </div>
@@ -842,11 +842,11 @@
                                     >
                                     <option value="" disabled>Pilih Satuan</option>
                                     <option
-                                        v-for="item in ['Menit', 'Detik', 'Kg', 'Meter']"
-                                        :key="item"
-                                        :value="item"
+                                        v-for="item in satuan"
+                                        :key="item.nama"
+                                        :value="item.nama"
                                         >
-                                        {{item}}
+                                        {{item.nama}}
                                     </option>
                                 </select>
                             </div>
