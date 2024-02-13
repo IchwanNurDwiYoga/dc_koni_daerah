@@ -70,7 +70,7 @@ class NomorPertandinganController extends Controller
     {
         $event = Event::orderBy('created_at', 'desc')->get();
         $cabor = Cabor::getByRoleCabor()
-            ->orderBy('created_at', 'desc')
+            ->orderBy('nama', 'asc')
             ->get();
         $nomorPertandingan = NomorPertandingan::getByRoleCabor()
             ->orderBy('created_at', 'desc')
