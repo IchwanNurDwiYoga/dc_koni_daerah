@@ -813,14 +813,13 @@
                                     Pilih satuan
                                 </label>
                                 <select
-                                    :disabled="form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == ''"
                                     v-model="form.satuan"
                                     id="satuan"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     >
                                     <option value="" disabled>Pilih Satuan</option>
                                     <option
-                                        v-for="item in ['Menit', 'Detik', 'Kg', 'Meter']"
+                                        v-for="item in ['Menit', 'Detik', 'Kg', 'Meter', 'Poin']"
                                         :key="item"
                                         :value="item"
                                         >
@@ -1445,6 +1444,7 @@ const satuan = ref([
     {id:'detik', nama:'detik'},
     {id:'meter', nama:'meter'},
     {id:'Kg', nama:'Kg'},
+    {id:'Poin', nama:'Poin'},
 ])
 
 const changeEvent = (event, item) => {
