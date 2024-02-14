@@ -86,7 +86,7 @@
                                 </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('jenis-event') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                        <li v-if="$page.props.user.permissions.includes('jenisEvent') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
                                 href="/jenis-event"
                                 method="GET"
