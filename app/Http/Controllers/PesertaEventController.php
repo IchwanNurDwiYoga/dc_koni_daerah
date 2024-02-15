@@ -69,6 +69,7 @@ class PesertaEventController extends Controller
         ->join('profil', 'profil.id', '=', 'atlet.profil_id')
         ->join('cabor', 'cabor.id', '=', 'atlet.cabor_id')
         ->select('peserta_event.id AS id_peserta_event', 'event.jenis', 'event.nama AS nama_event', 'cabor.nama AS nama_cabor', 'profil.nama AS nama_atlet', 'atlet.*')
+        ->orderBy('id', 'desc')
         ->get();
 
         // return response()->json($pesertaEvent);
