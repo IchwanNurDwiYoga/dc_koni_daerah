@@ -54,4 +54,9 @@ class Event extends Model
         return $this->belongsTo(JenisEvent::class);
     }
 
+    Public Function peserta()
+    {
+        return $this->hasMany(PesertaEvent::class);
+    }
+
 }

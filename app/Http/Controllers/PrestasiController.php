@@ -118,6 +118,16 @@ class PrestasiController extends Controller
         return response()->json($atlet);
     }
 
+    Public Function getAtletByCabor($caborId)
+    {
+        $atlet = Atlet::getByRoleCabor()
+        ->where('cabor_id', $caborId)
+        ->with('profil')
+        ->get();
+
+        return response()->json($atlet);
+    }
+
     public function getAtletAwarded($atlet_id)
     {
         $atlet = Atlet::where('id', $atlet_id)->with('profil')->get();

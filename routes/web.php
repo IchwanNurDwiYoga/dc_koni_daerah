@@ -9,7 +9,6 @@ use App\Http\Controllers\CaborController;
 use App\Http\Controllers\DiklatController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FasePertandinganController;
-use App\Http\Controllers\JenisEventController;
 use App\Http\Controllers\NomorPertandinganController;
 use App\Http\Controllers\PelatihController;
 use App\Http\Controllers\PembinaanController;
@@ -21,6 +20,9 @@ use App\Http\Controllers\WasitController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\RolePermissionController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\JenisEventController;
+use App\Http\Controllers\PemeriksaanFisikController;
+use App\Http\Controllers\PesertaEventController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -58,6 +60,9 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::get('/athlete/search/', [AtletController::class, 'search'])->name('athlete.search');
     Route::get('/athlete/detail/{id}', [AtletController::class, 'showDetail'])->name('athlete.showDetail');
 
+    Route::get('/physical-check',[PemeriksaanFisikController::class, 'show'])->name('pshysicalCheck');
+    Route::get('/physical-check',[PemeriksaanFisikController::class, 'store'])->name('pshysicalCheck.store');
+
     Route::get('/jenis-event',[JenisEventController::class, 'show'])->name('jenisEvent');
     Route::post('/jenis-event',[JenisEventController::class, 'store'])->name('jenisEvent.store');
     Route::put('/jenis-event/{id}', [JenisEventController::class, 'update'])->name('jenisEvent.update');
@@ -72,6 +77,14 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/event/{id}', [EventController::class, 'destroy'])->name('event.destroy');
     Route::delete('/event', [EventController::class, 'destroySelected'])->name('event.destroySelected');
     Route::delete('/trunc/event', [EventController::class, 'destroyAll'])->name('event.destroyAll');
+
+    Route::get('/peserta-event', [PesertaEventController::class, 'show'])->name('pesertaEvent');
+    Route::post('/peserta-event', [PesertaEventController::class, 'store'])->name('pesertaEvent.store');
+    Route::put('/peserta-event/{id}', [PesertaEventController::class, 'update'])->name('pesertaEvent.update');
+    Route::delete('/peserta-event/{id}', [PesertaEventController::class, 'destroy'])->name('pesertaEvent.destroy');
+    Route::delete('/peserta-event', [PesertaEventController::class, 'destroySelected'])->name('pesertaEvent.destroySelected');
+    Route::delete('/trunc/peserta-event', [PesertaEventController::class, 'destroyAll'])->name('pesertaEvent.destroyAll');
+    Route::get('/peserta-event/detail/{id}', [PesertaEventController::class, 'showDetail'])->name('pesertaEvent.showDetail');
 
     Route::get('/venue', [VenueController::class, 'show'])->name('venue');
     Route::post('/venue', [VenueController::class, 'store'])->name('venue.store');
@@ -119,6 +132,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::get('/getNomorPertandingan/{eventId}/{caborId}', [PrestasiController::class, 'getNomorPertandingan'])->name('getNomorPertandingan');
     Route::get('/getAtletAwarded/{atlet_id}', [PrestasiController::class, 'getAtletAwarded'])->name('getAtletAwarded');
     Route::get('/getAtlet/{caborId}', [PrestasiController::class, 'getAtlet'])->name('getAtlet');
+    Route::get('/getAtletByCabor/{caborId}', [PrestasiController::class, 'getAtletByCabor'])->name('getAtletByCabor');
     Route::put('/achievement/verify/{id}', [PrestasiController::class, 'verify'])->name('achievement.verify');
 
     Route::get('/facility', [SarprasController::class, 'show'])->name('facility');

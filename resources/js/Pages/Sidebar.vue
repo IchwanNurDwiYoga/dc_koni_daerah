@@ -116,6 +116,21 @@
                                 </div>
                             </Link>
                         </li>
+                        <li v-if="$page.props.user.permissions.includes('pesertaEvent') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link
+                                href="/peserta-event"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('pesertaEvent'),
+                                    'hover:text-sky-600': !route().current('pesertaEvent')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconFriends class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Peserta Event</span>
+                                </div>
+                            </Link>
+                        </li>
                         <li v-if="$page.props.user.permissions.includes('match') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
                                 href="/match"
@@ -308,6 +323,7 @@ import { Link } from '@inertiajs/vue3';
 import {IconBusinessplan, IconUserCircle} from '@tabler/icons-vue';
 import {IconUser} from '@tabler/icons-vue';
 import {IconBrandOauth} from '@tabler/icons-vue';
+import { IconFriends } from '@tabler/icons-vue';
 import {IconLayersSubtract} from '@tabler/icons-vue';
 import {IconTrafficCone} from '@tabler/icons-vue';
 import {IconCategory} from '@tabler/icons-vue';
@@ -348,7 +364,8 @@ export default {
     IconLayersSubtract,
     IconUser,
     IconBrandOauth,
-    IconUserCircle
+    IconUserCircle,
+    IconFriends
 },
     data() {
         return {

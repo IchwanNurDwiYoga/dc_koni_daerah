@@ -71,4 +71,9 @@ class Atlet extends Model
         }
         return $atlet;
     }
+
+    public function peserta()
+    {
+        return $this->hasMany(PesertaEvent::class);
+    }
 }

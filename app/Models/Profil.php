@@ -117,6 +117,11 @@ class Profil extends Model
         return $this->hasMany(Prestasi::class);
     }
 
+    public function pemeriksaanFisik()
+    {
+        return $this->hasMany(PemeriksaanFisik::class);
+    }
+
     public function pengurus_koni()
     {
         return $this->hasMany(PengurusKoni::class);
@@ -137,5 +142,10 @@ class Profil extends Model
             'S2',
             'S3'
         ];
+    }
+
+    public function peserta()
+    {
+        return $this->hasMany(PesertaEvent::class);
     }
 }
