@@ -9,8 +9,7 @@
                         >
                         <div class="flex-1 flex items-center space-x-2">
                             <h5>
-                                <span class="text-gray-500">Semua event: </span>
-                                <span class="dark:text-white">{{data.length}}</span>
+                                <span class="text-gray-500">Semua peserta event: </span>
                             </h5>
                         </div>
                     </div>
@@ -299,7 +298,6 @@
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                                         >
                                         <div class="flex items-center mr-3">
-                                                {{field.id_peserta_event}}
                                                 {{field.jenis}}
                                         </div>
                                     </th>
