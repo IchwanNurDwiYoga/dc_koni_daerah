@@ -352,7 +352,7 @@
                                                 Edit
                                             </button>
                                             <button
-                                                @click="previewDrawer(field)"
+                                                @click="eventDetail(field)"
                                                 id="btn-drawer-preview"
                                                 type="button"
                                                 aria-controls="drawer-read-product-advanced"
@@ -727,7 +727,7 @@
                 </div>
             </form>
             <!-- Preview Drawer -->
-            <div
+            <!-- <div
                 id="drawer-read-product-advanced"
                 class="overflow-y-auto fixed top-0 left-0 z-40 p-4 w-full max-w-lg h-screen bg-white transition-transform -translate-x-full dark:bg-gray-800"
                 tabindex="-1"
@@ -800,7 +800,7 @@
                         Delete
                     </button>
                 </div>
-            </div>
+            </div> -->
             <!-- Delete All Modal -->
             <div
                 id="delete-all-modal"
@@ -933,6 +933,7 @@ import { Drawer, initFlowbite, Modal } from 'flowbite'
 import { watch, ref, reactive, computed, onMounted } from 'vue'
 import Layout from '../Layouts/App.vue'
 import { Head, router, useForm } from '@inertiajs/vue3'
+import Pagination from './Pagination.vue';
 import {
     IconInfoCircle,
     IconSearch,
@@ -945,8 +946,6 @@ import {
     IconX,
     IconMapPinFilled,
 } from '@tabler/icons-vue';
-import PhotoUploader from './PhotoUploader.vue';
-import Pagination from './Pagination.vue';
 
 const props = defineProps({
     data: {
@@ -1133,12 +1132,16 @@ const closeModal = () => {
     }
 }
 
-const previewDrawer = (field) => {
-    selectedData.value = Object.assign({}, field)
-    const targetEl = document.querySelector('#drawer-read-product-advanced')
-    const drawer = initDrawer(targetEl)
-    drawer.show()
+const eventDetail = (field) => {
+    router.get('/event/detail/'+field.id);
 }
+
+// const previewDrawer = (field) => {
+//     selectedData.value = Object.assign({}, field)
+//     const targetEl = document.querySelector('#drawer-read-product-advanced')
+//     const drawer = initDrawer(targetEl)
+//     drawer.show()
+// }
 
 const previewToUpdateDrawer = (field) => {
     closeDrawer()

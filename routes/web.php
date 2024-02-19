@@ -77,6 +77,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/event/{id}', [EventController::class, 'destroy'])->name('event.destroy');
     Route::delete('/event', [EventController::class, 'destroySelected'])->name('event.destroySelected');
     Route::delete('/trunc/event', [EventController::class, 'destroyAll'])->name('event.destroyAll');
+    Route::get('/event/detail/{id}', [EventController::class, 'showDetail'])->name('Event.showDetail');
 
     Route::get('/peserta-event', [PesertaEventController::class, 'show'])->name('pesertaEvent');
     Route::post('/peserta-event', [PesertaEventController::class, 'store'])->name('pesertaEvent.store');

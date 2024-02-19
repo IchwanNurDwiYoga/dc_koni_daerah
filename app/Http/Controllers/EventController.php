@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Cabor;
 use App\Models\Event;
 use App\Models\JenisEvent;
+use App\Models\PesertaEvent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -83,6 +85,25 @@ class EventController extends Controller
         return Inertia::render('Event', [
             'data' => $event,
             'jenis_event'=>$jenis_event
+        ]);
+    }
+
+    Public Function showDetail($id)
+    {
+        $cabor = Cabor::all();
+        $event = Event::where('id', $id)->get();
+        $data = PesertaEvent::where('event_id', $id)
+        ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
+        ->join('cabor', 'cabor.id', '=', 'atlet.cabor_id')
+        ->join('event', 'event.id', '=', 'peserta_event.event_id')
+        ->join('profil', 'profil.id', '=', 'atlet.profil_id')
+        ->select('event.nama AS nama_event', 'profil.nama AS nama_peserta', 'cabor.nama AS nama_cabor', 'peserta_event.*', 'peserta_event.atlet_id')
+        ->get();
+        return Inertia::render('EventDetail', [
+            'data'=>$data,
+            'event'=>$event,
+            'cabor'=>$cabor
+
         ]);
     }
 
