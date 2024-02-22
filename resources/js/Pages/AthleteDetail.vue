@@ -11,7 +11,7 @@ import {
     IconX,
 IconChevronDown
 } from '@tabler/icons-vue';
-import {IconInfoCircle} from '@tabler/icons-vue';
+import {IconInfoCircle, IconDownload} from '@tabler/icons-vue';
 import {IconHeartRateMonitor} from '@tabler/icons-vue';
 import ApexCharts from 'apexcharts';
 import {IconBusinessplan} from '@tabler/icons-vue';
@@ -28,6 +28,10 @@ const totalPagesDiklat = computed(() => {
     return Math.ceil(usePage().props.diklat.length / perPageDiklat.value)
 })
 
+const totalPagesPemeriksaanFisik = computed(() => {
+    return Math.ceil(usePage().props.pemeriksaanFisik.length / perPagePemeriksaanFisik.value)
+})
+
 
 const onPageChanged = (page) => {
     currentPage.value = page
@@ -35,11 +39,17 @@ const onPageChanged = (page) => {
 const onPageChangedDiklat = (page) => {
     currentPageDiklat.value = page
 }
+const onPageChangedPemeriksaanFisik = (page) => {
+    currentPagePemeriksaanFisik.value = page
+}
 const perPage = ref(5)
 const currentPage = ref(1)
 
 const perPageDiklat = ref(5)
 const currentPageDiklat = ref(1)
+
+const perPagePemeriksaanFisik = ref(5)
+const currentPagePemeriksaanFisik = ref(1)
 
 const isComponentMounted = ref(false)
 
@@ -62,6 +72,12 @@ const filteredDiklatData = computed(() => {
     const end = currentPage.value * perPage.value
     return data.slice(start, end)
 })
+const filteredPemeriksaanFisikData = computed(() => {
+    const data = usePage().props.pemeriksaanFisik
+    const start = (currentPage.value - 1) * perPage.value
+    const end = currentPage.value * perPage.value
+    return data.slice(start, end)
+})
 
 const props = defineProps({
     data: Object,
@@ -74,6 +90,7 @@ const props = defineProps({
     pembinaan: Array,
     monitoring: Array,
     diklat: Array,
+    pemeriksaanFisik: Object
 })
 
 const selectedData = ref(null)
@@ -880,7 +897,75 @@ function submitData(){
                                         </div>
                                     </div>
                                 </div>
-                                
+                                <div class="mt-6 xl:col-span-6 col-span-6 grid grid-cols-6">
+                                    <div class="col-span-5 flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">
+                                        <span clas="text-green-500">
+                                            <IconFileDescription />
+                                        </span>
+                                        <span class="tracking-wide">Pemeriksaan Fisik</span>
+                                    </div>
+                                    <!-- <div class="flex items-center justify-center space-x-2 font-semibold text-gray-900 leading-8 mb-3"> -->
+                                    <!--     <button -->
+                                    <!--         @click="createModalDiklat" -->
+                                    <!--         type="button" -->
+                                    <!--         id="create-diklat-button" -->
+                                    <!--         > -->
+                                    <!--         <IconPlus class="w-4 h-4 mr-1.5" /> -->
+                                    <!--     </button> -->
+                                    <!-- </div> -->
+                                    <div class="col-span-6 overflow-x-auto" v-if="filteredPemeriksaanFisikData != 0">
+                                        <table class="m-auto w-full">
+                                            <thead class="border-b">
+                                                <tr>
+                                                    <th class="px-4 py-2 w-1/2">Agenda Pemeriksaan</th>
+                                                    <th class="px-4 py-2 w1/2">File</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- TODO prestasi -->
+                                                <tr v-for="pemeriksaan in filteredPemeriksaanFisikData" :key="pemeriksaan.id">
+                                                    <td class="border-b px-4 py-2">{{pemeriksaan.nama_pemeriksaan}}</td>
+                                                    <td class="border-b px-4 py-2">{{pemeriksaan.file_pemeriksaan != 0 ? pemeriksaan.file_pemeriksaan : "Tidak ada file"}}</td>
+                                                    <td class="border-b px-4 py-2">
+                                                        <Link
+                                                            :href="`/physical-check/download/${ pemeriksaan.file_pemeriksaan }`">
+                                                            <button type="button" class="text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                                                                <IconDownload/>
+                                                            </button>
+                                                        </Link>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <nav
+                                            class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-3 md:space-y-0 p-4"
+                                            aria-label="Table navigation"
+                                            >
+                                            <!-- TODO PRESTASI -->
+                                            <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
+                                                Menampilkan
+                                                <span class="font-semibold text-gray-900 dark:text-white">
+                                                    {{ filteredPemeriksaanFisikData.length?(currentPagePemeriksaanFisik - 1) * perPageDiklat + 1 : 0 }} - {{ filteredPemeriksaanFisikData.length ? (currentPagePemeriksaanFisik - 1) * perPageDiklat + filteredDiklatData.length : 0 }}
+
+                                                </span>
+                                                dari
+                                                <span class="font-semibold text-gray-900 dark:text-white">
+                                                    {{ diklat.length}}
+                                                </span>
+                                                data
+                                            </span>
+                                            <Pagination
+                                                :totalPages="totalPagesPemeriksaanFisik"
+                                                :perPage="perPagePemeriksaanFisik"
+                                                :currentPage="currentPagePemeriksaanFisik"
+                                                @pageChanged="onPageChangedPemeriksaanFisik"
+                                                />
+                                        </nav>
+                                    </div>
+                                    <div v-else class="text-center col-span-6 text-gray-400">
+                                        Tidak ada data Pemeriksaan Fisik
+                                    </div>
+                                </div>
                                 <div class="col-span-6 mt-8 mb-8">
                                     <div class="col-span-2 mt-8 xl:mt-0">
                                         <div class="flex items-center space-x-2 font-semibold text-gray-900 leading-8 mb-3">

@@ -1,0 +1,135 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Atlet;
+use App\Models\Cabor;
+use App\Models\PemeriksaanFisik;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\Validator;
+use Inertia\Inertia;
+use Illuminate\Support\Facades\Storage;
+use Psy\VersionUpdater\Downloader\FileDownloader;
+
+class PemeriksaanFisikController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        // return response()->json($request->atlet);
+        $validator = Validator::make($request->all(),[
+            'agenda' => 'required',
+            'cabor' => 'required',
+            'atlet' => 'required',
+            'pemeriksaanFisik' => ['required', 'mimes:xls,xlsx', 'max:500'],
+            'file' =>'required'
+        ]);
+        
+        $validator->getTranslator()->setLocale('id');
+        
+        if ($validator->fails()) {
+            return to_route('physicalCheck')->with('error', $validator->errors()->first());
+        }
+        $file = '';
+        $doc = $request->file('file');
+        foreach($doc as $uploadedFile){
+            $name = $request->agenda . '.' . $uploadedFile->getClientOriginalExtension();
+            $destinationPath = public_path('/file_pemeriksaan');
+            $uploadedFile->move($destinationPath, $name);
+            $file = $name;
+        }
+        $data = [
+            'nama_pemeriksaan' => $request->agenda,
+            'atlet_id' => $request->atlet,
+            'cabor_id' => $request->cabor,
+            'file_pemeriksaan' => $file 
+        ];
+        PemeriksaanFisik::create($data);
+
+        return to_route('physicalCheck')->with('success', 'File Pemeriksaan Fisik Berhasil Di Tambahkan');
+
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(PemeriksaanFisik $pemeriksaanFisik)
+    {
+        $pemeriksaan_fisik = PemeriksaanFisik::with( 'cabor')->orderBy('pemeriksaan_fisik.created_at', 'desc')
+        ->join('atlet', 'atlet.id', '=', 'pemeriksaan_fisik.atlet_id')
+        ->join('profil', 'profil.id', '=', 'atlet.profil_id')
+        ->select('pemeriksaan_fisik.*','atlet.id AS atlet_id', 'profil.nama AS nama')
+        ->get();
+        // return response()->json($pemeriksaan_fisik);
+        $atlet = Atlet::with('profil')->get();
+        $cabor = Cabor::all();
+        return Inertia::render('PhysicalCheck', 
+        [
+            'data' => $pemeriksaan_fisik, 
+            'atlet' => $atlet, 
+            'cabor' => $cabor
+        ]);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(PemeriksaanFisik $pemeriksaanFisik)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, PemeriksaanFisik $pemeriksaanFisik)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy($id)
+    {
+        $file = PemeriksaanFisik::find($id);
+        $file_path = public_path().'/file_pemeriksaan/'.$file->file_pemeriksaan;
+        PemeriksaanFisik::destroy($id);
+        if(file_exists($file_path)){
+            @unlink($file_path);
+            return to_route('physicalCheck')->with('success', 'Data Pemeriksaan Berhasil Dihapus.');
+        }
+    }
+    public function downloadFile(Request $request, $file)
+    {
+        $files_path = public_path() . '/file_pemeriksaan/' . $file;
+        $headers = array(
+            'Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        );
+        if(file_exists($files_path)){
+        return Response::download($files_path);
+        }else if(!file_exists($files_path)){
+            return to_route('physicalCheck')->with('error', 'File '.$file.' Tidak Ditemukan');
+        }
+    }
+}

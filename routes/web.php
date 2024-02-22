@@ -60,8 +60,10 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::get('/athlete/search/', [AtletController::class, 'search'])->name('athlete.search');
     Route::get('/athlete/detail/{id}', [AtletController::class, 'showDetail'])->name('athlete.showDetail');
 
-    Route::get('/physical-check',[PemeriksaanFisikController::class, 'show'])->name('pshysicalCheck');
-    Route::get('/physical-check',[PemeriksaanFisikController::class, 'store'])->name('pshysicalCheck.store');
+    Route::get('/physical-check',[PemeriksaanFisikController::class, 'show'])->name('physicalCheck');
+    Route::post('/physical-check',[PemeriksaanFisikController::class, 'store'])->name('physicalCheck.store');
+    Route::delete('/physical-check/{id}',[PemeriksaanFisikController::class, 'destroy'])->name('physicalCheck.destroy');
+    Route::get('/physical-check/download/{file}',[PemeriksaanFisikController::class, 'downloadFile'])->name('physicalCheck.download');
 
     Route::get('/jenis-event',[JenisEventController::class, 'show'])->name('jenisEvent');
     Route::post('/jenis-event',[JenisEventController::class, 'store'])->name('jenisEvent.store');

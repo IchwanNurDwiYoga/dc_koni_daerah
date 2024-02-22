@@ -60,6 +60,11 @@ class Cabor extends Model
         return $this->hasMany(Atlet::class);
     }
 
+    public function pemeriksaan_fisik()
+    {
+        return $this->hasMany(PemeriksaanFisik::class);
+    }
+
     public function nomor_pertandingan()
     {
         return $this->hasMany(NomorPertandingan::class);

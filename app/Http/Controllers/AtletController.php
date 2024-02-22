@@ -10,6 +10,7 @@ use App\Models\FasePertandingan;
 use App\Models\NomorPertandingan;
 use App\Models\Pelatih;
 use App\Models\Pembinaan;
+use App\Models\PemeriksaanFisik;
 use App\Models\PengurusProvinsiCabor;
 use App\Models\Prestasi;
 use App\Models\Profil;
@@ -196,6 +197,8 @@ class AtletController extends Controller
         $diklat = Diklat::where('peserta_id', $id)->where('status_peserta', 'ATLET')->get();
         // $diklat = Diklat::where('atlet_id', $id)->with('atlet.profil')->get();
 
+        $pemeriksaanFisik = PemeriksaanFisik::where('atlet_id', $id)->orderBy('created_at', 'desc')->get();
+
 
         $pembinaan = $this->getTotalPembinaanPerTahun($id);
 
@@ -213,6 +216,7 @@ class AtletController extends Controller
             'pembinaan' => $pembinaan,
             'monitoring' => $monitoring,
             'diklat' => $diklat,
+            'pemeriksaanFisik' => $pemeriksaanFisik
         ]);
     }
 
