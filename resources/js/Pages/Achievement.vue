@@ -762,7 +762,7 @@
                                     v-model="form.peringkatAtlet"
                                     />
                             </div>
-                            <div class="">
+                            <!-- <div class="">
                                 <label 
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     for="peringkatLawan">Peringkat Lawan
@@ -775,7 +775,7 @@
                                     placeholder="Masukkan peringkatLawan"
                                     v-model="form.peringkatLawan"
                                      
-                                    />
+                                    /> -->
                             </div>
                             <div class="">
                                 <label 
