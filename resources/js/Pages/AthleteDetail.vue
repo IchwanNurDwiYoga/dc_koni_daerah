@@ -528,6 +528,11 @@ function submitData(){
     )
 }
 
+
+const download = ((field) => {
+    const url = '/physical-check/download/' + field.file_pemeriksaan
+    window.location.href = url
+})
 </script>
 <template>
     <Head :title="`${title} - ${data.profil.nama}`" />
@@ -917,22 +922,20 @@ function submitData(){
                                         <table class="m-auto w-full">
                                             <thead class="border-b">
                                                 <tr>
-                                                    <th class="px-4 py-2 w-1/2">Agenda Pemeriksaan</th>
-                                                    <th class="px-4 py-2 w1/2">File</th>
+                                                    <th colspan="2" class="px-4 py-2 w-1/2">Agenda Pemeriksaan</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 <!-- TODO prestasi -->
                                                 <tr v-for="pemeriksaan in filteredPemeriksaanFisikData" :key="pemeriksaan.id">
-                                                    <td class="border-b px-4 py-2">{{pemeriksaan.nama_pemeriksaan}}</td>
-                                                    <td class="border-b px-4 py-2">{{pemeriksaan.file_pemeriksaan != 0 ? pemeriksaan.file_pemeriksaan : "Tidak ada file"}}</td>
-                                                    <td class="border-b px-4 py-2">
-                                                        <Link
-                                                            :href="`/physical-check/download/${ pemeriksaan.file_pemeriksaan }`">
-                                                            <button type="button" class="text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-                                                                <IconDownload/>
-                                                            </button>
-                                                        </Link>
+                                                    <td class="border-b px-4 py-2 text-left">{{pemeriksaan.nama_pemeriksaan}}</td>
+                                                    <td class="border-b px-4 py-2 text-center">
+                                                        <button 
+                                                                @click="download(pemeriksaan)"
+                                                                type="button" 
+                                                                class="text-white bg-green-700 hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                                                            <IconDownload/>
+                                                        </button>
                                                     </td>
                                                 </tr>
                                             </tbody>
