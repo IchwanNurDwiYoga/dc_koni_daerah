@@ -127,7 +127,7 @@ class PemeriksaanFisikController extends Controller
             'Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         );
         if(file_exists($files_path)){
-        return to_route('physicalCheck')->with('success', 'File ' . $file . ' Sedang Diunduh.') && Response::download($files_path);
+        return Response::download($files_path, $file, $headers);
         }else if(!file_exists($files_path)){
             return to_route('physicalCheck')->with('error', 'File '.$file.' Tidak Ditemukan');
         }
