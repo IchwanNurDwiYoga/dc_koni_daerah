@@ -117,8 +117,8 @@ class PemeriksaanFisikController extends Controller
         PemeriksaanFisik::destroy($id);
         if(file_exists($file_path)){
             @unlink($file_path);
-            return to_route('physicalCheck')->with('success', 'Data Pemeriksaan Berhasil Dihapus.');
         }
+        return to_route('physicalCheck')->with('success', 'Data Pemeriksaan Berhasil Dihapus.');
     }
     public function downloadFile(Request $request, $file)
     {
@@ -127,7 +127,7 @@ class PemeriksaanFisikController extends Controller
             'Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         );
         if(file_exists($files_path)){
-        return Response::download($files_path);
+        return to_route('physicalCheck')->with('success', 'File ' . $file . ' Sedang Diunduh.') && Response::download($files_path);
         }else if(!file_exists($files_path)){
             return to_route('physicalCheck')->with('error', 'File '.$file.' Tidak Ditemukan');
         }
