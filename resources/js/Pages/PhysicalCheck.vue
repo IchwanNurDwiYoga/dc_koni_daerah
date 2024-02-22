@@ -88,7 +88,10 @@
                                 class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                                 >
                                 <div class="flex items-center mr-3">
+                                    <Link
+                                        @click="athleteDetail(field)">
                                         {{field.nama}}
+                                    </Link>
                                 </div>
                             </th>
                             <th
@@ -660,5 +663,9 @@ const download = ((field) => {
     const url = '/physical-check/download/' + field.file_pemeriksaan
     window.location.href = url
 })
+
+const athleteDetail = (field) => {
+    router.get('/athlete/detail/' + field.atlet_id)
+}
 
 </script>
