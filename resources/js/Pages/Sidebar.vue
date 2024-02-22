@@ -161,21 +161,6 @@
                                 </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('athlete') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link
-                                href="/athlete"
-                                method="GET"
-                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                                :class="{
-                                    'selected': route().current('athlete'),
-                                    'hover:text-sky-600': !route().current('athlete')
-                                }">
-                                <div class="w-max flex items-center px-3 gap-4">
-                                    <IconRun class="h-7 w-7" />
-                                    <span class="group-hover:block hidden lg:block">Atlet</span>
-                                </div>
-                            </Link>
-                        </li>
                         <li v-if="$page.props.user.permissions.includes('achievement') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link
                                 href="/achievement"
@@ -188,6 +173,21 @@
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconAward class="h-7 w-7" />
                                     <span class="group-hover:block hidden lg:block">Prestasi</span>
+                                </div>
+                            </Link>
+                        </li>
+                        <li v-if="$page.props.user.permissions.includes('athlete') || $page.props.auth.user.email === 'admin@koniriau.org'" class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link
+                                href="/athlete"
+                                method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('athlete'),
+                                    'hover:text-sky-600': !route().current('athlete')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconRun class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Atlet</span>
                                 </div>
                             </Link>
                         </li>
