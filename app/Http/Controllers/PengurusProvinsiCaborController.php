@@ -189,7 +189,8 @@ class PengurusProvinsiCaborController extends Controller
 
         $pengurusProvinsiCabor->update([
             'masa_bakti' => $request->data['masa_bakti'],
-            'cabor_id' => $request->data['cabor_id']
+            'cabor_id' => $request->data['cabor_id'],
+            'jabatan' => $request->data['jabatan'],
         ]);
 
         return to_route('sports-admin')->with('success', 'Data berhasil diubah');

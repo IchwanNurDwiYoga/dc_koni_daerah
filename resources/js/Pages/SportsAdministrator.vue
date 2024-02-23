@@ -309,7 +309,10 @@
                                                 :alt="field.profil.nama"
                                                 class="h-8 w-auto mr-3"
                                                 />
+                                                <div class="grid justify-items-stretch">
                                                 {{field.profil.nama}}
+                                                    <small>{{field.jabatan}}</small>
+                                                </div>
                                         </div>
                                     </th>
                                     <td class="px-4 py-3">
@@ -714,22 +717,22 @@
                         </div>
                     </div>
                     <div class="space-y-4 sm:space-y-6">
-                        <!-- <div> -->
-                        <!--     <label -->
-                        <!--         for="jabatan" -->
-                        <!--         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white" -->
-                        <!--         > -->
-                        <!--         <b>Jabatan</b> -->
-                        <!--     </label> -->
-                        <!--     <input -->
-                        <!--         type="text" -->
-                        <!--         id="jabatan" -->
-                        <!--         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" -->
-                        <!--         v-model="selectedData.jabatan" -->
-                        <!--         placeholder="Masukkan jabatan" -->
-                        <!--         required="" -->
-                        <!--         /> -->
-                        <!-- </div> -->
+                        <div>
+                            <label
+                                for="jabatan"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Jabatan</b>
+                            </label>
+                            <input
+                                type="text"
+                                id="jabatan"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.jabatan"
+                                placeholder="Masukkan jabatan"
+                                required=""
+                                />
+                        </div>
                         <div>
                             <label
                                 for="nik"
@@ -820,8 +823,8 @@
                         >
                         {{selectedData.nama}}
                     </h4>
-                    <h5 class="mb-5 text-xl font-bold text-gray-900 dark:text-white">
-                        {{selectedData.jabatan}}
+                    <h5 class="mb-5 text-sm font-bold text-gray-900 dark:text-white">
+                        {{selectedData.jabatan != null ? selectedData.jabatan : 'Belum ada jabatan'}}
                     </h5>
                 </div>
                 <button
@@ -1279,6 +1282,7 @@ const previewDrawer = (field) => {
     selectedData.value = Object.assign({}, field.profil)
     selectedCaborData.value = Object.assign({}, field.cabor)
     selectedData.value.masa_bakti = field.masa_bakti
+    selectedData.value.jabatan = field.jabatan
     selectedData.value.pengurus_id = field.id
     const targetEl = document.querySelector('#drawer-read-product-advanced')
     const drawer = initDrawer(targetEl)
@@ -1301,6 +1305,7 @@ const updateDrawer = (field) => {
     selectedData.value.masa_bakti = field.masa_bakti
     selectedData.value.cabor_id = field.cabor_id
     selectedData.value.pengurus_id = field.id
+    selectedData.value.jabatan = field.jabatan
     const targetEl = document.querySelector('#drawer-update-product')
     const drawer = initDrawer(targetEl)
     drawer.show()
