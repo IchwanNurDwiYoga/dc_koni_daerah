@@ -86,6 +86,7 @@ class PengurusProvinsiCaborController extends Controller
             'cabor_id' => $request->cabor_id,
             'masa_bakti' => $request->masa_bakti == '' ? '-' : $request->masa_bakti,
             'profil_id' => $profil->id,
+            'jabatan' => $request->jabatan,
         ]);
 
         return to_route('sports-admin')->with('success', 'Data berhasil ditambahkan');
