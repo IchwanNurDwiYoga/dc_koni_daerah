@@ -98,7 +98,7 @@ class PengurusProvinsiCaborController extends Controller
     {
         $pengurusProvinsiCabor = PengurusProvinsiCabor::getByRoleCabor()
         ->orderBy('created_at', 'desc')->with('cabor')->with('profil')->get();
-        $cabor = Cabor::all();
+        $cabor = Cabor::getByRoleCabor()->orderBy('nama')->get();
 
         return Inertia::render('SportsAdministrator', [
             'data' => $pengurusProvinsiCabor,
