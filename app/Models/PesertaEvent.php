@@ -25,4 +25,25 @@ class PesertaEvent extends Model
     {
         return $this->belongsTo(Profil::class);
     }
+    public static function getByRoleCabor()
+    {
+        $peserta = self::query();
+
+        $caborId = Cabor::getIdByRole();
+
+        if ($caborId > 0) {
+            /*
+             * Get Cabor ID
+             * and filter it
+             */
+            $peserta = $peserta
+                ->where('cabor_id', $caborId);
+        } else if ($caborId === 0) {
+            /*
+             * return empty data
+             */
+            $peserta = $peserta->limit(0);
+        }
+        return $peserta;
+    }
 }

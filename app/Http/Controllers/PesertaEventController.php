@@ -61,10 +61,11 @@ class PesertaEventController extends Controller
      */
     public function show(PesertaEvent $pesertaEvent)
     {
-        $cabor = Cabor::all();
+        $cabor = Cabor::getByRoleCabor()->get();
         $event = Event::all();
         $jenis_event = JenisEvent::all();
-        $pesertaEvent = PesertaEvent::join('event', 'event.id', '=', 'peserta_event.event_id')
+        $pesertaEvent = PesertaEvent::getByRoleCabor()
+        ->join('event', 'event.id', '=', 'peserta_event.event_id')
         ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
         ->join('profil', 'profil.id', '=', 'atlet.profil_id')
         ->join('cabor', 'cabor.id', '=', 'atlet.cabor_id')
