@@ -26,4 +26,25 @@ class PengurusProvinsiCabor extends Model
     {
         return $this->belongsTo(Profil::class);
     }
+    public static function getByRoleCabor()
+    {
+        $pengurusCabor = self::query();
+
+        $caborId = Cabor::getIdByRole();
+
+        if ($caborId > 0) {
+            /*
+             * Get Cabor ID
+             * and filter it
+             */
+            $pengurusCabor = $pengurusCabor
+                ->where('cabor_id', $caborId);
+        } else if ($caborId === 0) {
+            /*
+             * return empty data
+             */
+            $pengurusCabor = $pengurusCabor->limit(0);
+        }
+        return $pengurusCabor;
+    }
 }

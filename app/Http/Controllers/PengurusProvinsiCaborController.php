@@ -96,7 +96,8 @@ class PengurusProvinsiCaborController extends Controller
      */
     public function show(PengurusProvinsiCabor $pengurusProvinsiCabor)
     {
-        $pengurusProvinsiCabor = PengurusProvinsiCabor::orderBy('created_at', 'desc')->with('cabor')->with('profil')->get();
+        $pengurusProvinsiCabor = PengurusProvinsiCabor::getByRoleCabor()
+        ->orderBy('created_at', 'desc')->with('cabor')->with('profil')->get();
         $cabor = Cabor::all();
 
         return Inertia::render('SportsAdministrator', [
