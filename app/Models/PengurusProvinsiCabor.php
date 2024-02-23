@@ -15,6 +15,7 @@ class PengurusProvinsiCabor extends Model
         'cabor_id',
         'profil_id',
         'masa_bakti',
+        'jabatan'
     ];
 
     public function cabor()
