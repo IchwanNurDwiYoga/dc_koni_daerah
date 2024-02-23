@@ -77,7 +77,8 @@ class CaborController extends Controller
      */
     public function show(Cabor $cabor)
     {
-        $cabor = Cabor::orderBy('created_at', 'desc')->get();
+        $cabor = Cabor::getByRoleCabor()
+        ->orderBy('created_at', 'desc')->get();
 
         return Inertia::render('Sports', [
             'data' => $cabor
