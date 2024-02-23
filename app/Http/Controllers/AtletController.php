@@ -63,7 +63,6 @@ class AtletController extends Controller
             'golongan_darah' => 'required',
             'kondisi_kesehatan' => 'required',
             'cabor_id' => 'required',
-            'pelatih_id' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
