@@ -515,7 +515,7 @@
                                     >
                                     <option value="" selected disabled>Pilih Jenis Aset</option>
                                     <option 
-                                        v-for="jenis in jenis_aset = ['Aset Koni', 'Habis Pakai']"
+                                        v-for="jenis in jenis_aset = ['Aset Tetap', 'Aset Lancar', 'Aset Lainnya']"
                                         :key="jenis"
                                         :value="jenis"
                                         >
@@ -684,7 +684,7 @@
                                 >
                                 <option value="" selected disabled>Pilih Jenis Aset</option>
                                 <option 
-                                    v-for="jenis in jenis_aset = ['Aset Koni', 'Habis Pakai']"
+                                    v-for="jenis in jenis_aset = ['Aset Tetap', 'Aset Lancar', 'Aset Lainnya']"
                                     :key="jenis"
                                     :value="jenis"
                                     >
