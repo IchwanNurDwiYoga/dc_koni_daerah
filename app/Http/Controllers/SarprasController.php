@@ -47,6 +47,9 @@ class SarprasController extends Controller
             'jumlah' => $request->jumlah,
             'kondisi_baik' => $request->kondisi_baik,
             'kondisi_rusak' => $request->kondisi_rusak,
+            'butuh_perbaikan' => $request->butuh_perbaikan,
+            'jenis_aset' => $request->jenis_aset,
+            'sumber_dana' => $request->sumber_dana,
             'cabor_id' => $request->cabor_id,
         ]);
 
@@ -64,6 +67,7 @@ class SarprasController extends Controller
             ->get();
 
         $cabor = Cabor::getByRoleCabor()
+            ->orderBy('nama')
             ->get();
 
         return Inertia::render('Facility', [
@@ -104,6 +108,9 @@ class SarprasController extends Controller
             'jumlah' => $request->data['jumlah'],
             'kondisi_baik' => $request->data['kondisi_baik'],
             'kondisi_rusak' => $request->data['kondisi_rusak'],
+            'butuh_perbaikan' => $request->data['butuh_perbaikan'],
+            'sumber_dana' => $request->data['sumber_dana'],
+            'jenis_aset' => $request->data['jenis_aset'],
             'cabor_id' => $request->data['cabor_id'],
         ]);
 

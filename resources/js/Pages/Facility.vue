@@ -249,12 +249,15 @@
                                             <label for="checkbox-all" class="sr-only">checkbox</label>
                                         </div>
                                     </th>
-                                    <th scope="col" class="p-4">Nama</th>
                                     <th scope="col" class="p-4">Cabang Olahraga</th>
+                                    <th scope="col" class="p-4">Nama</th>
                                     <th scope="col" class="p-4">Tahun Pengadaan </th>
-                                    <th scope="col" class="p-4">Jumlah</th>
                                     <th scope="col" class="p-4">Kondisi Baik</th>
+                                    <th scope="col" class="p-4">Butuh Perbaikan</th>
                                     <th scope="col" class="p-4">Kondisi Rusak</th>
+                                    <th scope="col" class="p-4">Total</th>
+                                    <th scope="col" class="p-4">Sumber Dana</th>
+                                    <th scope="col" class="p-4">Jenis Aset</th>
                                     <th scope="col" class="p-4">Aksi</th>
                                 </tr>
                             </thead>
@@ -291,7 +294,7 @@
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                                         >
                                         <div class="flex items-center mr-3">
-                                                {{field.nama}}
+                                                {{field.cabor.nama}}
                                         </div>
                                     </th>
                                     <th
@@ -299,7 +302,7 @@
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                                         >
                                         <div class="flex items-center mr-3">
-                                                {{field.cabor.nama}}
+                                                {{field.nama}}
                                         </div>
                                     </th>
                                     <td class="px-4 py-3">
@@ -307,14 +310,6 @@
                                             >
 
                                             {{field.tahun_pengadaan}}
-                                        </span>
-                                    </td>
-
-                                    <td class="px-4 py-3">
-                                        <span
-                                            >
-
-                                            {{field.jumlah}}
                                         </span>
                                     </td>
                                     <td class="px-4 py-3">
@@ -328,7 +323,35 @@
                                         <span
                                             >
 
+                                            {{field.butuh_perbaikan}}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span
+                                            >
+
                                             {{field.kondisi_rusak}}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span
+                                            >
+
+                                            {{field.jumlah}}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span
+                                            >
+
+                                            {{field.sumber_dana}}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span
+                                            >
+
+                                            {{field.jenis_aset}}
                                         </span>
                                     </td>
                                     <td
@@ -466,6 +489,42 @@
                             </div>
                             <div>
                                 <label
+                                    for="sumber-dana"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >Sumber Dana</label
+                                >
+                                <input
+                                    type="text"
+                                    name="sumber-dana"
+                                    id="sumber-dana"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan sumber dana"
+                                    v-model="form.sumber_dana"
+                                    />
+                            </div>
+                            <div>
+                                <label
+                                    for="jenis_aset"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >Jenis Aset</label
+                                >
+                                <select 
+                                    v-model="form.jenis_aset" 
+                                    id="jenis_aset"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    >
+                                    <option value="" selected disabled>Pilih Jenis Aset</option>
+                                    <option 
+                                        v-for="jenis in jenis_aset = ['Aset Koni', 'Habis Pakai']"
+                                        :key="jenis"
+                                        :value="jenis"
+                                        >
+                                        {{ jenis }}
+                                    </option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
                                     for="jumlah"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >Jumlah</label
@@ -477,21 +536,7 @@
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan jumlah"
                                     v-model="form.jumlah"
-                                    />
-                            </div>
-                            <div>
-                                <label
-                                    for="kondisi-baik"
-                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                    >Kondisi Baik</label
-                                >
-                                <input
-                                    type="number"
-                                    name="kondisi_baik"
-                                    id="kondisi-baik"
-                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    placeholder="Masukkan jumlah kondisi baik"
-                                    v-model="form.kondisi_baik"
+                                    @change="kondisi_baik"
                                     />
                             </div>
                             <div>
@@ -507,10 +552,42 @@
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan jumlah kondisi rusak"
                                     v-model="form.kondisi_rusak"
+                                    @change="kondisi_baik"
                                     />
                             </div>
-
-
+                            <div>
+                                <label
+                                    for="butuh_perbaikan"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >Butuh Perbaikan</label
+                                >
+                                <input
+                                    type="number"
+                                    name="kondisi_rusak"
+                                    id="butuh_perbaikan"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan jumlah yang butuh perbaikan"
+                                    v-model="form.butuh_perbaikan"
+                                    @change="kondisi_baik"
+                                    />
+                            </div>
+                            <div>
+                                <label
+                                    for="kondisi-baik"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >Kondisi Baik</label
+                                >
+                                <input
+                                    type="number"
+                                    name="kondisi_baik"
+                                    id="kondisi-baik"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan jumlah kondisi baik"
+                                    v-model="form.kondisi_baik"
+                                    disabled
+                                    
+                                    />
+                            </div>
                         </div>
                         <div
                             class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4"
@@ -577,7 +654,44 @@
                                 required=""
                                 />
                         </div>
-
+                        <div>
+                            <label
+                                for="sumber_dana"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Sumber Dana</b>
+                            </label>
+                            <input
+                                type="text"
+                                name="sumber_dana"
+                                id="sumber_dana"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.sumber_dana"
+                                placeholder="Masukkan Sumber Dana Pengadaan"
+                                required=""
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="jenis_aset"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >Jenis Aset</label
+                            >
+                            <select 
+                                v-model="selectedData.jenis_aset" 
+                                id="jenis_aset"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" selected disabled>Pilih Jenis Aset</option>
+                                <option 
+                                    v-for="jenis in jenis_aset = ['Aset Koni', 'Habis Pakai']"
+                                    :key="jenis"
+                                    :value="jenis"
+                                    >
+                                    {{ jenis }}
+                                </option>
+                            </select>
+                        </div>
                     </div>
                     <div class="space-y-4 sm:space-y-6">
                         <div>
@@ -606,6 +720,7 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.jumlah"
                                 placeholder="Masukkan jumlah"
+                                @change="updateJumlah"
                                 />
                         </div>
                         <div>
@@ -622,6 +737,7 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.kondisi_baik"
                                 placeholder="Masukkan jumlah kondisi baik"
+                                disabled
                                 />
                         </div>
                         <div>
@@ -638,6 +754,24 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.kondisi_rusak"
                                 placeholder="Masukkan jumlah kondisi rusak"
+                                @change="updateJumlah"
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="butuh_perbaikan"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Butuh Perbaikan</b>
+                            </label>
+                            <input
+                                type="number"
+                                name="kondisi_rusak"
+                                id="butuh_perbaikan"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.butuh_perbaikan"
+                                placeholder="Masukkan jumlah kondisi rusak"
+                                @change="updateJumlah"
                                 />
                         </div>
                     </div>
@@ -706,6 +840,18 @@
                         {{selectedData.tahun_pengadaan}}
                     </dd>
                 </dl>
+                <dl class="sm:mb-5">
+                    <dt class="mb-2 font-semibold leading-none text-gray-900 dark:text-white">Jenis Aset</dt>
+                    <dd class="mb-4 font-light text-gray-500 sm:mb-5 dark:text-gray-400">
+                        {{selectedData.jenis_aset}}
+                    </dd>
+                </dl>
+                <dl class="sm:mb-5">
+                    <dt class="mb-2 font-semibold leading-none text-gray-900 dark:text-white">Sumber Dana</dt>
+                    <dd class="mb-4 font-light text-gray-500 sm:mb-5 dark:text-gray-400">
+                        {{selectedData.sumber_dana}}
+                    </dd>
+                </dl>
                 <div
                     class="col-span-2 mb-5 p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 sm:col-span-1 dark:border-gray-600"
                     >
@@ -719,8 +865,16 @@
                         <span>{{selectedData.kondisi_baik}}</span>
                     </dd>
                     <dd class="flex items-center text-gray-500 dark:text-gray-400">
+                        Butuh Perbaikan:
+                        <span>{{selectedData.butuh_perbaikan}}</span>
+                    </dd>
+                    <dd class="flex items-center text-gray-500 dark:text-gray-400">
                         Kondisi rusak:
                         <span>{{selectedData.kondisi_rusak}}</span>
+                    </dd>
+                    <dd class="flex items-center text-gray-500 dark:text-gray-400">
+                        Total:
+                        <span>{{selectedData.jumlah}}</span>
                     </dd>
                 </div>
                 <div class="flex bottom-0 left-0 justify-center pb-4 space-x-4 w-full">
@@ -1014,11 +1168,14 @@ const onPageChanged = (page) => {
 
 const form = reactive({
     nama: '',
+    cabor_id: '',
     tahun_pengadaan: '',
+    sumber_dana: '',
+    jenis_aset: '', 
     jumlah: '',
     kondisi_baik: '',
     kondisi_rusak: '',
-    cabor_id: '',
+    butuh_perbaikan: '',
 })
 
 const initDrawer = (targetEl) => {
@@ -1121,6 +1278,9 @@ const editData = () => {
         jumlah: selectedData.value.jumlah,
         kondisi_baik: selectedData.value.kondisi_baik,
         kondisi_rusak: selectedData.value.kondisi_rusak,
+        butuh_perbaikan: selectedData.value.butuh_perbaikan,
+        jenis_aset: selectedData.value.jenis_aset,
+        sumber_dana: selectedData.value.sumber_dana,
         cabor_id: selectedData.value.cabor_id,
     }
 
@@ -1259,7 +1419,22 @@ const dateFormat = (date) => {
     const options = { year: 'numeric', month: 'long', day: 'numeric' }
     return new Date(date).toLocaleDateString('id-ID', options)
 }
+const kondisi_baik = () => {
 
+    if (form.jumlah == 0) {
+        form.butuh_perbaikan = ''
+        form.kondisi_rusak = ''
+        form.kondisi_baik = ''
+    }
+    form.kondisi_baik = form.jumlah - (form.kondisi_rusak + form.butuh_perbaikan)
+    return form.kondisi_baik
+}
+
+const updateJumlah = () => {
+    selectedData.value.kondisi_baik = selectedData.value.jumlah - (selectedData.value.kondisi_rusak + selectedData.value.butuh_perbaikan)
+    console.log(selectedData.value.kondisi_baik);
+    return selectedData.value.kondisi_baik
+}
 
 </script>
 

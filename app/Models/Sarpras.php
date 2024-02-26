@@ -17,6 +17,9 @@ class Sarpras extends Model
         'jumlah',
         'kondisi_baik',
         'kondisi_rusak',
+        'butuh_perbaikan',
+        'jenis_aset',
+        'sumber_dana',
         'cabor_id'
     ];
 
