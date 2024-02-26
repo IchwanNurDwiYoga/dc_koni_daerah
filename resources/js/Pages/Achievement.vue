@@ -598,21 +598,31 @@
                                 </div>
                             </div>
                             <div>
-                                <label
+                                <div class="flex justify-between">
+                                    <label
                                     for="nomor-pertandingan"
-                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    class="mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
                                     Pilih Nomor Pertandingan
                                 </label>
+                                <label
+                                    for="nomor-pertandingan"
+                                    class="mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                </label>
+                                </div>
                                 <select
-                                    :disabled="form.cabor == '' || form.event == '' || nomorPertandingan.length == 0"
+                                    :disabled="form.cabor == '' || form.event == ''"
                                     v-model="form.nomor_pertandingan"
                                     id="nomor_pertandingan"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     required
                                     >
-                                    <option value="" disabled>
+                                    <option value="">
                                         {{ nomorPertandingan.length == 0 ? 'Nomor pertandingan tidak tersedia' : 'Pilih nomor pertandingan'}}
+                                    </option>
+                                    <option value="Tidak Ada">
+                                        Tambah Nomor Pertandingan
                                     </option>
                                     <option
                                         v-for="item in nomorPertandingan"
@@ -620,6 +630,53 @@
                                         :value="item.id"
                                         >
                                         {{item.nomor }} - {{item.gender}}
+                                    </option>
+                                </select>
+                            </div>
+                            <div
+                                v-if="form.nomor_pertandingan === 'Tidak Ada'"
+                                class=""></div>
+                            <div
+                                v-if="form.nomor_pertandingan === 'Tidak Ada'"
+                                >
+                                <div class="flex justify-start">
+                                    <label
+                                    for="nomor-pertandingan"
+                                    class="mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Nomor Pertandingan Baru
+                                </label>
+                                </div>
+                                <input
+                                    type="text"
+                                    v-model="form.nomor_pertandingan_baru"
+                                    name="nomor"
+                                    id="nomor"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan nomor pertandingan"
+                                    />
+                            </div>
+                            <div
+                                v-if="form.nomor_pertandingan === 'Tidak Ada'"
+                                >
+                                <label
+                                    for="gender"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih sports gender
+                                </label>
+                                <select
+                                    v-model="form.gender"
+                                    id="gender"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    >
+                                    <option value="" disabled>Pilih sport gender</option>
+                                    <option
+                                        v-for="item in ['PUTRA', 'PUTRI', 'TERBUKA', 'CAMPURAN']"
+                                        :key="item"
+                                        :value="item"
+                                        >
+                                        {{item}}
                                     </option>
                                 </select>
                             </div>
@@ -747,7 +804,9 @@
                                   </button>
                                 </div>
                             </div>
-                            <div class=""></div>
+                            <div
+                                v-if="form.nomor_pertandingan !== 'Tidak Ada'"
+                            class=""></div>
                             <div class="">
                                 <label 
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
@@ -762,7 +821,6 @@
                                     v-model="form.peringkatAtlet"
                                     />
                             </div>
-                            <div class=""></div>
                             <!-- <div class="">
                                 <label 
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
@@ -778,6 +836,9 @@
                                      
                                     />
                             </div> -->
+                            <div
+                                v-if="form.nomor_pertandingan === 'Tidak Ada'"
+                                class=""></div>
                             <div class="">
                                 <label 
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
@@ -1294,7 +1355,8 @@ import {
     IconTrash,
     IconX,
     IconMapPinFilled,
-IconCheck,
+    IconSquareRoundedPlusFilled,
+    IconCheck,
 } from '@tabler/icons-vue';
 import PhotoUploader from './PhotoUploader.vue';
 import Pagination from './Pagination.vue';
@@ -1342,6 +1404,7 @@ const title = computed(() => {
 const selectedData = ref({})
 const drawer = ref(null)
 const modal = ref(null)
+const modal2 = ref(null)
 const isDestroyed = ref(false)
 const idCheckedArray = ref([])
 const checkedAll = ref(false)
@@ -1474,6 +1537,7 @@ const changeEvent = (event, item) => {
     dropdown.classList.add('hidden')
 }
 
+
 const changeCabor = (event,item) => {
     event.preventDefault()
     caborSelected.value = item.id
@@ -1573,6 +1637,7 @@ const addAtlet = (event) => {
 }
 
 const cariEvent = ref('')
+const cariEventNomorPertandingan = ref('')
 const cariJenisEvent = ref('')
 const cariCabor = ref('')
 const cariPelatih = ref('')
@@ -1612,8 +1677,6 @@ const filteredJenisEvent = computed(() => {
 
 
 const filteredData = computed(() => {
-    console.log(eventType.value)
-    console.log(eventArray.value)
     const start = (currentPage.value - 1) * perPage.value
     const end = start + perPage.value
     let data = []
@@ -1704,9 +1767,18 @@ const form = reactive({
     event: '',
     cabor: '',
     nomor_pertandingan: '',
+    nomor_pertandingan_baru: '',
     fase: '',
     medali: '',
     atlet_id: '',
+})
+
+const formNomorPertandingan = reactive({
+    event_id: '',
+    cabor_id: '',
+    nomor: '',
+    gender: '',
+    keterangan: '',
 })
 
 const initDrawer = (targetEl) => {
@@ -1982,6 +2054,7 @@ const dateFormat = (date) => {
     return new Date(date).toLocaleDateString('id-ID', options)
 }
 
+let showAddNomrPertandingan = false
 
 </script>
 
