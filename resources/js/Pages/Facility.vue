@@ -17,7 +17,8 @@
                     <div
                         class="flex flex-col md:flex-row items-stretch md:items-center md:space-x-3 space-y-3 md:space-y-0 justify-between mx-4 py-4 border-t dark:border-gray-700"
                         >
-                        <div class="w-full md:w-1/2">
+                    </div>
+                        <div class="w-full md:w-full px-4 mb-2">
                             <form class="flex items-center">
                                 <label for="simple-search" class="sr-only">Cari</label>
                                 <div class="relative w-full">
@@ -27,16 +28,26 @@
                                         <IconSearch class="w-5 h-5 text-gray-400" />
                                     </div>
                                     <input
-                                        type="text"
+                                    type="text"
                                         id="simple-search"
                                         placeholder="Cari sarana dan prasarana"
                                         v-model="search"
                                         required=""
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                         />
+                                        <div
+                                            v-if="search !== ''"
+                                            @click="resetSearch"
+                                            class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-auto"
+                                            >
+                                            <IconX class="w-5 h-5 text-gray-400" />
+                                        </div>
                                 </div>
                             </form>
                         </div>
+                    <div
+                        class="flex flex-col md:flex-row items-stretch md:items-center md:space-x-3 space-y-3 md:space-y-0 justify-between mx-4 py-4 border-t dark:border-gray-700"
+                        >
                         <div
                             class="w-full md:w-auto flex flex-col md:flex-row space-y-2 md:space-y-0 items-stretch md:items-center justify-end md:space-x-3 flex-shrink-0"
                             >
@@ -50,6 +61,15 @@
                                 <IconPlus class="w-4 h-4 mr-1.5" />
                                 Tambah Sarana dan Prasarana
                             </button>
+                            <download-excel
+                                :data="data"
+                                :fields="excelFields"
+                                type="xlsx"
+                                name="Data Aset.xlsx"
+                                class="flex items-center justify-center text-white bg-green-700 pointer-type hover:bg-green-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800"
+                                >
+                                Export Excel
+                            </download-excel>
                             <button
                                 :disabled="filteredData.length == 0"
                                 id="filterDropdownButton"
@@ -83,7 +103,7 @@
                                         </a>
                                     </div>
                                 </div>
-                                                                <div
+                                <div
                                     id="accordion-flush"
                                     data-accordion="collapse"
                                     data-active-classes="text-black dark:text-white"
@@ -297,7 +317,7 @@
                                         </div>
                                     </th>
                                     <th scope="col" class="p-4">Cabang Olahraga</th>
-                                    <th scope="col" class="p-4">Nama</th>
+                                    <th scope="col" class="p-4">Nama Aset</th>
                                     <th scope="col" class="p-4">Tahun Pengadaan </th>
                                     <th scope="col" class="p-4">Kondisi Baik</th>
                                     <th scope="col" class="p-4">Butuh Perbaikan</th>
@@ -1501,6 +1521,10 @@ const resetFilter = () => {
     })
 }
 
+const resetSearch = () => {
+    search.value = ''
+}
+
 const dateFormat = (date) => {
     const options = { year: 'numeric', month: 'long', day: 'numeric' }
     return new Date(date).toLocaleDateString('id-ID', options)
@@ -1522,11 +1546,27 @@ const updateJumlah = () => {
     return selectedData.value.kondisi_baik
 }
 
+const excelFields = ref({
+    "Cabang Olahraga": "cabor.nama",
+    "Nama Aset": "nama",
+    "Tahun Pengadaan": "tahun_pengadaan",
+    "Kondisi Baik": "kondisi_baik",
+    "Butuh Perbaikan": "butuh_perbaikan",
+    "Kondisi Rusak":"kondisi_rusak",
+    "Total": "jumlah",
+    "Sumber Dana": "sumber_dana",
+    "Jenis Aset":"jenis_aset"
+});
+
 </script>
 
 <style scoped>
 .overlayed{
     @apply absolute top-0 right-0 left-0 bottom-0 w-full block;
+}
+
+.pointer-type {
+    cursor: pointer;
 }
 
 .disabled-link {
