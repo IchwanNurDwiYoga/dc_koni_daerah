@@ -50,91 +50,138 @@
                                 <IconPlus class="w-4 h-4 mr-1.5" />
                                 Tambah Sarana dan Prasarana
                             </button>
-                            <!-- <button -->
-                            <!--     :disabled="filteredData.length == 0" -->
-                            <!--     id="filterDropdownButton" -->
-                            <!--     data-dropdown-toggle="filterDropdown" -->
-                            <!--     class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700" -->
-                            <!--     type="button" -->
-                            <!--     :class="{ -->
-                            <!--         'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0, -->
-                            <!--         'disabled-link': filteredData.length == 0 -->
-                            <!--     }" -->
-                            <!--     > -->
-                            <!--     <IconFilterFilled class="w-4 h-4 mr-1.5" /> -->
-                            <!--     Opsi filter -->
-                            <!--     <IconChevronDown class="w-4 h-4 ml-1.5" /> -->
-                            <!-- </button> -->
-                            <!-- <div -->
-                            <!--     id="filterDropdown" -->
-                            <!--     class="z-10 hidden px-3 pt-1 bg-white rounded-lg shadow w-80 dark:bg-gray-700 right-0" -->
-                            <!--     > -->
-                            <!--     <div class="flex items-center justify-between pt-2 mb-4"> -->
-                            <!--         <h6 class="text-sm font-semibold text-black dark:text-white"> -->
-                            <!--             Filters -->
-                            <!--         </h6> -->
-                            <!--         <div v-if="eventArray.length != 0" class="flex items-center space-x-3"> -->
-                            <!--             <a -->
-                            <!--                 @click="resetFilter" -->
-                            <!--                 href="#" -->
-                            <!--                 class="flex items-center text-sm font-medium text-primary-600 dark:text-primary-500 hover:underline" -->
-                            <!--                 > -->
-                            <!--                 Reset -->
-                            <!--             </a> -->
-                            <!--         </div> -->
-                            <!--     </div> -->
-                            <!---->
-                            <!--     <div -->
-                            <!--         id="accordion-flush" -->
-                            <!--         data-accordion="collapse" -->
-                            <!--         data-active-classes="text-black dark:text-white" -->
-                            <!--         data-inactive-classes="text-gray-500 dark:text-gray-400" -->
-                            <!--         > -->
-                                    <!-- Category -->
-                            <!--         <h2 id="category-heading"> -->
-                            <!--             <button -->
-                            <!--                 type="button" -->
-                            <!--                 class="flex items-center justify-between w-full py-2 px-1.5 text-sm font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700" -->
-                            <!--                 data-accordion-target="#category-body" -->
-                            <!--                 aria-expanded="true" -->
-                            <!--                 aria-controls="category-body" -->
-                            <!--                 > -->
-                            <!--                 <span>Cabang Olahraga</span> -->
-                            <!--                 <IconChevronDown -->
-                            <!--                     class="w-5 h-5 rotate-180 shrink-0" -->
-                            <!--                     data-accordion-icon="" -->
-                            <!--                     /> -->
-                            <!--             </button> -->
-                            <!--         </h2> -->
-                            <!--         <div -->
-                            <!--             id="category-body" -->
-                            <!--             class="hidden" -->
-                            <!--             aria-labelledby="category-heading" -->
-                            <!--             > -->
-                            <!--             <div -->
-                            <!--                 class="py-2 font-light border-b border-gray-200 dark:border-gray-600" -->
-                            <!--                 > -->
-                            <!--                 <ul  class="space-y-2"> -->
-                            <!--                     <li v-for="type in eventType" class="flex items-center"> -->
-                            <!--                         <input -->
-                            <!--                             @change="filterByEventType(type)" -->
-                            <!--                             :id="`checkbox-event-${type}`" -->
-                            <!--                             type="checkbox" -->
-                            <!--                             value="" -->
-                            <!--                             class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500" -->
-                            <!--                             /> -->
-                            <!--                         <label -->
-                            <!--                             for="apple" -->
-                            <!--                             class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100" -->
-                            <!--                             > -->
-                            <!--                             {{type}} -->
-                            <!--                         </label> -->
-                            <!--                     </li> -->
-                            <!--                 </ul> -->
-                            <!--             </div> -->
-                            <!--         </div> -->
-                            <!--     </div> -->
-                            <!-- </div> -->
+                            <button
+                                :disabled="filteredData.length == 0"
+                                id="filterDropdownButton"
+                                data-dropdown-toggle="filterDropdown"
+                                class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+                                type="button"
+                                :class="{
+                                    'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
+                                    'disabled-link': filteredData.length == 0
+                                }"
+                                >
+                                <IconFilterFilled class="w-4 h-4 mr-1.5" />
+                                Opsi filter
+                                <IconChevronDown class="w-4 h-4 ml-1.5" />
+                            </button>
+                            <div
+                                id="filterDropdown"
+                                class="z-10 hidden px-3 pt-1 bg-white rounded-lg shadow w-80 dark:bg-gray-700 right-0"
+                                >
+                                <div class="flex items-center justify-between pt-2 mb-4">
+                                    <h6 class="text-sm font-semibold text-black dark:text-white">
+                                        Filters
+                                    </h6>
+                                    <div v-if="caborArray.length != 0" class="flex items-center space-x-3">
+                                        <a
+                                            @click="resetFilter"
+                                            href="#"
+                                            class="flex items-center text-sm font-medium text-primary-600 dark:text-primary-500 hover:underline"
+                                            >
+                                            Reset
+                                        </a>
+                                    </div>
+                                </div>
+                                                                <div
+                                    id="accordion-flush"
+                                    data-accordion="collapse"
+                                    data-active-classes="text-black dark:text-white"
+                                    data-inactive-classes="text-gray-500 dark:text-gray-400"
+                                    >
+                                    <h2 id="category-heading">
+                                        <button
+                                            type="button"
+                                            class="flex items-center justify-between w-full py-2 px-1.5 text-sm font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700"
+                                            data-accordion-target="#category-jenis-aset"
+                                            aria-expanded="true"
+                                            aria-controls="category-jenis-aset"
+                                            >
+                                            <span>Jenis Aset</span>
+                                            <IconChevronDown
+                                                class="w-5 h-5 rotate-180 shrink-0"
+                                                data-accordion-icon=""
+                                                />
+                                        </button>
+                                    </h2>
+                                    <div
+                                        id="category-jenis-aset"
+                                        class="hidden"
+                                        aria-labelledby="category-heading"
+                                        >
+                                        <div
+                                            class=" py-2 font-light border-b border-gray-200 dark:border-gray-600"
+                                            >
+                                            <ul  class="h-22 px-3 pb-3 pt-2 space-y-2 overflow-y-auto">
+                                                <li v-for="jenis in jenisAset" class="flex items-center">
+                                                    <input
+                                                        @change="filterByJenisAset(jenis)"
+                                                        :id="`checkbox-event-${jenis}`"
+                                                        type="checkbox"
+                                                        value=""
+                                                        class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
+                                                        />
+                                                    <label
+                                                        for="apple"
+                                                        class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100"
+                                                        >
+                                                        {{jenis}}
+                                                    </label>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    id="accordion-flush"
+                                    data-accordion="collapse"
+                                    data-active-classes="text-black dark:text-white"
+                                    data-inactive-classes="text-gray-500 dark:text-gray-400"
+                                    >
+                                    <h2 id="category-heading">
+                                        <button
+                                            type="button"
+                                            class="flex items-center justify-between w-full py-2 px-1.5 text-sm font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700"
+                                            data-accordion-target="#category-body"
+                                            aria-expanded="true"
+                                            aria-controls="category-body"
+                                            >
+                                            <span>Cabang Olahraga</span>
+                                            <IconChevronDown
+                                                class="w-5 h-5 rotate-180 shrink-0"
+                                                data-accordion-icon=""
+                                                />
+                                        </button>
+                                    </h2>
+                                    <div
+                                        id="category-body"
+                                        class="hidden"
+                                        aria-labelledby="category-heading"
+                                        >
+                                        <div
+                                            class=" py-2 font-light border-b border-gray-200 dark:border-gray-600"
+                                            >
+                                            <ul  class="h-48 px-3 pb-3 pt-2 space-y-2 overflow-y-auto">
+                                                <li v-for="cabor in cabor" class="flex items-center">
+                                                    <input
+                                                        @change="filterByCabor(cabor.nama)"
+                                                        :id="`checkbox-event-${cabor.id}`"
+                                                        type="checkbox"
+                                                        value=""
+                                                        class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
+                                                        />
+                                                    <label
+                                                        for="apple"
+                                                        class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100"
+                                                        >
+                                                        {{cabor.nama}}
+                                                    </label>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <div disabled="" class="flex items-center space-x-3 w-full md:w-auto">
                                 <button
                                     :disabled="filteredData.length == 0"
@@ -405,7 +452,7 @@
                             </span>
                             dari
                             <span class="font-semibold text-gray-900 dark:text-white">
-                                {{ search || eventArray.length  ? totalFilteredData : data.length}}
+                                {{ search || caborArray.length  ? totalFilteredData : data.length}}
                             </span>
                             data
                         </span>
@@ -1090,15 +1137,27 @@ let editedData = useForm({
     foto: '',
 })
 const eventType = ref(['Kabupaten/kota', 'Provinsi', 'Nasional', 'Internasional'])
-let eventArray = ref([])
+const jenisAset = ref(['Aset Tetap', 'Aset Lancar', 'Aset Lainnya'])
+let caborArray = ref([])
+let jenisAsetArray = ref([])
 
-const filterByEventType = (eventType) => {
-    if(!eventArray.value.includes(eventType)){
-        eventArray.value.push(eventType)
+const filterByCabor = (caborType) => {
+    if(!caborArray.value.includes(caborType)){
+        caborArray.value.push(caborType)
     }else{
-        const index = eventArray.value.indexOf(eventType)
+        const index = caborArray.value.indexOf(caborType)
         if (index > -1) {
-            eventArray.value.splice(index, 1)
+            caborArray.value.splice(index, 1)
+        }
+    }
+}
+const filterByJenisAset = (asetType) => {
+    if(!jenisAsetArray.value.includes(asetType)){
+        jenisAsetArray.value.push(asetType)
+    }else{
+        const index = jenisAsetArray.value.indexOf(asetType)
+        if (index > -1) {
+            jenisAsetArray.value.splice(index, 1)
         }
     }
 }
@@ -1108,29 +1167,56 @@ const filteredData = computed(() => {
     const start = (currentPage.value - 1) * perPage.value
     const end = start + perPage.value
     let data = []
-    if (search.value && eventArray.value.length <= 0) {
+    if (search.value && caborArray.value.length <= 0 && jenisAsetArray.value.length <=0) {
         data = props.data.filter((item) => {
             return item.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
-    }else if(eventArray.value.length > 0 && !search.value){
+    }
+    else if (caborArray.value.length > 0 && !search.value && jenisAsetArray.value.length <= 0) {
         data = props.data.filter((item) => {
-            return eventArray.value.includes(item.jenis)
+            return caborArray.value.includes(item.cabor.nama)
         })
         totalFilteredData.value = data.length
-    }else if(eventArray.value.length > 0 && search.value){
+    }
+    else if (caborArray.value.length <= 0 && !search.value && jenisAsetArray.value.length > 0) {
         data = props.data.filter((item) => {
-            return eventArray.value.includes(item.jenis) && item.nama.toLowerCase().includes(search.value.toLowerCase())
+            return jenisAsetArray.value.includes(item.jenis_aset)
         })
         totalFilteredData.value = data.length
-    }else{
+    }
+    else if (caborArray.value.length > 0 && search.value && jenisAsetArray.value.length <= 0) {
+        data = props.data.filter((item) => {
+            return caborArray.value.includes(item.cabor.nama) && item.nama.toLowerCase().includes(search.value.toLowerCase())
+        })
+        totalFilteredData.value = data.length
+    }
+    else if (caborArray.value.length <= 0 && search.value && jenisAsetArray.value.length > 0) {
+        data = props.data.filter((item) => {
+            return jenisAsetArray.value.includes(item.jenis_aset) && item.nama.toLowerCase().includes(search.value.toLowerCase())
+        })
+        totalFilteredData.value = data.length
+    }
+    else if (caborArray.value.length > 0 && !search.value && jenisAsetArray.value.length > 0) {
+        data = props.data.filter((item) => {
+            return jenisAsetArray.value.includes(item.jenis_aset) && caborArray.value.includes(item.cabor.nama)
+        })
+        totalFilteredData.value = data.length
+    }
+    else if (caborArray.value.length > 0 && search.value && jenisAsetArray.value.length > 0) {
+        data = props.data.filter((item) => {
+            return jenisAsetArray.value.includes(item.jenis_aset) && caborArray.value.includes(item.cabor.nama) && item.nama.toLowerCase().includes(search.value.toLowerCase())
+        })
+        totalFilteredData.value = data.length
+    }
+    else {
          data = props.data
     }
     return data.slice(start, end)
 })
 
 const totalPages = computed(() => {
-    if (search.value || eventArray.value.length > 0) {
+    if (search.value || caborArray.value.length > 0) {
         return Math.ceil(totalFilteredData.value / perPage.value)
     }else {
         return Math.ceil(props.data.length / perPage.value)
@@ -1408,7 +1494,7 @@ const removeFoto = (id) => {
 }
 
 const resetFilter = () => {
-    eventArray.value = []
+    caborArray.value = []
     const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-event-"]')
     checkboxes.forEach((checkbox) => {
         checkbox.checked = false
