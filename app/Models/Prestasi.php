@@ -24,7 +24,7 @@ class Prestasi extends Model
         'peringkat_atlet',
         'peringkat_lawan',
         'capaian_atlet',
-        'capaian_lawan',
+        'capaianl_lawan',
         'satuan',
         'bukti_prestasi',
         'hasil_pertandingan',
