@@ -38,6 +38,7 @@ class PrestasiController extends Controller
      */
     public function store(Request $request)
     {
+        // return response()->json($request);
         $validator = Validator::make($request->all(), [
             'atlet_id' => 'required',
             'pelatih_id' => 'required',
@@ -45,13 +46,32 @@ class PrestasiController extends Controller
             'event' => 'required',
             'nomor_pertandingan' => 'required',
             'fase' => 'required',
+            'fotoBuktiPrestasi' => ['required', 'mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
+            'fileBuktiPrestasi' => 'required',
+            'fotoHasilPertandingan' => ['required', 'mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
+            'fileHasilPertandingan' => 'required',
         ]);
-
+        
         if ($validator->fails()) {
             return to_route('achievement')->with('error', $validator->errors()->first());
         }
 
-        
+        $fileBuktiPrestasi = '';
+        $fBP = $request->file('fileBuktiPrestasi');
+        foreach ($fBP as $uploadedFile) {
+            $name = $request->event.'_' .time(). '.' . $uploadedFile->getClientOriginalExtension();
+            $destinationPath = public_path('/file_bukti_prestasi');
+            $uploadedFile->move($destinationPath, $name);
+            $fileBuktiPrestasi = 'file_bukti_prestasi/'.$name;
+        }
+        $fileHasilPertandingan = '';
+        $fHP = $request->file('fileHasilPertandingan');
+        foreach ($fHP as $uploadedFile) {
+            $name = $request->event.'_' .time(). '.' . $uploadedFile->getClientOriginalExtension();
+            $destinationPath = public_path('/file_hasil_pertandingan');
+            $uploadedFile->move($destinationPath, $name);
+            $fileHasilPertandingan = 'file_hasil_pertandingan/'.$name;
+        }
         if($request->nomor_pertandingan === 'Tidak Ada'){
             $nomor_pertandingan = NomorPertandingan::create([
                 'event_id' => $request->event,
@@ -72,7 +92,9 @@ class PrestasiController extends Controller
                 'peringkat_lawan' => $request->peringkatLawan,
                 'capaian_atlet' => $request->capaianAtlet,
                 'capaian_Lawan' => $request->capaianLawan,
-                'satuan' => $request->satuan
+                'satuan' => $request->satuan,
+                'bukti_prestasi'=> $fileBuktiPrestasi,
+                'hasil_pertandingan'=> $fileHasilPertandingan
             ]);
             return to_route('achievement')->with('success', 'Prestasi berhasil ditambahkan');
         }
@@ -88,7 +110,9 @@ class PrestasiController extends Controller
             'peringkat_lawan' => $request->peringkatLawan,
             'capaian_atlet' => $request->capaianAtlet,
             'capaian_Lawan' => $request->capaianLawan,
-            'satuan' => $request->satuan
+            'satuan' => $request->satuan,
+            'bukti_prestasi' => $fileBuktiPrestasi,
+            'hasil_pertandingan' => $fileHasilPertandingan
         ]);
 
         return to_route('achievement')->with('success', 'Prestasi berhasil ditambahkan');
@@ -101,8 +125,10 @@ class PrestasiController extends Controller
     {
         $prestasi = Prestasi::getByRoleCabor()
             ->orderBy('created_at', 'desc')
-            ->with('cabor', 'event', 'nomor_pertandingan', 'fase')
+            ->with('cabor', 'event', 'nomor_pertandingan', 'fase', 'pelatih')
             ->get();
+        
+        // return response()->json($prestasi);
 
         $event = Event::orderBy('created_at', 'desc')->get();
         $cabor = Cabor::getByRoleCabor()
@@ -166,6 +192,12 @@ class PrestasiController extends Controller
         return response()->json($pelatih);
     }
 
+    Public Function getCoachAwarded($id)
+    {
+        $pelatih = Pelatih::where('id', $id)->with('profil')->get();
+        return response()->json($pelatih);
+    }
+
     public function verify(Request $request)
     {
         $prestasi = Prestasi::find($request->id);
@@ -222,8 +254,16 @@ class PrestasiController extends Controller
      */
     public function destroy($id)
     {
+        $file = Prestasi::find($id);
+        $file_bukti_prestasi = public_path() . '/file_bukti_prestasi/' . $file->bukti_prestasi;
+        $file_hasil_pertandingan = public_path() . '/file_hasil_pertandingan/' . $file->hasil_pertandingan;
         Prestasi::destroy($id);
-
+        if (file_exists($file_bukti_prestasi)) {
+            @unlink($file_bukti_prestasi);
+        }
+        if (file_exists($file_hasil_pertandingan)) {
+            @unlink($file_hasil_pertandingan);
+        }
         return to_route('achievement')->with('success', 'Prestasi berhasil dihapus');
     }
 

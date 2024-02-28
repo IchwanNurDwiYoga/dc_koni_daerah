@@ -135,6 +135,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::get('/getNomorPertandingan/{eventId}/{caborId}', [PrestasiController::class, 'getNomorPertandingan'])->name('getNomorPertandingan');
     Route::get('/getAtletAwarded/{atlet_id}', [PrestasiController::class, 'getAtletAwarded'])->name('getAtletAwarded');
     Route::get('/getAtlet/{caborId}', [PrestasiController::class, 'getAtlet'])->name('getAtlet');
+    Route::get('/getCoachAwarded/{id}', [PrestasiController::class, 'getCoachAwarded'])->name('getCoachAwarded');
     Route::get('/getAtletByCabor/{caborId}', [PrestasiController::class, 'getAtletByCabor'])->name('getAtletByCabor');
     Route::put('/achievement/verify/{id}', [PrestasiController::class, 'verify'])->name('achievement.verify');
 

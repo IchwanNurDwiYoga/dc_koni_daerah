@@ -25,7 +25,9 @@ class Prestasi extends Model
         'peringkat_lawan',
         'capaian_atlet',
         'capaian_lawan',
-        'satuan'
+        'satuan',
+        'bukti_prestasi',
+        'hasil_pertandingan',
     ];
 
     protected $casts = [
@@ -73,5 +75,10 @@ class Prestasi extends Model
             $prestasi = $prestasi->limit(0);
         }
         return $prestasi;
+    }
+
+    Public Function pelatih()
+    {
+        return $this->belongsTo(Pelatih::class);
     }
 }

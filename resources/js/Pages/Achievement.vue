@@ -804,9 +804,10 @@
                                   </button>
                                 </div>
                             </div>
-                            <div
+                            <!-- <div
                                 v-if="form.nomor_pertandingan !== 'Tidak Ada'"
-                            class=""></div>
+                                class="">
+                            </div> -->
                             <div class="">
                                 <label 
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
@@ -901,6 +902,7 @@
                                     v-model="form.satuan"
                                     id="satuan"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    disabled
                                     >
                                     <option value="" disabled>Pilih Satuan</option>
                                     <option
@@ -911,6 +913,55 @@
                                         {{item.nama}}
                                     </option>
                                 </select>
+                            </div>
+                            <!-- upload bukti -->
+                            <div class="mb-4">
+                                <span
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Bukti Prestasi
+                                </span>
+                                <PhotoUploader
+                                    id="upload-foto"
+                                    @input="upFoto($event)"
+                                    :isDestroyed="isDestroyed"
+                                    >
+                                    <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                    <span class="font-semibold">
+                                        Klik untuk <i>upload</i> bukti prestasi Anda
+                                    </span>
+                                </p>
+                                <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                    atau '<i>drag and drop</i>'
+                                </p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">
+                                    SVG, PNG, JPG atau GIF (MAX. 1MB)
+                                </p>
+                                </PhotoUploader>
+                            </div>
+                            <div class="mb-4">
+                                <span
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Hasil Pertandingan
+                                </span>
+                                <PhotoUploader
+                                    id="upload-hasil-pertandingan"
+                                    @input="upFotoHasilPertandingan($event)"
+                                    :isDestroyed="isDestroyed"
+                                    >
+                                    <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                    <span class="font-semibold">
+                                        Klik untuk <i>upload</i> hasil pertandingan
+                                    </span>
+                                </p>
+                                <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                    atau '<i>drag and drop</i>'
+                                </p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">
+                                    SVG, PNG, JPG atau GIF (MAX. 1MB)
+                                </p>
+                                </PhotoUploader>
                             </div>
                         </div>
                         <div
@@ -1149,6 +1200,66 @@
                         </ul>
                     </dd>
                 </div>
+                <div
+                    class="col-span-2 mb-5 p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 sm:col-span-1 dark:border-gray-600"
+                    >
+                    <dt
+                        class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
+                        >
+                        Pencapaian Atlet
+                    </dt>
+                    <dd 
+                    v-if="selectedPeringkat === null"
+                        class="flex items-center text-gray-500 dark:text-gray-400">
+                        Tidak Ada Data
+                    </dd>
+                    <dd 
+                    v-if="selectedPeringkat !== null"
+                        class="flex items-center text-gray-500 dark:text-gray-400">
+                        <div class="overflow-x-auto">
+                            <table class="table-auto w-full">
+                                <thead>
+                                    <tr class="border-t">
+                                        <th scope="col" class="text-[13px] px-6">Peringkat Atlet</th>
+                                        <th scope="col" class="text-[13px] px-6">Capaian Atlet</th>
+                                        <th scope="col" class="text-[13px] px-6">Capaian Lawan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-t">
+                                        <td class="text-center text-[13px]">{{ selectedPeringkat }}</td>
+                                        <td class="text-center text-[13px]">{{ selectedCapaianAtlet != null ? selectedCapaianAtlet : 'Tidak Ada Data'}} {{ selectedCapaianAtlet != null ? selectedSatuan : '' }}</td>
+                                        <td class="text-center text-[13px]">{{ selectedCapaianLawan != null ? selectedCapaianLawan : 'Tidak Ada Data'}} {{ selectedCapaianLawan != null ? selectedSatuan : '' }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </dd>
+                </div>
+                <div
+                    class="col-span-2 mb-5 p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 sm:col-span-1 dark:border-gray-600"
+                    >
+                    <dt
+                        class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
+                        >
+                        Pelatih Atlet yang berprestasi
+                    </dt>
+                    <dd class="flex items-center text-gray-500 dark:text-gray-400">
+                        <ul>
+                            <li 
+                                v-for="(item) in selectedPelatih" :key="item.id">
+                                <Link
+                                    :href="`/coach/detail/${item.id}`"
+                                    @click="closeDrawer()"
+                                    class="grid font-medium rounded-md hover:bg-gray-100 hover:text-black"
+                                >
+                                    {{item.profil.nama}}
+                                </Link>
+                                <!-- <div v-if="item"></div> -->
+                            </li>
+                        </ul>
+                    </dd>
+                </div>
                 <!-- <div class="flex bottom-0 left-0 justify-center pb-4 space-x-4 w-full"> -->
                 <!--     <button -->
                 <!--         type="button" -->
@@ -1167,6 +1278,30 @@
                 <!--         Delete -->
                 <!--     </button> -->
                 <!-- </div> -->
+                <div class="aspect-w-3 aspect-h-2">
+                    <dt
+                        class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
+                        >
+                        Bukti Prestasi
+                    </dt>
+                    <div
+                        class="col col-span-2 p-2 w-auto bg-gray-100 rounded-lg flex items-center justify-center"
+                        >
+                        <img :src="selectedBuktiPrestasi != null ? selectedBuktiPrestasi : 'images/not_found.png'" alt="Foto Bukti Prestasi" />
+                    </div>
+                </div>
+                <div class="aspect-w-3 aspect-h-2 mt-5">
+                    <dt
+                        class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
+                        >
+                        Hasil Pertandingan
+                    </dt>
+                    <div
+                        class="col col-span-2 p-2 w-auto bg-gray-100 rounded-lg flex items-center justify-center"
+                        >
+                        <img :src="selectedHasilPertandingan != null ? selectedHasilPertandingan : 'images/not_found.png'" alt="Foto Hasil Pertandingan" />
+                    </div>
+                </div>
             </div>
             <!-- Delete All Modal -->
             <div
@@ -1365,7 +1500,6 @@ import {IconUserPlus} from '@tabler/icons-vue';
 import {IconChecklist} from '@tabler/icons-vue';
 import { IconQuestionMark } from '@tabler/icons-vue';
 
-
 const props = defineProps({
     data: {
         type: Array,
@@ -1502,6 +1636,13 @@ const selectedCaborNama = ref('')
 const selectedNomorPertandinganNama = ref('')
 const selectedFaseNama = ref('')
 const selectedAtletNama = ref([])
+const selectedBuktiPrestasi = ref('')
+const selectedHasilPertandingan = ref('')
+const selectedPelatih = ref({})
+const selectedPeringkat = ref('')
+const selectedCapaianAtlet = ref('')
+const selectedCapaianLawan = ref('')
+const selectedSatuan = ref('')
 
 const satuan = ref([
     {id:'menit', nama:'menit'},
@@ -1593,6 +1734,16 @@ const getPelatih = (item) => {
             atlet.value = response.data
         })
         .catch((error) => {
+            console.log(error)
+        })
+}
+
+const getPelatihAwarded = (pelatih_id) => {
+    selectedPelatih.value = {}
+    axios.get(`/getCoachAwarded/${pelatih_id}`)
+        .then((response) => {
+            selectedPelatih.value = response.data
+        }).catch((error) => {
             console.log(error)
         })
 }
@@ -1771,14 +1922,10 @@ const form = reactive({
     fase: '',
     medali: '',
     atlet_id: '',
-})
-
-const formNomorPertandingan = reactive({
-    event_id: '',
-    cabor_id: '',
-    nomor: '',
-    gender: '',
-    keterangan: '',
+    fotoBuktiPrestasi: '',
+    fileBuktiPrestasi: '',
+    fotoHasilPertandingan: '',
+    fileHasilPertandingan: '',
 })
 
 const initDrawer = (targetEl) => {
@@ -1844,7 +1991,15 @@ const previewDrawer = (field) => {
     selectedCaborNama.value = field.cabor
     selectedNomorPertandinganNama.value = field.nomor_pertandingan
     selectedFaseNama.value = field.fase
+    selectedBuktiPrestasi.value = field.bukti_prestasi
+    selectedHasilPertandingan.value = field.hasil_pertandingan
+    selectedPelatih.value = field.pelatih
+    selectedPeringkat.value = field.peringkat_atlet
+    selectedCapaianAtlet.value = field.capaian_atlet
+    selectedCapaianLawan.value = field.capaianl_lawan
+    selectedSatuan.value = field.satuan
     getAtletAwarded(field.atlet_id)
+    getPelatihAwarded(field.pelatih_id)
 
     const targetEl = document.querySelector('#drawer-read-product-advanced')
     const drawer = initDrawer(targetEl)
@@ -1877,7 +2032,13 @@ const closeDrawer = () => {
 }
 
 const upFoto = (event) => {
-    form.foto = event.value
+    form.fotoBuktiPrestasi = event.value[0]
+    form.fileBuktiPrestasi = event.value
+}
+const upFotoHasilPertandingan = (event) => {
+    form.fotoHasilPertandingan = event.value[0]
+    form.fileHasilPertandingan = event.value
+
 }
 
 const editFoto = (event) => {
