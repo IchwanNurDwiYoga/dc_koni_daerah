@@ -91,7 +91,7 @@ class PrestasiController extends Controller
                 'peringkat_atlet' => $request->peringkatAtlet,
                 'peringkat_lawan' => $request->peringkatLawan,
                 'capaian_atlet' => $request->capaianAtlet,
-                'capaian_Lawan' => $request->capaianLawan,
+                'capaian_lawan' => $request->capaianLawan,
                 'satuan' => $request->satuan,
                 'bukti_prestasi'=> $fileBuktiPrestasi,
                 'hasil_pertandingan'=> $fileHasilPertandingan
@@ -109,7 +109,7 @@ class PrestasiController extends Controller
             'peringkat_atlet' => $request->peringkatAtlet,
             'peringkat_lawan' => $request->peringkatLawan,
             'capaian_atlet' => $request->capaianAtlet,
-            'capaian_Lawan' => $request->capaianLawan,
+            'capaianl_lawan' => $request->capaianLawan,
             'satuan' => $request->satuan,
             'bukti_prestasi' => $fileBuktiPrestasi,
             'hasil_pertandingan' => $fileHasilPertandingan
