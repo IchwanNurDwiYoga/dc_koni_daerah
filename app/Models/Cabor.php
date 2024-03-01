@@ -21,7 +21,8 @@ class Cabor extends Model
         'tanggal_sk',
         'masa_bakti',
         'foto',
-        'tipe'
+        'tipe',
+        'file_sk'
     ];
 
     protected $appends = ['foto_image'];

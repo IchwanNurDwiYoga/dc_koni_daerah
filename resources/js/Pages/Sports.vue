@@ -244,7 +244,7 @@
                                                 Edit
                                             </button>
                                             <button
-                                                @click="previewDrawer(field)"
+                                                @click="caborDetail(field)"
                                                 id="btn-drawer-preview"
                                                 type="button"
                                                 aria-controls="drawer-read-product-advanced"
@@ -370,6 +370,7 @@
                                         required=""
                                         />
                             </div>
+                            
 
                             <div>
                                 <label
@@ -388,23 +389,23 @@
                                     required=""
                                     />
                             </div>
-                            <!-- <div> -->
-                            <!--     <label -->
-                            <!--         for="masa-bakti" -->
-                            <!--         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white" -->
-                            <!--         > -->
-                            <!--         Masa Bakti -->
-                            <!--     </label> -->
-                            <!--         <input -->
-                            <!--             v-model="form.masa_bakti" -->
-                            <!--             type="text" -->
-                            <!--             name="masa_bakti" -->
-                            <!--             id="masa-bakti" -->
-                            <!--             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" -->
-                            <!--             placeholder="Masukkan masa bakti" -->
-                            <!--             required="" -->
-                            <!--             /> -->
-                            <!-- </div> -->
+                            <div>
+                                <label
+                                    for="masa-bakti"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Masa Bakti
+                                </label>
+                                    <input
+                                        v-model="form.masa_bakti"
+                                        type="text"
+                                        name="masa_bakti"
+                                        id="masa-bakti"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        placeholder="Contoh: 2022-2024"
+                                        required=""
+                                        />
+                            </div>
                             <div>
                                 <label
                                     for="tipe"
@@ -458,6 +459,28 @@
                                 :isDestroyed="isDestroyed"
                                 >
                             </PhotoUploader>
+                        </div>
+                        <div class="mb-4">
+                            <span
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                File SK
+                            </span>
+                            <FileUploader
+                                id="upload-sk"
+                                @input="upSK($event)"
+                                :isDestroyed="isDestroyedSK"
+                                >
+                                <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                    <span class="font-semibold">
+                                        Klik untuk <i>upload</i> File SK
+                                    </span>
+                                    atau '<i>drag and drop</i>'
+                                </p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">
+                                    PDF (Max. 500 KB)
+                                </p>
+                            </FileUploader>
                         </div>
                         <div
                             class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4"
@@ -559,6 +582,51 @@
                                     />
                             </div>
                         </div>
+                        <div class="mb-4">
+                            <span
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>File SK</b>
+                            </span>
+                            <div v-if="!isFileSKRemoved" class="grid gap-4 mb-4">
+                                <div
+                                    class="relative p-2 bg-gray-100 rounded-lg justify-center align-items-center flex"
+                                    >
+                                    <div
+                                        class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
+                                        >
+                                        <p class="pb-4" ><b>{{ selectedData.file_sk !== null ? selectedData.file_sk : 'File Belum Tersedia' }}</b></p>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        @click="removeSK(selectedData.id)"
+                                        class="absolute text-red-600 dark:text-red-500 hover:text-red-500 dark:hover:text-red-400 bottom-1 left-1"
+                                        >
+                                        <IconTrash class="w-5 h-5" />
+                                        <span class="sr-only">Hapus SK</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div v-else class="flex items-center justify-center w-full ">
+                                <FileUploader
+                                    class="w-full"
+                                    id="edit-sk"
+                                    @input="editSK($event)"
+                                    :isDestroyed="isDestroyedSK"
+                                    >
+                                    <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                    <span class="font-semibold">
+                                        Klik untuk <i>upload</i> File SK
+                                    </span>
+                                    atau '<i>drag and drop</i>'
+                                </p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">
+                                    PDF (Max. 500 KB)
+                                </p>
+                                </FileUploader>
+                            </div>
+                        </div>
                         <div class="relative">
                             <span
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
@@ -632,22 +700,22 @@
                                 required=""
                                 />
                         </div>
-                        <!-- <div> -->
-                        <!--     <label -->
-                        <!--         for="masa-bakti" -->
-                        <!--         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white" -->
-                        <!--         > -->
-                        <!--         <b>Masa Bakti</b> -->
-                        <!--     </label> -->
-                        <!--     <input -->
-                        <!--         type="text" -->
-                        <!--         id="masa-bakti" -->
-                        <!--         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" -->
-                        <!--         v-model="selectedData.masa_bakti" -->
-                        <!--         placeholder="Masukkan masa bakti" -->
-                        <!--         required="" -->
-                        <!--         /> -->
-                        <!-- </div> -->
+                        <div>
+                            <label
+                                for="masa-bakti"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Masa Bakti</b>
+                            </label>
+                            <input
+                                type="text"
+                                id="masa-bakti"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.masa_bakti"
+                                placeholder="Masukkan masa bakti"
+                                required=""
+                                />
+                        </div>
                         <div>
                             <label
                                 for="tipe"
@@ -938,6 +1006,7 @@ import {
     IconMapPinFilled,
 } from '@tabler/icons-vue';
 import PhotoUploader from './PhotoUploader.vue';
+import FileUploader from './DocumentUploader.vue';
 import Pagination from './Pagination.vue';
 
 const props = defineProps({
@@ -959,6 +1028,7 @@ const selectedData = ref({})
 const drawer = ref(null)
 const modal = ref(null)
 const isDestroyed = ref(false)
+const isDestroyedSK = ref(false)
 const idCheckedArray = ref([])
 const checkedAll = ref(false)
 const currentPage = ref(1)
@@ -967,7 +1037,10 @@ const search = ref('')
 const totalFilteredData = ref(0)
 const perPageItems = ref([5, 10, 25, 50 , 100])
 const isPhotoRemoved = ref(false)
+const isFileSKRemoved = ref(false)
 const editedPhoto = ref(null)
+const editedSK = ref(null)
+const editedFileSK = ref(null)
 let editedData = useForm({
     nama: '',
     alamat: '',
@@ -976,6 +1049,8 @@ let editedData = useForm({
     nomor_sk: '',
     tanggal_sk: '',
     masa_bakti: '',
+    surat_keterangan: '',
+    file_sk: ''
 })
 
 const excelFields = ref({
@@ -1067,11 +1142,14 @@ const form = reactive({
     nomor_sk: '',
     tanggal_sk: '',
     masa_bakti: '',
-    tipe:''
+    tipe: '',
+    surat_keterangan: '',
+    file_sk: ''
 })
 
 const initDrawer = (targetEl) => {
     isDestroyed.value = false
+    isDestroyedSK.value = false
     drawer.value = new Drawer(targetEl, {
         backdrop: true,
         backdropClass: 'bg-gray-900 bg-opacity-50',
@@ -1086,6 +1164,7 @@ const initDrawer = (targetEl) => {
 
 const initModal = (targetEl) => {
     isDestroyed.value = false
+    isDestroyedSK.value = false
     modal.value = new Modal(targetEl, {
         backdropClass: 'bg-gray-900 bg-opacity-50',
         closable: false,
@@ -1113,6 +1192,7 @@ const deleteModal = (field) =>{
 const closeModal = () => {
     modal.value.hide()
     isDestroyed.value = true
+    isDestroyedSK.value = true
     if (Object.keys(form).length > 0) {
         Object.keys(form).forEach((key) => {
             form[key] = ''
@@ -1126,6 +1206,9 @@ const previewDrawer = (field) => {
     const drawer = initDrawer(targetEl)
     drawer.show()
 }
+const caborDetail = (field) => {
+    router.get('/sports/detail/' + field.id)
+}
 
 const previewToUpdateDrawer = (field) => {
     closeDrawer()
@@ -1137,6 +1220,7 @@ const previewToUpdateDrawer = (field) => {
 
 const updateDrawer = (field) => {
     isPhotoRemoved.value = false
+    isFileSKRemoved.value = false
     selectedData.value = Object.assign({}, field)
     const targetEl = document.querySelector('#drawer-update-product')
     const drawer = initDrawer(targetEl)
@@ -1145,7 +1229,9 @@ const updateDrawer = (field) => {
 
 const closeDrawer = () => {
     isDestroyed.value = true
+    isDestroyedSK.value = true
     isPhotoRemoved.value = false
+    isFileSKRemoved.value = false
     selectedData.value = Object.assign({}, {})
     drawer.value.hide()
 }
@@ -1157,11 +1243,24 @@ const upFoto = (event) => {
 const editFoto = (event) => {
     editedPhoto.value = event.value
 }
+const upSK = (event) => {
+    form.surat_keterangan = event.value[0]
+    form.file_sk = event.value
+}
+
+const editSK = (event) => {
+    editedSK.value = event.value[0]
+    editedFileSK.value = event.value
+}
 
 const editData = () => {
     let foto = null
+    let surat_keterangan = null
+    let fileSK = null
 
     !isPhotoRemoved.value ? foto = selectedData.value.foto : foto = editedPhoto.value
+    !isFileSKRemoved.value ? surat_keterangan = selectedData.value.file_sk : surat_keterangan = editedSK.value
+    !isFileSKRemoved.value ? fileSK = selectedData.value.file_sk : fileSK = editedFileSK.value
 
     editedData = {
         nama: selectedData.value.nama,
@@ -1172,7 +1271,10 @@ const editData = () => {
         tanggal_sk: selectedData.value.tanggal_sk,
         masa_bakti: selectedData.value.masa_bakti,
         is_photo_removed: isPhotoRemoved.value,
-        tipe: selectedData.value.tipe
+        tipe: selectedData.value.tipe,
+        'surat_keterangan': surat_keterangan,
+        file_sk: fileSK,
+        is_file_sk_removed: isFileSKRemoved.value,
 
     }
 
@@ -1301,6 +1403,11 @@ const dateFormat = (date) => {
 const removeFoto = (id) => {
     delete selectedData.value.foto
     isPhotoRemoved.value = true
+}
+
+const removeSK = (id) => {
+    delete selectedData.value.file_sk
+    isFileSKRemoved.value = true
 }
 
 </script>

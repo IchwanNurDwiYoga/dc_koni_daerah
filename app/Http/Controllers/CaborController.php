@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Atlet;
 use App\Models\Cabor;
+use App\Models\Pelatih;
+use App\Models\PengurusProvinsiCabor;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Inertia\Inertia;
@@ -31,17 +35,23 @@ class CaborController extends Controller
      */
     public function store(Request $request)
     {
+        
         $validator = Validator::make($request->all(), [
             'nama' => 'required',
             'alamat' => 'required',
             'kontak' => 'required',
             'nomor_sk' => 'required',
             'tanggal_sk' => 'required | date',
+            'masa_bakti' => 'required',
+            'surat_keterangan' => ['mimes:pdf', 'max:500']
         ]);
-
+        
         if ($validator->fails()) {
             return to_route('sports')->with('error', $validator->errors()->first());
         }
+
+        $nama = $request->nama;
+        $masa_bakti = $request->masa_bakti; 
 
         $foto = '';
 
@@ -58,6 +68,18 @@ class CaborController extends Controller
             $foto = 'https://via.placeholder.com/150';
         }
 
+        $sk = '';
+
+        if ($request->file_sk )
+        {
+            $fileSK = $request->file('file_sk');
+            foreach ($fileSK as $uploadedFile) {
+                $name =  $nama . '-masa-bakti-' . $masa_bakti . '.' . $uploadedFile->getClientOriginalExtension();
+                $destinationPath = public_path('/file_sk');
+                $uploadedFile->move($destinationPath, $name);
+                $sk = $name;
+            }
+        }
 
         Cabor::create([
             'nama' => $request->nama,
@@ -65,8 +87,11 @@ class CaborController extends Controller
             'kontak' => $request->kontak,
             'nomor_sk' => $request->nomor_sk,
             'tanggal_sk' => $request->tanggal_sk,
+            'masa_bakti' => $request->masa_bakti,
             'tipe'=> $request->tipe,
-            'foto' => $foto
+            'foto' => $foto,
+            'file_sk' => $sk
+            
         ]);
 
         return to_route('sports')->with('success', 'Data berhasil ditambahkan');
@@ -98,22 +123,27 @@ class CaborController extends Controller
      */
     public function update(Request $request, $id)
     {
+        return response()->json($request);
         $cabor = Cabor::find($id);
-
+        $nama = $request->data['nama'];
+        $masa_bakti = $request->data['masa_bakti']; 
+        
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
             'data.alamat' => 'required',
             'data.kontak' => 'required',
             'data.nomor_sk' => 'required',
             'data.tanggal_sk' => 'required | date',
+            'data.masa_bakti' => 'required',
+            'data.surat_keterangan' => ['mimes:pdf', 'max:500']
         ]);
-
+        
         $validator->getTranslator()->setLocale('id');
-
+        
         if ($validator->fails()) {
             return to_route('sports')->with('error', $validator->errors()->first());
         }
-
+        
         $foto = '';
 
         if ($request->data['is_photo_removed']) {
@@ -136,13 +166,36 @@ class CaborController extends Controller
             $foto = $cabor->foto;
         }
 
+        $file_sk = '';
+
+        if ($request->data['is_file_sk_removed']) {
+            $file_path = public_path() . '/file_sk/' . $cabor->file_sk;
+            if (file_exists($file_path) && !is_dir($file_path)) {
+                @unlink($file_path);
+            }
+            $file = $request->data['file_sk'];
+            if ($file) {
+                foreach ($file as $uploadedFile) {
+                        $name =  $nama . '-masa-bakti-' . $masa_bakti . '.' . $uploadedFile->getClientOriginalExtension();
+                        $destinationPath = public_path('/file_sk');
+                        $uploadedFile->move($destinationPath, $name);
+                        $file_sk = $name;
+                }
+            }
+        } else {
+            $file_sk = $cabor->file_sk;
+        }
+
+
         $cabor->update([
             'nama' => $request->data['nama'],
             'alamat' => $request->data['alamat'],
             'kontak' => $request->data['kontak'],
             'nomor_sk' => $request->data['nomor_sk'],
             'tanggal_sk' => $request->data['tanggal_sk'],
-            'foto' => $foto
+            'masa_bakti' => $request->data['masa_bakti'],
+            'foto' => $foto,
+            'file_sk' => $file_sk
         ]);
 
         return to_route('sports')->with('success', 'Data berhasil diubah');
@@ -156,6 +209,7 @@ class CaborController extends Controller
 
         $image = Cabor::find($id);
         $image_path = public_path() . $image->foto;
+        $file_path = public_path() . '/file_sk/' . $image->file_sk;
 
 
         try {
@@ -170,6 +224,10 @@ class CaborController extends Controller
 
         if (file_exists($image_path)) {
             unlink($image_path);
+        }
+        
+        if (file_exists($file_path)) {
+            @unlink($file_path);
         }
 
         return to_route('sports')->with('success', 'Data berhasil dihapus');
@@ -192,9 +250,13 @@ class CaborController extends Controller
             }
 
             $image_path = public_path() . $image->foto;
+            $file_path = public_path() .'/file_sk/'.  $image->file_sk;
 
             if (file_exists($image_path)) {
                 unlink($image_path);
+            }
+            if (file_exists($file_path)) {
+                unlink($file_path);
             }
         }
 
@@ -218,7 +280,38 @@ class CaborController extends Controller
             if (is_file($file))
                 unlink($file);
         }
+        $files_sk = glob(public_path('/file_sk/*'));
+        foreach ($files_sk as $file) {
+            if (is_file($file))
+                unlink($file);
+        }
 
         return to_route('sports')->with('success', 'Data berhasil dikosongkan');
+    }
+
+    Public Function sportsDetail($id)
+    {   
+        $cabor = Cabor::where('id', $id)->get();
+        $atlet = Atlet::where('cabor_id', $id)->with('profil')->get();
+        $pelatih = Pelatih::where('cabor_id', $id)->with('profil')->get();
+        $pengurusCabor = PengurusProvinsiCabor::where('cabor_id', $id)->with('profil')->get();
+        return Inertia::render('SportsDetail', [
+            'cabor' => $cabor,
+            'atlet' => $atlet,
+            'pelatih' => $pelatih,
+            'pengurusCabor' => $pengurusCabor,
+        ]);
+    }
+    public function downloadFile(Request $request, $file)
+    {
+        $files_path = public_path() . '/file_sk/' . $file;
+        $headers = array(
+            'Content-Type: application/pdf',
+        );
+        if (file_exists($files_path)) {
+            return Response::download($files_path, $file, $headers);
+        } else if (!file_exists($files_path)) {
+            return to_route('sports')->with('error', 'File ' . $file . ' Tidak Ditemukan');
+        }
     }
 }

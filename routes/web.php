@@ -120,11 +120,14 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/trunc/referee', [WasitController::class, 'destroyAll'])->name('referee.destroyAll');
 
     Route::get('/sports', [CaborController::class, 'show'])->name('sports');
+    Route::get('/sports/detail/{id}', [CaborController::class, 'sportsDetail'])->name('sports.detail');
     Route::post('/sports', [CaborController::class, 'store'])->name('sports.store');
     Route::put('/sports/{id}', [CaborController::class, 'update'])->name('sports.update');
     Route::delete('/sports/{id}', [CaborController::class, 'destroy'])->name('sports.destroy');
     Route::delete('/sports', [CaborController::class, 'destroySelected'])->name('sports.destroySelected');
     Route::delete('/trunc/sports', [CaborController::class, 'destroyAll'])->name('sports.destroyAll');
+    Route::get('/sports/download/{file}', [CaborController::class, 'downloadFile'])->name('sports.download');
+
 
     Route::get('/achievement', [PrestasiController::class, 'show'])->name('achievement');
     Route::post('/achievement', [PrestasiController::class, 'store'])->name('achievement.store');
