@@ -36,7 +36,6 @@ class PemeriksaanFisikController extends Controller
      */
     public function store(Request $request)
     {
-        // return response()->json($request->atlet);
         $validator = Validator::make($request->all(),[
             'agenda' => 'required',
             'cabor' => 'required',
@@ -50,10 +49,13 @@ class PemeriksaanFisikController extends Controller
         if ($validator->fails()) {
             return to_route('physicalCheck')->with('error', $validator->errors()->first());
         }
+
+        $atlet = Atlet::where('id', $request->atlet)->with('profil')->get();
+
         $file = '';
         $doc = $request->file('file');
         foreach($doc as $uploadedFile){
-            $name = $request->agenda . '.' . $uploadedFile->getClientOriginalExtension();
+            $name = $request->agenda.' '. $atlet[0]->profil->nama . '.' . $uploadedFile->getClientOriginalExtension();
             $destinationPath = public_path('/file_pemeriksaan');
             $uploadedFile->move($destinationPath, $name);
             $file = $name;
