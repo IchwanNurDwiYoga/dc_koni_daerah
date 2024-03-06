@@ -258,15 +258,15 @@
                                             <label for="checkbox-all" class="sr-only">checkbox</label>
                                         </div>
                                     </th>
-                                    <th scope="col" class="p-4">Nama Kegiatan</th>
-                                    <th scope="col" class="p-4">Nama Peserta</th>
-                                    <th scope="col" class="p-4">Status</th>
-                                    <th scope="col" class="p-4">Tanggal</th>
-                                    <th scope="col" class="p-4">Durasi</th>
-                                    <th scope="col" class="p-4">Lokasi</th>
-                                    <th scope="col" class="p-4">Keterangan</th>
+                                    <th scope="col" class="px-4 py-3 text-gray-900 whitespace-nowrap dark:text-white">Nama Kegiatan</th>
+                                    <th scope="col" class="px-4 py-3 text-gray-900 whitespace-nowrap dark:text-white">Nama Peserta</th>
+                                    <th scope="col" class="px-4 py-3 text-gray-900 whitespace-nowrap dark:text-white">Status</th>
+                                    <th scope="col" class="px-4 py-3 text-gray-900 whitespace-nowrap dark:text-white">Tanggal</th>
+                                    <th scope="col" class="px-4 py-3 text-gray-900 whitespace-nowrap dark:text-white">Durasi</th>
+                                    <th scope="col" class="px-4 py-3 text-gray-900 whitespace-nowrap dark:text-white">Lokasi</th>
+                                    <th scope="col" class="px-4 py-3 text-gray-900 whitespace-nowrap dark:text-white">Keterangan</th>
                                     <th scope="col" class="px-4 py-3 text-gray-900 whitespace-nowrap dark:text-white">Bukti/Sertifikat Pelatihan</th>
-                                    <th scope="col" class="p-4">Aksi</th>
+                                    <th scope="col" class="px-4 py-3 text-gray-900 whitespace-nowrap dark:text-white">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -299,47 +299,47 @@
                                     </td>
                                     <th
                                         scope="row"
-                                        class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                                        class="px-4 py-3  text-gray-900 whitespace-nowrap dark:text-white"
                                         >
                                         <div class="flex items-center mr-3">
                                                 {{field.kegiatan}}
                                         </div>
                                     </th>
-                                    <td class="px-4 py-3">
+                                    <td class="px-4 py-3  text-gray-900 whitespace-nowrap dark:text-white">
                                         <span
                                             >
 
                                             {{field.nama}}
                                         </span>
                                     </td>
-                                    <td class="px-4 py-3">
+                                    <td class="px-4 py-3  text-gray-900 whitespace-nowrap dark:text-white">
                                         <span
                                             >
                                             {{ field.status_peserta }}
                                         </span>
                                     </td>
-                                    <td class="px-4 py-3">
+                                    <td class="px-4 py-3  text-gray-900 whitespace-nowrap dark:text-white">
                                         <span
                                             >
 
                                             {{dateFormat(field.tanggal)}}
                                         </span>
                                     </td>
-                                    <td class="px-4 py-3">
+                                    <td class="px-4 py-3  text-gray-900 whitespace-nowrap dark:text-white">
                                         <span
                                             >
 
                                             {{field.durasi}} {{field.satuan_durasi}}
                                         </span>
                                     </td>
-                                    <td class="px-4 py-3">
+                                    <td class="px-4 py-3  text-gray-900 whitespace-nowrap dark:text-white">
                                         <span
                                             >
 
                                             {{field.lokasi}}
                                         </span>
                                     </td>
-                                    <td class="px-4 py-3">
+                                    <td class="px-4 py-3  text-gray-900 whitespace-nowrap dark:text-white">
                                         <span
                                             >
 
@@ -858,6 +858,7 @@
                                 cols="30"
                                 rows="10"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500 datepicker-input"
+                                required=""
                                 >
                             </textarea>
                         </div>
@@ -1188,6 +1189,7 @@ const perPageItems = ref([5, 10, 25, 50 , 100])
 const isPhotoRemoved = ref(false)
 const isPhotoKtpRemoved = ref(false)
 const editedPhoto = ref(null)
+const editedPhotoFile = ref(null)
 let typeDiklat = ref('')
 let editedData = useForm({
     nama: '',
@@ -1597,9 +1599,16 @@ const upFoto = (event) => {
 
 const editFoto = (event) => {
     editedPhoto.value = event.value
+    editedPhotoFile.value = event.value[0]
 }
 
 const editData = () => {
+    let sertifikat = null
+    let sertifikat_file = null
+
+    !isPhotoRemoved.value ? sertifikat = selectedData.value.bukti_sertifikat : sertifikat = editedPhoto.value
+    !isPhotoRemoved.value ? sertifikat_file = selectedData.value.bukti_sertifikat : sertifikat_file = editedPhotoFile.value
+        
     editedData = {
         kegiatan: selectedData.value.kegiatan,
         peserta_id: selectedData.value.peserta_id,
@@ -1608,7 +1617,10 @@ const editData = () => {
         tanggal: selectedData.value.tanggal,
         durasi: selectedData.value.durasi,
         satuan_durasi: selectedData.value.satuan_durasi,
-        keterangan: selectedData.value.keterangan
+        keterangan: selectedData.value.keterangan,
+        bukti_sertifikat: sertifikat,
+        file_bukti_sertifikat: sertifikat_file,
+        is_photo_removed: isPhotoRemoved.value
     }
 
 
@@ -1730,7 +1742,7 @@ const deleteAllModal = () => {
 }
 
 const removeFoto = (id) => {
-    delete selectedData.value.foto
+    delete selectedData.value.bukti_sertifikat
     isPhotoRemoved.value = true
 }
 

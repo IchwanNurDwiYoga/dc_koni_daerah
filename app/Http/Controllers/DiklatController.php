@@ -128,23 +128,52 @@ class DiklatController extends Controller
      */
     public function update(Request $request, $id)
     {
-        return response()->json($request);
         $diklat = Diklat::find($id);
+        if($request->data['is_photo_removed']){
+            $validator = Validator::make($request->all(), [
+                'data.kegiatan' => 'required',
+                'data.peserta_id' => 'required',
+                'data.status_peserta' => 'required',
+                'data.tanggal' => 'required',
+                'data.lokasi' => 'required',
+                'data.bukti_sertifikat' => 'required',
+                'data.file_bukti_sertifikat' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'data.kegiatan' => 'required',
+                'data.peserta_id' => 'required',
+                'data.status_peserta' => 'required',
+                'data.tanggal' => 'required',
+                'data.lokasi' => 'required',
 
-        $validator = Validator::make($request->all(), [
-            'data.kegiatan' => 'required',
-            'data.peserta_id' => 'required',
-            'data.status_peserta' => 'required',
-            'data.tanggal' => 'required',
-            'data.lokasi' => 'required',
-        ]);
-
+            ]);
+        }
+        
         $validator->getTranslator()->setLocale('id');
-
+        
         if ($validator->fails()) {
             return to_route('training')->with('error', $validator->errors()->first());
         }
-
+        
+        $bukti_sertifikat = '';
+        if($request->data['is_photo_removed']){
+            $file_path = public_path().'/'.$diklat->bukti_sertifikat;
+            if(file_exists($file_path)){
+                @unlink($file_path);
+            }
+            $file = $request->data['bukti_sertifikat'];
+            $data = [];
+            foreach($file as $uploadedFile){
+                array_push($data, $uploadedFile);
+                $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
+                $destinationPath = public_path('/diklat/');
+                $uploadedFile->move($destinationPath, $name);
+                $bukti_sertifikat = 'diklat/'.$name;
+            }
+        }else{
+            $bukti_sertifikat = $diklat->bukti_sertifikat;
+        }
         $diklat->update([
             'kegiatan' => $request->data['kegiatan'],
             'peserta_id' => $request->data['peserta_id'],
@@ -154,6 +183,7 @@ class DiklatController extends Controller
             'lokasi' => $request->data['lokasi'],
             'keterangan' => $request->data['keterangan'],
             'satuan_durasi' => $request->data['satuan_durasi'],
+            'bukti_sertifikat' => $bukti_sertifikat
         ]);
 
         return to_route('training')->with('success', 'Data berhasil diubah');
