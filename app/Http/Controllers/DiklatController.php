@@ -35,18 +35,33 @@ class DiklatController extends Controller
      */
     public function store(Request $request)
     {
+        // return response()->json($request);
         $validator = Validator::make($request->all(), [
             'kegiatan' => 'required',
             'peserta_id' => 'required',
             'status_peserta' => 'required',
             'tanggal' => 'required',
             'lokasi' => 'required',
+            'foto' => 'required',
+            'fotoFile' => ['mimes:jpg,jpeg,svg,png,gif', 'max:1024'],
         ]);
-
+        
         if ($validator->fails()) {
             return to_route('training')->with('error', $validator->errors()->first());
         }
-
+        
+        $bukti='';
+        if($request->foto){
+            $file = $request->file('foto');
+            foreach($file as $uploadedFile){
+                $name = time().'.'.$uploadedFile->getClientOriginalExtension();
+                $destinationPath = public_path('/diklat/');
+                $uploadedFile->move($destinationPath, $name);
+                $bukti = $name;
+            }
+        }
+        $buktiSertifikat = 'diklat/'.$bukti;
+        
         Diklat::create([
             'kegiatan' => $request->kegiatan,
             'peserta_id' => $request->peserta_id,
@@ -56,6 +71,7 @@ class DiklatController extends Controller
             'lokasi' => $request->lokasi,
             'keterangan' => $request->keterangan,
             'satuan_durasi' => $request->satuan_durasi,
+            'bukti_sertifikat' => $buktiSertifikat
         ]);
 
         return to_route('training')->with('success', 'Data berhasil ditambahkan');
@@ -90,6 +106,7 @@ class DiklatController extends Controller
             }
         }
 
+        // return response()->json($diklat);
         return Inertia::render('TrainingCamp', [
             'data' => $diklat,
             'atlet' => $atlet,
@@ -111,6 +128,7 @@ class DiklatController extends Controller
      */
     public function update(Request $request, $id)
     {
+        return response()->json($request);
         $diklat = Diklat::find($id);
 
         $validator = Validator::make($request->all(), [
@@ -146,7 +164,13 @@ class DiklatController extends Controller
      */
     public function destroy($id)
     {
+        $file = Diklat::find($id);
+        $file_path = public_path().'/'.$file->bukti_sertifikat;
+        // return response()->json($file_path);
         Diklat::destroy($id);
+        if(file_exists($file_path)){
+            @unlink($file_path);
+        }
 
         return to_route('training')->with('success', 'Data berhasil dihapus');
     }
@@ -154,6 +178,17 @@ class DiklatController extends Controller
     public function destroySelected(Request $request)
     {
         $ids = $request->ids;
+
+        $fileBukti = [];
+        foreach($ids as $id){
+            $file = Diklat::find($id);
+            array_push($fileBukti, $file->id);
+            $file_path = public_path().'/'.$file->bukti_sertifikat;
+        }
+
+        if(file_exists($file_path)){
+            @unlink($file_path);
+        }
 
         Diklat::whereIn('id', $ids)->delete();
 
@@ -163,6 +198,11 @@ class DiklatController extends Controller
     public function destroyAll()
     {
         DB::table('diklat')->delete();
+        $files = glob(public_path('/diklat/*'));
+        foreach($files as $file){
+            if(is_file($file))
+            @unlink($file);
+        }
 
         return to_route('training')->with('success', 'Data berhasil dikosongkan');
     }

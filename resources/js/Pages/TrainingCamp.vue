@@ -265,6 +265,7 @@
                                     <th scope="col" class="p-4">Durasi</th>
                                     <th scope="col" class="p-4">Lokasi</th>
                                     <th scope="col" class="p-4">Keterangan</th>
+                                    <th scope="col" class="px-4 py-3 text-gray-900 whitespace-nowrap dark:text-white">Bukti/Sertifikat Pelatihan</th>
                                     <th scope="col" class="p-4">Aksi</th>
                                 </tr>
                             </thead>
@@ -344,6 +345,16 @@
 
                                             {{field.keterangan}}
                                         </span>
+                                    </td>
+                                    <td class="px-4 py-3 flex items-center">
+                                        <button
+                                            @click="buktiPreviewModal(field)"
+                                            type="button"
+                                            class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+                                            >
+                                            <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
+                                            Bukti Pelatihan
+                                        </button>
                                     </td>
                                     <td
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
@@ -595,6 +606,19 @@
                                 </textarea>
                             </div>
                         </div>
+                        <div class="mb-4">
+                            <span
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                Bukti / Sertifikat Pelatihan
+                            </span>
+                            <PhotoUploader
+                                id="upload-foto"
+                                @input="upFoto($event)"
+                                :isDestroyed="isDestroyed"
+                                >
+                            </PhotoUploader>
+                        </div>
                         <div
                             class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4"
                             >
@@ -785,6 +809,41 @@
                                 required=""
                                 />
                         </div>
+                        <div class="mb-4">
+                            <span
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Foto</b>
+                            </span>
+                            <div v-if="!isPhotoRemoved" class="grid grid-cols-3 gap-4 mb-4">
+                                <div
+                                    class="relative p-2 bg-gray-100 rounded-lg justify-center align-items-center flex"
+                                    >
+                                    <div
+                                        class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
+                                        >
+                                        <img :src="selectedData.bukti_sertifikat" alt="Foto" />
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        @click="removeFoto(selectedData.id)"
+                                        class="absolute text-red-600 dark:text-red-500 hover:text-red-500 dark:hover:text-red-400 bottom-1 left-1"
+                                        >
+                                        <IconTrash class="w-5 h-5" />
+                                        <span class="sr-only">Hapus foto</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div v-else class="flex items-center justify-center w-full ">
+                                <PhotoUploader
+                                    class="w-full"
+                                    id="edit-foto"
+                                    @input="editFoto($event)"
+                                    :isDestroyed="isDestroyed"
+                                    />
+                            </div>
+                        </div>
                         <div class="relative">
                             <span
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
@@ -874,6 +933,13 @@
                         {{selectedData.status_peserta}}
                     </dd>
                 </dl>
+                <div class="grid grid-cols-3 gap-4 mb-4 sm:mb-5">
+                    <div
+                        class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
+                        >
+                        <img :src="selectedBuktiPelatihan" alt="Foto" />
+                    </div>
+                </div>
                 <div
                     class="col-span-2 mb-5 p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 sm:col-span-1 dark:border-gray-600"
                     >
@@ -989,6 +1055,33 @@
                     </div>
                 </div>
             </div>
+            <!-- Bukti Modal -->
+            <div
+                id="bukti-modal"
+                tabindex="-1"
+                class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full"
+                >
+                <div class="relative w-full h-auto max-w-md max-h-full">
+                    <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+                        <button
+                            type="button"
+                            @click="closeModal()"
+                            class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white"
+                            >
+                            <IconX class="w-5 h-5" />
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                        <div class="p-6 text-center">
+                            <div class="image overflow-hidden">
+                                <img class="h-auto w-full mx-auto"
+                                :src="selectedBuktiPelatihan"
+                                >
+                                Bukti pelatihan {{ selectedPesertaNama }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <!-- Delete Modal -->
             <div
                 id="delete-modal"
@@ -1073,7 +1166,8 @@ const props = defineProps({
 })
 
 onMounted(() => {
-    initFlowbite()
+    initFlowbite(),
+    selectedBuktiPelatihan
 })
 
 const title = computed(() => {
@@ -1376,6 +1470,8 @@ const form = reactive({
     durasi: '',
     satuan_durasi: 'HARI',
     keterangan: '',
+    foto: '',
+    fotoFile:''
 })
 
 const initDrawer = (targetEl) => {
@@ -1418,6 +1514,16 @@ const deleteModal = (field) =>{
     modal.show()
 }
 
+const selectedBuktiPelatihan = ref('')
+const buktiPreviewModal = (field) =>{
+    selectedData.value = Object.assign({}, field)
+    selectedBuktiPelatihan.value = field.bukti_sertifikat
+    selectedPesertaNama.value = field.nama
+    const targetEl = document.querySelector('#bukti-modal')
+    const modal = initModal(targetEl)
+    modal.show()
+}
+
 const closeModal = () => {
     modal.value.hide()
     isDestroyed.value = true
@@ -1435,10 +1541,12 @@ const selectedPesertaNama = ref('')
 
 const previewDrawer = (field) => {
     selectedData.value = Object.assign({}, field)
+    console.log(field);
     //
     // selectedEventNama.value = field.event.nama
     // selectedCaborNama.value = field.cabor.nama
     selectedPesertaNama.value = field.nama
+    selectedBuktiPelatihan.value = field.bukti_sertifikat
 
     const targetEl = document.querySelector('#drawer-read-product-advanced')
     const drawer = initDrawer(targetEl)
@@ -1483,6 +1591,7 @@ const closeDrawer = () => {
 }
 
 const upFoto = (event) => {
+    form.fotoFile = event.value[0]
     form.foto = event.value
 }
 
@@ -1637,7 +1746,6 @@ const dateFormat = (date) => {
     const options = { year: 'numeric', month: 'long', day: 'numeric' }
     return new Date(date).toLocaleDateString('id-ID', options)
 }
-
 
 </script>
 

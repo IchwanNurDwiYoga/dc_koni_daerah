@@ -16,7 +16,8 @@ class Diklat extends Model
         'satuan_durasi',
         'lokasi',
         'keterangan',
-        'status_peserta'
+        'status_peserta',
+        'bukti_sertifikat',
     ];
 
     protected $casts = [
