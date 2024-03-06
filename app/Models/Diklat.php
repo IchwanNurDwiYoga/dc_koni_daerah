@@ -22,7 +22,7 @@ class Diklat extends Model
 
     protected $casts = [
         'durasi' => 'int',
-        'tanggal' => 'date'
+        // 'tanggal' => 'date'
     ];
 
     public function atlet()
