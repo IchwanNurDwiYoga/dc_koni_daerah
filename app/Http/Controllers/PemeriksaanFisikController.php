@@ -40,7 +40,7 @@ class PemeriksaanFisikController extends Controller
             'agenda' => 'required',
             'cabor' => 'required',
             'atlet' => 'required',
-            'pemeriksaanFisik' => ['required', 'mimes:xls,xlsx', 'max:500'],
+            'pemeriksaanFisik' => ['required', 'mimes:pdf', 'max:500'],
             'file' =>'required'
         ]);
         
