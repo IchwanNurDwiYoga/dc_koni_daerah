@@ -84,7 +84,7 @@ class PemeriksaanFisikController extends Controller
         ->get();
         // return response()->json($pemeriksaan_fisik);
         $atlet = Atlet::with('profil')->get();
-        $cabor = Cabor::all();
+        $cabor = Cabor::orderBy('nama')->get();
         return Inertia::render('PhysicalCheck', 
         [
             'data' => $pemeriksaan_fisik, 
