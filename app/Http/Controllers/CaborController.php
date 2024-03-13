@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Atlet;
 use App\Models\Cabor;
+use App\Models\Event;
 use App\Models\Pelatih;
 use App\Models\PengurusProvinsiCabor;
+use App\Models\Prestasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\DB;
@@ -35,21 +37,31 @@ class CaborController extends Controller
      */
     public function store(Request $request)
     {
-        
-        $validator = Validator::make($request->all(), [
-            'nama' => 'required',
-            'alamat' => 'required',
-            'kontak' => 'required',
-            'nomor_sk' => 'required',
-            'tanggal_sk' => 'required | date',
-            'masa_bakti' => 'required',
-            'surat_keterangan' => ['mimes:pdf', 'max:500']
-        ]);
+        if($request->file_sk === null){
+            $validator = Validator::make($request->all(), [
+                'nama' => 'required',
+                'alamat' => 'required',
+                'kontak' => 'required',
+                'nomor_sk' => 'required',
+                'tanggal_sk' => 'required | date',
+                'masa_bakti' => 'required',
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'nama' => 'required',
+                'alamat' => 'required',
+                'kontak' => 'required',
+                'nomor_sk' => 'required',
+                'tanggal_sk' => 'required | date',
+                'masa_bakti' => 'required',
+                'surat_keterangan' => [ 'mimes:pdf', 'max:500']
+            ]);
+        }
         
         if ($validator->fails()) {
             return to_route('sports')->with('error', $validator->errors()->first());
         }
-
+        
         $nama = $request->nama;
         $masa_bakti = $request->masa_bakti; 
 
@@ -123,20 +135,33 @@ class CaborController extends Controller
      */
     public function update(Request $request, $id)
     {
-        return response()->json($request);
+        // return response()->json($request);
         $cabor = Cabor::find($id);
         $nama = $request->data['nama'];
-        $masa_bakti = $request->data['masa_bakti']; 
+        $masa_bakti = $request->data['masa_bakti'];
+
+        if ($request->data['is_file_sk_removed']) {
+            $validator = Validator::make($request->all(), [
+                'data.nama' => 'required',
+                'data.alamat' => 'required',
+                'data.kontak' => 'required',
+                'data.nomor_sk' => 'required',
+                'data.tanggal_sk' => 'required | date',
+                'data.masa_bakti' => 'required',
+                'data.file_sk' => 'required',
+                'data.surat_keterangan' => ['mimes:pdf', 'max:500']
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'data.nama' => 'required',
+                'data.alamat' => 'required',
+                'data.kontak' => 'required',
+                'data.nomor_sk' => 'required',
+                'data.tanggal_sk' => 'required | date',
+                'data.masa_bakti' => 'required',
+            ]);
+        }
         
-        $validator = Validator::make($request->all(), [
-            'data.nama' => 'required',
-            'data.alamat' => 'required',
-            'data.kontak' => 'required',
-            'data.nomor_sk' => 'required',
-            'data.tanggal_sk' => 'required | date',
-            'data.masa_bakti' => 'required',
-            'data.surat_keterangan' => ['mimes:pdf', 'max:500']
-        ]);
         
         $validator->getTranslator()->setLocale('id');
         
@@ -295,11 +320,18 @@ class CaborController extends Controller
         $atlet = Atlet::where('cabor_id', $id)->with('profil')->get();
         $pelatih = Pelatih::where('cabor_id', $id)->with('profil')->get();
         $pengurusCabor = PengurusProvinsiCabor::where('cabor_id', $id)->with('profil')->get();
+        $prestasi = Prestasi::where('id', $id)
+            ->orderBy('created_at', 'desc')
+            ->with('cabor', 'event', 'nomor_pertandingan', 'fase', 'pelatih')
+            ->get();
+        $event = Event::orderBy('created_at', 'desc')->get();
+        
         return Inertia::render('SportsDetail', [
             'cabor' => $cabor,
             'atlet' => $atlet,
             'pelatih' => $pelatih,
             'pengurusCabor' => $pengurusCabor,
+            'prestasi' => $prestasi
         ]);
     }
     public function downloadFile(Request $request, $file)
