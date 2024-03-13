@@ -45,7 +45,7 @@ class JenisEventController extends Controller
         $jenisEvent = JenisEvent::find($id);
 
         $validator = Validator::make($request->all(), [
-            'data.jenisEvent' => 'required',
+            'data.nama' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');

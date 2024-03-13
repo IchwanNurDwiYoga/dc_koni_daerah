@@ -994,8 +994,6 @@ const updateDrawer = (field) => {
 
 const closeDrawer = () => {
     isDestroyed.value = true
-    isPhotoRemoved.value = false
-    isPhotoKtpRemoved.value = false
     selectedData.value = Object.assign({}, {})
     drawer.value.hide()
 }
