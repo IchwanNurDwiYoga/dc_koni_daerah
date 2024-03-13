@@ -17,25 +17,25 @@
             <div
                 class="flex flex-col md:flex-row items-stretch md:items-center md:space-x-3 space-y-3 md:space-y-0 justify-between mx-4 py-4 border-t dark:border-gray-700">
                 <div class="w-full md:w-1/2">
-                            <form class="flex items-center">
-                                <label for="simple-search" class="sr-only">Cari</label>
-                                <div class="relative w-full">
-                                    <div
-                                        class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none"
-                                        >
-                                        <IconSearch class="w-5 h-5 text-gray-400" />
-                                    </div>
-                                    <input
-                                        type="text"
-                                        id="simple-search"
-                                        placeholder="Cari Atlet"
-                                        v-model="search"
-                                        required=""
-                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        />
-                                </div>
-                            </form>
+                    <form class="flex items-center">
+                        <label for="simple-search" class="sr-only">Cari</label>
+                        <div class="relative w-full">
+                            <div
+                                class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none"
+                                >
+                                <IconSearch class="w-5 h-5 text-gray-400" />
+                            </div>
+                            <input
+                                type="text"
+                                id="simple-search"
+                                placeholder="Cari Atlet"
+                                v-model="search"
+                                required=""
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                />
                         </div>
+                    </form>
+                </div>
                 <div
                     class="w-full md:w-auto flex flex-col md:flex-row space-y-2 md:space-y-0 items-stretch md:items-center justify-end md:space-x-3 flex-shrink-0">
                     <button
@@ -48,6 +48,135 @@
                         Tambah Pemeriksaan Fisik
                     </button>
                 </div>
+                <button
+                    :disabled="filteredData.length == 0"
+                    id="filterDropdownButton"
+                    data-dropdown-toggle="filterDropdown"
+                    class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+                    type="button"
+                    :class="{
+                        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
+                        'disabled-link': filteredData.length == 0
+                    }"
+                    >
+                    <IconFilterFilled class="w-4 h-4 mr-1.5" />
+                    Opsi filter
+                    <IconChevronDown class="w-4 h-4 ml-1.5" />
+                </button>
+                <div
+                    id="filterDropdown"
+                    class="z-10 hidden px-3 pt-1 bg-white rounded-lg shadow w-60 dark:bg-gray-900 right-0 border-2 border-sky-200"
+                    >
+                    <div class="flex items-center justify-between pt-2 mb-4">
+                        <h6 class="text-sm font-semibold text-black dark:text-white">
+                            Filters
+                        </h6>
+                        <div v-if="caborArray.length != 0" class="flex items-center space-x-3">
+                            <a
+                                @click="resetFilter"
+                                href="#"
+                                class="flex items-center text-sm font-medium text-primary-600 dark:text-primary-500 hover:underline"
+                                >
+                                Reset
+                            </a>
+                        </div>
+                    </div>
+                    <div
+                        id="accordion-flush"
+                        data-accordion="collapse"
+                        data-active-classes="text-black dark:text-white"
+                        data-inactive-classes="text-gray-500 dark:text-gray-400"
+                        >
+                        <!-- Category -->
+                        <h2 id="category-heading">
+                            <button
+                                type="button"
+                                class="flex items-center justify-between w-full py-2 px-1.5 text-sm font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700"
+                                data-accordion-target="#category-body"
+                                aria-expanded="true"
+                                aria-controls="category-body"
+                                >
+                                <span>Cabang Olahraga</span>
+                                <IconChevronDown
+                                    class="w-5 h-5 rotate-180 shrink-0"
+                                    data-accordion-icon=""
+                                    />
+                            </button>
+                        </h2>
+                        <div
+                            id="category-body"
+                            class="hidden"
+                            aria-labelledby="category-heading"
+                            >
+                            <div
+                                class="h-48 overflow-y-auto py-4 font-light border-b border-gray-200 dark:border-gray-600"
+                                >
+                                <ul  class="space-y-2">
+                                    <li v-for="cab in cabor" class="flex items-center">
+                                        <input
+                                            @change="filterByCabor(cab.nama)"
+                                            :id="`checkbox-cabor-${cab.nama}`"
+                                            type="checkbox"
+                                            value=""
+                                            class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
+                                            />
+                                        <label
+                                            for="apple"
+                                            class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100"
+                                            >
+                                            {{cab.nama}}
+                                        </label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div disabled="" class="flex items-center space-x-3 w-full md:w-auto">
+                                <button
+                                    :disabled="filteredData.length == 0"
+                                    id="perPageAction"
+                                    data-dropdown-toggle="perPageActionDropdown"
+                                    class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 focus:z-10 focus:ring-4 focus:ring-gray-200"
+                                    :class="{
+                                        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
+                                        'disabled-link': filteredData.length == 0
+                                    }"
+                                    type="button"
+                                    >
+                                        Tampilkan
+                                    <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                </button>
+                                <div
+                                    id="perPageActionDropdown"
+                                    class="hidden z-10 w-44 bg-white rounded divide-y divide-gray-100 shadow dark:bg-gray-700 dark:divide-gray-600"
+                                    >
+                                    <ul
+                                        class="py-1 text-sm text-gray-700 dark:text-gray-200"
+                                        aria-labelledby="perPageAction"
+                                        >
+                                        <li v-for="perPageItem in perPageItems" :key="perPageItem">
+                                            <a
+                                                type="button"
+                                                href="#"
+                                                class=" block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                                                @click="showPage(perPageItem)"
+                                                >
+                                                {{perPageItem}} data per tabel
+                                            </a>
+                                        </li>
+                                    </ul>
+                                    <div class="py-1">
+                                        <a
+                                            href="#"
+                                            class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+                                            @click="perPage = data.length"
+                                            >
+                                            Semua
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
@@ -497,6 +626,7 @@ let caborArray = ref([])
 const isDocumentRemoved = ref(false)
 const selectedAtlet = ref([])
 const selectedCabor = ref([])
+const isAllCaborShowed = ref(false)
 
 const initModal = (targetEl) => {
     isDestroyed.value = false
@@ -513,13 +643,22 @@ const filteredData = computed(() => {
     const start = (currentPage.value - 1) * perPage.value
     const end = start + perPage.value
     let data = []
-    if (search.value) {
+    if (search.value && caborArray.value.length <= 0) {
         data = props.data.filter((item) => {
             return item.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
-        console.log(totalFilteredData.value)
-    } else {
+    } else if (caborArray.value.length > 0 && !search.value) {
+        data = props.data.filter((item) => {
+            return caborArray.value.includes(item.cabor.nama)
+        })
+        totalFilteredData.value = data.length
+    } else if (caborArray.value.length > 0 && search.value) {
+        data = props.data.filter((item) => {
+            return caborArray.value.includes(item.cabor.nama) && item.nama.toLowerCase().includes(search.value.toLowerCase())
+        })
+        totalFilteredData.value = data.length
+    }else {
         data = props.data
     }
     return data.slice(start, end)
@@ -668,4 +807,22 @@ const athleteDetail = (field) => {
     router.get('/athlete/detail/' + field.atlet_id)
 }
 
+const filterByCabor = (namaCabor) => {
+    if(!caborArray.value.includes(namaCabor)){
+        caborArray.value.push(namaCabor)
+    }else{
+        const index = caborArray.value.indexOf(namaCabor)
+        if (index > -1) {
+            caborArray.value.splice(index, 1)
+        }
+    }
+}
+
+const resetFilter = () => {
+    caborArray.value = []
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-cabor-"]')
+    checkboxes.forEach((checkbox) => {
+        checkbox.checked = false
+    })
+}
 </script>
