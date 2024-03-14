@@ -61,7 +61,7 @@ class PesertaEventController extends Controller
      */
     public function show(PesertaEvent $pesertaEvent)
     {
-        $cabor = Cabor::getByRoleCabor()->get();
+        $cabor = Cabor::getByRoleCabor()->orderBy('nama')->get();
         $event = Event::all();
         $jenis_event = JenisEvent::all();
         $pesertaEvent = PesertaEvent::getByRoleCabor()
@@ -73,7 +73,6 @@ class PesertaEventController extends Controller
         ->orderBy('id', 'desc')
         ->get();
 
-        // return response()->json($pesertaEvent);
         return Inertia::render('Participant',[
             'data' => $pesertaEvent,
             'cabor' => $cabor,
