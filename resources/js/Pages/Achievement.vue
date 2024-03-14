@@ -1287,7 +1287,7 @@
                     <div
                         class="col col-span-2 p-2 w-auto bg-gray-100 rounded-lg flex items-center justify-center"
                         >
-                        <img :src="selectedBuktiPrestasi != null ? selectedBuktiPrestasi : 'images/not_found.png'" alt="Foto Bukti Prestasi" />
+                        <img :src="selectedBuktiPrestasi !== '' ? selectedBuktiPrestasi : 'images/not_found.png'" alt="Foto Bukti Prestasi" />
                     </div>
                 </div>
                 <div class="aspect-w-3 aspect-h-2 mt-5">
@@ -1299,7 +1299,7 @@
                     <div
                         class="col col-span-2 p-2 w-auto bg-gray-100 rounded-lg flex items-center justify-center"
                         >
-                        <img :src="selectedHasilPertandingan != null ? selectedHasilPertandingan : 'images/not_found.png'" alt="Foto Hasil Pertandingan" />
+                        <img :src="selectedHasilPertandingan !== '' ? selectedHasilPertandingan : 'images/not_found.png'" alt="Foto Hasil Pertandingan" />
                     </div>
                 </div>
             </div>
