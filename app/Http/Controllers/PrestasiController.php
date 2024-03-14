@@ -46,10 +46,8 @@ class PrestasiController extends Controller
             'event' => 'required',
             'nomor_pertandingan' => 'required',
             'fase' => 'required',
-            'fotoBuktiPrestasi' => ['required', 'mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
-            'fileBuktiPrestasi' => 'required',
-            'fotoHasilPertandingan' => ['required', 'mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
-            'fileHasilPertandingan' => 'required',
+            'fotoBuktiPrestasi' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
+            'fotoHasilPertandingan' => [ 'mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
         ]);
         
         if ($validator->fails()) {
