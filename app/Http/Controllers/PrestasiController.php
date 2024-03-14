@@ -38,37 +38,72 @@ class PrestasiController extends Controller
      */
     public function store(Request $request)
     {
-        // return response()->json($request);
-        $validator = Validator::make($request->all(), [
-            'atlet_id' => 'required',
-            'pelatih_id' => 'required',
-            'cabor'=> 'required',
-            'event' => 'required',
-            'nomor_pertandingan' => 'required',
-            'fase' => 'required',
-            'fotoBuktiPrestasi' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
-            'fotoHasilPertandingan' => [ 'mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
-        ]);
+        if($request->fileBuktiPrestasi === null && $request->fileHasilPertandingan === null){
+            $validator = Validator::make($request->all(), [
+                'atlet_id' => 'required',
+                'pelatih_id' => 'required',
+                'cabor' => 'required',
+                'event' => 'required',
+                'nomor_pertandingan' => 'required',
+                'fase' => 'required',
+            ]);
+        }else if($request->fileBuktiPrestasi === null && $request->fileHasilPertandingan !== null){
+            $validator = Validator::make($request->all(), [
+                'atlet_id' => 'required',
+                'pelatih_id' => 'required',
+                'cabor' => 'required',
+                'event' => 'required',
+                'nomor_pertandingan' => 'required',
+                'fase' => 'required',
+                'fotoHasilPertandingan' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
+            ]);
+        }else if($request->fileBuktiPrestasi !== null && $request->fileHasilPertandingan === null){
+            $validator = Validator::make($request->all(), [
+                'atlet_id' => 'required',
+                'pelatih_id' => 'required',
+                'cabor' => 'required',
+                'event' => 'required',
+                'nomor_pertandingan' => 'required',
+                'fase' => 'required',
+                'fotoBuktiPrestasi' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'atlet_id' => 'required',
+                'pelatih_id' => 'required',
+                'cabor' => 'required',
+                'event' => 'required',
+                'nomor_pertandingan' => 'required',
+                'fase' => 'required',
+                'fotoBuktiPrestasi' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
+                'fotoHasilPertandingan' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
+            ]);
+        }
         
         if ($validator->fails()) {
             return to_route('achievement')->with('error', $validator->errors()->first());
         }
 
         $fileBuktiPrestasi = '';
-        $fBP = $request->file('fileBuktiPrestasi');
-        foreach ($fBP as $uploadedFile) {
-            $name = $request->event.'_' .time(). '.' . $uploadedFile->getClientOriginalExtension();
-            $destinationPath = public_path('/file_bukti_prestasi');
-            $uploadedFile->move($destinationPath, $name);
-            $fileBuktiPrestasi = 'file_bukti_prestasi/'.$name;
+        if($request->fileBuktiPrestasi){
+            $fBP = $request->file('fileBuktiPrestasi');
+            foreach ($fBP as $uploadedFile) {
+                $name = $request->event.'_' .time(). '.' . $uploadedFile->getClientOriginalExtension();
+                $destinationPath = public_path('/file_bukti_prestasi');
+                $uploadedFile->move($destinationPath, $name);
+                $fileBuktiPrestasi = 'file_bukti_prestasi/'.$name;
+            }
         }
+
         $fileHasilPertandingan = '';
-        $fHP = $request->file('fileHasilPertandingan');
-        foreach ($fHP as $uploadedFile) {
-            $name = $request->event.'_' .time(). '.' . $uploadedFile->getClientOriginalExtension();
-            $destinationPath = public_path('/file_hasil_pertandingan');
-            $uploadedFile->move($destinationPath, $name);
-            $fileHasilPertandingan = 'file_hasil_pertandingan/'.$name;
+        if($request->fileHasilPertandingan){
+            $fHP = $request->file('fileHasilPertandingan');
+            foreach ($fHP as $uploadedFile) {
+                $name = $request->event.'_' .time(). '.' . $uploadedFile->getClientOriginalExtension();
+                $destinationPath = public_path('/file_hasil_pertandingan');
+                $uploadedFile->move($destinationPath, $name);
+                $fileHasilPertandingan = 'file_hasil_pertandingan/'.$name;
+            }
         }
         if($request->nomor_pertandingan === 'Tidak Ada'){
             $nomor_pertandingan = NomorPertandingan::create([
