@@ -98,7 +98,57 @@
                                     data-active-classes="text-black dark:text-white"
                                     data-inactive-classes="text-gray-500 dark:text-gray-400"
                                     >
-                                    <!-- Category -->
+                                    <!-- Cabor -->
+                                    <h2 id="category-heading-cabor">
+                                        <button
+                                            type="button"
+                                            class="flex items-center justify-between w-full py-2 px-1.5 text-sm font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700"
+                                            data-accordion-target="#category-body-cabor"
+                                            aria-expanded="true"
+                                            aria-controls="category-body-cabor"
+                                            >
+                                            <span>Cabor</span>
+                                            <IconChevronDown
+                                                class="w-5 h-5 rotate-180 shrink-0"
+                                                data-accordion-icon=""
+                                                />
+                                        </button>
+                                    </h2>
+                                    <div
+                                        id="category-body-cabor"
+                                        class="hidden"
+                                        aria-labelledby="category-heading-cabor"
+                                        >
+                                        <div
+                                            class="h-48 overflow-y-auto py-2 font-light border-b border-gray-200 dark:border-gray-600"
+                                            >
+                                            <ul  class="space-y-2">
+                                                <li v-for="tipe in cabor" class="flex items-center">
+                                                    <input
+                                                        @change="filterByCabor(tipe.nama)"
+                                                        :id="`checkbox-event-${tipe.nama}`"
+                                                        type="checkbox"
+                                                        value=""
+                                                        class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
+                                                        />
+                                                    <label
+                                                        for="apple"
+                                                        class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100"
+                                                        >
+                                                        {{tipe.nama}}
+                                                    </label>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    id="accordion-flush"
+                                    data-accordion="collapse"
+                                    data-active-classes="text-black dark:text-white"
+                                    data-inactive-classes="text-gray-500 dark:text-gray-400"
+                                    >
+                                    <!-- Event Type -->
                                     <h2 id="category-heading">
                                         <button
                                             type="button"
@@ -917,6 +967,18 @@ const filterByEventType = (eventType) => {
         }
     }
 }
+let caborArray = ref([])
+
+const filterByCabor = (cabor) => {
+    if(!caborArray.value.includes(cabor)){
+        caborArray.value.push(cabor)
+    }else{
+        const index = caborArray.value.indexOf(cabor)
+        if (index > -1) {
+            caborArray.value.splice(index, 1)
+        }
+    }
+}
 
 const filteredEvent = computed(() => {
     return props.event.filter((item) => {
@@ -941,22 +1003,43 @@ const filteredData = computed(() => {
     const start = (currentPage.value - 1) * perPage.value
     const end = start + perPage.value
     let data = []
-    if (search.value && eventTypeArray.value.length <= 0) {
+    if (search.value && eventTypeArray.value.length <= 0 && caborArray.value.length <= 0) {
         data = props.data.filter((item) => {
             return item.nama_event.toLowerCase().includes(search.value.toLowerCase()) || item.nama_atlet.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
-    }else if(eventTypeArray.value.length > 0 && !search.value){
+    }
+    else if (!search.value && eventTypeArray.value.length <= 0 && caborArray.value.length > 0) {
+        data = props.data.filter((item) => {
+            return caborArray.value.includes(item.nama_cabor)
+        })
+        totalFilteredData.value = data.length
+    }
+    else if (!search.value && eventTypeArray.value.length > 0 && caborArray.value.length <= 0) {
         data = props.data.filter((item) => {
             return eventTypeArray.value.includes(item.jenis)
         })
         totalFilteredData.value = data.length
-    }else if(eventTypeArray.value.length > 0 && search.value){
+    }
+    else if (search.value && eventTypeArray.value.length <= 0 && caborArray.value.length > 0) {
         data = props.data.filter((item) => {
-            return eventTypeArray.value.includes(item.jenis) && item.nama_event.toLowerCase().includes(search.value.toLowerCase()) || item.nama_atlet.toLowerCase().includes(search.value.toLowerCase())
+            return item.nama_event.toLowerCase().includes(search.value.toLowerCase()) && caborArray.value.includes(item.nama_cabor) || item.nama_atlet.toLowerCase().includes(search.value.toLowerCase()) && caborArray.value.includes(item.nama_cabor)
         })
         totalFilteredData.value = data.length
-    }else{
+    }
+    else if (search.value && eventTypeArray.value.length > 0 && caborArray.value.length <= 0) {
+        data = props.data.filter((item) => {
+            return item.nama_event.toLowerCase().includes(search.value.toLowerCase()) && eventTypeArray.value.includes(item.jenis) || item.nama_atlet.toLowerCase().includes(search.value.toLowerCase()) && eventTypeArray.value.includes(item.jenis)
+        })
+        totalFilteredData.value = data.length
+    }
+    else if (!search.value && eventTypeArray.value.length > 0 && caborArray.value.length > 0) {
+        data = props.data.filter((item) => {
+            return caborArray.value.includes(item.nama_cabor) && eventTypeArray.value.includes(item.jenis)
+        })
+        totalFilteredData.value = data.length
+    }
+    else {
         data = props.data
     }
     return data.slice(start, end)
