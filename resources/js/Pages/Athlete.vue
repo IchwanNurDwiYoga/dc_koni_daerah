@@ -508,6 +508,40 @@
                             </div>
                             <div>
                                 <label
+                                    for="nomor-bpjs-kesehatan"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Nomor BPJS Kesehatan
+                                </label>
+                                <input
+                                    v-model="form.nomor_bpjs_kes"
+                                    type="number"
+                                    name="nomor_bpjs_kesehatan"
+                                    id="nomor-bpjs-kesehatan"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan Nomor BPJS Kesehatan"
+                                    required=""
+                                    />
+                            </div>
+                            <div>
+                                <label
+                                    for="nomor-bpjs-ketengagakerjaan"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Nomor BPJS Ketengagakerjaan
+                                </label>
+                                <input
+                                    v-model="form.nomor_bpjs_naker"
+                                    type="number"
+                                    name="nomor_bpjs_ketengagakerjaan"
+                                    id="nomor-bpjs-ketengagakerjaan"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan Nomor BPJS Ketengagakerjaan"
+                                    required=""
+                                    />
+                            </div>
+                            <div>
+                                <label
                                     for="tempat-lahir"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
@@ -672,6 +706,57 @@
                                     id="berat"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan berat"
+                                    required=""
+                                    />
+                            </div>
+                            <div>
+                                <label
+                                    for="ukuran_baju"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Ukuran Baju
+                                </label>
+                                <input
+                                    v-model="form.ukuran_baju"
+                                    type="text"
+                                    name="ukuran_baju"
+                                    id="ukuran_baju"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan ukuran baju"
+                                    required=""
+                                    />
+                            </div>
+                            <div>
+                                <label
+                                    for="ukuran_sepatu"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Ukuran Sepatu
+                                </label>
+                                <input
+                                    v-model="form.ukuran_sepatu"
+                                    type="text"
+                                    name="ukuran_sepatu"
+                                    id="ukuran_sepatu"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan ukuran sepatu"
+                                    required=""
+                                    />
+                            </div>
+                            <div>
+                                <label
+                                    for="ukuran_training_spek"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Ukuran Training Spek
+                                </label>
+                                <input
+                                    v-model="form.ukuran_training_spek"
+                                    type="text"
+                                    name="ukuran_training_spek"
+                                    id="ukuran_training_spek"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan ukuran training spek"
                                     required=""
                                     />
                             </div>
@@ -844,6 +929,23 @@
                                     rows="4"
                                     class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan alamat lengkap"
+                                    >
+                                </textarea>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label
+                                    for="alamat_domisili"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Alamat Domisili
+                                </label>
+                                <textarea
+                                    required
+                                    v-model="form.alamat_domisili"
+                                    id="alamat_domisili"
+                                    rows="4"
+                                    class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan alamat domisili"
                                     >
                                 </textarea>
                             </div>
@@ -1075,7 +1177,25 @@
                                 name="alamat"
                                 id="alamat"
                                 cols="30"
-                                rows="10"
+                                rows="4"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500 datepicker-input"
+                                >
+                            </textarea>
+                        </div>
+                        <div class="relative">
+                            <span
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Alamat Domisili</b>
+                            </span>
+                            <textarea
+                                required
+                                v-model="selectedData.alamat_domisili"
+                                placeholder="Masukkan alamat domisili"
+                                name="alamat_domisili"
+                                id="alamat_domisili"
+                                cols="30"
+                                rows="4"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500 datepicker-input"
                                 >
                             </textarea>
@@ -1180,6 +1300,40 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.no_kk"
                                 placeholder="Masukkan Nomor Kartu Keluarga"
+                                required=""
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="nomor-bpjs-kesehatan"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Nomor BPJS Kesehatan</b>
+                            </label>
+                            <input
+                                type="number"
+                                name="nomor_bpjs_kesehatan"
+                                id="nomor-bpjs-kesehatan"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.no_bpjs_kesehatan"
+                                placeholder="Masukkan Nomor BPJS Kesehatan"
+                                required=""
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="nomor-kartu-keluarga"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Nomor BPJS Ketenagajerjaan</b>
+                            </label>
+                            <input
+                                type="number"
+                                name="nomor_bpjs_ketenagakerjaan"
+                                id="nomor-bpjs-ketenagakerjaan"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.no_bpjs_ketenagakerjaan"
+                                placeholder="Masukkan Nomor BPJS Ketenagakerjaan"
                                 required=""
                                 />
                         </div>
@@ -1356,6 +1510,54 @@
                         </div>
                         <div>
                             <label
+                                for="baju"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Ukuran Baju</b>
+                            </label>
+                            <input
+                                type="text"
+                                id="baju"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.ukuran_baju"
+                                placeholder="Masukkan ukuran baju"
+                                required=""
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="sepatu"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Ukuran Sepatu</b>
+                            </label>
+                            <input
+                                type="number"
+                                id="sepatu"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.ukuran_sepatu"
+                                placeholder="Masukkan ukuran sepatu"
+                                required=""
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="training_spek"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Ukuran Training Spek</b>
+                            </label>
+                            <input
+                                type="text"
+                                id="training_spek"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.ukuran_training_spek"
+                                placeholder="Masukkan ukuran training spek"
+                                required=""
+                                />
+                        </div>
+                        <div>
+                            <label
                                 for="kondisi-kesehatan"
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
@@ -1449,115 +1651,6 @@
                     </button>
                 </div>
             </form>
-            <!-- Preview Drawer -->
-            <div
-                id="drawer-read-product-advanced"
-                class="overflow-y-auto fixed top-0 left-0 z-40 p-4 w-full max-w-lg h-screen bg-white transition-transform -translate-x-full dark:bg-gray-800"
-                tabindex="-1"
-                aria-labelledby="drawer-label"
-                aria-hidden="true"
-                >
-                <div>
-                    <h4
-                        id="read-drawer-label"
-                        class="mb-1.5 leading-none text-xl font-semibold text-gray-900 dark:text-white"
-                        >
-                        {{selectedData.nama}}
-                    </h4>
-                    <h5 class="mb-5 text-xl font-bold text-gray-900 dark:text-white">
-                        {{selectedCaborData.nama}}
-                    </h5>
-                </div>
-                <button
-                    @click="closeDrawer()"
-                    type="button"
-                    aria-controls="drawer-read-product-advanced"
-                    class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 absolute top-2.5 right-2.5 inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white"
-                    >
-                    <IconX class="w-5 h-5" />
-                    <span class="sr-only">Close menu</span>
-                </button>
-                <div class="grid grid-cols-3 gap-4 mb-4 sm:mb-5">
-                    <div
-                        class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
-                        >
-                        <img :src="selectedData.foto_image" alt="Foto" />
-                    </div>
-                </div>
-                <dl class="grid grid-cols-2 gap-4 mb-4">
-                    <div
-                        class="col-span-2 p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 sm:col-span-1 dark:border-gray-600"
-                        >
-                        <dt
-                            class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
-                            >
-                            NIK
-                        </dt>
-                        <dd
-                            class="flex items-center space-x-2 font-light text-gray-500 dark:text-gray-400"
-                            >
-                            <span>{{selectedData.nik}}</span>
-                        </dd>
-                    </div>
-                    <div
-                        class="p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 dark:border-gray-600"
-                        >
-                        <dt
-                            class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
-                            >
-                            Email
-                        </dt>
-                        <dd class="text-gray-500 dark:text-gray-400">
-                            {{selectedData.email}}
-                        </dd>
-                    </div>
-                    <div
-                        class="p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 dark:border-gray-600"
-                        >
-                        <dt
-                            class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
-                            >
-                            Nomor HP
-                        </dt>
-                        <dd class="text-gray-500 dark:text-gray-400">
-                            {{selectedData.nomor_hp}}
-                        </dd>
-                    </div>
-                </dl>
-                <div
-                    class="col-span-2 mb-5 p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 sm:col-span-1 dark:border-gray-600"
-                    >
-                    <dt
-                        class="mb-2 font-semibold leading-none text-gray-900 dark:text-white"
-                        >
-                        Alamat
-                    </dt>
-                    <dd class="flex items-center text-gray-500 dark:text-gray-400">
-                        <IconMapPinFilled class="w-4 h-4 mr-5 ml-2" />
-                        <span>{{selectedData.alamat}}</span>
-                    </dd>
-                </div>
-                <div class="flex bottom-0 left-0 justify-center pb-4 space-x-4 w-full">
-                    <button
-                        v-if="$page.props.user.permissions.includes('athlete.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                        type="button"
-                        class="text-white w-full inline-flex items-center justify-center bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
-                        @click="previewToUpdateDrawer(selectedData)"
-                        >
-                        <IconEdit class="w-4 h-4 mr-2 -ml-1" />
-                        Edit
-                    </button>
-                    <button
-                        v-if="$page.props.user.permissions.includes('athlete.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                        type="button"
-                        class="inline-flex w-full items-center text-white justify-center bg-red-600 hover:bg-red-700 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-red-500 dark:hover:bg-red-600 dark:focus:ring-red-900"
-                        @click="deleteModal(selectedData)"
-                        >
-                        <IconTrash class="w-4 h-4 mr-2 -ml-1" />
-                        Delete
-                    </button>
-                </div>
-            </div>
             <!-- Delete All Modal -->
             <div
                 id="delete-all-modal"
@@ -1814,10 +1907,14 @@ const pekerjaan = ref([
     { id: 'Lainnya', nama: 'Lainnya' },
 ])
 const golonganDarah = ref([
-    { id: 'A', nama: 'A' },
-    { id: 'B', nama: 'B' },
-    { id: 'AB', nama: 'AB' },
-    { id: 'O', nama: 'O' },
+    { id: 'A+', nama: 'A+' },
+    { id: 'B+', nama: 'B' },
+    { id: 'AB+', nama: 'AB+' },
+    { id: 'O+', nama: 'O+' },
+    { id: 'A-', nama: 'A-' },
+    { id: 'B-', nama: 'B-'},
+    { id: 'AB-', nama: 'AB-' },
+    { id: 'O-', nama: 'O-' },
 ])
 const provinsi = ref([])
 const kota = ref([])
@@ -1826,9 +1923,12 @@ const excelFields = ref({
     "Nama Atlet": "profil.nama",
     "NIK": "profil.nik",
     "Nomor Kartu Keluarga": "profil.no_kk",
+    "Nomor BPJS Kesehatan": "profil.no_bpjs_kesehatan",
+    "Nomor BPJS Ketenagakerjaan": "profil.no_bpjs_ketenagakerjaan",
     "Email": "profil.email",
     "Nomor HP": "profil.nomor_hp",
     "Alamat": "profil.alamat",
+    "Alamat Domisili": "profil.alamat_domisili",
     "Tempat Lahir": "profil.tempat_lahir",
     "Tanggal Lahir": "profil.tanggal_lahir",
     "Jenis Kelamin": "profil.jenis_kelamin",
@@ -1838,6 +1938,9 @@ const excelFields = ref({
     "Golongan Darah": "profil.golongan_darah",
     "Tinggi": "profil.tinggi",
     "Berat": "profil.berat",
+    "Ukuran Baju": "profil.ukuran_baju",
+    "Ukuran Sepatu": "profil.ukuran_sepatu",
+    "Ukuran Training Spek": "profil.ukuran_trainig_spek",
     "Kabupaten": "profil.kabupaten",
     "Provinsi": "profil.provinsi",
     "Kondisi Kesehatan": "kondisi_kesehatan",
@@ -1955,6 +2058,12 @@ const form = reactive({
     foto_ktp: '',
     cabor_id: '',
     pelatih_id: '',
+    ukuran_baju: '',
+    ukuran_sepatu: '',
+    ukuran_training_spek: '',
+    nomor_bpjs_kes: '',
+    nomor_bpjs_naker: '',
+    alamat_domisili: ''
 })
 
 const initDrawer = (targetEl) => {
@@ -2105,6 +2214,12 @@ const editData = () => {
         pelatih_id: selectedData.value.pelatih_id,
         is_photo_removed: isPhotoRemoved.value,
         is_photo_ktp_removed: isPhotoKtpRemoved.value,
+        no_bpjs_kes: selectedData.value.no_bpjs_kesehatan,
+        no_bpjs_naker: selectedData.value.no_bpjs_ketenagakerjaan,
+        ukuran_baju: selectedData.value.ukuran_baju,
+        ukuran_sepatu: selectedData.value.ukuran_sepatu,
+        ukuran_training_spek: selectedData.value.ukuran_training_spek,
+        alamat_domisili: selectedData.value.alamat_domisili
     }
 
 

@@ -45,7 +45,7 @@ class AtletController extends Controller
         $validator = Validator::make($request->all(), [
             'nama' => 'required',
             'nik' => 'required | unique:profil,nik',
-            'nomor_kartu_keluarga' => 'required | unique:profil,no_kk',
+            'nomor_kartu_keluarga' => 'required',
             'tempat_lahir' => 'required',
             'tanggal_lahir' => 'required',
             'jenis_kelamin' => 'required',
@@ -121,6 +121,12 @@ class AtletController extends Controller
             'golongan_darah' => $request->golongan_darah,
             'foto' => $foto,
             'foto_ktp' => $foto_ktp,
+            'no_bpjs_kesehatan' => $request->nomor_bpjs_kes,
+            'no_bpjs_ketenagakerjaan' => $request->nomor_bpjs_naker,
+            'ukuran_baju' => $request->ukuran_baju,
+            'ukuran_sepatu' => $request->ukuran_sepatu,
+            'ukuran_training_spek' => $request->ukuran_training_spek,
+            'alamat_domisili' => $request->alamat_domisili
         ]);
 
         Atlet::create([
@@ -357,7 +363,7 @@ class AtletController extends Controller
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
             'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
-            'data.no_kk' => 'required | unique:profil,no_kk,' . $profil->id . ',id',
+            'data.no_kk' => 'required',
             'data.tempat_lahir' => 'required',
             'data.tanggal_lahir' => 'required',
             'data.jenis_kelamin' => 'required',
@@ -375,7 +381,6 @@ class AtletController extends Controller
             'data.golongan_darah' => 'required',
             'data.kondisi_kesehatan' => 'required',
             'data.cabor_id' => 'required',
-            'data.pelatih_id' => 'required',
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -449,6 +454,12 @@ class AtletController extends Controller
             'golongan_darah' => $request->data['golongan_darah'],
             'foto' => $foto,
             'foto_ktp' => $foto_ktp,
+            'no_bpjs_kesehatan' => $request->data['no_bpjs_kes'],
+            'no_bpjs_ketenagakerjaan' => $request->data['no_bpjs_naker'],
+            'ukuran_baju' => $request->data['ukuran_baju'],
+            'ukuran_sepatu' => $request->data['ukuran_sepatu'],
+            'ukuran_training_spek' => $request->data['ukuran_training_spek'],
+            'alamat_domisili' => $request->data['alamat_domisili']
         ]);
 
         $atlet->update([

@@ -62,6 +62,12 @@ class ProfilController extends Controller
             'golongan_darah' => $request->golongan_darah,
             'foto' => $request->foto,
             'foto_ktp' => $request->foto_ktp,
+            'no_bpjs_kesehatan' => $request->nomor_bpjs_kes,
+            'no_bpjs_ketenagakerjaan' => $request->nomor_bpjs_naker,
+            'ukuran_baju' => $request->ukuran_baju,
+            'ukuran_sepatu' => $request->ukuran_sepatu,
+            'ukuran_training_spek' => $request->ukuran_training_spek,
+            'alamat_domisili' => $request->alamat_domisili
         ]);
 
         return to_route('profile.show')->with('success', 'Profil berhasil ditambahkan');

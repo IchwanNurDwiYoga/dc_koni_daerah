@@ -114,15 +114,6 @@ const eventNama = ref('')
 const caborNama = ref('')
 const nomorPertandinganNama = ref('')
 const faseNama = ref('')
-const atlet = ref([])
-const selectedAtlet = ref([])
-
-
-const selectedEventNama = ref('')
-const selectedCaborNama = ref('')
-const selectedNomorPertandinganNama = ref('')
-const selectedFaseNama = ref('')
-const selectedAtletNama = ref([])
 
 const changeEvent = (event, item) => {
     // dont submit form when button click changeEvent
@@ -161,153 +152,17 @@ const dateFormat = (date) => {
     return new Date(date).toLocaleDateString('id-ID', options)
 }
 
-const changeCabor = (event,item) => {
-    event.preventDefault()
-    caborSelected.value = item.id
-    form.cabor = item.id
-    caborNama.value = item.nama
-    form.nomor_pertandingan = ''
-    nomorPertandingan.value = ''
-    nomorPertandinganNama.value = ''
-    form.fase = ''
-    faseNama.value = ''
-    form.medali = ''
-    form.atlet_id = ''
-
-    // remove all checked checkbox-atlet
-    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
-    checkboxes.forEach((checkbox) => {
-        checkbox.checked = false
-    })
-
-    const dropdown = document.querySelector('#dropdownSearch2')
-    dropdown.classList.remove('show')
-    dropdown.classList.add('hidden')
-    axios.get(`/getNomorPertandingan/${eventSelected.value}/${caborSelected.value}`)
-        .then((response) => {
-            nomorPertandingan.value = response.data
-        })
-        .catch((error) => {
-            console.log(error)
-        })
-
-    axios.get(`/getAtlet/${caborSelected.value}`)
-        .then((response) => {
-            atlet.value = response.data
-        })
-        .catch((error) => {
-            console.log(error)
-        })
-
-}
-
-const getAtletAwarded = (atlet_id) => {
-    selectedAtletNama.value = []
-    for(let i = 0; i < atlet_id.length; i++){
-        axios.get(`/getAtletAwarded/${atlet_id[i]}`)
-            .then((response) => {
-                selectedAtletNama.value.push(response.data[0])
-            })
-            .catch((error) => {
-                console.log(error)
-            })
-    }
-}
-
 const formatMoney = (nominal) => {
     return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(nominal)
 }
 
-const resetAtlet = (event) => {
-    event.preventDefault()
-    form.atlet_id = ''
-    selectedAtlet.value = []
-    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
-    checkboxes.forEach((checkbox) => {
-        checkbox.checked = false
-    })
-}
-
-const addAtlet = (event) => {
-    event.preventDefault()
-    const dropdown = document.querySelector('#dropdownSearch3')
-    dropdown.classList.remove('show')
-    dropdown.classList.add('hidden')
-
-    // get all checked checkbox-atlet and push to array
-    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
-    checkboxes.forEach((checkbox) => {
-        if(checkbox.checked){
-            selectedAtlet.value.push(parseInt(checkbox.id.split('-')[2]))
-        }
-    })
-    form.atlet_id = selectedAtlet.value
-}
-
 const cariEvent = ref('')
-const cariCabor = ref('')
-const cariAtlet = ref('')
-
-const filteredAtlet = computed(() => {
-    return atlet.value.filter((item) => {
-        return item.profil.nama.toLowerCase().includes(cariAtlet.value.toLowerCase())
-    })
-})
-
-
-const filteredCabor = computed(() => {
-    return props.cabor.filter((item) => {
-        return item.nama.toLowerCase().includes(cariCabor.value.toLowerCase())
-    })
-})
-
 
 const filteredEvent = computed(() => {
     return props.event.filter((item) => {
         return item.nama.toLowerCase().includes(cariEvent.value.toLowerCase())
     })
 })
-
-
-
-const initModal = (targetEl) => {
-    modal.value = new Modal(targetEl, {
-        backdropClass: 'bg-gray-900 bg-opacity-50',
-        closable: false,
-        onShow: () => {
-        },
-        onHide: () => {
-        },
-    })
-    return modal.value
-}
-
-const createModal = () => {
-    const targetEl = document.querySelector('#create-product-modal')
-    const modal = initModal(targetEl)
-    modal.show()
-}
-
-const deleteModal = (field) =>{
-    selectedData.value = field
-    const targetEl = document.querySelector('#delete-modal')
-    const modal = initModal(targetEl)
-    modal.show()
-}
-
-const deleteData = (id) => {
-    router.delete(`/achievement/${id}`,
-        {
-            onSuccess: () => {
-                closeModal()
-            },
-            onError: (e) => {
-                console.log(e)
-            }
-        }
-    )
-}
-
 
 const getTotalPembinaanPerTahun = () => {
     const tahun = props.pembinaan.map((item) => {
@@ -624,6 +479,14 @@ const download = ((field) => {
                                         <div class="px-4 py-2">{{data.profil.no_kk}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Nomor BPJS Kesehatan</div>
+                                        <div class="px-4 py-2">{{data.profil.no_bpjs_kesehatan}}</div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Nomor BPJS Ketengagakerjaan</div>
+                                        <div class="px-4 py-2">{{data.profil.no_bpjs_ketenagakerjaan}}</div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Jenis Kelamin</div>
                                         <div class="px-4 py-2">{{data.profil.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan'}}</div>
                                     </div>
@@ -650,6 +513,10 @@ const download = ((field) => {
                                         <div class="px-4 py-2">{{data.profil.alamat}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Alamat Domisili</div>
+                                        <div class="px-4 py-2">{{data.profil.alamat_domisili}}</div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Status</div>
                                         <div class="px-4 py-2">{{data.profil.status}}</div>
                                     </div>
@@ -659,7 +526,7 @@ const download = ((field) => {
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Tanggal Lahir</div>
-                                        <div class="px-4 py-2">{{data.profil.tanggal_lahir}}</div>
+                                        <div class="px-4 py-2">{{dateFormat(data.profil.tanggal_lahir)}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Tempat Lahir</div>
@@ -672,6 +539,18 @@ const download = ((field) => {
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Berat Badan</div>
                                         <div class="px-4 py-2">{{data.profil.berat}} kg</div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Ukuran Baju</div>
+                                        <div class="px-4 py-2">{{data.profil.ukuran_baju}} </div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Ukuran Sepatu</div>
+                                        <div class="px-4 py-2">{{data.profil.ukuran_sepatu}}</div>
+                                    </div>
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Ukuran Training Spek</div>
+                                        <div class="px-4 py-2">{{data.profil.ukuran_training_spek}}</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Kondisi Kesehatan</div>
@@ -1110,52 +989,6 @@ const download = ((field) => {
                                 </div>
 
                             </div>
-                            <!-- <div> -->
-                            <!--     <label -->
-                            <!--         for="cabor" -->
-                            <!--         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white" -->
-                            <!--         > -->
-                            <!--         Pilih Cabor -->
-                            <!--     </label> -->
-                            <!---->
-                            <!--     <button -->
-                            <!--         :disabled="form.event == ''" -->
-                            <!--         id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch2" data-dropdown-placement="bottom" -->
-                            <!--         class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" -->
-                            <!--         :class="{ -->
-                            <!--             'disabled-link': form.event == '' -->
-                            <!--         }" -->
-                            <!--         type="button"> -->
-                            <!--         {{form.cabor == '' ? 'Pilih cabor' : caborNama}} -->
-                            <!--         <IconChevronDown class="w-4 h-4 ml-1.5" /> -->
-                            <!--     </button> -->
-                            <!---->
-                            <!--     <div id="dropdownSearch2" class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700"> -->
-                            <!--         <div class="p-3"> -->
-                            <!--           <label for="input-group-search" class="sr-only">Cari</label> -->
-                            <!--           <div class="relative"> -->
-                            <!--             <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none"> -->
-                            <!--               <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20"> -->
-                            <!--                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/> -->
-                            <!--               </svg> -->
-                            <!--             </div> -->
-                            <!--             <input v-model="cariCabor" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari cabor"> -->
-                            <!--           </div> -->
-                            <!--         </div> -->
-                            <!--         <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton"> -->
-                            <!--           <li v-for="item in filteredCabor"> -->
-                            <!--             <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600"> -->
-                            <!--               <button -->
-                            <!--                 @click="changeCabor($event, item)" -->
-                            <!--                 class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300" -->
-                            <!--                   > -->
-                            <!--                     {{item.nama}} -->
-                            <!--               </button> -->
-                            <!--             </div> -->
-                            <!--           </li> -->
-                            <!--         </ul> -->
-                            <!--     </div> -->
-                            <!-- </div> -->
                             <div>
                                 <label
                                     for="nomor-pertandingan"
@@ -1229,58 +1062,6 @@ const download = ((field) => {
                                     </option>
                                 </select>
                             </div>
-                            <!-- <div> -->
-                            <!--     <label -->
-                            <!--         for="atlet" -->
-                            <!--         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white" -->
-                            <!--         > -->
-                            <!--         Pilih Atlet -->
-                            <!--     </label> -->
-                            <!---->
-                            <!--     <button -->
-                            <!--         @click="resetAtlet" -->
-                            <!--         :disabled="form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == ''" -->
-                            <!--         id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch3" data-dropdown-placement="bottom" -->
-                            <!--         class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" -->
-                            <!--         :class="{ -->
-                            <!--             'disabled-link': form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == '' -->
-                            <!--         }" -->
-                            <!--         type="button"> -->
-                            <!--         {{form.atlet_id == '' ? 'Pilih atlet' : selectedAtlet.length + ` atlet dipilih`}} -->
-                            <!--         <IconChevronDown class="w-4 h-4 ml-1.5" /> -->
-                            <!--     </button> -->
-                            <!---->
-                            <!--     <div id="dropdownSearch3" class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700"> -->
-                            <!--         <div class="p-3"> -->
-                            <!--           <label for="input-group-search" class="sr-only">Cari</label> -->
-                            <!--           <div class="relative"> -->
-                            <!--             <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none"> -->
-                            <!--               <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20"> -->
-                            <!--                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/> -->
-                            <!--               </svg> -->
-                            <!--             </div> -->
-                            <!--             <input v-model="cariAtlet" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari atlet"> -->
-                            <!--           </div> -->
-                            <!--         </div> -->
-                            <!--         <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton"> -->
-                            <!--           <li v-for="item in filteredAtlet"> -->
-                            <!--             <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600"> -->
-                            <!--                 <input :id="`checkbox-atlet-${item.id}`" -->
-                            <!--                 type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"> -->
-                            <!--               <label -->
-                            <!--                   :for="`checkbox-atlet-${item.id}`" -->
-                            <!--                   class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">{{item.profil.nama}}</label> -->
-                            <!--             </div> -->
-                            <!--           </li> -->
-                            <!--         </ul> -->
-                            <!--         <button -->
-                            <!--             @click="addAtlet($event)" -->
-                            <!--             class="flex w-full items-center p-3 text-sm font-medium text-green-600 border-t border-gray-200 rounded-b-lg bg-gray-50 dark:border-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-red-500 hover:underline"> -->
-                            <!--             <IconUserPlus class="w-4 h-4 me-2" /> -->
-                            <!--           Tambah atlet -->
-                            <!--       </button> -->
-                            <!--     </div> -->
-                            <!-- </div> -->
                         </div>
                         <div
                             class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4"

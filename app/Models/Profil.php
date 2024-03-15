@@ -41,6 +41,12 @@ class Profil extends Model
         'golongan_darah',
         'foto',
         'foto_ktp',
+        'no_bpjs_kesehatan',
+        'no_bpjs_ketenagakerjaan',
+        'ukuran_baju',
+        'ukuran_sepatu',
+        'ukuran_training_spek',
+        'alamat_domisili'
     ];
 
     protected $casts = [
