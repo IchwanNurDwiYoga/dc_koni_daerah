@@ -317,22 +317,231 @@
             <div v-if="chartKosongCabor" class="flex justify-center items-center h-32">
                 Belum ada data pembinaan
             </div>
-
-            <!-- <div class="grid grid-cols-1 items-center border-gray-200 border-t
-            dark:border-gray-700 justify-between mt-2.5"> -->
-            <!-- <div class="pt-5"> -->
-            <!-- <a href="#" class="px-5 py-2.5 text-sm font-medium text-white inline-flex
-            items-center bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none
-            focus:ring-blue-300 rounded-lg text-center dark:bg-blue-600
-            dark:hover:bg-blue-700 dark:focus:ring-blue-800"> -->
-            <!-- <IconFileDescription class="w-4 h-4 mr-2.5" /> -->
-            <!-- View full report -->
-            <!-- </a> -->
-            <!-- </div> -->
-            <!-- </div> -->
         </div>
     </div>
-    <!-- Tabel Perolehan medali -->
+
+    <div class="mt-8 col-span-12 rounded-lg shadow bg-white py-6  xl:col-span-8">
+        <div class="p-8 w-full bg-white dark:bg-gray-800 ">
+            <div class="flex justify-center items-center w-full">
+                <div class="flex-col items-center">
+                    <div class="flex items-center mb-1">
+                        <h5 class="text-xl font-bold leading-none text-gray-900 dark:text-white mr-1">Perolehan Medali TOP 10 Atlet Semua Event</h5>
+                    </div>
+                </div>
+            </div>
+            <!-- - TODO: <04-12-23, column chart perolehan medali belum > - -->
+            <div v-show="!chartKosong" id="column-chart-top-10-all-events" class="mt-10"></div>
+            <div class="flex justify-center items-center mt-6" v-if="chartKosong">Tidak ada data perolehan</div>
+        </div>
+    </div>
+
+    <div class="mt-8 col-span-12 rounded-lg shadow bg-white py-6  xl:col-span-8">
+        <div class="p-8 w-full bg-white dark:bg-gray-800 ">
+            <div class="flex justify-center items-center w-full">
+                <div class="flex-col items-center">
+                    <div class="flex items-center mb-1">
+                        <h5 class="text-xl font-bold leading-none text-gray-900 dark:text-white mr-1">Data Perolehan Medali Cabor pada Event
+                            {{selectedEvent.nama ? selectedEvent.nama : recentEvent.nama ?? '-'}}</h5>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="grid grid-cols-1 items-center border-gray-200 border-b dark:border-gray-700 justify-between">
+                <div class="flex justify-between items-center pt-5">
+                    <!-- - TODO: <05-12-23, > - -->
+                    <button
+                        id="dropdownSearchButton"
+                        data-dropdown-toggle="dropdownSearch"
+                        data-dropdown-placement="bottom"
+                        class="mb-4 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+                        type="button">
+                        Pilih Event
+                        <IconChevronDown class=""/>
+                    </button>
+
+                    <!-- Dropdown menu -->
+                    <div
+                        id="dropdownSearch"
+                        class="z-10 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                        <div class="p-3">
+                            <label for="input-group-search" class="sr-only">Cari</label>
+                            <div class="relative">
+                                <div
+                                    class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                    <IconSearch class="w-4 h-4 text-gray-500 dark:text-gray-400"/>
+                                </div>
+                                <input
+                                    v-model="cariEvent"
+                                    type="text"
+                                    id="input-group-search"
+                                    class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                    placeholder="Cari event">
+                            </div>
+                        </div>
+                        <ul
+                            class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200"
+                            aria-labelledby="dropdownSearchButton">
+                            <li>
+                                <div
+                                    v-if="filteredEvent.length != 0"
+                                    v-for="event in filteredEvent"
+                                    class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                    <button
+                                        @click="setEvent(event)"
+                                        class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">
+                                        {{event.nama}}
+                                    </button>
+                                </div>
+                                <div v-else  class="flex h-32 justify-center items-center">
+                                    Belum ada event
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- - TODO: <04-12-23, column chart perolehan medali belum > - -->
+            <div v-show="!chartKosong" id="column-chart" class="mt-10 overflow-x-auto overflow-y-auto"></div>
+            <div class="flex justify-center items-center mt-6" v-if="chartKosong">Tidak ada data perolehan</div>
+        </div>
+    </div>
+    
+    <div class="grid grid-cols-12 gap-4 md:mt-6 md:gap-6 2xl:mt-7.5 2xl:gap-7.5">
+        <div class="mt-4 col-span-12 xl:col-span-7 text-center">
+            <div class="rounded-lg shadow bg-white px-5 pt-6 pb-2.5 sm:px-7.5 xl:pb-1">
+                <h4 class="text-xl font-bold text-black dark:text-white">
+                    Atlet Berprestasi berdasarkan Cabor pada
+                    {{selectedEvent.nama ? `Event ` + selectedEvent.nama : `Seluruh Event`}}
+                </h4>
+                <div
+                    class="grid grid-cols-1 items-center border-gray-200 border-b dark:border-gray-700 justify-between">
+                    <div class="flex justify-between items-center pt-5">
+                    </div>
+                </div>
+                <div class="mt-0 flex flex-col">
+                    <table
+                    class="table-fixed w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                        <thead
+                            class="text-xs text-center text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                            <tr>
+                            <th scope="col" class="p-4" rowspan="2">Nama</th>
+                            <th scope="col" class="p-4" rowspan="2">Cabang Olahraga</th>
+                            <th scope="col" class="p-4 w-64" colspan="3">Medali</th>
+                        </tr>
+                        <tr class="">
+                            <th scope="col" class="text-yellow-400 p-4 w-0">Emas</th>
+                            <th scope="col" class="text-zinc-400 p-4 w-0">Perak</th>
+                            <th scope="col" class="text-orange-700 p-4 w-0">Perunggu</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                          <tr v-if="filteredTopFive.length === 0"
+                            class="text-center">
+                            <td  colspan="5" class="bg-red-200 font-bold text-black py-10">Belum ada data</td>
+                          </tr>
+                          <tr v-for="top in filteredTopFive"
+                        :key="top.id"
+                        class="text-center"
+                        :class="{'border-b-0': top.id === filteredTopFive[filteredTopFive.length - 1].id}"
+                        >
+                          <td>
+                            <Link
+                            :href="`/athlete/detail/${top.id}`"
+                            class="col-span-8 p-2 font-medium rounded-md hover:text-black">
+                            <div class=" items-center">
+                                <div class="flex-shrink-1">
+                                    <img :src="top.profil.foto_image" alt="football" class="w-14 h-16 mx-9"/>
+                                </div>
+                                <p class="hidden font-medium sm:block">
+                                    {{top.profil.nama}}
+                                </p>
+                            </div>
+                          </Link>
+                          </td>
+                          <td>
+                            <p class="font-bold ">{{top.cabor.nama}}</p>
+                          </td>
+                          <td>
+                            <p class="font-bold text-meta-3 text-yellow-400">{{top.medalCounts.emas ?? 0}}</p>
+                          </td>
+                          <td>
+                            <p class="font-bold text-meta-3 text-slate-400">{{top.medalCounts.perak ?? 0}}</p>
+                          </td>
+                          <td>
+                            <p class="font-bold text-meta-3 text-orange-700">{{top.medalCounts.perunggu ?? 0}}</p>
+                          </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <nav
+                class="flex flex-col md:flex-row justify-between items-start
+                    md:items-center space-y-3 md:space-y-0 p-4"
+                aria-label="Table navigation">
+                <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
+                    Menampilkan
+                    <span class="font-semibold text-gray-900 dark:text-white">
+                        {{
+                    filteredTopFive.length?(currentPageTopFive - 1) * perPageTopFive + 1 : 0 }}
+                        -
+                        {{
+                    filteredTopFive.length ? (currentPageTopFive - 1) * perPageTopFive + filteredTopFive.length : 0 }}
+                    </span>
+                    dari
+                    <span class="font-semibold text-gray-900 dark:text-white"></span>
+                    data
+                </span>
+                <Pagination
+                    :totalPages="totalPagesTopFive"
+                    :perPage="perPageTopFive"
+                    :currentPage="currentPageTopFive"
+                    @pageChanged="onPageTopFiveChanged"/>
+            </nav>
+            </div>
+        </div>
+        <div class="mt-10 col-span-12 xl:col-span-5">
+            <div class=" max-w-3xl mx-auto text-center">
+                <h4 class="mb-6 text-xl font-bold text-black dark:text-white">
+                    Event mendatang
+                </h4>
+                <div class="mt-4">
+                    <Link
+                        href="/event"
+                        class="inline-flex items-center text-lg font-medium text-primary-600 hover:underline dark:text-primary-500">
+                        Lihat seluruh event
+                        <IconArrowRight class="w-4 h-4 ml-1"/>
+                    </Link>
+                </div>
+            </div>
+            <div
+                v-if="event.length !== 0"
+                class="flow-root max-w-3xl mx-auto mt-8 sm:mt-12 lg:mt-16">
+                <div class="-my-4 divide-y divide-gray-200 dark:divide-gray-700">
+                    <div
+                        v-for="ev in event"
+                        :key="ev.id"
+                        class="flex flex-col gap-2 py-4 sm:gap-6 sm:flex-row sm:items-center">
+                        <img :src="ev.foto" alt="event" class="w-22 h-16"/>
+                        <p
+                            class="w-48 text-lg font-normal text-gray-500 sm:text-right dark:text-gray-400 shrink-0">
+                            {{formatDate(ev.tanggal_mulai)}}
+                            -
+                            {{formatDate(ev.tanggal_selesai)}}
+                        </p>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                            {{ev.nama}}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div v-else >
+                <div class="flex justify-center items-center h-32">
+                    Belum ada data
+                </div>
+            </div>
+        </div>
+    </div>
+        <!-- Tabel Perolehan medali -->
     <div class="mt-8 col-span-12 rounded-lg shadow bg-white py-6  xl:col-span-8">
         <div class="p-8 w-full bg-white dark:bg-gray-800 ">
             <div class="flex justify-center items-center w-full">
@@ -545,259 +754,6 @@
             </div>
         </div>
     </div>
-    <div class="mt-8 col-span-12 rounded-lg shadow bg-white py-6  xl:col-span-8">
-        <div class="p-8 w-full bg-white dark:bg-gray-800 ">
-            <div class="flex justify-center items-center w-full">
-                <div class="flex-col items-center">
-                    <div class="flex items-center mb-1">
-                        <h5 class="text-xl font-bold leading-none text-gray-900 dark:text-white mr-1">Data Perolehan Medali Cabor pada Event
-                            {{selectedEvent.nama ? selectedEvent.nama : recentEvent.nama ?? '-'}}</h5>
-                    </div>
-                </div>
-            </div>
-            <div
-                class="grid grid-cols-1 items-center border-gray-200 border-b dark:border-gray-700 justify-between">
-                <div class="flex justify-between items-center pt-5">
-                    <!-- - TODO: <05-12-23, > - -->
-                    <button
-                        id="dropdownSearchButton"
-                        data-dropdown-toggle="dropdownSearch"
-                        data-dropdown-placement="bottom"
-                        class="mb-4 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-                        type="button">
-                        Pilih Event
-                        <IconChevronDown class=""/>
-                    </button>
-
-                    <!-- Dropdown menu -->
-                    <div
-                        id="dropdownSearch"
-                        class="z-10 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
-                        <div class="p-3">
-                            <label for="input-group-search" class="sr-only">Cari</label>
-                            <div class="relative">
-                                <div
-                                    class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
-                                    <IconSearch class="w-4 h-4 text-gray-500 dark:text-gray-400"/>
-                                </div>
-                                <input
-                                    v-model="cariEvent"
-                                    type="text"
-                                    id="input-group-search"
-                                    class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                    placeholder="Cari event"></div>
-                            </div>
-                            <ul
-                                class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200"
-                                aria-labelledby="dropdownSearchButton">
-                                <li>
-                                    <div
-                                        v-if="filteredEvent.length != 0"
-                                        v-for="event in filteredEvent"
-                                        class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
-                                        <button
-                                            @click="setEvent(event)"
-                                            class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">
-                                            {{event.nama}}
-                                        </button>
-                                    </div>
-                                    <div v-else  class="flex h-32 justify-center items-center">
-                                        Belum ada event
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <!-- - TODO: <04-12-23, column chart perolehan medali belum > - -->
-                <div v-show="!chartKosong" id="column-chart" class="mt-10"></div>
-                <div class="flex justify-center items-center mt-6" v-if="chartKosong">Tidak ada data perolehan</div>
-
-            </div>
-
-        </div>
-        <div class="grid grid-cols-12 gap-4 md:mt-6 md:gap-6 2xl:mt-7.5 2xl:gap-7.5">
-            <div class="mt-4 col-span-12 xl:col-span-7 text-center">
-                <div class="rounded-lg shadow bg-white px-5 pt-6 pb-2.5 sm:px-7.5 xl:pb-1">
-                    <h4 class="text-xl font-bold text-black dark:text-white">
-                        Atlet Berprestasi berdasarkan Cabor pada
-                        {{selectedEvent.nama ? `Event ` + selectedEvent.nama : `Seluruh Event`}}
-                    </h4>
-                    <div
-                        class="grid grid-cols-1 items-center border-gray-200 border-b dark:border-gray-700 justify-between">
-                        <div class="flex justify-between items-center pt-5">
-                            <!-- - TODO: <06-12-23, filter by cabor> - -->
-                            <!-- Button -->
-                            <!-- <button -->
-                            <!-- id="dropdownSearchButton1" -->
-                            <!-- data-dropdown-toggle="dropdownSearch1" -->
-                            <!-- data-dropdown-placement="bottom" -->
-                            <!-- class="mb-4 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4
-                            focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5
-                            py-2.5 text-center inline-flex items-center dark:bg-blue-600
-                            dark:hover:bg-blue-700 dark:focus:ring-blue-800" type="button"> -->
-                            <!-- Filter cabor -->
-                            <!-- <IconChevronDown class=""/> -->
-                            <!-- </button> -->
-
-                            <!-- Dropdown menu -->
-                            <!-- <div id="dropdownSearch1" class="z-10 hidden bg-white rounded-lg shadow
-                            w-60 dark:bg-gray-700"> -->
-                            <!-- <div class="p-3"> -->
-                            <!-- <label for="input-group-search" class="sr-only">Cari</label> -->
-                            <!-- <div class="relative"> -->
-                            <!-- <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3
-                            pointer-events-none"> -->
-                            <!-- <IconSearch class="w-4 h-4 text-gray-500 dark:text-gray-400" /> -->
-                            <!-- </div> -->
-                            <!-- <input v-model="filterCabor" type="text" id="input-group-search"
-                            class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300
-                            rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600
-                            dark:border-gray-500 dark:placeholder-gray-400 dark:text-white
-                            dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari event">
-                            -->
-                            <!-- </div> -->
-                            <!-- </div> -->
-                            <!-- <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700
-                            dark:text-gray-200" aria-labelledby="dropdownSearchButton"> -->
-                            <!-- <li> -->
-                            <!-- <div v-for="sport in filteredCabor" class="flex items-center ps-2 rounded
-                            hover:bg-gray-100 dark:hover:bg-gray-600"> -->
-                            <!-- <button @click="changeCabor(sport)" class="w-full py-2 ms-2 text-sm
-                            font-medium text-gray-900 rounded dark:text-gray-300"> -->
-                            <!-- {{sport.nama}} -->
-                            <!-- </button> -->
-                            <!-- </div> -->
-                            <!-- </li> -->
-                            <!-- </ul> -->
-                            <!-- </div> -->
-                        </div>
-                    </div>
-                    <div class="mt-0 flex flex-col">
-                        <table
-                        class="table-fixed w-full text-sm text-left text-gray-500 dark:text-gray-400">
-                            <thead
-                                class="text-xs text-center text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
-                                <tr>
-                                <th scope="col" class="p-4" rowspan="2">Nama</th>
-                                <th scope="col" class="p-4" rowspan="2">Cabang Olahraga</th>
-                                <th scope="col" class="p-4 w-64" colspan="3">Medali</th>
-                            </tr>
-                            <tr class="">
-                                <th scope="col" class="text-yellow-400 p-4 w-0">Emas</th>
-                                <th scope="col" class="text-zinc-400 p-4 w-0">Perak</th>
-                                <th scope="col" class="text-orange-700 p-4 w-0">Perunggu</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                              <tr v-if="filteredTopFive.length === 0"
-                                class="text-center">
-                                <td  colspan="5" class="bg-red-200 font-bold text-black py-10">Belum ada data</td>
-                              </tr>
-                              <tr v-for="top in filteredTopFive"
-                            :key="top.id"
-                            class="text-center"
-                            :class="{'border-b-0': top.id === filteredTopFive[filteredTopFive.length - 1].id}"
-                            >
-                              <td>
-                                <Link
-                                :href="`/athlete/detail/${top.id}`"
-                                class="col-span-8 p-2 font-medium rounded-md hover:text-black">
-                                <div class=" items-center">
-                                    <div class="flex-shrink-1">
-                                        <img :src="top.profil.foto_image" alt="football" class="w-14 h-16 mx-9"/>
-                                    </div>
-                                    <p class="hidden font-medium sm:block">
-                                        {{top.profil.nama}}
-                                    </p>
-                                </div>
-                              </Link>
-                              </td>
-                              <td>
-                                <p class="font-bold ">{{top.cabor.nama}}</p>
-                              </td>
-                              <td>
-                                <p class="font-bold text-meta-3 text-yellow-400">{{top.medalCounts.emas ?? 0}}</p>
-                              </td>
-                              <td>
-                                <p class="font-bold text-meta-3 text-slate-400">{{top.medalCounts.perak ?? 0}}</p>
-                              </td>
-                              <td>
-                                <p class="font-bold text-meta-3 text-orange-700">{{top.medalCounts.perunggu ?? 0}}</p>
-                              </td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <nav
-                    class="flex flex-col md:flex-row justify-between items-start
-                        md:items-center space-y-3 md:space-y-0 p-4"
-                    aria-label="Table navigation">
-                    <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
-                        Menampilkan
-                        <span class="font-semibold text-gray-900 dark:text-white">
-                            {{
-                        filteredTopFive.length?(currentPageTopFive - 1) * perPageTopFive + 1 : 0 }}
-                            -
-                            {{
-                        filteredTopFive.length ? (currentPageTopFive - 1) * perPageTopFive + filteredTopFive.length : 0 }}
-                        </span>
-                        dari
-                        <span class="font-semibold text-gray-900 dark:text-white"></span>
-                        data
-                    </span>
-                    <Pagination
-                        :totalPages="totalPagesTopFive"
-                        :perPage="perPageTopFive"
-                        :currentPage="currentPageTopFive"
-                        @pageChanged="onPageTopFiveChanged"/>
-                </nav>
-                </div>
-            </div>
-            <div class="mt-10 col-span-12 xl:col-span-5">
-                <div class=" max-w-3xl mx-auto text-center">
-                    <h4 class="mb-6 text-xl font-bold text-black dark:text-white">
-                        Event mendatang
-                    </h4>
-
-                    <div class="mt-4">
-                        <Link
-                            href="/event"
-                            class="inline-flex items-center text-lg font-medium text-primary-600 hover:underline dark:text-primary-500">
-                            Lihat seluruh event
-                            <IconArrowRight class="w-4 h-4 ml-1"/>
-                        </Link>
-                    </div>
-                </div>
-
-                <div
-                    v-if="event.length !== 0"
-                    class="flow-root max-w-3xl mx-auto mt-8 sm:mt-12 lg:mt-16">
-                    <div class="-my-4 divide-y divide-gray-200 dark:divide-gray-700">
-                        <div
-                            v-for="ev in event"
-                            :key="ev.id"
-                            class="flex flex-col gap-2 py-4 sm:gap-6 sm:flex-row sm:items-center">
-                            <img :src="ev.foto" alt="event" class="w-22 h-16"/>
-                            <p
-                                class="w-48 text-lg font-normal text-gray-500 sm:text-right dark:text-gray-400 shrink-0">
-                                {{formatDate(ev.tanggal_mulai)}}
-                                -
-                                {{formatDate(ev.tanggal_selesai)}}
-                            </p>
-                            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                                {{ev.nama}}
-                            </h3>
-                        </div>
-                    </div>
-                </div>
-                <div v-else >
-                    <div class="flex justify-center items-center h-32">
-                        Belum ada data
-                    </div>
-                </div>
-            </div>
-        </div>
     </Layout>
 </template>
 
@@ -838,6 +794,7 @@ const props = defineProps({
   totalPembinaan: Number,
   cabor: Array,
   jenisEvent: Object,
+  topTenAllEvents: Object
 })
 
 onMounted(() => {
@@ -873,6 +830,12 @@ const getTopFiveAthlete = (event_id) =>{
         .catch((error) => {
             console.log(error)
         })
+}
+
+const topTenAthleteAllEvents = ref([]);
+
+const getTopTenAthlete = () => {
+  
 }
 
 const selectedEvent = ref({
@@ -958,6 +921,7 @@ const chartPembinaan = ref(null)
 
 const chartKosong = ref(false)
 const chartKosongCabor = ref(false)
+const chartKosongTop10AllEvent = ref(false)
 
 const totalPembinaanPerCabor = ref(0)
 
@@ -1151,7 +1115,14 @@ const getTotalWasitPerCabor = () => {
     })
 }
 
+const getNamaTopTenAtletAllEvents = () => {
+  return usePage().props.topTenAllEvents.map((sport) => {
+    return sport.profil.nama
+  })
+}
+
 const chartMedali = ref(null)
+const chartMedaliTop10AllEvents = ref(null)
 
 const formatMoney = (nominal) => {
     return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(nominal)
@@ -1245,18 +1216,18 @@ const renderCharts = (data) =>{
       series: [
         {
           name: "Emas",
-          color: "#FDBA8C",
+          color: "#e3a00a",
           data: getTotalMedaliPerCabor(data, 'emas'),
         },
         {
           name: "Perak",
           data: getTotalMedaliPerCabor(data, 'perak'),
-          color: "#16BDCA",
+          color: "#CCCCCC",
         },
         {
           name: "Perunggu",
           data: getTotalMedaliPerCabor(data, 'perunggu'),
-          color: "#9061F9",
+          color: "#b43a0f",
         },
       ],
       chart: {
@@ -1264,15 +1235,15 @@ const renderCharts = (data) =>{
           enabled: false,
         },
         type: "bar",
-        width: "100%",
-        height: 800,
+        width: 3000,
+        height: 400,
         toolbar: {
           show: true,
         }
       },
       plotOptions: {
         bar: {
-          horizontal: true,
+          horizontal: false,
           columnWidth: "100%",
           borderRadiusApplication: "end",
           borderRadius: 6,
@@ -1284,6 +1255,14 @@ const renderCharts = (data) =>{
       legend: {
         show: true,
         position: "bottom",
+        horizontalAlign: 'canter',
+        fontSize: '18px',
+        onItemClick: {
+          toggleDataSeries: true
+        },
+        onItemHover: {
+          highlightDataSeries: true
+        },
       },
       dataLabels: {
         enabled: false,
@@ -1321,6 +1300,7 @@ const renderCharts = (data) =>{
             
             fontFamily: "Inter, sans-serif",
             cssClass: 'text-lg font-bold',
+        fontSize: '18px',
           }
         }
       },
@@ -1342,6 +1322,153 @@ const renderCharts = (data) =>{
         chartMedali.value = new ApexCharts(document.getElementById("column-chart"), optionsColumn);
 
         chartMedali.value.render();
+    }
+
+    const optionsColumnTop10AllEvents = {
+      colors: ["#1A56DB", "#FDBA8C", "#DDD"],
+      series: [
+        {
+          name: "Emas",
+          color: "#e3a00a",
+          data: [
+          props.topTenAllEvents[0].medalCounts.emas >= 1 ? props.topTenAllEvents[0].medalCounts.emas : '0',
+          props.topTenAllEvents[1].medalCounts.emas >= 1 ? props.topTenAllEvents[1].medalCounts.emas : '0',
+          props.topTenAllEvents[2].medalCounts.emas >= 1 ? props.topTenAllEvents[2].medalCounts.emas : '0',
+          props.topTenAllEvents[3].medalCounts.emas >= 1 ? props.topTenAllEvents[3].medalCounts.emas : '0',
+          props.topTenAllEvents[4].medalCounts.emas >= 1 ? props.topTenAllEvents[4].medalCounts.emas : '0',
+          props.topTenAllEvents[5].medalCounts.emas >= 1 ? props.topTenAllEvents[5].medalCounts.emas : '0',
+          props.topTenAllEvents[6].medalCounts.emas >= 1 ? props.topTenAllEvents[6].medalCounts.emas : '0',
+          props.topTenAllEvents[7].medalCounts.emas >= 1 ? props.topTenAllEvents[7].medalCounts.emas : '0',
+          props.topTenAllEvents[8].medalCounts.emas >= 1 ? props.topTenAllEvents[8].medalCounts.emas : '0',
+          props.topTenAllEvents[9].medalCounts.emas >= 1 ? props.topTenAllEvents[9].medalCounts.emas : '0',
+          ],
+        },
+        {
+          name: "Perak",
+          data: [
+          props.topTenAllEvents[0].medalCounts.perak >= 1 ? props.topTenAllEvents[0].medalCounts.perak : '0',
+          props.topTenAllEvents[1].medalCounts.perak >= 1 ? props.topTenAllEvents[1].medalCounts.perak : '0',
+          props.topTenAllEvents[2].medalCounts.perak >= 1 ? props.topTenAllEvents[2].medalCounts.perak : '0',
+          props.topTenAllEvents[3].medalCounts.perak >= 1 ? props.topTenAllEvents[3].medalCounts.perak : '0',
+          props.topTenAllEvents[4].medalCounts.perak >= 1 ? props.topTenAllEvents[4].medalCounts.perak : '0',
+          props.topTenAllEvents[5].medalCounts.perak >= 1 ? props.topTenAllEvents[5].medalCounts.perak : '0',
+          props.topTenAllEvents[6].medalCounts.perak >= 1 ? props.topTenAllEvents[6].medalCounts.perak : '0',
+          props.topTenAllEvents[7].medalCounts.perak >= 1 ? props.topTenAllEvents[7].medalCounts.perak : '0',
+          props.topTenAllEvents[8].medalCounts.perak >= 1 ? props.topTenAllEvents[8].medalCounts.perak : '0',
+          props.topTenAllEvents[9].medalCounts.perak >= 1 ? props.topTenAllEvents[9].medalCounts.perak : '0',
+
+          ],
+          color: "#CCCCCC",
+        },
+        {
+          name: "Perunggu",
+          data: [
+          props.topTenAllEvents[0].medalCounts.perunggu >= 1 ? props.topTenAllEvents[0].medalCounts.perunggu : '0',
+          props.topTenAllEvents[1].medalCounts.perunggu >= 1 ? props.topTenAllEvents[1].medalCounts.perunggu : '0',
+          props.topTenAllEvents[2].medalCounts.perunggu >= 1 ? props.topTenAllEvents[2].medalCounts.perunggu : '0',
+          props.topTenAllEvents[3].medalCounts.perunggu >= 1 ? props.topTenAllEvents[3].medalCounts.perunggu : '0',
+          props.topTenAllEvents[4].medalCounts.perunggu >= 1 ? props.topTenAllEvents[4].medalCounts.perunggu : '0',
+          props.topTenAllEvents[5].medalCounts.perunggu >= 1 ? props.topTenAllEvents[5].medalCounts.perunggu : '0',
+          props.topTenAllEvents[6].medalCounts.perunggu >= 1 ? props.topTenAllEvents[6].medalCounts.perunggu : '0',
+          props.topTenAllEvents[7].medalCounts.perunggu >= 1 ? props.topTenAllEvents[7].medalCounts.perunggu : '0',
+          props.topTenAllEvents[8].medalCounts.perunggu >= 1 ? props.topTenAllEvents[8].medalCounts.perunggu : '0',
+          props.topTenAllEvents[9].medalCounts.perunggu >= 1 ? props.topTenAllEvents[9].medalCounts.perunggu : '0',
+          ],
+          color: "#b43a0f",
+        },
+      ],
+      chart: {
+        sparkline: {
+          enabled: false,
+        },
+        type: "bar",
+        width: '100%',
+        height: 400,
+        toolbar: {
+          show: true,
+        }
+      },
+      plotOptions: {
+        bar: {
+          horizontal: false,
+          columnWidth: "100%",
+          borderRadiusApplication: "end",
+          borderRadius: 6,
+          dataLabels: {
+            position: "top",
+          },
+        },
+      },
+      legend: {
+        show: true,
+        position: "bottom",
+        horizontalAlign: 'center',
+        fontSize: '18px',
+        onItemClick: {
+          toggleDataSeries: true
+        },
+        onItemHover: {
+          highlightDataSeries: true
+        },
+      },
+      dataLabels: {
+        enabled: false,
+      },
+      tooltip: {
+        shared: true,
+        intersect: false,
+        formatter: function (value) {
+          return "" + value
+        }
+      },
+      xaxis: {
+        labels: {
+          show: true,
+          style: {
+            fontFamily: "Inter, sans-serif",
+            cssClass: 'text-xs font-normal fill-gray-500 dark:fill-gray-400'
+          },
+          formatter: function(value) {
+            return "" + value
+          }
+        },
+        categories: getNamaTopTenAtletAllEvents(),
+        axisTicks: {
+          show: true,
+        },
+        axisBorder: {
+          show: true,
+        },
+      },
+      yaxis: {
+        labels: {
+          show: true,
+              style: {
+            
+            fontFamily: "Inter, sans-serif",
+            cssClass: 'text-lg font-bold',
+        fontSize: '18px',
+          }
+        }
+      },
+      grid: {
+        show: true,
+        strokeDashArray: 4,
+        padding: {
+          left: 2,
+          right: 2,
+          top: -20
+        },
+      },
+      fill: {
+        opacity: 1,
+      }
+    }
+
+    if(document.getElementById("column-chart-top-10-all-events") ) {
+        chartMedaliTop10AllEvents.value = new ApexCharts(document.getElementById("column-chart-top-10-all-events"), optionsColumnTop10AllEvents);
+
+      chartMedaliTop10AllEvents.value.render();
     }
 
     const getChartOptionsPiePekerjaan = (data) => {

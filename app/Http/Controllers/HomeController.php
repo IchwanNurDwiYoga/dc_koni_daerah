@@ -47,6 +47,10 @@ class HomeController extends Controller
 
         $cabor = Cabor::all();
 
+        $getTopTenAllEvents = $this->getTopTenAllEvents();
+
+        // return response()->json($getTopTenAllEvents);
+
         return Inertia::render('Home',[
             'sports' => $sports,
             'athlete' => $athlete,
@@ -63,7 +67,8 @@ class HomeController extends Controller
             'pembinaanPerTahun' => $pembinaanPerTahun,
             'totalPembinaan' => $totalPembinaan,
             'cabor' => $cabor,
-            'jenisEvent' => $jenis
+            'jenisEvent' => $jenis,
+            'topTenAllEvents' => $getTopTenAllEvents,
         ]);
     }
 
@@ -188,6 +193,54 @@ class HomeController extends Controller
         return $athArr->values()->all();
     }
 
+    public function getTopTenAllEvents()
+    {
+        $medals = ['emas', 'perak', 'perunggu'];
+        $medalCounts = [];
+
+        foreach ($medals as $medal) {
+            if (isset($eventId)) {
+                $allMedals = Prestasi::where('medali', $medal)->where('event_id', $eventId)->get();
+            }else{
+                $allMedals = Prestasi::where('medali', $medal)->get();
+            }
+
+            foreach ($allMedals as $medalRecord) {
+                foreach ($medalRecord->atlet_id as $athleteId) {
+                    $medalCounts[$athleteId][$medal] = isset($medalCounts[$athleteId][$medal]) ? $medalCounts[$athleteId][$medal] + 1 : 1;
+                }
+            }
+        }
+
+        $topTenAthlete = collect($medalCounts)
+            ->sortByDesc(function ($ath) {
+                return $ath['emas'] ?? 0;
+            })
+            ->take(10)
+            ->toArray();
+
+        $athleteIds = array_keys($topTenAthlete);
+
+
+        $athletes = Atlet::whereIn('id', $athleteIds)->with('cabor', 'profil')->get();
+
+
+        foreach ($athletes as $ath) {
+            $athleteId = $ath->id;
+
+            if (isset($topTenAthlete[$athleteId])) {
+                $medalCounts = $topTenAthlete[$athleteId];
+                $ath->medalCounts = $medalCounts;
+            }
+        }
+
+        $athArr = $athletes->sortByDesc(function ($ath) {
+            return $ath->medalCounts['emas'] ?? 0;
+        });
+
+        return $athArr->values()->all();
+    }
+
     public function getRecentEvent()
     {
             return Event::where('tanggal_mulai', '<=', date('Y-m-d'))->orderBy('tanggal_selesai', 'desc')->first();
@@ -263,6 +316,7 @@ class HomeController extends Controller
         // Return the total medals array
         return $totalMedals;
     }
+    
     public function getTotalMedaliJenisEvent($id = null): array
     {
         // Get all cabang olahraga
