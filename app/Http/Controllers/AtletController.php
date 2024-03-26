@@ -46,23 +46,9 @@ class AtletController extends Controller
             'nama' => 'required',
             'nik' => 'required | unique:profil,nik',
             'nomor_kartu_keluarga' => 'required',
-            'tempat_lahir' => 'required',
-            'tanggal_lahir' => 'required',
-            'jenis_kelamin' => 'required',
-            'status' => 'required',
-            'agama' => 'required',
-            'pekerjaan' => 'required',
-            'tinggi' => 'required',
-            'berat' => 'required',
-            'email' => 'required',
-            'nomor_hp' => 'required',
-            'alamat' => 'required',
-            'kabupaten' => 'required',
-            'provinsi' => 'required',
-            'pendidikan_terakhir' => 'required',
-            'golongan_darah' => 'required',
-            'kondisi_kesehatan' => 'required',
             'cabor_id' => 'required',
+            'alamat_domisili' => 'required'
+
         ]);
 
         $validator->getTranslator()->setLocale('id');
@@ -364,23 +350,8 @@ class AtletController extends Controller
             'data.nama' => 'required',
             'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
             'data.no_kk' => 'required',
-            'data.tempat_lahir' => 'required',
-            'data.tanggal_lahir' => 'required',
-            'data.jenis_kelamin' => 'required',
-            'data.status' => 'required',
-            'data.agama' => 'required',
-            'data.pekerjaan' => 'required',
-            'data.tinggi' => 'required',
-            'data.berat' => 'required',
-            'data.email' => 'required',
-            'data.nomor_hp' => 'required',
-            'data.alamat' => 'required',
-            'data.kabupaten' => 'required',
-            'data.provinsi' => 'required',
-            'data.pendidikan_terakhir' => 'required',
-            'data.golongan_darah' => 'required',
-            'data.kondisi_kesehatan' => 'required',
             'data.cabor_id' => 'required',
+            'data.alamat_domisili' => 'required'
         ]);
 
         $validator->getTranslator()->setLocale('id');
