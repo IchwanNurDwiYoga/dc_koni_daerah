@@ -117,6 +117,8 @@ class AtletController extends Controller
 
         Atlet::create([
             'profil_id' => $profil->id,
+            'provinsi_latihan'=>$request->provinsi_latihan,
+            'kabupaten_latihan'=>$request->kabupaten_latihan,
             'kondisi_kesehatan' => $request->kondisi_kesehatan,
             'cabor_id' => $request->cabor_id,
             'pelatih_id' => $request->pelatih_id,
@@ -345,6 +347,7 @@ class AtletController extends Controller
      */
     public function update(Request $request, $id)
     {
+
         $atlet = Atlet::find($id);
         $profil = Profil::find($atlet->profil_id);
 
@@ -436,6 +439,8 @@ class AtletController extends Controller
         ]);
 
         $atlet->update([
+            'provinsi_latihan'=>$request->data['provinsi_latihan'],
+            'kabupaten_latihan'=>$request->data['kabupaten_latihan'],
             'kondisi_kesehatan' => $request->data['kondisi_kesehatan'],
             'cabor_id' => $request->data['cabor_id'],
             'pelatih_id' => $request->data['pelatih_id'],
