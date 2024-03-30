@@ -253,7 +253,7 @@
                                     </td>
                                     <td scope="row"
                                         class="flex flex-col px-4 py-3  text-gray-900 whitespace-nowrap dark:text-white">
-                                        <div class="flex items-center mr-3">
+                                        <div class="mr-3 font-bold text-base">
                                             {{ field.kegiatan }}
                                         </div>
                                         <div class="text-[10px] ">
