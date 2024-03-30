@@ -90,7 +90,8 @@ const props = defineProps({
     pembinaan: Array,
     monitoring: Array,
     diklat: Array,
-    pemeriksaanFisik: Object
+    pemeriksaanFisik: Object,
+    lokasiDiklat: Array
 })
 
 const selectedData = ref(null)
@@ -519,6 +520,11 @@ const download = ((field) => {
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Status</div>
                                         <div class="px-4 py-2">{{data.profil.status}}</div>
+                                        </div>
+                                    <div class="grid grid-cols-2">
+                                        <div class="px-4 py-2 font-semibold">Lokasi Latihan/TC</div>
+                                        <div class="px-4 py-2" v-if="filteredDiklatData.length != 0">{{lokasiDiklat.lokasi}}</div>
+                                        <div class="px-4 py-2" v-else> -</div>
                                     </div>
                                     <div class="grid grid-cols-2">
                                         <div class="px-4 py-2 font-semibold">Pekerjaan</div>
@@ -735,7 +741,7 @@ const download = ((field) => {
                                             class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-3 md:space-y-0 p-4"
                                             aria-label="Table navigation"
                                             >
-                                            <!-- TODO PRESTASI -->
+                                            <!-- TODO DIKLAT -->
                                             <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
                                                 Menampilkan
                                                 <span class="font-semibold text-gray-900 dark:text-white">

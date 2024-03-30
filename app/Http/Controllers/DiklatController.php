@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Atlet;
 use App\Models\Diklat;
+use App\Models\LokasiLatihan;
 use App\Models\Pelatih;
 use App\Models\Sarpras;
 use App\Models\Wasit;
@@ -36,15 +37,26 @@ class DiklatController extends Controller
     public function store(Request $request)
     {
         // return response()->json($request);
-        $validator = Validator::make($request->all(), [
-            'kegiatan' => 'required',
-            'peserta_id' => 'required',
-            'status_peserta' => 'required',
-            'tanggal' => 'required',
-            'lokasi' => 'required',
-            'foto' => 'required',
-            'fotoFile' => ['mimes:jpg,jpeg,svg,png,gif', 'max:1024'],
-        ]);
+        if($request->foto === null){
+            $validator = Validator::make($request->all(), [
+                'kegiatan' => 'required',
+                'peserta_id' => 'required',
+                'status_peserta' => 'required',
+                'tanggal' => 'required',
+                'lokasi' => 'required',
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'kegiatan' => 'required',
+                'peserta_id' => 'required',
+                'status_peserta' => 'required',
+                'tanggal' => 'required',
+                'lokasi' => 'required',
+                'foto' => 'required',
+                'fotoFile' => ['mimes:jpg,jpeg,svg,png,gif', 'max:1024'],
+            ]);
+        }
+        
         
         if ($validator->fails()) {
             return to_route('training')->with('error', $validator->errors()->first());
@@ -61,6 +73,10 @@ class DiklatController extends Controller
             }
         }
         $buktiSertifikat = 'diklat/'.$bukti;
+
+        if($request->lokasi === 'baru'){
+            $lokasi_latihan = LokasiLatihan::create(['lokasi'=>$request->lokasi_baru]);
+        }
         
         Diklat::create([
             'kegiatan' => $request->kegiatan,
@@ -68,7 +84,7 @@ class DiklatController extends Controller
             'status_peserta' => $request->status_peserta, // 'ATLET', 'PELATIH', 'WASIT
             'tanggal' => $request->tanggal,
             'durasi' => $request->durasi,
-            'lokasi' => $request->lokasi,
+            'lokasi' => $lokasi_latihan->lokasi,
             'keterangan' => $request->keterangan,
             'satuan_durasi' => $request->satuan_durasi,
             'bukti_sertifikat' => $buktiSertifikat
@@ -95,7 +111,7 @@ class DiklatController extends Controller
         $wasit = Wasit::getByRoleCabor()
             ->with(['profil'])
             ->get();
-
+        $lokasi_latihan = LokasiLatihan::orderBy('lokasi')->get();
         foreach ($diklat as $key => $value) {
             if($value->status_peserta === 'ATLET'){
                 $value->nama = $atlet->where('id', $value->peserta_id)->first()->profil->nama;
@@ -112,6 +128,7 @@ class DiklatController extends Controller
             'atlet' => $atlet,
             'pelatih' => $pelatih,
             'wasit' => $wasit,
+            'lokasiLatihan'=>$lokasi_latihan
         ]);
     }
 
@@ -173,6 +190,23 @@ class DiklatController extends Controller
             }
         }else{
             $bukti_sertifikat = $diklat->bukti_sertifikat;
+        }
+
+        if($request->data['lokasi'] === 'baru'){
+            $lokasi = LokasiLatihan::create(['lokasi'=>$request->data['lokasi_baru']]);
+            $diklat->update([
+                'kegiatan' => $request->data['kegiatan'],
+                'peserta_id' => $request->data['peserta_id'],
+                'status_peserta' => $request->data['status_peserta'], // 'ATLET', 'PELATIH', 'WASIT
+                'tanggal' => $request->data['tanggal'],
+                'durasi' => $request->data['durasi'],
+                'lokasi' => $lokasi->lokasi,
+                'keterangan' => $request->data['keterangan'],
+                'satuan_durasi' => $request->data['satuan_durasi'],
+                'bukti_sertifikat' => $bukti_sertifikat
+            ]);
+    
+            return to_route('training')->with('success', 'Data berhasil diubah');
         }
         $diklat->update([
             'kegiatan' => $request->data['kegiatan'],

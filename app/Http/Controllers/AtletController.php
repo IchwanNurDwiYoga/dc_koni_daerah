@@ -144,6 +144,7 @@ class AtletController extends Controller
         $pelatih = Pelatih::getByRoleCabor()
                     ->with('profil')
                     ->get();
+                    
 
         return Inertia::render('Athlete', [
             'data' => $atlet,
@@ -186,6 +187,7 @@ class AtletController extends Controller
         $nomorPertandingan = NomorPertandingan::orderBy('created_at', 'desc')->get();
         $fase = FasePertandingan::orderBy('created_at', 'desc')->get();
         $diklat = Diklat::where('peserta_id', $id)->where('status_peserta', 'ATLET')->get();
+        $lokasiDiklat = Diklat::where('peserta_id', $id)->where('status_peserta', 'ATLET')->orderBy('tanggal', 'desc')->first();
         // $diklat = Diklat::where('atlet_id', $id)->with('atlet.profil')->get();
 
         $pemeriksaanFisik = PemeriksaanFisik::where('atlet_id', $id)->orderBy('created_at', 'desc')->get();
@@ -194,7 +196,6 @@ class AtletController extends Controller
         $pembinaan = $this->getTotalPembinaanPerTahun($id);
 
         $monitoring = $this->formatMonitoringData($this->getMedaliPerEvent($id));
-
 
         return Inertia::render('AthleteDetail', [
             'data' => $atlet,
@@ -207,7 +208,8 @@ class AtletController extends Controller
             'pembinaan' => $pembinaan,
             'monitoring' => $monitoring,
             'diklat' => $diklat,
-            'pemeriksaanFisik' => $pemeriksaanFisik
+            'pemeriksaanFisik' => $pemeriksaanFisik,
+            'lokasiDiklat' => $lokasiDiklat
         ]);
     }
 
