@@ -70,7 +70,7 @@ class AtletController extends Controller
                 $foto = 'atlet' . '/' . $name;
             }
         } else {
-            $foto = 'https://via.placeholder.com/150';
+            $foto = null;
         }
 
         if ($request->foto_ktp )
@@ -83,7 +83,7 @@ class AtletController extends Controller
                 $foto_ktp = 'atlet' . '/' . $name;
             }
         } else {
-            $foto_ktp = 'https://via.placeholder.com/300x200';
+            $foto_ktp = null;
         }
 
         $profil = Profil::create([
@@ -382,7 +382,7 @@ class AtletController extends Controller
                     $foto = 'atlet' . '/' . $name;
                 }
             } else {
-                $foto = 'https://via.placeholder.com/150';
+                $foto = null;
             }
 
         } else {
@@ -403,7 +403,7 @@ class AtletController extends Controller
                     $foto_ktp = 'atlet' . '/' . $name;
                 }
             } else {
-                $foto_ktp = 'https://via.placeholder.com/300x200';
+                $foto_ktp = null;
             }
         } else {
             $foto_ktp = $atlet->profil->foto_ktp;
