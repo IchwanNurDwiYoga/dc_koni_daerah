@@ -116,10 +116,9 @@
                         class="flex flex-col md:flex-row items-stretch md:items-center md:space-x-3 space-y-3 md:space-y-0 justify-end mx-4 py-4 border-t dark:border-gray-700">
                         <div
                             class="w-full md:w-auto flex flex-col md:flex-row space-y-2 md:space-y-0 items-stretch md:items-center justify-end md:space-x-3 flex-shrink-0">
-                            <button id="filterDropdownButton"
-                                data-dropdown-toggle="filterDropdownJenisEvent"
+                            <button id="filterDropdownButton" data-dropdown-toggle="filterDropdownJenisEvent"
                                 class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
-                                type="button" >
+                                type="button">
                                 <IconFilterFilled class="w-4 h-4 mr-1.5" />
                                 Filter Jenis Event
                                 <IconChevronDown class="w-4 h-4 ml-1.5" />
@@ -168,10 +167,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <button id="filterDropdownButton"
-                                data-dropdown-toggle="filterDropdown"
+                            <button id="filterDropdownButton" data-dropdown-toggle="filterDropdown"
                                 class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
-                                type="button" >
+                                type="button">
                                 <IconFilterFilled class="w-4 h-4 mr-1.5" />
                                 Filter Cabor
                                 <IconChevronDown class="w-4 h-4 ml-1.5" />
@@ -223,11 +221,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <button id="filterDropdownButton"
-                                data-dropdown-toggle="filterDropdownProvinsi"
+                            <button id="filterDropdownButton" data-dropdown-toggle="filterDropdownProvinsi"
                                 class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
-                                type="button" 
-                                >
+                                type="button">
                                 <IconFilterFilled class="w-4 h-4 mr-1.5" />
                                 Filter Provinsi
                                 <IconChevronDown class="w-4 h-4 ml-1.5" />
@@ -279,8 +275,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <button  id="filterDropdownButton"
-                                data-dropdown-toggle="filterDropdownKabupaten"
+                            <button id="filterDropdownButton" data-dropdown-toggle="filterDropdownKabupaten"
                                 class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
                                 type="button">
                                 <IconFilterFilled class="w-4 h-4 mr-1.5" />
@@ -403,6 +398,18 @@
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex items-center mr-3">
                                             {{field.nama_atlet}}
+                                        </div>
+                                        <div class="flex items-center mr-3 font-normal text-xs"
+                                            v-if="field.jenis_kelamin === 'L'">
+                                            Jenis Kelamin: Laki-Laki
+                                        </div>
+                                        <div class="flex items-center mr-3 font-normal text-xs"
+                                            v-else-if="field.jenis_kelamin === 'P'">
+                                            Jenis Kelamin: Perempuan
+                                        </div>
+                                        <div class="flex items-center mr-3 font-normal text-xs"
+                                            v-else>
+                                            Jenis Kelamin: -
                                         </div>
                                         <div class="flex items-center mr-3 font-normal text-xs">
                                             Cabor: {{ field.nama_cabor}}
@@ -870,7 +877,8 @@ const excelFields = ref({
     "Jenis Event" : "jenis",
     "Nama Event": "nama_event",
     "Cabor" : "nama_cabor",
-    "Atlet Peserta" : "nama_atlet",
+    "Atlet Peserta": "nama_atlet",
+    "Jenis Kelamin": "jenis_kelamin"
 })
 
 const changeEvent = (event, item) => {
