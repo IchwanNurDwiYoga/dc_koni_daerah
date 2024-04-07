@@ -21,8 +21,11 @@ use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\RolePermissionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\JenisEventController;
+use App\Http\Controllers\OfficialController;
 use App\Http\Controllers\PemeriksaanFisikController;
 use App\Http\Controllers\PesertaEventController;
+use App\Http\Controllers\SatlakController;
+use App\Models\Satlak;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -72,6 +75,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/jenis-event', [JenisEventController::class, 'destroySelected'])->name('jenisEvent.destroySelected');
     Route::delete('/trunc/jenis-event', [JenisEventController::class, 'destroyAll'])->name('jenisEvent.destroyAll');
 
+    Route::get('/official',[OfficialController::class, 'show'])->name('official');
 
     Route::get('/event', [EventController::class, 'show'])->name('event');
     Route::post('/event', [EventController::class, 'store'])->name('event.store');
@@ -190,6 +194,12 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/profile/{id}', [ProfilController::class, 'destroy'])->name('profile.destroy');
     Route::delete('/profile', [ProfilController::class, 'destroySelected'])->name('profile.destroySelected');
     Route::delete('/trunc/profile', [ProfilController::class, 'destroyAll'])->name('profile.destroyAll');
+
+    Route::get('/satlak',[SatlakController::class, 'show'])->name('satlak');
+    Route::post('/satlak',[SatlakController::class, 'store'])->name('satlak.store');
+    Route::delete('/satlak/{id}',[SatlakController::class, 'destroy'])->name('satlak.destroy');
+    Route::delete('/satlak',[SatlakController::class, 'destroySelected'])->name('satlak.destroySelected');
+    Route::delete('/trunc/satlak',[SatlakController::class, 'destroyAll'])->name('satlak.destroyAll');
 
     Route::get('/users', [UserController::class, 'show'])->name('users');
     Route::post('/users', [UserController::class, 'store'])->name('users.store');

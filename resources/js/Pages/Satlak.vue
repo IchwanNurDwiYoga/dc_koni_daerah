@@ -1,0 +1,691 @@
+<template>
+
+    <Head :title="title" />
+    <Layout :title="title">
+        <div class="container">
+            <div class="mx-auto max-w-screen-2xl px-4 lg:pxp-12">
+                <div class="bg-white dark:bg-gray-800 relative shadow-md sm:rounded-lg">
+                    <div
+                        class="flex flex-col md:flex-row md:items-center md:justify-between space-y-3 md:space-y-0 md:space-x-4 p-4">
+                        <div class="flex-1 flex items-center space-x-2">
+                            <h5>
+                                <span class="text-gray-500">Semua Anggota Satuan Pelaksana: </span>
+                                <span class="dark:text-white">{{ data.length }}</span>
+                            </h5>
+                        </div>
+                    </div>
+                    <div
+                        class="flex flex-col md:flex-row items-stretch md:items-center md:space-x-3 space-y-3 md:space-y-0 justify-between mx-4 py-4 border-t dark:border-gray-700">
+                        <div class="w-full md:w-1/2">
+                            <form class="flex items-center">
+                                <label for="simple-search" class="sr-only">Cari</label>
+                                <div class="relative w-full">
+                                    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                        <IconSearch class="w-5 h-5 text-gray-400" />
+                                    </div>
+                                    <input type="text" id="simple-search" placeholder="Cari anggota satlak"
+                                        v-model="search" required=""
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" />
+                                </div>
+                            </form>
+                        </div>
+                        <div
+                            class="w-full md:w-auto flex flex-col md:flex-row space-y-2 md:space-y-0 items-stretch md:items-center justify-end md:space-x-3 flex-shrink-0">
+                            <button @click="createModal"
+                                v-if="$page.props.user.permissions.includes('profile.store') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                type="button" id="crete-product-button"
+                                class="flex items-center justify-center text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800">
+                                <IconPlus class="w-4 h-4 mr-1.5" />
+                                Tambah anggota satlak
+                            </button>
+                            <download-excel :data="data" :fields="excelFields" type="xlsx"
+                                name="Data Panitian Satlak.xlsx"
+                                class="flex items-center justify-center text-white bg-green-700 pointer-type hover:bg-green-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800">
+                                Export Excel
+                            </download-excel>
+                            <div disabled="" class="flex items-center space-x-3 w-full md:w-auto">
+                                <button :disabled="filteredData.length == 0" id="perPageAction"
+                                    data-dropdown-toggle="perPageActionDropdown"
+                                    class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 focus:z-10 focus:ring-4 focus:ring-gray-200"
+                                    :class="{
+        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
+        'disabled-link': filteredData.length == 0
+    }" type="button">
+                                    Tampilkan
+                                    <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                </button>
+                                <div id="perPageActionDropdown"
+                                    class="hidden z-10 w-44 bg-white rounded divide-y divide-gray-100 shadow dark:bg-gray-700 dark:divide-gray-600">
+                                    <ul class="py-1 text-sm text-gray-700 dark:text-gray-200"
+                                        aria-labelledby="perPageAction">
+                                        <li v-for="perPageItem in perPageItems" :key="perPageItem">
+                                            <a type="button" href="#"
+                                                class=" block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                                                @click="showPage(perPageItem)">
+                                                {{ perPageItem }} data per tabel
+                                            </a>
+                                        </li>
+                                    </ul>
+                                    <div class="py-1">
+                                        <a href="#"
+                                            class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+                                            @click="perPage = data.length">
+                                            Semua
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div v-if="$page.props.user.permissions.includes('athlete.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="flex items-center space-x-3 w-full md:w-auto">
+                                <button :disabled="filteredData.length == 0" id="actionsDropdownButton"
+                                    data-dropdown-toggle="actionsDropdown"
+                                    class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+                                    type="button" :class="{
+        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
+        'disabled-link': filteredData.length == 0
+    }">
+                                    Aksi
+                                    <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                </button>
+                                <div id="actionsDropdown"
+                                    class="hidden z-10 w-44 bg-white rounded divide-y divide-gray-100 shadow dark:bg-gray-700 dark:divide-gray-600">
+                                    <ul class="py-1 text-sm text-gray-700 dark:text-gray-200"
+                                        aria-labelledby="actionsDropdownButton">
+                                        <li>
+                                            <a href="#"
+                                                class=" block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                                                :class="{ 'disabled-link': idCheckedArray.length !== 0 }"
+                                                @click="deleteSelectedModal">
+                                                Delete selected
+                                            </a>
+                                        </li>
+                                    </ul>
+                                    <div class="py-1">
+                                        <a href="#"
+                                            class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+                                            @click="deleteAllModal">
+                                            Delete all
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left text-gray-500">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50 ">
+                                    <tr>
+                                        <th scope="col" class="p-4">
+                                            <div class="flex items-center">
+                                                <input :disabled="filteredData.length == 0" id="checkbox-all"
+                                                    type="checkbox" @change="checkAll(this)"
+                                                    class="w-4 h-4 text-primary-600 bg-gray-100 rounded border-gray-300 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" />
+                                                <label for="checkbox-all" class="sr-only">checkbox</label>
+                                            </div>
+                                        </th>
+                                        <th scope="col" class="p-4">Nama Anggota</th>
+                                        <th scope="col" class="p-4">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-if="filteredData.length === 0">
+                                        <td colspan="4" class="p-4 text-center">
+                                            <span class="text-gray-400 dark:text-gray-300">
+                                                {{ search ? 'Anggota tidak ditemukan' : 'Tidak ada data anggota' }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr v-for="field in filteredData" :key="field.id"
+                                        class="border-b dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                        <td class="p-4 w-4">
+                                            <div class="flex items-center">
+                                                <input :id="`checkbox-table-search-${field.id}`" type="checkbox"
+                                                    @click="handleCheckboxClick($event, field.id)"
+                                                    class="w-4 h-4 text-primary-600 bg-gray-100 rounded border-gray-300 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" />
+                                                <label :for="`checkbox-table-search-${field.id}`" class="sr-only">
+                                                    checkbox
+                                                </label>
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3">
+                                            <div class="flex flex-col">
+                                                <span class="text-md font-medium py-0.5 rounded">
+                                                    {{ field.nama_pengurus }}
+                                                </span>
+                                                <span class="text-xs">
+                                                    Posisi: {{ field.posisi }}
+                                                </span>
+                                                <span class="text-xs">
+                                                    Jabatan: {{ field.jabatan }} {{ field.unit }}
+                                                </span>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
+                                            <button
+                                                v-if="$page.props.user.permissions.includes('satlak.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                @click="deleteModal(field)" type="button"
+                                                class="flex items-center text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 py-2 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900">
+                                                <IconTrash class="w-4 h-4 mr-2 -ml-0.5" />
+                                                Delete
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <nav class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-3 md:space-y-0 p-4"
+                            aria-label="Table navigation">
+                            <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
+                                Menampilkan
+                                <span class="font-semibold text-gray-900 dark:text-white">
+                                    {{ filteredData.length ? (currentPage - 1) * perPage + 1 : 0 }} - {{
+        filteredData.length ?
+            (currentPage - 1) * perPage + filteredData.length : 0 }}
+                                </span>
+                                dari
+                                <span class="font-semibold text-gray-900 dark:text-white">
+                                    {{ search ? totalFilteredData : data.length }}
+                                </span>
+                                data
+                            </span>
+                            <Pagination :totalPages="totalPages" :perPage="perPage" :currentPage="currentPage"
+                                @pageChanged="onPageChanged" />
+                        </nav>
+                    </div>
+                </div>
+                <div id="create-product-modal" tabindex="-1" aria-hidden="true"
+                    class="hidden mt-4 overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] md:h-full">
+                    <div class="relative w-full max-w-3xl h-full md:h-full">
+                        <!-- Modal content -->
+                        <div class="relative p-4 bg-white rounded-lg shadow dark:bg-gray-800 sm:p-5">
+                            <!-- Modal header -->
+                            <div
+                                class="flex justify-between items-center pb-4 mb-4 rounded-t border-b sm:mb-5 dark:border-gray-600">
+                                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                                    Tambah Anggota Satlak
+                                </h3>
+                                <button @click="closeModal" type="button"
+                                    class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white">
+                                    <IconX class="w-5 h-5" />
+                                    <span class="sr-only">Close modal</span>
+                                </button>
+                            </div>
+                            <!-- Modal body -->
+                            <form @submit.prevent="submitData">
+                                <div class="grid gap-4 mb-4 sm:grid-cols-2">
+                                    <div>
+                                        <label for="event"
+                                            class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                            Pilih Pengurus Koni
+                                        </label>
+
+                                        <button id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch1"
+                                            data-dropdown-placement="bottom"
+                                            class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                            type="button">
+                                            {{ form.pengurus == '' ? 'Pilih Pengurus Koni' : namaPengurus }}
+                                            <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                        </button>
+
+                                        <!-- Dropdown menu -->
+                                        <div id="dropdownSearch1"
+                                            class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                                            <div class="p-3">
+                                                <label for="input-group-search" class="sr-only">Cari</label>
+                                                <div class="relative">
+                                                    <div
+                                                        class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                                        <svg class="w-4 h-4 text-gray-500 dark:text-gray-400"
+                                                            aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                                            fill="none" viewBox="0 0 20 20">
+                                                            <path stroke="currentColor" stroke-linecap="round"
+                                                                stroke-linejoin="round" stroke-width="2"
+                                                                d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                                                        </svg>
+                                                    </div>
+                                                    <input v-model="cariPengurus" type="text" id="input-group-search"
+                                                        class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                                        placeholder="Cari pengurus">
+                                                </div>
+                                            </div>
+                                            <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200"
+                                                aria-labelledby="dropdownSearchButton">
+                                                <li v-for="item in filteredPengurus">
+                                                    <div
+                                                        class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                                        <button @click="changePengurus($event, item)"
+                                                            class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">
+                                                            {{ item.nama }}
+                                                        </button>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                    </div>
+                                    <div>
+                                        <label for="cabor"
+                                            class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                            Pilih Posisi
+                                        </label>
+
+                                        <button data-dropdown-toggle="dropdownSearch2" data-dropdown-placement="bottom"
+                                            class="flex bg-gray-50 border border-sky-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                            type="button">
+                                            {{ form.posisi == '' ? 'Pilih Posisi' : posisiSelected}}
+                                            <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                        </button>
+
+                                        <!-- Dropdown menu -->
+                                        <div id="dropdownSearch2"
+                                            class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                                            <ul class="h-18 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200"
+                                                aria-labelledby="dropdownSearchButton">
+                                                <li v-for="item in ['Ketua', 'Anggota']">
+                                                    <div
+                                                        class="flex items-start ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600 mt-2">
+                                                        <button @click="changePosisi($event, item)"
+                                                            class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">
+                                                            {{ item }}
+                                                        </button>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class=""></div>
+                                </div>
+                                <div class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4 justify-end">
+                                    <button type="submit"
+                                        class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+                                        Simpan Data
+                                    </button>
+                                    <button type="button"
+                                        class="w-full justify-center sm:w-auto text-gray-500 inline-flex items-center bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-primary-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600"
+                                        @click="closeModal()">
+                                        <IconX class="w-4 h-4 mr-2 -ml-1" />
+                                        Discard
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Delete All Modal -->
+            <div id="delete-all-modal" tabindex="-1"
+                class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
+                <div class="relative w-full h-auto max-w-md max-h-full">
+                    <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+                        <button type="button" @click="closeModal()"
+                            class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white">
+                            <IconX class="w-5 h-5" />
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                        <div class="p-6 text-center">
+                            <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" />
+                            <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
+                                Apakah anda yakin menghapus seluruh data?
+                            </h3>
+                            <button @click="deleteAllData()" type="button"
+                                class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
+                                Ya, saya yakin
+                            </button>
+                            <button @click="closeModal()" type="button"
+                                class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
+                                Tidak, batalkan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Delete Selected Modal -->
+            <div id="delete-selected-modal" tabindex="-1"
+                class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
+                <div class="relative w-full h-auto max-w-md max-h-full">
+                    <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+                        <button type="button" @click="closeModal()"
+                            class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white">
+                            <IconX class="w-5 h-5" />
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                        <div class="p-6 text-center">
+                            <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" />
+                            <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
+                                Apakah anda yakin menghapus seluruh data yang di checklist?
+                            </h3>
+                            <button @click="deleteSelectedData()" type="button"
+                                class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
+                                Ya, saya yakin
+                            </button>
+                            <button @click="closeModal()" type="button"
+                                class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
+                                Tidak, batalkan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Delete Modal -->
+            <div id="delete-modal" tabindex="-1"
+                class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
+                <div class="relative w-full h-auto max-w-md max-h-full">
+                    <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+                        <button type="button" @click="closeModal()"
+                            class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white">
+                            <IconX class="w-5 h-5" />
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                        <div class="p-6 text-center">
+                            <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" />
+                            <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
+                                Apakah anda yakin menghapus data {{ selectedData.nama }}?
+                            </h3>
+                            <button @click="deleteData(selectedData.id)" type="button"
+                                class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
+                                Ya, saya yakin
+                            </button>
+                            <button @click="closeModal()" type="button"
+                                class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
+                                Tidak, batalkan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </Layout>
+</template>
+<script setup>
+import { Drawer, initFlowbite, Modal } from 'flowbite'
+import { ref, computed, onMounted, reactive, watch } from 'vue';
+import { Head, router } from '@inertiajs/vue3';
+import Layout from '../Layouts/App.vue';
+import {
+    IconSearch,
+    IconPlus, 
+    IconFilterFilled,
+    IconChevronDown,
+    IconX,
+    IconTrash,
+    IconInfoCircle
+} from '@tabler/icons-vue';
+import Pagination from './Pagination.vue'
+
+onMounted(() => {
+    initFlowbite()
+
+})
+
+const title = computed(() => {
+    return 'Panitia Satuan Pelaksana';
+});
+
+const props = defineProps({
+    data: {
+        type: Array,
+        required: true
+    },
+    pengurus: {
+        type: Array,
+        required: true
+    }
+});
+
+const currentPage = ref(1);
+const perPage = ref(5);
+const perPageItems = ref([5, 10, 25, 50, 100])
+const isDestroyed = ref(false)
+const modal = ref(null)
+const cariPengurus = ref('')
+const namaPengurus = ref('')
+const selectedData = ref({})
+const posisiSelected = ref('')
+const posisi = ref('')
+const search = ref('');
+const drawer = ref(null)
+const idCheckedArray = ref([])
+const checkedAll = ref(false)
+const totalFilteredData = ref(0)
+
+const totalPages = computed(() => {
+    if (search.value) {
+        return Math.ceil(totalFilteredData.value / perPage.value)
+    } else {
+        return Math.ceil(props.data.length / perPage.value)
+    }
+})
+
+watch(search, () => {
+    currentPage.value = 1
+    clearChecked()
+})
+
+const clearChecked = () => {
+    checkedAll.value = false
+    idCheckedArray.value = []
+
+    const checkboxAll = document.querySelector('#checkbox-all')
+    checkboxAll.checked = false
+
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-table-search-"]')
+    checkboxes.forEach((checkbox) => {
+        checkbox.checked = false
+    })
+}
+
+const showPage = (page) => {
+    perPage.value = page
+    currentPage.value = 1
+    clearChecked()
+}
+
+const onPageChanged = (page) => {
+    currentPage.value = page
+    clearChecked()
+}
+
+const createModal = () => {
+    const targetEl = document.querySelector('#create-product-modal')
+    const modal = initModal(targetEl)
+    modal.show()
+}
+
+const excelFields = ref({
+
+});
+
+const filteredData = computed(() => {
+    const start = (currentPage.value - 1) * perPage.value;
+    const end = start + perPage.value;
+    let data = [];
+    if (search.value) {
+        data = props.data.filter((item) => {
+            return item.nama_pengurus.toLowerCase().includes(search.value.toLowerCase())
+        })
+        totalFilteredData.value = data.length
+    } else {
+        data = props.data
+    }
+    return data.slice(start, end);
+});
+
+const initModal = (targetEl) => {
+    isDestroyed.value = false
+    modal.value = new Modal(targetEl, {
+        backdropClass: 'bg-gray-900 bg-opacity-50',
+        closable: false,
+        onShow: () => {
+        },
+        onHide: () => {
+        },
+    })
+    return modal.value
+}
+
+const filteredPengurus = computed(() => {
+    return props.pengurus.filter((item) => {
+        return item.nama.toLowerCase().includes(cariPengurus.value.toLowerCase())
+    })
+});
+
+const form = reactive({
+    pengurus: '',
+    posisi: '',
+});
+
+const changePengurus = (event, item) => {
+    // dont submit form when button click changePengurus
+    event.preventDefault()
+
+    // eventSelected.value = item.id
+    form.pengurus = item.pengurus_id
+    namaPengurus.value = item.nama
+    form.posisi = ''
+    posisi.value = ''
+
+    // close dropdown
+    const dropdown = document.querySelector('#dropdownSearch1')
+    dropdown.classList.remove('show')
+    dropdown.classList.add('hidden')
+}
+
+
+const changePosisi = (event, item) => {
+    event.preventDefault()
+    posisiSelected.value = item
+    form.posisi = item
+
+    // remove all checked checkbox-atlet
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
+    checkboxes.forEach((checkbox) => {
+        checkbox.checked = false
+    })
+
+    const dropdown = document.querySelector('#dropdownSearch2')
+    dropdown.classList.remove('show')
+    dropdown.classList.add('hidden')
+
+}
+
+function submitData() {
+    router.post('/satlak', form,
+        {
+            onSuccess: () => {
+                closeModal()
+            },
+            onError: (e) => {
+                console.log(e)
+            }
+        }
+    )
+}
+
+const closeModal = () => {
+    modal.value.hide()
+    isDestroyed.value = true
+    if (Object.keys(form).length > 0) {
+        Object.keys(form).forEach((key) => {
+            form[key] = ''
+        })
+    }
+};
+
+const deleteModal = (field) => {
+    selectedData.value = Object.assign({}, field)
+    field.id ?
+        selectedData.value.id = field.id : selectedData.value.id = field.id
+    const targetEl = document.querySelector('#delete-modal')
+    const modal = initModal(targetEl)
+    modal.show()
+};
+
+function deleteAllData() {
+    router.delete('/trunc/satlak', {
+        onSuccess: () => {
+            closeModal()
+            if (drawer.value) {
+                closeDrawer()
+            }
+        },
+        onError: () => {
+        }
+    })
+}
+
+const deleteData = (id) => {
+    router.delete(`/satlak/${id}`, {
+        onSuccess: () => {
+            closeModal()
+            if (drawer.value) {
+                closeDrawer()
+            }
+        },
+        onError: (e) => {
+            console.log(e)
+        }
+    })
+}
+
+const deleteSelectedModal = () => {
+    const targetEl = document.querySelector('#delete-selected-modal')
+    const modal = initModal(targetEl)
+    modal.show()
+}
+
+const deleteAllModal = () => {
+    const targetEl = document.querySelector('#delete-all-modal')
+    const modal = initModal(targetEl)
+    modal.show()
+}
+
+function checkAll(checkbox) {
+    const data = filteredData.value
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-table-search-"]')
+
+    if (checkedAll.value) {
+        checkboxes.forEach((checkbox) => {
+            checkbox.checked = false
+        })
+        checkedAll.value = false
+        idCheckedArray.value = []
+    } else {
+        checkboxes.forEach((checkbox) => {
+            checkbox.checked = true
+        })
+        checkedAll.value = true
+        idCheckedArray.value = data.map((item) => item.id)
+    }
+
+}
+
+function handleCheckboxClick(event, id) {
+    const checkbox = event.target
+    if (checkbox.checked) {
+        idCheckedArray.value.push(id)
+    } else {
+        const index = idCheckedArray.value.indexOf(id)
+        if (index > -1) {
+            idCheckedArray.value.splice(index, 1)
+        }
+    }
+}
+
+function deleteSelectedData() {
+    router.delete('/satlak', {
+        data: {
+            ids: idCheckedArray.value
+        },
+        onSuccess: () => {
+            closeModal()
+            if (drawer.value) {
+                closeDrawer()
+            }
+        },
+        onError: (e) => {
+            console.log(e)
+        }
+    })
+}
+
+</script>

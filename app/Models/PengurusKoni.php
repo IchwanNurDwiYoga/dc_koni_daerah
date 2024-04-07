@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PengurusKoni extends Model
 {
@@ -40,5 +41,15 @@ class PengurusKoni extends Model
     public function jabatan(): BelongsTo
     {
         return $this->belongsTo(Jabatan::class);
+    }
+
+    /**
+     * Get all of the satlak for the PengurusKoni
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function satlak(): HasMany
+    {
+        return $this->hasMany(Satlak::class);
     }
 }
