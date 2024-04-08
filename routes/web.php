@@ -6,6 +6,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\PengurusKoniController;
 use App\Http\Controllers\AtletController;
 use App\Http\Controllers\CaborController;
+use App\Http\Controllers\CaborPesertaController;
 use App\Http\Controllers\DiklatController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FasePertandinganController;
@@ -25,7 +26,6 @@ use App\Http\Controllers\OfficialController;
 use App\Http\Controllers\PemeriksaanFisikController;
 use App\Http\Controllers\PesertaEventController;
 use App\Http\Controllers\SatlakController;
-use App\Models\Satlak;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -132,6 +132,11 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/trunc/sports', [CaborController::class, 'destroyAll'])->name('sports.destroyAll');
     Route::get('/sports/download/{file}', [CaborController::class, 'downloadFile'])->name('sports.download');
 
+    Route::get('/sports-participant',[CaborPesertaController::class, 'show'])->name('sportsParticipant');
+    Route::post('/sports-participant',[CaborPesertaController::class, 'store'])->name('sportsParticipant.store');
+    Route::delete('/sports-participant/{id}',[CaborPesertaController::class, 'destroy'])->name('sportsParticipant.destroy');
+    Route::delete('/sports-participant',[CaborPesertaController::class, 'destroySelected'])->name('sportsParticipant.destroySelected');
+    Route::delete('/trunc/sports-participant',[CaborPesertaController::class, 'destroyAll'])->name('sportsParticipant.destroyAll');
 
     Route::get('/achievement', [PrestasiController::class, 'show'])->name('achievement');
     Route::post('/achievement', [PrestasiController::class, 'store'])->name('achievement.store');

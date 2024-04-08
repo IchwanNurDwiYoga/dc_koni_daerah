@@ -59,4 +59,9 @@ class Event extends Model
         return $this->hasMany(PesertaEvent::class);
     }
 
+    Public Function cabor_peserta_event()
+    {
+        return $this->hasMany(CaborPeserta::class);
+    }
+
 }

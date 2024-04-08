@@ -1,0 +1,110 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Cabor;
+use App\Models\CaborPeserta;
+use App\Models\Event;
+use Illuminate\Auth\Events\Validated;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Inertia\Inertia;
+
+class CaborPesertaController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'event' => 'required',
+            'cabor' => 'required'
+        ]);
+
+        if($validator->fails()){
+            return to_route('sportsParticipant')->with('error', $validator->errors()->first());
+        }
+
+        $cabor = $request->cabor;
+        foreach($cabor as $cabor_id){
+            CaborPeserta::create([
+                'event_id' => $request->event,
+                'cabor_id' => $cabor_id
+            ]);
+        }
+        return to_route('sportsParticipant')->with('success', 'Cabor Peserta Event berhasil ditambahkan');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(CaborPeserta $caborPeserta)
+    {
+        $cabor = Cabor::orderBy('nama')->get();
+        $event = Event::orderBy('nama')->get();
+        $data = CaborPeserta::with('cabor', 'event')->get();
+
+        return Inertia::render('SportsParticipant', [
+            'data' => $data,
+            'cabor' => $cabor,
+            'event' => $event
+        ]);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(CaborPeserta $caborPeserta)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, CaborPeserta $caborPeserta)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy($id)
+    {
+        CaborPeserta::destroy($id);
+        return to_route('sportsParticipant')->with('success', 'Data berhasil dihapus');
+    }
+
+    public function destroySelected(Request $request)
+    {
+
+        $id = $request->ids;
+        CaborPeserta::destroy($id);
+        return to_route('sportsParticipant')->with('success', 'Data berhasil dihapus');
+    }
+
+    Public Function destroyAll()
+    {
+        DB::table('cabor_peserta_event')->delete();
+        return to_route('sportsParticipant')->with('success', 'Seluruh data berhasil dihapus');
+    }
+}

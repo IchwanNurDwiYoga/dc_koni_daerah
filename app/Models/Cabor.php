@@ -76,6 +76,11 @@ class Cabor extends Model
         return $this->hasMany(Sarpras::class);
     }
 
+    Public Function cabor_peserta_event()
+    {
+        return $this->hasMany(CaborPeserta::class);
+    }
+
     public static function getByRoleCabor()
     {
         $cabor = Cabor::query();
