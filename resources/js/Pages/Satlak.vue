@@ -110,6 +110,8 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+
                         <div class="overflow-x-auto">
                             <table class="w-full text-sm text-left text-gray-500">
                                 <thead class="text-xs text-gray-700 uppercase bg-gray-50 ">
@@ -191,7 +193,6 @@
                             <Pagination :totalPages="totalPages" :perPage="perPage" :currentPage="currentPage"
                                 @pageChanged="onPageChanged" />
                         </nav>
-                    </div>
                 </div>
                 <div id="create-product-modal" tabindex="-1" aria-hidden="true"
                     class="hidden mt-4 overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] md:h-full">
