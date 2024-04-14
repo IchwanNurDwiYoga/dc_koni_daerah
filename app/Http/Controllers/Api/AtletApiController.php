@@ -170,4 +170,10 @@ class AtletApiController extends Controller
         return response()->json($peserta);
     }
 
+    Public Function getCountAtlthete()
+    {
+        $atlet = PesertaEvent::where('event_id', 62)->get()->count();
+        return response()->json($atlet);
+    }
+
 }
