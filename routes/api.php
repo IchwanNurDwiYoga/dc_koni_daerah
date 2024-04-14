@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Api\AtletApiController;
+use App\Http\Controllers\Api\CaborApiController;
+use App\Http\Controllers\NomorPertandinganApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,3 +20,29 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+Route::get('/cabor', [CaborApiController::class, 'index']);
+Route::get('/atlet-cabor/{id}', [CaborApiController::class, 'getAtletCabor']);
+Route::get('/cabor-detail/{id}', [CaborApiController::class, 'caborDetail']);
+
+// cabor event
+Route::get('/cabor-event',[CaborApiController::class, 'getCaborEvent']);
+Route::get('/cabor-event-detail/{id}', [CaborApiController::class, 'getPesertaEventByCabor']);
+Route::get('/nama-cabor/{id}', [CaborApiController::class, 'getNamaCabor']);
+Route::get('/atlet-event/{event}/{id}',[CaborApiController::class, 'getPesertaEvent']);
+
+
+// nomor pertandingan pon
+Route::get('/nomor-pertandingan',[NomorPertandinganApiController::class, 'getNomorPertandingan']);
+
+Route::get('/top-ten-atlet', [AtletApiController::class, 'topTenAthlet']);
+Route::get('/atlet-detail/{id}', [AtletApiController::class, 'showDetail']);
+Route::get('/pofil-atlet/{id}', [AtletApiController::class, 'getProfilAtlet']);
+Route::get('/pelatih-atlet/{id}', [AtletApiController::class, 'getPelatihAtlet']);
+Route::get('/prestasi-atlet/{id}', [AtletApiController::class, 'getPrestasiAtlet']);
+Route::get('/medali-atlet/{id}', [AtletApiController::class, 'getMedaliAtlet']);
+
+// event pon
+Route::get('/atlet-pesera-event', [AtletApiController::class, 'getPesertaEvent']);
+
+// 
