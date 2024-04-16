@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AtletApiController;
 use App\Http\Controllers\Api\CaborApiController;
+use App\Http\Controllers\Api\PengurusKoniApiController;
 use App\Http\Controllers\NomorPertandinganApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -47,4 +48,5 @@ Route::get('/atlet-count', [AtletApiController::class, 'getCountAtlthete']);
 // event pon
 Route::get('/atlet-pesera-event', [AtletApiController::class, 'getPesertaEvent']);
 
-// 
+// pengurus koni
+Route::get('/pengurus-koni',[PengurusKoniApiController::class, 'getPengurusKoni']);
