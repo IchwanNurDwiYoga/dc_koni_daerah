@@ -22,6 +22,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get('/cabor', [CaborApiController::class, 'index']);
+Route::get('/cabor/search/{name}', [CaborApiController::class, 'search']);
 Route::get('/atlet-cabor/{id}', [CaborApiController::class, 'getAtletCabor']);
 Route::get('/cabor-detail/{id}', [CaborApiController::class, 'caborDetail']);
 

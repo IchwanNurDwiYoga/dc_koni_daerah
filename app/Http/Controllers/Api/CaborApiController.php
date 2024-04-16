@@ -73,4 +73,9 @@ class CaborApiController extends Controller
 
         return response()->json($cabor);
     }
+    
+    Public Function search($name)
+    {
+        return Cabor::where('nama', 'like', '%'.$name.'%')->get();
+    }
 }
