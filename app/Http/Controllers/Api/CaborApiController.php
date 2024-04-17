@@ -36,7 +36,7 @@ class CaborApiController extends Controller
     {
         $cabor = CaborPeserta::where('event_id', 62)
         ->join('cabor', 'cabor.id', '=', 'cabor_peserta_event.cabor_id')
-        ->select('cabor.nama', 'cabor.id as cabor_id', 'cabor_peserta_event.*')
+        ->select('cabor.nama', 'cabor.id as cabor_id', 'cabor_peserta_event.*', 'cabor.foto')
         ->orderBy('cabor.nama')->get();
         return response()->json($cabor);
     }
