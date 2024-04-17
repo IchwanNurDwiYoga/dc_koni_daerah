@@ -69,7 +69,7 @@ class PesertaEventController extends Controller
         ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
         ->join('profil', 'profil.id', '=', 'atlet.profil_id')
         ->join('cabor', 'cabor.id', '=', 'atlet.cabor_id')
-        ->select('peserta_event.id AS id_peserta_event', 'event.jenis', 'event.nama AS nama_event', 'cabor.nama AS nama_cabor', 'profil.nama AS nama_atlet', 'profil.jenis_kelamin', 'atlet.*')
+        ->select('peserta_event.id AS id_peserta_event', 'event.jenis', 'event.nama AS nama_event', 'cabor.nama AS nama_cabor', 'profil.nama AS nama_atlet', 'profil.jenis_kelamin','profil.nik','profil.tempat_lahir','profil.tanggal_lahir', 'profil.provinsi', 'profil.kabupaten','profil.alamat', 'atlet.*', )
         ->orderBy('id', 'desc')
         ->get();
 

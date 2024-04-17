@@ -40,7 +40,7 @@
                                 <IconPlus class="w-4 h-4 mr-1.5" />
                                 Tambah Peserta event
                             </button>
-                            <download-excel :data="data" :fields="excelFields" type="xlsx" name="Data Event.xlsx"
+                            <download-excel :data="data" :fields="excelFields" type="xlsx" name="Data Peserta Event.xlsx"
                                 class="flex items-center justify-center text-white bg-green-700 pointer-type hover:bg-green-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800">
                                 Export Excel
                             </download-excel>
@@ -878,7 +878,13 @@ const excelFields = ref({
     "Nama Event": "nama_event",
     "Cabor" : "nama_cabor",
     "Atlet Peserta": "nama_atlet",
-    "Jenis Kelamin": "jenis_kelamin"
+    "Tempat/Tanggal Lahir": "tempat_lahir",
+    "Tanggal Lahir": "tanggal_lahir",
+    "NIK": "nik",
+    "Jenis Kelamin": "jenis_kelamin",
+    "Provinsi": "provinsi",
+    "Kabupaten": "kabupaten",
+    "Alamat Lengkap": "alamat"
 })
 
 const changeEvent = (event, item) => {
