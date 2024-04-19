@@ -22,6 +22,7 @@ use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\RolePermissionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\JenisEventController;
+use App\Http\Controllers\MedicalCheckUpController;
 use App\Http\Controllers\OfficialController;
 use App\Http\Controllers\PemeriksaanFisikController;
 use App\Http\Controllers\PesertaEventController;
@@ -211,6 +212,8 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
     Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
     Route::delete('/users', [UserController::class, 'destroySelected'])->name('users.destroySelected');
+
+    Route::get('/mcu/atlet/{id}/blanko',[MedicalCheckUpController::class, 'getBlankoMCUAtlet'])->name('mcu.bankoAtlet');
 
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');

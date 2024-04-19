@@ -433,6 +433,12 @@
                                                 <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
                                                 Lihat Detail
                                             </button>
+                                            <button @click="blankoMCUAtlet(field)" id="btn-drawer-preview"
+                                                type="button" aria-controls="drawer-read-product-advanced"
+                                                class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
+                                                <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
+                                                Blanko MCU
+                                            </button>
                                             <!-- <button
                                                 v-if="$page.props.user.permissions.includes('pesertaEvent.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                                 @click="updateDrawer(field)"
@@ -877,14 +883,26 @@ const excelFields = ref({
     "Jenis Event" : "jenis",
     "Nama Event": "nama_event",
     "Cabor" : "nama_cabor",
-    "Atlet Peserta": "nama_atlet",
-    "Tempat/Tanggal Lahir": "tempat_lahir",
+    "Nama Lengkap": "nama_atlet",
+    "Tempat": "tempat_lahir",
     "Tanggal Lahir": "tanggal_lahir",
-    "NIK": "nik",
     "Jenis Kelamin": "jenis_kelamin",
+    'Umur':'',
+    "Status": 'status',
+    "Agama": 'agama',
+    'Pekerjaan': 'pekerjaan',
+    'Pendidikan Terakhir': 'pendidikan_terakhir',
+    "Nomor Identitis KTP": "nik",
+    "Alamat Lengkap": "alamat",
     "Provinsi": "provinsi",
     "Kabupaten": "kabupaten",
-    "Alamat Lengkap": "alamat"
+    'Kode POS': '',
+    'Kecamatan': '',
+    'RT': '',
+    'RW': '',
+    'Kelurahan/Desa': '',
+    'Nomor Telepon':''
+
 })
 
 const changeEvent = (event, item) => {
@@ -1312,6 +1330,9 @@ const closeModal = () => {
 
 const pesertaEventDetail = (field) => {
     router.get('/athlete/detail/' + field.id)
+}
+const blankoMCUAtlet = (field) => {
+    router.get('/mcu/atlet/' + field.id+'/blanko')
 }
 
 const previewToUpdateDrawer = (field) => {

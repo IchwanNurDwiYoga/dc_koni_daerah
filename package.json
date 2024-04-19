@@ -20,7 +20,9 @@
         "@vitejs/plugin-vue": "^4.3.4",
         "apexcharts": "^3.44.0",
         "flowbite": "^1.8.1",
+        "html2pdf.js": "^0.10.1",
         "lodash": "^4.17.21",
+        "vue-html2pdf": "^1.8.0",
         "vue-json-excel3": "^1.0.19",
         "vue-select": "^4.0.0-beta.6"
     }
