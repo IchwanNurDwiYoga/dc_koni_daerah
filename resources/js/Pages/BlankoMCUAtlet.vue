@@ -1,6 +1,6 @@
 <template>
-    <Layout>
-        <div id="app" ref="document" class="">
+    <div id="app" ref="document" class="mx-[20%]">
+        <div class="border border-black p-8">
             <div id="element-to-convert">
                 <div class="flex flex-row items-center border-b-4 border-black pb-2 mx-auto">
                     <div class="w-1/12 flex flex-row-reverse">
@@ -179,15 +179,19 @@
                     </div>
                 </div>
             </div>
-            <button @click="exportToPDF"
-                class="animate-bounce px-8 py-2 bg-red-600 text-white font-extrabold rounded-lg shadow-xl shadow-red-700">
-                <div class="flex flex-row items-center">
-                    <span><IconFileTypePdf/></span>
-                    Download
-                </div>
-            </button>
+            <div class="mt-24">
+                <button @click="exportToPDF"
+                    class="animate-bounce px-8 py-2 bg-red-600 text-white font-extrabold rounded-lg shadow-xl shadow-red-700">
+                    <div class="flex flex-row items-center">
+                        <span>
+                            <IconFileTypePdf />
+                        </span>
+                        Download
+                    </div>
+                </button>
+            </div>
         </div>
-    </Layout>
+    </div>
 </template>
 <script setup>
 import Layout from '../Layouts/App.vue'

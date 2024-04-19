@@ -1332,7 +1332,8 @@ const pesertaEventDetail = (field) => {
     router.get('/athlete/detail/' + field.id)
 }
 const blankoMCUAtlet = (field) => {
-    router.get('/mcu/atlet/' + field.id+'/blanko')
+    const route = 'https://dc.koniriau.org/mcu/atlet/'
+    window.open(route+field.id+'/blanko', '_blank')
 }
 
 const previewToUpdateDrawer = (field) => {
