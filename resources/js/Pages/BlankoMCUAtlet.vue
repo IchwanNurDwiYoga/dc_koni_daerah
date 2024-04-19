@@ -147,7 +147,7 @@
                         </div>
                         <div class="mt-1 flex flex-col">
                             <div class="w-full text-center">
-                                <h1 class="arial font-bold mb-2">BLANKO PERMINTAAN PEMERIKSAAN LABORATORIUM</h1>
+                                <h1 class="arial font-bold mb-2">FORM PERMINTAAN PEMERIKSAAN LABORATORIUM</h1>
                             </div>
                             <div class="mt-1">
                                 <table class="border-collapse border border-black text-sm">
