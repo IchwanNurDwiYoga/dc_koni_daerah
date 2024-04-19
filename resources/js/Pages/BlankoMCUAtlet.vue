@@ -1,6 +1,6 @@
 <template>
-    <div id="app" ref="document" class="mx-[20%]">
-        <div class="border border-black p-8">
+    <div id="app" ref="document" class="bg-gray-300 py-4 shadow-xl">
+        <div class="border border-black p-8 mx-[20%] bg-white">
             <div id="element-to-convert">
                 <div class="flex flex-row items-center border-b-4 border-black pb-2 mx-auto">
                     <div class="w-1/12 flex flex-row-reverse">
@@ -179,7 +179,7 @@
                     </div>
                 </div>
             </div>
-            <div class="mt-24">
+            <div class="mt-32">
                 <button @click="exportToPDF"
                     class="animate-bounce px-8 py-2 bg-red-600 text-white font-extrabold rounded-lg shadow-xl shadow-red-700">
                     <div class="flex flex-row items-center">
@@ -194,7 +194,6 @@
     </div>
 </template>
 <script setup>
-import Layout from '../Layouts/App.vue'
 import html2pdf from 'html2pdf.js'
 import{IconFileTypePdf} from '@tabler/icons-vue'
 const props = defineProps({
@@ -226,7 +225,7 @@ const tableItems = [
     'SGPT',
     'Ureum',
     'Kreatinin'
-]
+];
 </script>
 
 <style>
