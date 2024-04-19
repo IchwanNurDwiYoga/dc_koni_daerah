@@ -156,13 +156,6 @@
                                             <th class="px-8">
                                                 <div class="mb-1">JENIS PEMERIKSAAN</div>
                                             </th>
-                                            <th class="border border-black">
-                                                <div class="w-[200px]"></div>
-                                            </th>
-                                            <th class="border border-black">
-                                                <div class="w-[200px]"></div>
-
-                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody class="text-center">
@@ -172,8 +165,6 @@
                                                     {{item}}
                                                 </div>
                                             </td>
-                                            <td class="border border-black"></td>
-                                            <td class="border border-black"></td>
                                         </tr>
                                     </tbody>
                                 </table>
