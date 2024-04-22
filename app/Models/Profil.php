@@ -46,6 +46,10 @@ class Profil extends Model
         'ukuran_baju',
         'ukuran_sepatu',
         'ukuran_training_spek',
+        'ukuran_baju_kaos',
+        'ukuran_topi',
+        'ukuran_celana_training',
+        'ukuran_jaket_training',
         'alamat_domisili'
     ];
 

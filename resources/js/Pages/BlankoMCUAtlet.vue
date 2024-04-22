@@ -124,9 +124,30 @@
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 mr-4">
-                                <div class="py-1 font-semibold">Ukuran Training Spek</div>
+                                <div class="py-1 font-semibold">Ukuran Training Spak/Pack</div>
                                 <div class="py-1">{{ data.profil.ukuran_training_spek != 0 ?
                                     data.profil.ukuran_training_spek : '-' }}</div>
+                            </div>
+                            <div class="grid grid-cols-2">
+                                <div class="py-1 font-semibold">Ukuran Baju Kaos</div>
+                                <div class="py-1">{{ data.profil.ukuran_baju_kaos != null ?
+                                    data.profil.ukuran_baju_kaos : '-' }}</div>
+                            </div>
+                            <div class="grid grid-cols-2">
+                                <div class="py-1 font-semibold">Ukuran Topi</div>
+                                <div class="py-1">{{ data.profil.ukuran_topi != null ? data.profil.ukuran_topi
+                                    : '-' }}
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2">
+                                <div class="py-1 font-semibold">Ukuran Celana Training</div>
+                                <div class="py-1">{{ data.profil.ukuran_celana_training != null ?
+                                    data.profil.ukuran_celana_training : '-' }}</div>
+                            </div>
+                            <div class="grid grid-cols-2">
+                                <div class="py-1 font-semibold">Ukuran Jaket Training</div>
+                                <div class="py-1">{{ data.profil.ukuran_jaket_training != null ?
+                                    data.profil.ukuran_jaket_training : '-' }}</div>
                             </div>
                             <div class="grid grid-cols-2 mr-4">
                                 <div class="py-1 font-semibold">Kondisi Kesehatan</div>

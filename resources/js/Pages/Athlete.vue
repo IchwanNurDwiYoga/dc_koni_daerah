@@ -482,10 +482,49 @@
                                 <div>
                                     <label for="ukuran_training_spek"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Ukuran Training Spek
+                                        Ukuran Training Spak/Pack
                                     </label>
                                     <input v-model="form.ukuran_training_spek" type="text" name="ukuran_training_spek"
                                         id="ukuran_training_spek"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        placeholder="Masukkan ukuran training spak/pack" />
+                                </div>
+                                <div>
+                                    <label for="ukuran_baju_kaos"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                        Ukuran Baju Kaos
+                                    </label>
+                                    <input v-model="form.ukuran_baju_kaos" type="text" name="ukuran_baju_kaos"
+                                        id="ukuran_baju_kaos"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        placeholder="Masukkan ukuran baju kaos" />
+                                </div>
+                                <div>
+                                    <label for="ukuran_topi"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                        Ukuran Topi
+                                    </label>
+                                    <input v-model="form.ukuran_topi" type="text" name="ukuran_topi" id="ukuran_topi"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        placeholder="Masukkan ukuran training spek" />
+                                </div>
+                                <div>
+                                    <label for="ukuran_celana_training"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                        Ukuran Celana Training
+                                    </label>
+                                    <input v-model="form.ukuran_celana_training" type="text"
+                                        name="ukuran_celana_training" id="ukuran_celana_training"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        placeholder="Masukkan ukuran celana training" />
+                                </div>
+                                <div>
+                                    <label for="ukuran_jaket_training"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                        Ukuran Jaket Training
+                                    </label>
+                                    <input v-model="form.ukuran_jaket_training" type="text" name="ukuran_jaket_training"
+                                        id="ukuran_jaket_training"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                         placeholder="Masukkan ukuran training spek" />
                                 </div>
@@ -794,11 +833,13 @@
                             </span>
                         </div>
                         <div>
-                            <label for="provinsi" class="flex flex-col mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            <label for="provinsi"
+                                class="flex flex-col mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                 <b>Lokasi Latihan Atlet</b>
                                 <b>Provinsi</b>
                             </label>
-                            <select @change="getCityLatihan($event.target.value)" v-model="selectedData.provinsi_latihan" id="provinsi"
+                            <select @change="getCityLatihan($event.target.value)"
+                                v-model="selectedData.provinsi_latihan" id="provinsi"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                 <option value="" disabled>Pilih provinsi</option>
                                 <option v-for="item in provinsiLatihan" :key="item.id" :value="item.name">
@@ -1005,13 +1046,52 @@
                                 v-model="selectedData.ukuran_sepatu" placeholder="Masukkan ukuran sepatu" />
                         </div>
                         <div>
-                            <label for="training_spek"
+                            <label for="ukuran_training_spek"
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                <b>Ukuran Training Spek</b>
+                                Ukuran Training Spak/Pack
                             </label>
-                            <input type="text" id="training_spek"
-                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                v-model="selectedData.ukuran_training_spek"
+                            <input v-model="selectedData.ukuran_training_spek" type="text" name="ukuran_training_spek"
+                                id="ukuran_training_spek"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                placeholder="Masukkan ukuran training spak/pack" />
+                        </div>
+                        <div>
+                            <label for="ukuran_baju_kaos"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                Ukuran Baju Kaos
+                            </label>
+                            <input v-model="selectedData.ukuran_baju_kaos" type="text" name="ukuran_baju_kaos"
+                                id="ukuran_baju_kaos"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                placeholder="Masukkan ukuran baju kaos" />
+                        </div>
+                        <div>
+                            <label for="ukuran_topi"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                Ukuran Topi
+                            </label>
+                            <input v-model="selectedData.ukuran_topi" type="text" name="ukuran_topi" id="ukuran_topi"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                placeholder="Masukkan ukuran training spek" />
+                        </div>
+                        <div>
+                            <label for="ukuran_celana_training"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                Ukuran Celana Training
+                            </label>
+                            <input v-model="selectedData.ukuran_celana_training" type="text" name="ukuran_celana_training"
+                                id="ukuran_celana_training"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                placeholder="Masukkan ukuran celana training" />
+                        </div>
+                        <div>
+                            <label for="ukuran_jaket_training"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                Ukuran Jaket Training
+                            </label>
+                            <input v-model="selectedData.ukuran_jaket_training" type="text" name="ukuran_jaket_training"
+                                id="ukuran_jaket_training"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 placeholder="Masukkan ukuran training spek" />
                         </div>
                         <div>
@@ -1480,6 +1560,10 @@ const form = reactive({
     ukuran_baju: '',
     ukuran_sepatu: '',
     ukuran_training_spek: '',
+    ukuran_baju_kaos:'',
+    ukuran_topi:'',
+    ukuran_celana_training:'',
+    ukuran_jaket_training:'',
     nomor_bpjs_kes: '',
     nomor_bpjs_naker: '',
     alamat_domisili: '',
@@ -1645,6 +1729,10 @@ const editData = () => {
         ukuran_baju: selectedData.value.ukuran_baju,
         ukuran_sepatu: selectedData.value.ukuran_sepatu,
         ukuran_training_spek: selectedData.value.ukuran_training_spek,
+        ukuran_baju_kaos: selectedData.value.ukuran_baju_kaos,
+        ukuran_topi: selectedData.value.ukuran_topi,
+        ukuran_celana_training: selectedData.value.ukuran_celana_training,
+        ukuran_jaket_training: selectedData.value.ukuran_jaket_training,
         alamat_domisili: selectedData.value.alamat_domisili,
         provinsi_latihan: selectedData.value.provinsi_latihan,
         kabupaten_latihan: selectedData.value.kabupaten_latihan,

@@ -460,105 +460,153 @@ const download = ((field) => {
                                     <div class="px-4 py-2 font-semibold">Nama Lengkap</div>
                                     <div class="px-4 py-2">{{data.profil.nama}}</div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">NIK</div>
-                                    <div class="px-4 py-2">{{data.profil.nik}}</div>
+                                    <div class="px-4 py-2">{{ data.profil.nik != 0 ? data.profil.nik : '-' }}</div>
                                 </div>
-                                <div class="grid grid-cols-2">
-                                    <div class="px-4 py-2 font-semibold">Nomor Kartu Keluarga</div>
-                                    <div class="px-4 py-2">{{data.profil.no_kk}}</div>
+                                <div class="grid grid-cols-2 mr-4">
+                                    <div class="px-4 py-2 font-semibold">No. KK</div>
+                                    <div class="px-4 py-2">{{ data.profil.no_kk != 0 ? data.profil.no_kk : '-' }}</div>
                                 </div>
-                                <div class="grid grid-cols-2">
-                                    <div class="px-4 py-2 font-semibold">Nomor BPJS Kesehatan</div>
-                                    <div class="px-4 py-2">{{data.profil.no_bpjs_kesehatan}}</div>
+                                <div class="grid grid-cols-2 mr-4">
+                                    <div class="px-4 py-2 font-semibold">No. BPJS Kesehatan</div>
+                                    <div class="px-4 py-2">{{ data.profil.no_bpjs_kesehatan != 0 ?
+                                        data.profil.no_bpjs_kesehatan
+                                        : '-' }}</div>
                                 </div>
-                                <div class="grid grid-cols-2">
-                                    <div class="px-4 py-2 font-semibold">Nomor BPJS Ketengagakerjaan</div>
-                                    <div class="px-4 py-2">{{data.profil.no_bpjs_ketenagakerjaan}}</div>
+                                <div class="grid grid-cols-2 mr-4">
+                                    <div class="px-4 py-2 font-semibold">No. BPJS Naker</div>
+                                    <div class="px-4 py-2">{{ data.profil.no_bpjs_ketenagakerjaan != 0 ?
+                                        data.profil.no_bpjs_ketenagakerjaan : '-' }}</div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Jenis Kelamin</div>
-                                    <div class="px-4 py-2">{{data.profil.jenis_kelamin === 'L' ? 'Laki-laki' :
-                                        'Perempuan'}}</div>
+                                    <div class="px-4 py-2">{{ data.profil.jenis_kelamin === 'L' ? 'Laki-laki' :
+                                        'Perempuan' }}</div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Nomor HP</div>
-                                    <div class="px-4 py-2">{{ data.profil.nomor_hp }}</div>
+                                    <div class="px-4 py-2">{{ data.profil.nomor_hp != 0 ? data.profil.nomor_hp : '-' }}</div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Email</div>
                                     <div class="px-4 py-2">
-                                        <a class="text-blue-800"
-                                            :href="`mailto:${data.profil.email}`">{{data.profil.email}}</a>
+                                        <a class="text-blue-800" :href="`mailto:${data.profil.email}`">
+                                            {{ data.profil.email != null ? data.profil.email : '-' }}</a>
                                     </div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Kabupaten</div>
-                                    <div class="px-4 py-2">{{data.profil.kabupaten}}</div>
+                                    <div class="px-4 py-2">{{ data.profil.kabupaten != null ? data.profil.kabupaten : '-' }}
+                                    </div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Provinsi</div>
-                                    <div class="px-4 py-2">{{data.profil.provinsi}}</div>
+                                    <div class="px-4 py-2">{{ data.profil.provinsi != null ? data.profil.provinsi : '-' }}
+                                    </div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Alamat Lengkap</div>
-                                    <div class="px-4 py-2">{{data.profil.alamat}}</div>
+                                    <div class="px-4 py-2">{{ data.profil.alamat != null ? data.profil.alamat : '-' }}</div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Alamat Domisili</div>
-                                    <div class="px-4 py-2">{{data.profil.alamat_domisili}}</div>
+                                    <div class="px-4 py-2">{{ data.profil.alamat_domisili != null ?
+                                        data.profil.alamat_domisili
+                                        : '-' }}</div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Status</div>
-                                    <div class="px-4 py-2">{{ data.profil.status }}</div>
+                                    <div class="px-4 py-2">{{ data.profil.status != null ? data.profil.status : '-' }}</div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Lokasi Latihan/TC</div>
-                                    <div class="px-4 py-2">{{ data.provinsi_latihan !== null ? data.provinsi_latihan + ', ' : '-' }} <br>{{ data.kabupaten_latihan !== null ? data.kabupaten_latihan : '' }}</div>
+                                    <div class="px-4 py-2">{{ data.provinsi_latihan !== null ? data.provinsi_latihan + ', '
+                                        : '-' }} <br>{{ data.kabupaten_latihan !== null ? data.kabupaten_latihan : '' }}
+                                    </div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Pekerjaan</div>
-                                    <div class="px-4 py-2">{{data.profil.pekerjaan}}</div>
+                                    <div class="px-4 py-2">{{ data.profil.pekerjaan != null ? data.profil.pekerjaan : '-' }}
+                                    </div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Tanggal Lahir</div>
-                                    <div class="px-4 py-2">{{dateFormat(data.profil.tanggal_lahir)}}</div>
+                                    <div class="px-4 py-2">{{ data.profil.tanggal_lahir != null ?
+                                        dateFormat(data.profil.tanggal_lahir) : '-' }}
+                                    </div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Tempat Lahir</div>
-                                    <div class="px-4 py-2">{{data.profil.tempat_lahir}}</div>
+                                    <div class="px-4 py-2">{{ data.profil.tempat_lahir != null ? data.profil.tempat_lahir :
+                                        '-'
+                                        }}
+                                    </div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Tinggi Badan</div>
-                                    <div class="px-4 py-2">{{data.profil.tinggi}} cm</div>
+                                    <div class="px-4 py-2">{{ data.profil.tinggi != 0 ? data.profil.tinggi + ' cm' : '-' }}
+                                    </div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Berat Badan</div>
-                                    <div class="px-4 py-2">{{data.profil.berat}} kg</div>
+                                    <div class="px-4 py-2">{{ data.profil.berat != 0 ? data.profil.berat + ' Kg' : '-' }}
+                                    </div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Ukuran Baju</div>
-                                    <div class="px-4 py-2">{{data.profil.ukuran_baju}} </div>
+                                    <div class="px-4 py-2">{{ data.profil.ukuran_baju != 0 ? data.profil.ukuran_baju : '-' }}
+                                    </div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Ukuran Sepatu</div>
-                                    <div class="px-4 py-2">{{data.profil.ukuran_sepatu}}</div>
+                                    <div class="px-4 py-2">{{ data.profil.ukuran_sepatu != null ? data.profil.ukuran_sepatu :
+                                        '-'}}
+                                    </div>
                                 </div>
-                                <div class="grid grid-cols-2">
-                                    <div class="px-4 py-2 font-semibold">Ukuran Training Spek</div>
-                                    <div class="px-4 py-2">{{data.profil.ukuran_training_spek}}</div>
+                                <div class="grid grid-cols-2 mr-4">
+                                    <div class="px-4 py-2 font-semibold">Ukuran Training Spak/Pack</div>
+                                    <div class="px-4 py-2">{{ data.profil.ukuran_training_spek != 0 ?
+                                        data.profil.ukuran_training_spek : '-' }}</div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
+                                    <div class="px-4 py-2 font-semibold">Ukuran Baju Kaos</div>
+                                    <div class="px-4 py-2">{{data.profil.ukuran_baju_kaos != null ?
+                                        data.profil.ukuran_baju_kaos : '-'}}</div>
+                                </div>
+                                <div class="grid grid-cols-2 mr-4">
+                                    <div class="px-4 py-2 font-semibold">Ukuran Topi</div>
+                                    <div class="px-4 py-2">{{ data.profil.ukuran_topi != null ? data.profil.ukuran_topi
+                                        : '-'}}
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 mr-4">
+                                    <div class="px-4 py-2 font-semibold">Ukuran Celana Training</div>
+                                    <div class="px-4 py-2">{{ data.profil.ukuran_celana_training != null ?
+                                        data.profil.ukuran_celana_training : '-'}}</div>
+                                </div>
+                                <div class="grid grid-cols-2 mr-4">
+                                    <div class="px-4 py-2 font-semibold">Ukuran Jaket Training</div>
+                                    <div class="px-4 py-2">{{data.profil.ukuran_jaket_training != null ?
+                                        data.profil.ukuran_jaket_training : '-'}}</div>
+                                </div>
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Kondisi Kesehatan</div>
-                                    <div class="px-4 py-2">{{data.kondisi_kesehatan}}</div>
+                                    <div class="px-4 py-2">{{ data.kondisi_kesehatan != null ? data.kondisi_kesehatan : '-'
+                                        }}
+                                    </div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Pendidikan terakhir</div>
-                                    <div class="px-4 py-2">{{data.profil.pendidikan_terakhir}}</div>
+                                    <div class="px-4 py-2">{{ data.profil.pendidikan_terakhir != null ?
+                                            data.profil.pendidikan_terakhir : '-' }}</div>
                                 </div>
-                                <div class="grid grid-cols-2">
+                                <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Golongan Darah</div>
-                                    <div class="px-4 py-2">{{data.profil.golongan_darah}}</div>
+                                    <div class="px-4 py-2">{{ data.profil.golongan_darah != null ? data.profil.golongan_darah
+                                        :
+                                        '-'}}
+                                    </div>
                                 </div>
                             </div>
                         </div>

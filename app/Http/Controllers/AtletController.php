@@ -112,6 +112,10 @@ class AtletController extends Controller
             'ukuran_baju' => $request->ukuran_baju,
             'ukuran_sepatu' => $request->ukuran_sepatu,
             'ukuran_training_spek' => $request->ukuran_training_spek,
+            'ukuran_baju_kaos' => $request->ukuran_baju_kaos,
+            'ukuran_topi' => $request->ukuran_topi,
+            'ukuran_celana_training' => $request->ukuran_celana_training,
+            'ukuran_jaket_training' => $request->ukuran_jaket_training,
             'alamat_domisili' => $request->alamat_domisili
         ]);
 
@@ -435,6 +439,10 @@ class AtletController extends Controller
             'ukuran_baju' => $request->data['ukuran_baju'],
             'ukuran_sepatu' => $request->data['ukuran_sepatu'],
             'ukuran_training_spek' => $request->data['ukuran_training_spek'],
+            'ukuran_baju_kaos' => $request->data['ukuran_baju_kaos'],
+            'ukuran_topi' => $request->data['ukuran_topi'],
+            'ukuran_celana_training' => $request->data['ukuran_celana_training'],
+            'ukuran_jaket_training' => $request->data['ukuran_jaket_training'],
             'alamat_domisili' => $request->data['alamat_domisili']
         ]);
 
