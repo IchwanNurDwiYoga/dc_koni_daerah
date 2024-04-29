@@ -57,6 +57,7 @@ onMounted(() => {
     initFlowbite()
     isComponentMounted.value = true
     renderCharts()
+    getAsesmenAwalMedis()
 })
 
 const filteredPrestasiData = computed(() => {
@@ -388,6 +389,24 @@ const download = ((field) => {
     const url = '/physical-check/download/' + field.file_pemeriksaan
     window.location.href = url
 })
+
+const AsesmenAwalMedis = ref({});
+
+const getAsesmenAwalMedis = () => {
+    axios.get('/getAsesmenAwalMedis/' + props.data.profil.nik).then((response) => {
+        AsesmenAwalMedis.value = response.data
+    }).catch((e) => { console.log(e); })
+};
+
+const MCUDetail = (field) => {
+    router.get('/getMCUResult/'+field.aamp_id)
+}
+
+const downloadMCUResult = ((field) => {
+    const url = '/getMCUResult/' + field.aamp_id
+    window.location.href = url
+});
+
 </script>
 <template>
 
@@ -486,7 +505,8 @@ const download = ((field) => {
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Nomor HP</div>
-                                    <div class="px-4 py-2">{{ data.profil.nomor_hp != 0 ? data.profil.nomor_hp : '-' }}</div>
+                                    <div class="px-4 py-2">{{ data.profil.nomor_hp != 0 ? data.profil.nomor_hp : '-' }}
+                                    </div>
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Email</div>
@@ -497,17 +517,20 @@ const download = ((field) => {
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Kabupaten</div>
-                                    <div class="px-4 py-2">{{ data.profil.kabupaten != null ? data.profil.kabupaten : '-' }}
+                                    <div class="px-4 py-2">{{ data.profil.kabupaten != null ? data.profil.kabupaten :
+                                        '-' }}
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Provinsi</div>
-                                    <div class="px-4 py-2">{{ data.profil.provinsi != null ? data.profil.provinsi : '-' }}
+                                    <div class="px-4 py-2">{{ data.profil.provinsi != null ? data.profil.provinsi : '-'
+                                        }}
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Alamat Lengkap</div>
-                                    <div class="px-4 py-2">{{ data.profil.alamat != null ? data.profil.alamat : '-' }}</div>
+                                    <div class="px-4 py-2">{{ data.profil.alamat != null ? data.profil.alamat : '-' }}
+                                    </div>
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Alamat Domisili</div>
@@ -517,17 +540,20 @@ const download = ((field) => {
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Status</div>
-                                    <div class="px-4 py-2">{{ data.profil.status != null ? data.profil.status : '-' }}</div>
+                                    <div class="px-4 py-2">{{ data.profil.status != null ? data.profil.status : '-' }}
+                                    </div>
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Lokasi Latihan/TC</div>
-                                    <div class="px-4 py-2">{{ data.provinsi_latihan !== null ? data.provinsi_latihan + ', '
+                                    <div class="px-4 py-2">{{ data.provinsi_latihan !== null ? data.provinsi_latihan +
+                                        ', '
                                         : '-' }} <br>{{ data.kabupaten_latihan !== null ? data.kabupaten_latihan : '' }}
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Pekerjaan</div>
-                                    <div class="px-4 py-2">{{ data.profil.pekerjaan != null ? data.profil.pekerjaan : '-' }}
+                                    <div class="px-4 py-2">{{ data.profil.pekerjaan != null ? data.profil.pekerjaan :
+                                        '-' }}
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
@@ -538,29 +564,34 @@ const download = ((field) => {
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Tempat Lahir</div>
-                                    <div class="px-4 py-2">{{ data.profil.tempat_lahir != null ? data.profil.tempat_lahir :
+                                    <div class="px-4 py-2">{{ data.profil.tempat_lahir != null ?
+                                        data.profil.tempat_lahir :
                                         '-'
                                         }}
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Tinggi Badan</div>
-                                    <div class="px-4 py-2">{{ data.profil.tinggi != 0 ? data.profil.tinggi + ' cm' : '-' }}
+                                    <div class="px-4 py-2">{{ data.profil.tinggi != 0 ? data.profil.tinggi + ' cm' : '-'
+                                        }}
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Berat Badan</div>
-                                    <div class="px-4 py-2">{{ data.profil.berat != 0 ? data.profil.berat + ' Kg' : '-' }}
+                                    <div class="px-4 py-2">{{ data.profil.berat != 0 ? data.profil.berat + ' Kg' : '-'
+                                        }}
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Ukuran Baju</div>
-                                    <div class="px-4 py-2">{{ data.profil.ukuran_baju != 0 ? data.profil.ukuran_baju : '-' }}
+                                    <div class="px-4 py-2">{{ data.profil.ukuran_baju != 0 ? data.profil.ukuran_baju :
+                                        '-' }}
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Ukuran Sepatu</div>
-                                    <div class="px-4 py-2">{{ data.profil.ukuran_sepatu != null ? data.profil.ukuran_sepatu :
+                                    <div class="px-4 py-2">{{ data.profil.ukuran_sepatu != null ?
+                                        data.profil.ukuran_sepatu :
                                         '-'}}
                                     </div>
                                 </div>
@@ -592,18 +623,20 @@ const download = ((field) => {
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Kondisi Kesehatan</div>
-                                    <div class="px-4 py-2">{{ data.kondisi_kesehatan != null ? data.kondisi_kesehatan : '-'
+                                    <div class="px-4 py-2">{{ data.kondisi_kesehatan != null ? data.kondisi_kesehatan :
+                                        '-'
                                         }}
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Pendidikan terakhir</div>
                                     <div class="px-4 py-2">{{ data.profil.pendidikan_terakhir != null ?
-                                            data.profil.pendidikan_terakhir : '-' }}</div>
+                                        data.profil.pendidikan_terakhir : '-' }}</div>
                                 </div>
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Golongan Darah</div>
-                                    <div class="px-4 py-2">{{ data.profil.golongan_darah != null ? data.profil.golongan_darah
+                                    <div class="px-4 py-2">{{ data.profil.golongan_darah != null ?
+                                        data.profil.golongan_darah
                                         :
                                         '-'}}
                                     </div>
@@ -783,14 +816,15 @@ const download = ((field) => {
                                         <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
                                             Menampilkan
                                             <span class="font-semibold text-gray-900 dark:text-white">
-                                                {{ filteredDiklatData.length?(currentPageDiklat - 1) * perPageDiklat + 1
+                                                {{ filteredDiklatData.length ? (currentPageDiklat - 1) * perPageDiklat +
+                                                1
                                                 : 0 }} - {{ filteredDiklatData.length ? (currentPageDiklat - 1) *
                                                 perPageDiklat + filteredDiklatData.length : 0 }}
 
                                             </span>
                                             dari
                                             <span class="font-semibold text-gray-900 dark:text-white">
-                                                {{ diklat.length}}
+                                                {{ diklat.length }}
                                             </span>
                                             data
                                         </span>
@@ -808,15 +842,28 @@ const download = ((field) => {
                                         <span clas="text-green-500">
                                             <IconClipboardHeart />
                                         </span>
-                                        <span class="tracking-wide">MCU</span>
+                                        <span class="tracking-wide">Riwayat MCU</span>
                                     </div>
-                                    <div v-if="data.mcu">
-                                        <ul class="list-inside space-y-2">
-                                            <li>
-                                                <div class="text-sky-600">MCU 1</div>
-                                                <div class="text-gray-500 text-xs">2023</div>
-                                            </li>
-                                        </ul>
+                                    <div class="col-span-6 overflow-x-auto" v-if="AsesmenAwalMedis">
+                                        <table class="m-auto w-full">
+                                            <thead class="border-b">
+                                                <tr>
+                                                    <th class="px-4 py-2 text-left">Tanggan Pemeriksaan</th>
+                                                    <th class="px-4 py-2 text-left">Nama</th>
+                                                    <th class="px-4 py-2 text-left">Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- TODO prestasi -->
+                                                <tr v-for="item in AsesmenAwalMedis">
+                                                    <td class="border-b px-4 py-2">{{dateFormat(item.aamp_created_at)}}</td>
+                                                    <td class="border-b px-4 py-2">{{item.ps_nama}}</td>
+                                                    <td class="border-b px-4 py-2">
+                                                        <button @click="downloadMCUResult(item)">lihat detail</button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
                                     </div>
                                     <div v-else class="text-gray-400 items-center justify-center text-center">
                                         Belum ada data MCU
