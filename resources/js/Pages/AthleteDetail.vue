@@ -67,7 +67,6 @@ onMounted(() => {
     initFlowbite()
     isComponentMounted.value = true
     renderCharts()
-    getAsesmenAwalMedis()
 })
 
 const filteredPrestasiData = computed(() => {
@@ -409,16 +408,6 @@ const download = ((field) => {
 })
 
 const AsesmenAwalMedis = ref({});
-
-const getAsesmenAwalMedis = () => {
-    axios.get('/getAsesmenAwalMedis/' + props.data.profil.nik).then((response) => {
-        AsesmenAwalMedis.value = response.data
-    }).catch((e) => { console.log(e); })
-};
-
-const MCUDetail = (field) => {
-    router.get('/getMCUResult/'+field.aamp_id)
-}
 
 const downloadMCUResult = ((field) => {
     const url = '/getMCUResult/' + field.aamp_id
