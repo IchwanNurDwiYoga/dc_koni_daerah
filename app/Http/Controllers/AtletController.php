@@ -2,22 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use Inertia\Inertia;
 use App\Models\Atlet;
 use App\Models\Cabor;
-use App\Models\Diklat;
 use App\Models\Event;
-use App\Models\FasePertandingan;
-use App\Models\NomorPertandingan;
-use App\Models\Pelatih;
-use App\Models\Pembinaan;
-use App\Models\PemeriksaanFisik;
-use App\Models\PengurusProvinsiCabor;
-use App\Models\Prestasi;
+use App\Models\Diklat;
 use App\Models\Profil;
+use App\Models\Pelatih;
+use App\Models\Prestasi;
+use App\Models\Pembinaan;
 use Illuminate\Http\Request;
+use App\Models\AsesmenAwalMedis;
+use App\Models\FasePertandingan;
+use App\Models\PemeriksaanFisik;
+use App\Models\NomorPertandingan;
 use Illuminate\Support\Facades\DB;
+use App\Models\PengurusProvinsiCabor;
 use Illuminate\Support\Facades\Validator;
-use Inertia\Inertia;
 
 class AtletController extends Controller
 {
@@ -203,6 +204,14 @@ class AtletController extends Controller
 
         $monitoring = $this->formatMonitoringData($this->getMedaliPerEvent($id));
 
+        $mcu = AsesmenAwalMedis::join('pendaftaran_layanan', 'pendaftaran_layanan.pl_id', '=', 'medis_asesmen_awal_medis.aamp_pl_id')
+        ->join('pendaftaran_registrasi', 'pendaftaran_registrasi.reg_kode', '=', 'pendaftaran_layanan.pl_reg_kode')
+        ->join('pendaftaran_pasien', 'pendaftaran_pasien.ps_kode', '=', 'pendaftaran_registrasi.reg_pasien_kode')
+        ->join('sdm_m_pegawai', 'sdm_m_pegawai.pgw_id', '=', 'medis_asesmen_awal_medis.aamp_dokter_id')
+        ->where('ps_no_identitas', $atlet->profil->nik)
+        ->select('medis_asesmen_awal_medis.aamp_created_at', 'medis_asesmen_awal_medis.aamp_id', 'pendaftaran_pasien.ps_nama')
+        ->get();
+
         return Inertia::render('AthleteDetail', [
             'data' => $atlet,
             'event' => $event,
@@ -215,7 +224,8 @@ class AtletController extends Controller
             'monitoring' => $monitoring,
             'diklat' => $diklat,
             'pemeriksaanFisik' => $pemeriksaanFisik,
-            'lokasiDiklat' => $lokasiDiklat
+            'lokasiDiklat' => $lokasiDiklat,
+            'mcu' => $mcu
         ]);
     }
 

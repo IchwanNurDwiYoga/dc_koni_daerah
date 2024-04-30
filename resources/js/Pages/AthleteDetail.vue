@@ -32,6 +32,10 @@ const totalPagesPemeriksaanFisik = computed(() => {
     return Math.ceil(usePage().props.pemeriksaanFisik.length / perPagePemeriksaanFisik.value)
 })
 
+const totalPagesMCU = computed(() => {
+    return Math.ceil(usePage().props.mcu.length / perPageMCU.value)
+})
+
 
 const onPageChanged = (page) => {
     currentPage.value = page
@@ -42,6 +46,9 @@ const onPageChangedDiklat = (page) => {
 const onPageChangedPemeriksaanFisik = (page) => {
     currentPagePemeriksaanFisik.value = page
 }
+const onPageChangedMCU = (page) => {
+    currentPageMCU.value = page
+}
 const perPage = ref(5)
 const currentPage = ref(1)
 
@@ -50,6 +57,9 @@ const currentPageDiklat = ref(1)
 
 const perPagePemeriksaanFisik = ref(5)
 const currentPagePemeriksaanFisik = ref(1)
+
+const perPageMCU = ref(5)
+const currentPageMCU = ref(1)
 
 const isComponentMounted = ref(false)
 
@@ -80,6 +90,13 @@ const filteredPemeriksaanFisikData = computed(() => {
     return data.slice(start, end)
 })
 
+const filteredMCUData = computed(() => {
+    const data = usePage().props.mcu
+    const start = (currentPageMCU.value - 1) * perPageMCU
+    const end = currentPageMCU.value * perPageMCU.value
+    return data.slice(start, end)
+});
+
 const props = defineProps({
     data: Object,
     event: Object,
@@ -92,6 +109,7 @@ const props = defineProps({
     monitoring: Array,
     diklat: Array,
     pemeriksaanFisik: Object,
+    mcu: Object
 })
 
 const selectedData = ref(null)
@@ -855,15 +873,53 @@ const downloadMCUResult = ((field) => {
                                             </thead>
                                             <tbody>
                                                 <!-- TODO prestasi -->
-                                                <tr v-for="item in AsesmenAwalMedis">
+                                                <tr v-for="item in filteredMCUData">
                                                     <td class="border-b px-4 py-2">{{dateFormat(item.aamp_created_at)}}</td>
                                                     <td class="border-b px-4 py-2">{{item.ps_nama}}</td>
                                                     <td class="border-b px-4 py-2">
-                                                        <button @click="downloadMCUResult(item)">lihat detail</button>
+                                                        <button @click="downloadMCUResult(item)"
+                                                                class="relative mb-4">
+                                                                <div class="absolute inset-x-0 h-full -bottom-2 bg-sky-100 border border-sky-500 rounded-lg"></div>
+                                                            <div class="
+                                                                        relative 
+                                                                        px-5 py-2 
+                                                                        bg-sky-500 
+                                                                        font-bold 
+                                                                        text-sm 
+                                                                        text-white 
+                                                                        rounded-lg
+                                                                        transition
+                                                                        transform
+                                                                        hover:translate-y-2
+                                                                        duration-500">
+                                                                lihat detail
+                                                            </div>
+                                                        </button>
                                                     </td>
                                                 </tr>
                                             </tbody>
                                         </table>
+                                        <nav class="flex flex-col md:flex-row justify-between items-start md:items-center space-y-3 md:space-y-0 p-4"
+                                        aria-label="Table navigation">
+                                        <!-- TODO DIKLAT -->
+                                        <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
+                                            Menampilkan
+                                            <span class="font-semibold text-gray-900 dark:text-white">
+                                                {{ filteredMCUData.length ? (currentPageMCU - 1) * perPageMCU +
+                                                1
+                                                : 0 }} - {{ filteredMCUData.length ? (currentPageMCU - 1) *
+                                                perPageMCU + filteredMCUData.length : 0 }}
+
+                                            </span>
+                                            dari
+                                            <span class="font-semibold text-gray-900 dark:text-white">
+                                                {{ mcu.length }}
+                                            </span>
+                                            data
+                                        </span>
+                                        <Pagination :totalPages="totalPagesMCU" :perPage="perPageMCU"
+                                            :currentPage="currentPageMCU" @pageChanged="onPageChangedMCU" />
+                                    </nav>
                                     </div>
                                     <div v-else class="text-gray-400 items-center justify-center text-center">
                                         Belum ada data MCU
