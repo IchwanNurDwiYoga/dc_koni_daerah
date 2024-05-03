@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AtletApiController;
 use App\Http\Controllers\Api\CaborApiController;
 use App\Http\Controllers\Api\PengurusKoniApiController;
+use App\Http\Controllers\CaborController;
 use App\Http\Controllers\NomorPertandinganApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -26,6 +27,9 @@ Route::get('/cabor', [CaborApiController::class, 'index']);
 Route::get('/cabor/search/{name}', [CaborApiController::class, 'search']);
 Route::get('/atlet-cabor/{id}', [CaborApiController::class, 'getAtletCabor']);
 Route::get('/cabor-detail/{id}', [CaborApiController::class, 'caborDetail']);
+
+Route::get('/profil-atlet/{id}',[CaborApiController::class, 'profilAtlet']);
+Route::get('/profil-pelatih/{id}',[CaborApiController::class, 'profilPelatih']);
 
 // cabor event
 Route::get('/cabor-event',[CaborApiController::class, 'getCaborEvent']);
