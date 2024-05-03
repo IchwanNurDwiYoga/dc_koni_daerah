@@ -3,11 +3,17 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\CaborDetailResource;
+use App\Http\Resources\CaborResource;
 use App\Http\Resources\KoniResources;
+use App\Http\Resources\ProfilAtletResource;
+use App\Http\Resources\ProfilPelatihResource;
 use App\Models\Atlet;
 use App\Models\Cabor;
 use App\Models\CaborPeserta;
+use App\Models\Pelatih;
 use App\Models\PesertaEvent;
+use App\Models\Prestasi;
 use Illuminate\Http\Request;
 
 class CaborApiController extends Controller
@@ -15,14 +21,47 @@ class CaborApiController extends Controller
     public function index()
     {
         $cabor = Cabor::orderBy('nama')->get();
-        return new KoniResources(true, 'Data Cabor', $cabor);
+        return CaborResource::collection($cabor);
     }
     public function caborDetail($id)
     {
-        $cabor = Cabor::where('id', $id)->get();
-        $atlet = Atlet::where('cabor_id', $id)->get();
+        $cabor = Cabor::findOrFail($id);
+        $atlet = Atlet::where('cabor_id', $id)
+                ->with('profil:id,nama')
+                ->get();
+        $pelatih = Pelatih::where('cabor_id', $id)
+                ->with('profil:id,nama')
+                ->get();
 
-        return new KoniResources(true, 'Data Atlet', $atlet);
+        return new CaborDetailResource(['cabor'=>$cabor, 'atlet'=>$atlet, 'pelatih'=>$pelatih]);
+    }
+
+    Public Function profilAtlet($id)
+    {
+        $atlet = Atlet::with('profil', 'cabor')->findOrFail($id);
+        $pelatih = Pelatih::with('profil:id,nama')
+            ->where('id', $atlet->pelatih_id)
+            ->first();
+        $prestasi = Prestasi::whereJsonContains('atlet_id', $atlet->id)
+            ->with('event:id,nama', 'nomor_pertandingan:id,nomor,gender', 'fase:id,fase')
+            ->get();
+
+        return new ProfilAtletResource(['atlet' => $atlet, 'pelatih' => $pelatih, 'prestasi' => $prestasi]);
+    }
+
+    Public Function profilPelatih($id)
+    {
+        $pelatih = Pelatih::with('profil', 'cabor')->findOrFail($id);
+        $atlet = Atlet::with('profil:id,nama')->where('pelatih_id', $id)->get();
+        $prestasi = Prestasi::where('pelatih_id', $id)
+            ->with('event:id,nama', 'nomor_pertandingan:id,nomor,gender', 'fase:id,fase')
+            ->get();
+
+        return new ProfilPelatihResource([
+            'pelatih'=>$pelatih, 
+            'atlet'=>$atlet, 
+            'prestasi'=>$prestasi
+        ]);
     }
 
     public function getAtletCabor($id)
