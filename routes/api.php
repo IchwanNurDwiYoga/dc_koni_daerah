@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AtletApiController;
 use App\Http\Controllers\Api\CaborApiController;
 use App\Http\Controllers\Api\PelatihApiController;
 use App\Http\Controllers\Api\PengurusKoniApiController;
+use App\Http\Controllers\api\WasitApiController;
 use App\Http\Controllers\CaborController;
 use App\Http\Controllers\NomorPertandinganApiController;
 use Illuminate\Http\Request;
@@ -28,6 +29,12 @@ Route::get('/cabor', [CaborApiController::class, 'index']);
 Route::get('/cabor/search/{name}', [CaborApiController::class, 'search']);
 Route::get('/atlet-cabor/{id}', [CaborApiController::class, 'getAtletCabor']);
 Route::get('/cabor-detail/{id}', [CaborApiController::class, 'caborDetail']);
+
+// total data
+Route::get('/total-cabor',[CaborApiController::class, 'totalCabor']);
+Route::get('/total-atlet',[AtletApiController::class, 'totalAtlet']);
+Route::get('/total-pelatih',[PelatihApiController::class, 'totalPelatih']);
+Route::get('/total-wasit',[WasitApiController::class, 'totalWasit']);
 
 // atlets
 Route::get('/atlet',[AtletApiController::class, 'allAtlet']);

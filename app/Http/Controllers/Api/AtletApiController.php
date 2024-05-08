@@ -21,6 +21,12 @@ use Illuminate\Http\Request;
 class AtletApiController extends Controller
 {
 
+    Public Function totalAtlet()
+    {
+        $total = Atlet::count();
+        return response()->json(['total_atlet'=>$total]);
+    }
+
     Public Function allAtlet()
     {
         $atlet = Atlet::with('profil','cabor')
@@ -30,7 +36,7 @@ class AtletApiController extends Controller
 
     Public Function profilAtlet($id)
     {
-        $atlet = Atlet::with('profil:id,nama,foto', 'cabor:id,nama,foto')->findOrFail($id);
+        $atlet = Atlet::with('profil', 'cabor')->findOrFail($id);
         $pelatih = Pelatih::with('profil:id,nama')
             ->where('id', $atlet->pelatih_id)
             ->first();

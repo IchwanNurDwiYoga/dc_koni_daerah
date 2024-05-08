@@ -11,6 +11,13 @@ use Illuminate\Http\Request;
 
 class PelatihApiController extends Controller
 {
+
+    Public Function totalPelatih()
+    {
+        $total = Pelatih::count();
+        return response()->json(['total_pelatih'=>$total]);
+    }
+
     Public Function allCoach()
     {
         $pelatih = Pelatih::with('profil:id,nama', 'cabor:id,nama,foto')->get();

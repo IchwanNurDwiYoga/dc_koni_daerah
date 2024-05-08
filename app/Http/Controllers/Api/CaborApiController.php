@@ -18,6 +18,13 @@ use Illuminate\Http\Request;
 
 class CaborApiController extends Controller
 {
+
+    Public Function totalCabor()
+    {
+        $total = Cabor::count();
+        return response()->json(['total_cabor'=>$total]);
+    }
+
     public function index()
     {
         $cabor = Cabor::orderBy('nama')->get();
