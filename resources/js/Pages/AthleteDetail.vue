@@ -940,7 +940,9 @@ const downloadMCUResult = ((field) => {
                                     <table class="m-auto w-full">
                                         <thead class="border-b">
                                             <tr>
-                                                <th colspan="2" class="px-4 py-2 w-1/2">Agenda Pemeriksaan</th>
+                                                <th colspan="" class="px-4 py-2 w-1/2">Agenda Pemeriksaan</th>
+                                                <th colspan="" class="px-4 py-2 w-1/2">Level Fisik</th>
+                                                <th colspan="" class="px-4 py-2 w-1/2">Aksi</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -948,7 +950,9 @@ const downloadMCUResult = ((field) => {
                                             <tr v-for="pemeriksaan in filteredPemeriksaanFisikData"
                                                 :key="pemeriksaan.id">
                                                 <td class="border-b px-4 py-2 text-left">
-                                                    {{pemeriksaan.nama_pemeriksaan}}</td>
+                                                    {{pemeriksaan.agenda_pemeriksaan_fisik.nama_agenda}}</td>
+                                                <td class="border-b px-4 py-2 text-center">
+                                                    {{pemeriksaan.level_fisik}}</td>
                                                 <td class="border-b px-4 py-2 text-center">
                                                     <button @click="download(pemeriksaan)" type="button"
                                                         class="text-white bg-green-700 hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
@@ -965,14 +969,14 @@ const downloadMCUResult = ((field) => {
                                             Menampilkan
                                             <span class="font-semibold text-gray-900 dark:text-white">
                                                 {{ filteredPemeriksaanFisikData.length?(currentPagePemeriksaanFisik - 1)
-                                                * perPageDiklat + 1 : 0 }} - {{ filteredPemeriksaanFisikData.length ?
-                                                (currentPagePemeriksaanFisik - 1) * perPageDiklat +
-                                                filteredDiklatData.length : 0 }}
+                                                * perPagePemeriksaanFisik + 1 : 0 }} - {{ filteredPemeriksaanFisikData.length ?
+                                                (currentPagePemeriksaanFisik - 1) * perPagePemeriksaanFisik +
+                                                filteredPemeriksaanFisikData.length : 0 }}
 
                                             </span>
                                             dari
                                             <span class="font-semibold text-gray-900 dark:text-white">
-                                                {{ diklat.length}}
+                                                {{ pemeriksaanFisik.length}}
                                             </span>
                                             data
                                         </span>

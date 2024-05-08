@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('pemeriksaan_fisiks', function (Blueprint $table) {
             $table->id();
+            $table->bigInteger('agenda_id');
+            $table->string('file_pemeriksaan');
+            $table->bigInteger('atlet_id');
+            $table->string('level_fisik');
+            $table->bigInteger('cabor_id');
             $table->timestamps();
         });
     }

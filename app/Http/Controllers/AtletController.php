@@ -198,7 +198,7 @@ class AtletController extends Controller
         $lokasiDiklat = Diklat::where('peserta_id', $id)->where('status_peserta', 'ATLET')->orderBy('tanggal', 'desc')->first();
         // $diklat = Diklat::where('atlet_id', $id)->with('atlet.profil')->get();
 
-        $pemeriksaanFisik = PemeriksaanFisik::where('atlet_id', $id)->orderBy('created_at', 'desc')->get();
+        $pemeriksaanFisik = PemeriksaanFisik::where('atlet_id', $id)->orderBy('created_at', 'desc')->with('agendaPemeriksaanFisik')->get();
 
 
         $pembinaan = $this->getTotalPembinaanPerTahun($id);

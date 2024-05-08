@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AgendaPemeriksaanFisik;
 use App\Models\Atlet;
 use App\Models\Cabor;
 use App\Models\PemeriksaanFisik;
@@ -52,20 +53,46 @@ class PemeriksaanFisikController extends Controller
 
         $atlet = Atlet::where('id', $request->atlet)->with('profil')->get();
 
+        if($request->agenda_baru === null){
+            $agenda = AgendaPemeriksaanFisik::where('id', $request->agenda)->first();
+            $nama_agenda = $agenda->nama_agenda;
+        }else{
+            $nama_agenda = $request->agenda_baru;
+        }
+
         $file = '';
         $doc = $request->file('file');
         foreach($doc as $uploadedFile){
-            $name = $request->agenda.' '. $atlet[0]->profil->nama . '.' . $uploadedFile->getClientOriginalExtension();
+            $name = $nama_agenda.' '. $atlet[0]->profil->nama . '.' . $uploadedFile->getClientOriginalExtension();
             $destinationPath = public_path('/file_pemeriksaan');
             $uploadedFile->move($destinationPath, $name);
             $file = $name;
         }
+
+        if($request->agenda === 'Agenda Baru'){
+            $agenda_id = AgendaPemeriksaanFisik::create([
+                'nama_agenda' => $request->agenda_baru
+            ]);
+            PemeriksaanFisik::create([
+                'agenda_id'=> $agenda_id->id,
+                'nama_pemeriksaan' => $request->agenda,
+                'atlet_id' => $request->atlet,
+                'cabor_id' => $request->cabor,
+                'file_pemeriksaan' => $file,
+                'level_fisik' => $request->level_fisik
+            ]);
+            return to_route('physicalCheck')->with('success', 'File Pemeriksaan Fisik Berhasil Di Tambahkan');
+        }
+
         $data = [
+            'agenda_id'=> $request->agenda,
             'nama_pemeriksaan' => $request->agenda,
             'atlet_id' => $request->atlet,
             'cabor_id' => $request->cabor,
-            'file_pemeriksaan' => $file 
+            'file_pemeriksaan' => $file,
+            'level_fisik' => $request->level_fisik
         ];
+        return response()->json($data);
         PemeriksaanFisik::create($data);
 
         return to_route('physicalCheck')->with('success', 'File Pemeriksaan Fisik Berhasil Di Tambahkan');
@@ -77,19 +104,20 @@ class PemeriksaanFisikController extends Controller
      */
     public function show(PemeriksaanFisik $pemeriksaanFisik)
     {
-        $pemeriksaan_fisik = PemeriksaanFisik::with( 'cabor')->orderBy('pemeriksaan_fisik.created_at', 'desc')
+        $pemeriksaan_fisik = PemeriksaanFisik::with( 'cabor', 'agendaPemeriksaanFisik')->orderBy('pemeriksaan_fisik.created_at', 'desc')
         ->join('atlet', 'atlet.id', '=', 'pemeriksaan_fisik.atlet_id')
         ->join('profil', 'profil.id', '=', 'atlet.profil_id')
         ->select('pemeriksaan_fisik.*','atlet.id AS atlet_id', 'profil.nama AS nama')
         ->get();
-        // return response()->json($pemeriksaan_fisik);
         $atlet = Atlet::with('profil')->get();
         $cabor = Cabor::orderBy('nama')->get();
+        $agenda = AgendaPemeriksaanFisik::all();
         return Inertia::render('PhysicalCheck', 
         [
             'data' => $pemeriksaan_fisik, 
             'atlet' => $atlet, 
-            'cabor' => $cabor
+            'cabor' => $cabor,
+            'agenda' => $agenda
         ]);
     }
 
