@@ -14,15 +14,6 @@ class AtletResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        // return parent::toArray($request);
-
-        return [
-            'atlet_id'=>$this->id,
-            'nama'=>$this->profil->nama,
-            'jk'=>$this->profil->jenis_kelamin,
-            'foto'=>$this->profil->foto,
-            'cabor'=>$this->cabor->nama,
-            'alamat'=>$this->profil->alamat
-        ];
+        return parent::toArray($request);
     }
 }
