@@ -52,7 +52,7 @@
                         <tr>
                             <td>Nomor Registrasi</td>
                             <td>:</td>
-                            <td></td>
+                            <td>{{ data.pl_reg_kode }}</td>
                             <td>Tanggal Pemeriksaan</td>
                             <td>:</td>
                             <td>{{ dateFormat(data.maap_created_at) }}</td>

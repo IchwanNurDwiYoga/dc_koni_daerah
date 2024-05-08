@@ -30,7 +30,7 @@ class MediaclCheckUpController extends Controller
         ->join('pendaftaran_pasien', 'pendaftaran_pasien.ps_kode', '=', 'pendaftaran_registrasi.reg_pasien_kode')
         ->join('sdm_m_pegawai', 'sdm_m_pegawai.pgw_id', '=', 'medis_resume_medis_rj.rmrj_dokter_id')
         ->where('rmrj_id', $id)
-        ->select('medis_asesmen_awal_perawat.maap_created_at', 'medis_resume_medis_rj.*', 'pendaftaran_pasien.*', 'sdm_m_pegawai.pgw_gelar_depan', 'sdm_m_pegawai.pgw_nama', 'sdm_m_pegawai.pgw_gelar_belakang')
+        ->select('pendaftaran_layanan.pl_reg_kode', 'medis_asesmen_awal_perawat.maap_created_at', 'medis_resume_medis_rj.*', 'pendaftaran_pasien.*', 'sdm_m_pegawai.pgw_gelar_depan', 'sdm_m_pegawai.pgw_nama', 'sdm_m_pegawai.pgw_gelar_belakang')
         ->first();
         // return response()->json($data);
         return Inertia::render('MCUResults', [
