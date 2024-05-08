@@ -77,7 +77,7 @@
                             </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('official') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                        <!-- <li v-if="$page.props.user.permissions.includes('official') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link href="/official" method="GET"
                                 class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
@@ -89,7 +89,7 @@
                                 <span class="group-hover:block hidden lg:block">Official</span>
                             </div>
                             </Link>
-                        </li>
+                        </li> -->
                         <li v-if="$page.props.user.permissions.includes('jenisEvent') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link href="/jenis-event" method="GET"
