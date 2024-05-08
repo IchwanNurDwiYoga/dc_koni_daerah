@@ -14,6 +14,7 @@ use App\Models\CaborPeserta;
 use App\Models\Pelatih;
 use App\Models\PesertaEvent;
 use App\Models\Prestasi;
+use App\Models\Wasit;
 use Illuminate\Http\Request;
 
 class CaborApiController extends Controller
@@ -23,6 +24,12 @@ class CaborApiController extends Controller
     {
         $total = Cabor::count();
         return response()->json(['total_cabor'=>$total]);
+    }
+
+    Public Function totalWasit()
+    {
+        $total = Wasit::count();
+        return response()->json(['total_wasit'=>$total]);
     }
 
     public function index()

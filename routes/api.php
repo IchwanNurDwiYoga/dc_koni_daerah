@@ -4,7 +4,7 @@ use App\Http\Controllers\Api\AtletApiController;
 use App\Http\Controllers\Api\CaborApiController;
 use App\Http\Controllers\Api\PelatihApiController;
 use App\Http\Controllers\Api\PengurusKoniApiController;
-use App\Http\Controllers\api\WasitApiController;
+use App\Http\Controllers\Api\WasitApiController;
 use App\Http\Controllers\CaborController;
 use App\Http\Controllers\NomorPertandinganApiController;
 use Illuminate\Http\Request;
@@ -34,7 +34,7 @@ Route::get('/cabor-detail/{id}', [CaborApiController::class, 'caborDetail']);
 Route::get('/total-cabor',[CaborApiController::class, 'totalCabor']);
 Route::get('/total-atlet',[AtletApiController::class, 'totalAtlet']);
 Route::get('/total-pelatih',[PelatihApiController::class, 'totalPelatih']);
-Route::get('/total-wasit',[WasitApiController::class, 'totalWasit']);
+Route::get('/total-wasit',[CaborApiController::class, 'totalWasit']);
 
 // atlets
 Route::get('/atlet',[AtletApiController::class, 'allAtlet']);
