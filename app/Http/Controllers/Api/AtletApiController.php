@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\AtletResource;
 use App\Http\Resources\KoniResources;
+use App\Http\Resources\ProfilAtletResource;
 use App\Models\Atlet;
 use App\Models\Cabor;
 use App\Models\Diklat;
@@ -18,6 +20,27 @@ use Illuminate\Http\Request;
 
 class AtletApiController extends Controller
 {
+
+    Public Function allAtlet()
+    {
+        $atlet = Atlet::with('profil','cabor')
+            ->get();
+        return AtletResource::collection($atlet);
+    }
+
+    Public Function profilAtlet($id)
+    {
+        $atlet = Atlet::with('profil:id,nama,foto', 'cabor:id,nama,foto')->findOrFail($id);
+        $pelatih = Pelatih::with('profil:id,nama')
+            ->where('id', $atlet->pelatih_id)
+            ->first();
+        $prestasi = Prestasi::whereJsonContains('atlet_id', $atlet->id)
+            ->with('event:id,nama', 'nomor_pertandingan:id,nomor,gender', 'fase:id,fase')
+            ->get();
+
+        return new ProfilAtletResource(['atlet' => $atlet, 'pelatih' => $pelatih, 'prestasi' => $prestasi]);
+    }
+
     public function topTenAthlet()
     {
         $medals = ['emas', 'perak', 'perunggu'];

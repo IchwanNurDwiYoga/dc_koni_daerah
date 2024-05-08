@@ -29,24 +29,12 @@ class CaborApiController extends Controller
         $atlet = Atlet::where('cabor_id', $id)
                 ->with('profil:id,nama')
                 ->get();
+        $total_atlet_cabor = Atlet::where('cabor_id', $id)->count();
         $pelatih = Pelatih::where('cabor_id', $id)
                 ->with('profil:id,nama')
                 ->get();
 
-        return new CaborDetailResource(['cabor'=>$cabor, 'atlet'=>$atlet, 'pelatih'=>$pelatih]);
-    }
-
-    Public Function profilAtlet($id)
-    {
-        $atlet = Atlet::with('profil', 'cabor')->findOrFail($id);
-        $pelatih = Pelatih::with('profil:id,nama')
-            ->where('id', $atlet->pelatih_id)
-            ->first();
-        $prestasi = Prestasi::whereJsonContains('atlet_id', $atlet->id)
-            ->with('event:id,nama', 'nomor_pertandingan:id,nomor,gender', 'fase:id,fase')
-            ->get();
-
-        return new ProfilAtletResource(['atlet' => $atlet, 'pelatih' => $pelatih, 'prestasi' => $prestasi]);
+        return new CaborDetailResource(['cabor'=>$cabor, 'total_atlet'=>$total_atlet_cabor, 'atlet'=>$atlet, 'pelatih'=>$pelatih]);
     }
 
     Public Function profilPelatih($id)

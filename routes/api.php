@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AtletApiController;
 use App\Http\Controllers\Api\CaborApiController;
+use App\Http\Controllers\Api\PelatihApiController;
 use App\Http\Controllers\Api\PengurusKoniApiController;
 use App\Http\Controllers\CaborController;
 use App\Http\Controllers\NomorPertandinganApiController;
@@ -28,7 +29,15 @@ Route::get('/cabor/search/{name}', [CaborApiController::class, 'search']);
 Route::get('/atlet-cabor/{id}', [CaborApiController::class, 'getAtletCabor']);
 Route::get('/cabor-detail/{id}', [CaborApiController::class, 'caborDetail']);
 
-Route::get('/profil-atlet/{id}',[CaborApiController::class, 'profilAtlet']);
+// atlets
+Route::get('/atlet',[AtletApiController::class, 'allAtlet']);
+Route::get('/profil-atlet/{id}',[AtletApiController::class, 'profilAtlet']);
+
+// pelatih
+Route::get('/pelatih',[PelatihApiController::class, 'allCoach']);
+Route::get('/pelatih/{id}',[PelatihApiController::class, 'pelatihDetail']);
+
+
 Route::get('/profil-pelatih/{id}',[CaborApiController::class, 'profilPelatih']);
 
 // cabor event
