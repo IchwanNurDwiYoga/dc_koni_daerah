@@ -410,8 +410,8 @@ const download = ((field) => {
 const AsesmenAwalMedis = ref({});
 
 const downloadMCUResult = ((field) => {
-    const url = '/getMCUResult/' + field.aamp_id
-    window.location.href = url
+    const url = '/getMCUResult/' + field.rmrj_id
+    window.open(url, '_blank')
 });
 
 </script>
@@ -628,13 +628,13 @@ const downloadMCUResult = ((field) => {
                                     <div class="px-4 py-2">{{data.profil.ukuran_jaket_training != null ?
                                         data.profil.ukuran_jaket_training : '-'}}</div>
                                 </div>
-                                <div class="grid grid-cols-2 mr-4">
+                                <!-- <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Kondisi Kesehatan</div>
                                     <div class="px-4 py-2">{{ data.kondisi_kesehatan != null ? data.kondisi_kesehatan :
                                         '-'
                                         }}
                                     </div>
-                                </div>
+                                </div> -->
                                 <div class="grid grid-cols-2 mr-4">
                                     <div class="px-4 py-2 font-semibold">Pendidikan terakhir</div>
                                     <div class="px-4 py-2">{{ data.profil.pendidikan_terakhir != null ?
@@ -857,14 +857,18 @@ const downloadMCUResult = ((field) => {
                                                 <tr>
                                                     <th class="px-4 py-2 text-left">Tanggan Pemeriksaan</th>
                                                     <th class="px-4 py-2 text-left">Nama</th>
+                                                    <th class="px-4 py-2 text-left">Kesimpulan</th>
                                                     <th class="px-4 py-2 text-left">Aksi</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 <!-- TODO prestasi -->
                                                 <tr v-for="item in filteredMCUData">
-                                                    <td class="border-b px-4 py-2">{{dateFormat(item.aamp_created_at)}}</td>
+                                                    <td class="border-b px-4 py-2">{{dateFormat(item.maap_created_at)}}</td>
                                                     <td class="border-b px-4 py-2">{{item.ps_nama}}</td>
+                                                    <td v-if="item.rmrj_kesimpulan = 0" class="border-b px-4 py-2">Fit</td>
+                                                    <td v-else-if="item.rmrj_kesimpulan = 1" class="border-b px-4 py-2">Fit Dengan Catatan</td>
+                                                    <td v-else="item.rmrj_kesimpulan = 2" class="border-b px-4 py-2">Unfit</td>
                                                     <td class="border-b px-4 py-2">
                                                         <button @click="downloadMCUResult(item)"
                                                                 class="relative mb-4">

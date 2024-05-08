@@ -44,413 +44,195 @@
                 </div>
             </div>
             <div class="text-center bg-white">
-                <p class="text-4xl text-black font-semibold">Asesmen Awal Medis General</p>
+                <p class="text-4xl text-black font-semibold">RESUME MEDIS</p>
             </div>
-            <div class="w-full border-[1px] border-black pl-2 py-2 bg-sky-600 font-bold text-white">
-                A. ANAMNESIS
-            </div>
-            <div class="border-[1px] border-black my-2 grid">
-                <div class="grid">
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Sumber</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_anamnesis_sumber }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Keluhan</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_anamnesis_keluhan }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Riwayat Penyakit Sekarang</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_anamnesis_riwayat_penyakit_sekarang
-                            }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Riwayat Penyakit Dahulu</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_anamnesis_riwayat_penyakit_dahulu
-                            }}
-                        </div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Riwayat Penyakit Dalam Keluarga
-                        </div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{
-                            data.aamp_anamnesis_riwayat_penyakit_dalam_keluarga }}
-                        </div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Alergi</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_anamnesis_riwayat_alergi }}
-                        </div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Riwayat Pengobatan</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_anamnesis_riwayat_pengobatan }}
-                        </div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="w-full border-[1px] border-black pl-2 py-2 bg-sky-600 font-bold text-white">
-                B. PSIKO-SOSIAL-EKONOMI-KULTURAL & SPIRITUAL
-            </div>
-            <div class="border-[1px] border-black my-2 grid">
-                <div class="grid">
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Pekerjaan</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_bpsek_pekerjaan }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Ekonomi</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_bpsek_ekonomi }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Imunisasi</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_bpsek_imunisasi
-                            }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Emosional</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_bpsek_status_emosional
-                            }}
-                        </div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Riwayat Perilaku Kekerasan
-                        </div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{
-                            data.aamp_bpsek_riwayat_perilaku_kekerasan }}
-                        </div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Ketergantungan Obat</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_bpsek_ketergantungan_obat }}
-                        </div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Ketergantungan Alkohol</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_bpsek_ketergantungan_obat }}
-                        </div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Merokok</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_bpsek_ketergantungan_alkohol }}
-                        </div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Agama</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_bpsek_agama }}
-                        </div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Suku</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_bpsek_suku }}
-                        </div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="w-full border-[1px] border-black pl-2 py-2 bg-sky-600 font-bold text-white">
-                C. PEMERIKSAAN TANDA VITAL
-            </div>
-            <div class="border-[1px] border-black my-2 grid">
-                <div class="flex flex-row w-full border-b-[1px] border-black space-x-8">
-                    <div class="px-4 py-2 text-[12pt] text-black"><b>GCS E</b> : {{ data.aamp_pttv_gcs_e }}</div>
-                    <div class="px-4 py-2 text-[12pt] text-black"><b>GCS M</b> : {{ data.aamp_pttv_gcs_m }}</div>
-                    <div class="px-4 py-2 text-[12pt] text-black"><b>GCS V</b> : {{ data.aamp_pttv_gcs_v }}</div>
-                    <div class="px-4 py-2 text-[12pt] text-black"><b>Nadi(x/m)</b> : {{ data.aamp_pttv_nadi }}</div>
-                    <div class="px-4 py-2 text-[12pt] text-black"><b>TD(mmHg)</b> : {{ data.aamp_pttv_darah }}</div>
-                    <div class="px-4 py-2 text-[12pt] text-black"><b>Pernapasan(x/m)</b> : {{ data.aamp_pttv_pernapasan
-                        }}</div>
-                    <div class="px-4 py-2 text-[12pt] text-black"><b>Suhu(C)</b> : {{ data.aamp_pttv_suhu }}</div>
-                    <div class="px-4 py-2 text-[12pt] text-black"><b>Sato2(%)</b> : {{ data.aamp_pttv_sato2 }}</div>
-                </div>
-                <div class="grid">
-                    <div class="grid grid-cols-3 border-b-[1px] border-black">
-                        <div class="px-4 py-2 text-[12pt] text-black">
-                            <b>BB(Kg)</b> : {{ data.aamp_pttv_berat_badan_kg }}
-                            <b>TB(Cm)</b> : {{ data.aamp_pttv_tinggi_badan_cm }}
-                            <b>Keadaan Gizi</b> : {{ data.aamp_pttv_keadaan_gizi }}
-                        </div>
-                        <div class="px-4 py-2 text-[12pt] text-black"><b>keadaan Umum</b> : {{
-                            data.aamp_pttv_keadaan_umum }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"><b>Tingkat Kesadaran</b> : {{
-                            data.aamp_pttv_tingkat_kesadaran }}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="w-full border-[1px] border-black pl-2 py-2 bg-sky-600 font-bold text-white">
-                D. PEMERIKSAAN FISIK
-            </div>
-            <div class="border-[1px] border-black my-2 grid">
-                <div class="grid">
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Kepala</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pf_kepala }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Muka</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pf_muka }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Mata</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pf_mata }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Mulut</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pf_mulut }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Leher</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pf_leher }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Thorax</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pf_thorax }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Jantung</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pf_jantung}}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Paru</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pf_paru }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Hati</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pf_hati }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Limpa</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pf_limpa }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Abdomen</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pf_abdomen }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Ginjal Kemih</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pf_ginjal_kemih }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Anus</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pf_anus }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Ektremitas</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pf_ektremitas }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Lainnya</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pf_lainya }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="w-full border-[1px] border-black pl-2 py-2 bg-sky-600 font-bold text-white">
-                E. STAUS LOKALIS
-            </div>
-            <div class="my-1">
-            </div>
-            <div class="w-full border-[1px] border-black pl-2 py-2 bg-sky-600 font-bold text-white">
-                F. PEMERIKSAAN PENUNJANG
-            </div>
-            <div class="border-[1px] border-black my-2 grid">
-                <div class="grid">
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Laboratorium</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pemeriksaan_penunjang_lab }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Radiologi</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pemeriksaan_penunjang_rad }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Lainnya</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_pemeriksaan_penunjang_lainya }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="w-full border-[1px] border-black pl-2 py-2 bg-sky-600 font-bold text-white">
-                G. DIAGNOSIS/MASALAH
-            </div>
-            <div class="border-[1px] border-black my-2 grid">
-                <div class="grid">
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Utama</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_diagnosis_nps_utama_deskripsi.trim() === "" ? '-' : data.aamp_diagnosis_nps_utama_deskripsi }}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Tambahan 1</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_diagnosis_nps_tambahan1_deskripsi.trim() === "" ? '-' : data.aamp_diagnosis_nps_tambahan1_deskripsi}}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Tambahan 2</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_diagnosis_nps_tambahan2_deskripsi.trim() === "" ? '-' : data.aamp_diagnosis_nps_tambahan2_deskripsi}}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Tambahan 3</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_diagnosis_nps_tambahan3_deskripsi.trim() === "" ? '-' : data.aamp_diagnosis_nps_tambahan3_deskripsi}}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                    <div class="grid grid-cols-5 border-b-[1px] border-black">
-                        <div class="px-4 py-2 font-semibold text-[12pt] text-black">Tambahan 4</div>
-                        <div class="px-4 py-2 text-[12pt] text-black">: {{ data.aamp_diagnosis_nps_tambahan4_deskripsi.trim() === "" ? '-' : data.aamp_diagnosis_nps_tambahan4_deskripsi}}</div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                        <div class="px-4 py-2 text-[12pt] text-black"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="w-full border-[1px] border-black pl-2 py-2 bg-sky-600 font-bold text-white">
-                H. PENATA LAKSANAAN
-            </div>
-            <div class="border-[1px] border-black my-2 grid">
-                <div class="flex flex-row w-full ">
-                    <div class="px-4 py-2">{{ data.aamp_penatalaksanaan.trim() === "" ?  '-' : data.aamp_penatalaksanaan }}</div>
-                </div>
-            </div>
-            <div class="w-full border-[1px] border-black pl-2 py-2 bg-sky-600 font-bold text-white">
-                I. PEMERIKSAAN LANJUTAN
-            </div>
-            <div class="border-[1px] border-black my-2 grid">
-                <div class="flex flex-row w-full ">
-                    <div class="px-4 py-2">{{ data.aamp_pemeriksaan_lanjutan.trim() === "" ?  '-' : data.aamp_pemeriksaan_lanjutan }}</div>
-                </div>
-            </div>
-            <div class="w-full border-[1px] border-black pl-2 py-2 bg-sky-600 font-bold text-white">
-                J. RENCANA ASUHAN/TINDAK LANJUT
-            </div>
-            <div class="border-[1px] border-black my-2 grid">
-                <div class="flex flex-row w-full ">
-                    <div class="px-4 py-2">{{ data.aamp_rencana_asuhan.trim() === "" ?  '-' : data.aamp_rencana_asuhan }}</div>
-                </div>
-                <div class="border-t-[1px] border-black h-40">
-                </div>
-                <div class="border-t-[1px] border-black">
-                    <div class="w-full flex flex-row-reverse pr-2 text-[12pt]">
-                        {{ data.pgw_gelar_depan.trim() !== "" ? data.pgw_gelar_depan+". " : "" }}
-                        {{ data.pgw_nama }}
-                        {{ data.pgw_gelar_belakang.trim() !== "" ? ", "+data.pgw_gelar_belakang : "" }}
-                    </div>
-                </div>
-                <div class="border-t-[1px] border-black">
-                    <div class="w-full flex flex-row-reverse pr-2 text-[12pt]">
-                        <p>Nama dan TTD Dokter yang membuat</p>
-                    </div>
-                </div>
+            <div class="border-black border-[1px]">
+                <table style="border: 1px solid;">
+                    <tbody>
+                        <tr>
+                            <td>Nomor Registrasi</td>
+                            <td>:</td>
+                            <td></td>
+                            <td>Tanggal Pemeriksaan</td>
+                            <td>:</td>
+                            <td>{{ dateFormat(data.maap_created_at) }}</td>
+                        </tr>
+                        <tr>
+                            <td>Keluhan</td>
+                            <td>:</td>
+                            <td colspan="4">{{ data.rmrj_keluhan }}</td>
+                        </tr>
+                        <tr>
+                            <td>Ringkasan Riwayat Penyakit</td>
+                            <td>:</td>
+                            <td colspan="4">
+                                {{ 
+                                    data.rmrj_riwayat_penyakit
+                                }}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Tekanan Darah</td>
+                            <td>:</td>
+                            <td>{{ data.rmrj_tanda_vital_td_darah }} mmHg</td>
+                            <td>Nadi</td>
+                            <td>:</td>
+                            <td>{{data.rmrj_tanda_vital_td_nadi}} x/m</td>
+                        </tr>
+                        <tr>
+                            <td>Pernapasan</td>
+                            <td>:</td>
+                            <td>{{ data.rmrj_tanda_vital_td_pernapasan }} x/m</td>
+                            <td>Suhu</td>
+                            <td>:</td>
+                            <td>{{ data.rmrj_tanda_vital_td_suhu }} <sup>°</sup>C</td>
+                        </tr>
+                        <tr>
+                            <td>Pemeriksaan Fisik</td>
+                            <td>:</td>
+                            <td colspan="4">{{ data.rmrj_pemeriksaan_fisik }}</td>
+                        </tr>
+                        <tr>
+                            <td>Tindakan Diagnostik Laboratorium</td>
+                            <td>:</td>
+                            <td colspan="4">{{ data.rmrj_tindakan_diagnostik_labor.trim() !== "" ? data.rmrj_tindakan_diagnostik_labor : '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td>Tindakan Diagnostik Radiologi</td>
+                            <td>:</td>
+                            <td colspan="4">{{ data.rmrj_tindakan_diagnostik_radiologi.trim() !== "" ? data.rmrj_tindakan_diagnostik_radiologi : '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td>Tindakan Diagnostik Lainya</td>
+                            <td>:</td>
+                            <td colspan="4">{{data.rmrj_tindakan_diagnostik_lainya.trim() !== "" ? data.rmrj_tindakan_diagnostik_lainya : '-'}}</td>
+                        </tr>
+                        <!-- <tr>
+            <td>Diagnosa</td>
+            <td>:</td>
+            <td colspan="4">
+                <table border='1'>
+                    <tr>
+                        <td>Jenis</td>
+                        <td>ICD10</td>
+                    </tr>
+                    <tr>
+                        <td>UTAMA</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>TAMBAHAN 1</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>TAMBAHAN 2</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>TAMBAHAN 3</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>TAMBAHAN 4</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>TAMBAHAN 5</td>
+                        <td>-</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td>Tindakan</td>
+            <td>:</td>
+            <td colspan="4">
+                <table border='1'>
+                    <tr>
+                        <td>Jenis</td>
+                        <td>ICD9</td>
+                    </tr>
+                    <tr>
+                        <td>UTAMA</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>TAMBAHAN 1</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>TAMBAHAN 2</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>TAMBAHAN 3</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>TAMBAHAN 4</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>TAMBAHAN 5</td>
+                        <td>-</td>
+                    </tr>
+                </table>
+            </td>
+        </tr> -->
+                        <tr>
+                            <td>Terapi</td>
+                            <td>:</td>
+                            <td colspan="4">{{data.rmrj_terapi.trim() !== '' ? data.rmrj_terapi : '-'}}</td>
+                        </tr>
+                        <tr>
+                            <td>Status Keluar</td>
+                            <td>:</td>
+                            <td colspan="4">{{ data.rmrj_status_keluar.trim() !== "" ? data.rmrj_status_keluar : '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td>Rencana Tindak Lanjut</td>
+                            <td>:</td>
+                            <td colspan="4">{{ data.rmrj_rencana_tindak_lanjut.trim() !== "" ? data.rmrj_rencana_tindak_lanjut : '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td>Keterangan Lainya</td>
+                            <td>:</td>
+                            <td colspan="4">{{ data.rmrj_keterangan_lainnya}}</td>
+                        </tr>
+                        <tr>
+                            <td>Kesimpulan</td>
+                            <td>:</td>
+                            <td v-if="data.rmrj_kesimpulan === 0"colspan="4">Fit</td>
+                            <td v-else-if="data.rmrj_kesimpulan === 1"colspan="4">Fit Dengan Catatan</td>
+                            <td v-else colspan="4">Unfit</td>
+                        </tr>
+                        <!-- Fix these . later -->
+                        <tr style="padding-top: 40px">
+                            <td colspan="6" style="color: #FFF;">.</td>
+                        </tr>
+                        <tr style="padding-top: 40px">
+                            <td colspan="6" style="color: #FFF;">.</td>
+                        </tr>
+                        <tr style="padding-top: 40px">
+                            <td colspan="6" style="color: #FFF;">.</td>
+                        </tr>
+                        <tr style="padding-top: 40px">
+                            <td colspan="6" style="color: #FFF;">.</td>
+                        </tr>
+                        <tr style="padding-top: 40px">
+                            <td colspan="6" style="color: #FFF;">.</td>
+                        </tr>
+                        <tr>
+                            <td align="right" colspan="3" style="text-decoration: underline;">dr Ruswaldi Munir, Sp.KO
+                            </td>
+                            <td align="right" colspan="3" style="text-decoration: underline;">{{ data.pgw_gelar_depan }} {{data.pgw_nama}} {{ data.pgw_gelar_belakang }}</td>
+                        </tr>
+                        <tr>
+                            <td align="right" colspan="3">Nama dan Tanda Tangan Koordinator Klinik</td>
+                            <td align="right" colspan="3">Nama dan Tanda Tangan Dokter yang memeriksa</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>

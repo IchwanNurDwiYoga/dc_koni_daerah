@@ -18,6 +18,7 @@ use App\Models\PemeriksaanFisik;
 use App\Models\NomorPertandingan;
 use Illuminate\Support\Facades\DB;
 use App\Models\PengurusProvinsiCabor;
+use App\Models\ResumeMedisRawatJalan;
 use Illuminate\Support\Facades\Validator;
 
 class AtletController extends Controller
@@ -204,12 +205,16 @@ class AtletController extends Controller
 
         $monitoring = $this->formatMonitoringData($this->getMedaliPerEvent($id));
 
-        $mcu = AsesmenAwalMedis::join('pendaftaran_layanan', 'pendaftaran_layanan.pl_id', '=', 'medis_asesmen_awal_medis.aamp_pl_id')
+        $mcu = ResumeMedisRawatJalan::join('pendaftaran_layanan', 'pendaftaran_layanan.pl_id', '=', 'medis_resume_medis_rj.rmrj_pl_id')
+        ->join('medis_asesmen_awal_perawat', 'medis_asesmen_awal_perawat.maap_pl_id', '=', 'pendaftaran_layanan.pl_id')
         ->join('pendaftaran_registrasi', 'pendaftaran_registrasi.reg_kode', '=', 'pendaftaran_layanan.pl_reg_kode')
         ->join('pendaftaran_pasien', 'pendaftaran_pasien.ps_kode', '=', 'pendaftaran_registrasi.reg_pasien_kode')
-        ->join('sdm_m_pegawai', 'sdm_m_pegawai.pgw_id', '=', 'medis_asesmen_awal_medis.aamp_dokter_id')
+        ->join('sdm_m_pegawai', 'sdm_m_pegawai.pgw_id', '=', 'medis_resume_medis_rj.rmrj_dokter_id')
         ->where('ps_no_identitas', $atlet->profil->nik)
-        ->select('medis_asesmen_awal_medis.aamp_created_at', 'medis_asesmen_awal_medis.aamp_id', 'pendaftaran_pasien.ps_nama')
+        ->select('medis_asesmen_awal_perawat.maap_created_at', 'medis_resume_medis_rj.rmrj_id', 'medis_resume_medis_rj.rmrj_kesimpulan', 'pendaftaran_pasien.ps_nama')
+        ->get();
+
+        $resume_medis = ResumeMedisRawatJalan::join('pendaftaran_layanan', 'pendaftaran_layanan.pl_id', '=', 'medis_resume_medis_rj.rmrj_pl_id')
         ->get();
 
         return Inertia::render('AthleteDetail', [
