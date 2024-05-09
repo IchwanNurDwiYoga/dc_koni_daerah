@@ -83,7 +83,7 @@ class PemeriksaanFisikController extends Controller
                 'file_pemeriksaan' => $file,
                 'level_fisik' => $request->level_fisik
             ]);
-            return to_route('physicalCheck')->with('success', 'File Pemeriksaan Fisik Berhasil Di Tambahkan');
+            return to_route('physicalCheck')->with('success', 'Data Pemeriksaan Fisik Berhasil Di Tambahkan');
         }
 
         $data = [
