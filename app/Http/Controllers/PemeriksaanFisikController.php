@@ -41,8 +41,8 @@ class PemeriksaanFisikController extends Controller
             'agenda' => 'required',
             'cabor' => 'required',
             'atlet' => 'required',
-            'pemeriksaanFisik' => ['required', 'mimes:pdf', 'max:500'],
-            'file' =>'required'
+            // 'pemeriksaanFisik' => ['required', 'mimes:pdf', 'max:500'],
+            // 'file' =>'required'
         ]);
         
         $validator->getTranslator()->setLocale('id');
@@ -61,12 +61,14 @@ class PemeriksaanFisikController extends Controller
         }
 
         $file = '';
-        $doc = $request->file('file');
-        foreach($doc as $uploadedFile){
-            $name = $nama_agenda.' '. $atlet[0]->profil->nama . '.' . $uploadedFile->getClientOriginalExtension();
-            $destinationPath = public_path('/file_pemeriksaan');
-            $uploadedFile->move($destinationPath, $name);
-            $file = $name;
+        if($request->file){
+            $doc = $request->file('file');
+            foreach($doc as $uploadedFile){
+                $name = $nama_agenda.' '. $atlet[0]->profil->nama . '.' . $uploadedFile->getClientOriginalExtension();
+                $destinationPath = public_path('/file_pemeriksaan');
+                $uploadedFile->move($destinationPath, $name);
+                $file = $name;
+            }
         }
 
         if($request->agenda === 'Agenda Baru'){

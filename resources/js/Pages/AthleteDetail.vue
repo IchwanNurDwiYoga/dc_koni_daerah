@@ -9,6 +9,7 @@ import {
     IconClipboardHeart,
     IconPlus,
     IconX,
+    IconFileOff,
 IconChevronDown
 } from '@tabler/icons-vue';
 import {IconInfoCircle, IconDownload} from '@tabler/icons-vue';
@@ -954,10 +955,20 @@ const downloadMCUResult = ((field) => {
                                                 <td class="border-b px-4 py-2 text-center">
                                                     {{pemeriksaan.level_fisik}}</td>
                                                 <td class="border-b px-4 py-2 text-center">
-                                                    <button @click="download(pemeriksaan)" type="button"
-                                                        class="text-white bg-green-700 hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
-                                                        <IconDownload />
-                                                    </button>
+                                                    <div v-if="pemeriksaan.file_pemeriksaan.trim() === '' " 
+                                                        class="shadow-lg rounded-lg flex flex-col items-center py-2 px-8 bg-amber-400 relative group cursor-not-allowed">
+                                                        <IconFileOff class="text-white font-extrabold " />
+                                                        <div class="shadow-lg rounded-lg opacity-0 group-hover:opacity-100 duration-300 absolute inset-x-0 bottom-0 flex justify-center items-end text-sm bg-amber-400 text-amber-100 font-semibold">File Tidak Tersedia</div>
+                                                    </div>
+                                                    <div 
+                                                        v-else 
+                                                        @click="download(pemeriksaan)"
+                                                        class="flex flex-col items-center bg-sky-500 p-2 rounded-lg shadow-lg cursor-pointer">
+                                                        <!-- <button   type="button" -->
+                                                        <!-- class="text-white bg-green-700 hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"> -->
+                                                        <IconDownload class="text-white"/>
+                                                    <!-- </button> -->
+                                                </div>
                                                 </td>
                                             </tr>
                                         </tbody>
