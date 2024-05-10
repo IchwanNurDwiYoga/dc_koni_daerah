@@ -433,12 +433,12 @@
                                                 <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
                                                 Lihat Detail
                                             </button>
-                                            <button @click="blankoMCUAtlet(field)" id="btn-drawer-preview"
+                                            <!-- <button @click="blankoMCUAtlet(field)" id="btn-drawer-preview"
                                                 type="button" aria-controls="drawer-read-product-advanced"
                                                 class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
                                                 <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
                                                 Blanko MCU
-                                            </button>
+                                            </button> -->
                                             <!-- <button
                                                 v-if="$page.props.user.permissions.includes('pesertaEvent.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                                 @click="updateDrawer(field)"
@@ -1332,8 +1332,9 @@ const pesertaEventDetail = (field) => {
     router.get('/athlete/detail/' + field.id)
 }
 const blankoMCUAtlet = (field) => {
-    const route = 'https://dc.koniriau.org/mcu/atlet/'
-    window.open(route+field.id+'/blanko', '_blank')
+    // const route = 'https://dc.koniriau.org/mcu/atlet/'
+    const route2 = 'http://127.0.0.1:8000/mcu/atlet/'
+    window.open(route2 + field.id + '/blanko', '_blank')
 }
 
 const previewToUpdateDrawer = (field) => {
