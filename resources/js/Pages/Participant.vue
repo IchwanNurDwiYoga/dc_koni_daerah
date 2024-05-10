@@ -473,7 +473,7 @@
                             </span>
                             dari
                             <span class="font-semibold text-gray-900 dark:text-white">
-                                {{ search || eventTypeArray.length ? totalFilteredData : data.length}}
+                                {{ search || eventTypeArray.length || caborArray.length || provinsiArray.length || kabupatenArray.length ? totalFilteredData : data.length}}
                             </span>
                             data
                         </span>
