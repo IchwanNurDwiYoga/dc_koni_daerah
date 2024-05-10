@@ -229,14 +229,21 @@
                                         </div>
                                     </th>
                                     <td class=" px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                        <div class="flex items-center space-x-4">
-                                            <button
-                                                v-if="$page.props.user.permissions.includes('pesertaEvent.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                                                @click="deleteModal(field)" type="button"
-                                                class="flex items-center text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 py-2 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900">
-                                                <IconTrash class="w-4 h-4 mr-2 -ml-0.5" />
-                                                Delete
-                                            </button>
+                                            <div class="flex items-center space-x-4">
+                                                    <button
+                                                        v-if="$page.props.user.permissions.includes('sportsParticipant.detail') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                        @click="caborDetail(field)" type="button"
+                                                        class="flex items-center text-black hover:text-blue-500 border border-gray-200  focus:ring-4 focus:outline-none focus:ring-gray-200 font-medium rounded-lg text-sm px-3 py-2 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900">
+                                                        <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
+                                                        Detail
+                                                    </button>
+                                                    <button
+                                                        v-if="$page.props.user.permissions.includes('pesertaEvent.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                        @click="deleteModal(field)" type="button"
+                                                        class="flex items-center text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 py-2 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900">
+                                                        <IconTrash class="w-4 h-4 mr-2 -ml-0.5" />
+                                                        Delete
+                                                    </button>
                                         </div>
                                     </td>
                                 </tr>
@@ -508,6 +515,10 @@ import {
 
 } from '@tabler/icons-vue';
 import Pagination from './Pagination.vue'
+
+onMounted(() => {
+    initFlowbite()
+});
 
 const title = computed(() => {
     return 'Cabor Peserta Event'
@@ -805,6 +816,10 @@ const deleteAllModal = () => {
     const targetEl = document.querySelector('#delete-all-modal')
     const modal = initModal(targetEl)
     modal.show()
+};
+
+const caborDetail = (field) => {
+    router.get('/sports-participant/' + field.id);
 };
 
 </script>

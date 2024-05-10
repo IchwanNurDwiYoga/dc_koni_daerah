@@ -136,6 +136,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::get('/sports/download/{file}', [CaborController::class, 'downloadFile'])->name('sports.download');
 
     Route::get('/sports-participant',[CaborPesertaController::class, 'show'])->name('sportsParticipant');
+    Route::get('/sports-participant/{id}',[CaborPesertaController::class, 'sportDetail'])->name('sportsParticipant.detail');
     Route::post('/sports-participant',[CaborPesertaController::class, 'store'])->name('sportsParticipant.store');
     Route::delete('/sports-participant/{id}',[CaborPesertaController::class, 'destroy'])->name('sportsParticipant.destroy');
     Route::delete('/sports-participant',[CaborPesertaController::class, 'destroySelected'])->name('sportsParticipant.destroySelected');

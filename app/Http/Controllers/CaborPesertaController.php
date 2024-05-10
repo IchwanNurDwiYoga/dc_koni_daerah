@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Cabor;
 use App\Models\CaborPeserta;
 use App\Models\Event;
+use App\Models\PesertaEvent;
 use Illuminate\Auth\Events\Validated;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -66,6 +67,20 @@ class CaborPesertaController extends Controller
             'data' => $data,
             'cabor' => $cabor,
             'event' => $event
+        ]);
+    }
+
+    Public Function sportDetail($id)
+    {
+        $cabor = CaborPeserta::where('id', $id)->with('cabor', 'event')->first();
+        $atlet = PesertaEvent::join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
+        ->join('profil', 'profil.id', '=', 'atlet.profil_id')
+        ->where('atlet.cabor_id', $cabor->cabor_id)
+        ->select('profil.nama', 'profil.foto', 'atlet.id')
+        ->get();
+        return Inertia::render('SportParticipantDetail',[
+            'data'=>$cabor,
+            'atlet'=>$atlet
         ]);
     }
 
