@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\AgendaPemeriksaanFisik;
 use App\Models\Atlet;
 use App\Models\Cabor;
+use App\Models\CaborPeserta;
 use App\Models\PemeriksaanFisik;
+use App\Models\PesertaEvent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Response;
@@ -110,8 +112,35 @@ class PemeriksaanFisikController extends Controller
         ->join('profil', 'profil.id', '=', 'atlet.profil_id')
         ->select('pemeriksaan_fisik.*','atlet.id AS atlet_id', 'profil.nama AS nama')
         ->get();
-        $atlet = Atlet::with('profil')->get();
-        $cabor = Cabor::orderBy('nama')->get();
+        $atlet = PesertaEvent::getByRoleCabor()
+        ->join('event', 'event.id', '=', 'peserta_event.event_id')
+        ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
+        ->join('profil', 'profil.id', '=', 'atlet.profil_id')
+        ->join('cabor', 'cabor.id', '=', 'atlet.cabor_id')
+        ->select(
+            'peserta_event.id AS id_peserta_event', 
+            'event.jenis', 'event.nama AS nama_event', 
+            'cabor.nama AS nama_cabor',
+            'profil.nama AS nama_atlet', 
+            'profil.tempat_lahir',
+            'profil.tanggal_lahir',
+            'profil.jenis_kelamin',
+            'profil.status',
+            'profil.agama',
+            'profil.pekerjaan',
+            'profil.pendidikan_terakhir',
+            'profil.nik',
+            'profil.alamat', 
+            'profil.provinsi', 
+            'profil.kabupaten',
+            'profil.nomor_hp',
+            'atlet.*',
+            )
+        ->orderBy('profil.nama', 'desc')
+        ->get();
+        // $atlet = PesertaEvent::all();
+        $cabor = CaborPeserta::with('cabor', 'event')->get();
+        // $cabor = Cabor::all();
         $agenda = AgendaPemeriksaanFisik::all();
         return Inertia::render('PhysicalCheck', 
         [

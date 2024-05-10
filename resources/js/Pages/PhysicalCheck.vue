@@ -159,10 +159,8 @@
                                     </th>
                                     <th scope="row"
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                        <div class="flex items-center mr-3">
-                                            <Link @click="athleteDetail(field)">
+                                        <div @click="athleteDetail(field)" class="flex items-center mr-3 cursor-pointer">
                                             {{field.nama}}
-                                            </Link>
                                         </div>
                                     </th>
                                     <th scope="row"
@@ -172,11 +170,24 @@
                                         </div>
                                     </th>
                                     <td class="px-4 py-3">
-                                        <button @click="download(field)" type="button"
+                                        <div v-if="field.file_pemeriksaan.trim() === '' " 
+                                            class="shadow-lg rounded-lg flex flex-col items-center py-2 px-8 bg-amber-400 relative group cursor-not-allowed">
+                                            <IconFileOff class="text-white font-extrabold " />
+                                            <div class="shadow-lg rounded-lg opacity-0 group-hover:opacity-100 duration-300 absolute inset-x-0 bottom-0 flex justify-center items-end text-sm bg-amber-400 text-amber-100 font-semibold">File Tidak Tersedia</div>
+                                        </div>
+                                        <div v-else 
+                                            @click="download(field)" type="button"
+                                            class="shadow-lg rounded-lg flex flex-col items-center py-2 px-8 bg-blue-700 relative group cursor-pointer">
+                                            <IconDownload class="text-white font-extrabold " />
+                                            <div class="shadow-lg rounded-lg opacity-0 group-hover:opacity-100 duration-300 absolute inset-x-0 bottom-0 flex justify-center items-end text-sm bg-blue-700 text-amber-100 font-semibold">Download File</div>
+                                        </div>
+                                        <!-- <div
+                                            v-else
+                                            @click="download(field)" type="button"
                                             class="px-3 py-2 text-xs font-medium text-center inline-flex items-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
                                             <IconDownload class="pr-2" />
                                             Download
-                                        </button>
+                                        </div> -->
                                     </td>
                                     <td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex items-center space-x-4">
@@ -344,7 +355,7 @@
                                                     class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
                                                     <button @click="changeCabor($event, item)"
                                                         class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">
-                                                        {{ item.nama }}
+                                                        {{ item.cabor.nama }}
                                                     </button>
                                                 </div>
                                             </li>
@@ -391,7 +402,7 @@
                                                     class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
                                                     <button @click="changeAtlet($event, item)"
                                                         class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">
-                                                        {{ item.profil.nama }}
+                                                        {{ item.nama_atlet }}
                                                     </button>
                                                 </div>
                                             </li>
@@ -505,6 +516,7 @@
                 </div>
             </div>
         </div>
+        {{ cabor.length }}
     </Layout>
 </template>
 <script setup="setup">
@@ -525,7 +537,8 @@ import {
     IconX,
     IconMapPinFilled,
     IconDownload,
-    IconUserPlus
+    IconUserPlus,
+    IconFileOff
 } from '@tabler/icons-vue';
 import Pagination from './Pagination.vue';
 import DocumentUploader from './DocumentUploader.vue'
@@ -663,9 +676,9 @@ const closeModal = () => {
 
 const changeCabor = (event, item) => {
     event.preventDefault()
-    caborSelected.value = item.id
-    form.cabor = item.id
-    caborNama.value = item.nama
+    caborSelected.value = item.cabor.id
+    form.cabor = item.cabor_id
+    caborNama.value = item.cabor.nama
     form.atlet = ''
     
     // remove all checked checkbox-atlet
@@ -678,7 +691,7 @@ const changeCabor = (event, item) => {
     dropdown.classList.remove('show')
     dropdown.classList.add('hidden')
 
-    axios.get(`/getAtletByCabor/${caborSelected.value}`)
+    axios.get(`/peserta-event-cabor/${caborSelected.value}`)
         .then((response) => {
             atlet.value = response.data
         })
@@ -689,8 +702,8 @@ const changeCabor = (event, item) => {
 }
 const changeAtlet = (event, item) => {
     event.preventDefault()
-    form.atlet = item.id
-    atletNama.value = item.profil.nama
+    form.atlet = item.id_atlet
+    atletNama.value = item.nama_atlet
     const dropdown = document.querySelector('#dropdownSearch3')
     dropdown.classList.remove('show')
     dropdown.classList.add('hidden')
@@ -699,13 +712,13 @@ const changeAtlet = (event, item) => {
 
 const filteredCabor = computed(() => {
     return props.cabor.filter((item) => {
-        return item.nama.toLowerCase().includes(cariCabor.value.toLowerCase())
+        return item.cabor.nama.toLowerCase().includes(cariCabor.value.toLowerCase())
     })
 })
 
 const filteredAtlet = computed(() => {
     return atlet.value.filter((item) => {
-        return item.profil.nama.toLowerCase().includes(cariAtlet.value.toLowerCase())
+        return item.nama_atlet.toLowerCase().includes(cariAtlet.value.toLowerCase())
     })
 })
 

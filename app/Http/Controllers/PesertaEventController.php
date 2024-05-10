@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cabor;
+use App\Models\CaborPeserta;
 use App\Models\Event;
 use App\Models\JenisEvent;
 use App\Models\PesertaEvent;
@@ -69,7 +70,25 @@ class PesertaEventController extends Controller
         ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
         ->join('profil', 'profil.id', '=', 'atlet.profil_id')
         ->join('cabor', 'cabor.id', '=', 'atlet.cabor_id')
-        ->select('peserta_event.id AS id_peserta_event', 'event.jenis', 'event.nama AS nama_event', 'cabor.nama AS nama_cabor', 'profil.nama AS nama_atlet', 'profil.jenis_kelamin','profil.nik','profil.tempat_lahir','profil.tanggal_lahir', 'profil.provinsi', 'profil.kabupaten','profil.alamat', 'atlet.*', )
+        ->select(
+            'peserta_event.id AS id_peserta_event', 
+            'event.jenis', 'event.nama AS nama_event', 
+            'cabor.nama AS nama_cabor',
+            'profil.nama AS nama_atlet', 
+            'profil.tempat_lahir',
+            'profil.tanggal_lahir',
+            'profil.jenis_kelamin',
+            'profil.status',
+            'profil.agama',
+            'profil.pekerjaan',
+            'profil.pendidikan_terakhir',
+            'profil.nik',
+            'profil.alamat', 
+            'profil.provinsi', 
+            'profil.kabupaten',
+            'profil.nomor_hp',
+            'atlet.*',
+            )
         ->orderBy('id', 'desc')
         ->get();
 
@@ -96,6 +115,17 @@ class PesertaEventController extends Controller
         return Inertia::render('ParticipantDetail', [
             'data'=>$pesertaEvent,
         ]);
+    }
+
+    Public Function pesertaEventByCabor($id)
+    {
+        $data = PesertaEvent::where('cabor_id', $id)
+        ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
+        ->join('profil', 'profil.id', '=', 'atlet.profil_id')
+        ->select('atlet.cabor_id as cabor_id', 'atlet.id as id_atlet', 'profil.nama as nama_atlet', )
+        ->get();
+        // $data = PesertaEvent::orderBy('atlet_id')->get();
+        return response()->json($data);
     }
 
     /**
