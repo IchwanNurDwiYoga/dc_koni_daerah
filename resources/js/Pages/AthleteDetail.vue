@@ -850,7 +850,7 @@ const downloadMCUResult = ((field) => {
                                         <span clas="text-green-500">
                                             <IconClipboardHeart />
                                         </span>
-                                        <span class="tracking-wide">Riwayat MCU</span>
+                                        <span class="tracking-wide">Pemeriksaan Kesehatan</span>
                                     </div>
                                     <div class="col-span-6 overflow-x-auto" v-if="AsesmenAwalMedis">
                                         <table class="m-auto w-full">
@@ -871,7 +871,9 @@ const downloadMCUResult = ((field) => {
                                                     <td v-else-if="item.rmrj_kesimpulan = 1" class="border-b px-4 py-2">Fit Dengan Catatan</td>
                                                     <td v-else="item.rmrj_kesimpulan = 2" class="border-b px-4 py-2">Unfit</td>
                                                     <td class="border-b px-4 py-2">
-                                                        <button @click="downloadMCUResult(item)"
+                                                        <button 
+                                                                v-if="$page.props.user.permissions.includes('mcu.result') || $page.props.auth.user.email === 'admin@koniriau.org'"   
+                                                                @click="downloadMCUResult(item)"
                                                                 class="relative mb-4">
                                                                 <div class="absolute inset-x-0 h-full -bottom-2 bg-sky-100 border border-sky-500 rounded-lg"></div>
                                                             <div class="
