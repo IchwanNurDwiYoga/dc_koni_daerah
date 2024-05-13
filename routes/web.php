@@ -22,6 +22,7 @@ use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\RolePermissionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\JenisEventController;
+use App\Http\Controllers\laporan\LaporanKesehatanController;
 use App\Http\Controllers\MediaclCheckUpController;
 use App\Http\Controllers\MedicalCheckUpController;
 use App\Http\Controllers\OfficialController;
@@ -220,6 +221,8 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::get('/getMCUResult/{id}',[MediaclCheckUpController::class, 'getMCUResult'])->name('mcu.result');
 
     Route::get('/mcu/atlet/{id}/blanko',[MedicalCheckUpController::class, 'getBlankoMCUAtlet'])->name('mcu.bankoAtlet');
+
+    Route::get('/laporan-kesehatan',[LaporanKesehatanController::class, 'index'])->name('laporan.kesehatan');
 
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');
