@@ -23,6 +23,7 @@ use App\Http\Controllers\RolePermissionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\JenisEventController;
 use App\Http\Controllers\laporan\LaporanKesehatanController;
+use App\Http\Controllers\LinkLaporanPemeriksaanFisikController;
 use App\Http\Controllers\MediaclCheckUpController;
 use App\Http\Controllers\MedicalCheckUpController;
 use App\Http\Controllers\OfficialController;
@@ -70,6 +71,8 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::post('/physical-check',[PemeriksaanFisikController::class, 'store'])->name('physicalCheck.store');
     Route::delete('/physical-check/{id}',[PemeriksaanFisikController::class, 'destroy'])->name('physicalCheck.destroy');
     Route::get('/physical-check/download/{file}',[PemeriksaanFisikController::class, 'downloadFile'])->name('physicalCheck.download');
+    Route::post('/physical-check/add-link',[LinkLaporanPemeriksaanFisikController::class, 'create'])->name('physicalCheck.addLink');
+    Route::delete('/physical-check/delete-link/{id}',[LinkLaporanPemeriksaanFisikController::class, 'destroy'])->name('physicalCheck.deleteLink');
 
     Route::get('/jenis-event',[JenisEventController::class, 'show'])->name('jenisEvent');
     Route::post('/jenis-event',[JenisEventController::class, 'store'])->name('jenisEvent.store');

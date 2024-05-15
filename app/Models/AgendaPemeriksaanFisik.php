@@ -15,4 +15,9 @@ class AgendaPemeriksaanFisik extends Model
     {
         return $this->hasMany(PemeriksaanFisik::class, 'agenda_id', 'id');
     }
+
+    Public Function linkLaporanPemeriksaanFisik()
+    {
+        return $this->hasMany(LinkLaporanPemeriksaanFisik::class, 'agenda_pf_id', 'id');
+    }
 }
