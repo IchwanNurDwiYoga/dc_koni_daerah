@@ -64,4 +64,9 @@ class NomorPertandingan extends Model
         return $nomorPertandingan;
     }
 
+    Public Function LinkLaporanPemeriksaanFisik()
+    {
+        return $this->hasMany(LinkLaporanPemeriksaanFisik::class, 'nomor_pertandingan_id', 'id');
+    }
+
 }

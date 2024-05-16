@@ -13,6 +13,7 @@ class LinkLaporanPemeriksaanFisik extends Model
     protected $fillable = [
         'agenda_pf_id',
         'cabor_id',
+        'nomor_pertandingan_id',
         'gender_atlet_cabor',
         'link_laporan'
     ];
@@ -25,5 +26,10 @@ class LinkLaporanPemeriksaanFisik extends Model
     Public Function agendaPemeriksaanFisik()
     {
         return $this->belongsTo(AgendaPemeriksaanFisik::class, 'agenda_pf_id');
+    }
+
+    Public Function nomorPertandingan()
+    {
+        return $this->belongsTo(NomorPertandingan::class, 'nomor_pertandingan_id');
     }
 }

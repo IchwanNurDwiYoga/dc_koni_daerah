@@ -6,6 +6,7 @@ use App\Models\AgendaPemeriksaanFisik;
 use App\Models\Atlet;
 use App\Models\Cabor;
 use App\Models\CaborPeserta;
+use App\Models\Event;
 use App\Models\LinkLaporanPemeriksaanFisik;
 use App\Models\PemeriksaanFisik;
 use App\Models\PesertaEvent;
@@ -144,7 +145,9 @@ class PemeriksaanFisikController extends Controller
         // $cabor = Cabor::all();
         $agenda = AgendaPemeriksaanFisik::all();
 
-        $laporan = LinkLaporanPemeriksaanFisik::with('agendaPemeriksaanFisik', 'cabor')->orderBy('created_at', 'desc')->get();
+        $laporan = LinkLaporanPemeriksaanFisik::with('agendaPemeriksaanFisik', 'cabor', 'nomorPertandingan')->orderBy('created_at', 'desc')->get();
+
+        $event = Event::orderBy('created_at', 'desc')->get();
 
         // return response()->json(['laporan pemeriksaan fisik'=>$laporan, 'agenda pf'=>$agenda]);
         return Inertia::render('PhysicalCheck', 
@@ -153,7 +156,8 @@ class PemeriksaanFisikController extends Controller
             'atlet' => $atlet, 
             'cabor' => $cabor,
             'agenda' => $agenda,
-            'link_laporan'=>$laporan
+            'link_laporan'=>$laporan,
+            'event'=>$event
         ]);
     }
 

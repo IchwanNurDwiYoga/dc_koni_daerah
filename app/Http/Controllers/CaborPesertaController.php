@@ -68,13 +68,14 @@ class CaborPesertaController extends Controller
         foreach($caborPeserta as $caborPst){
             $agendaLaporan = LinkLaporanPemeriksaanFisik::where('cabor_id', $caborPst->cabor_id)->with('agendaPemeriksaanFisik:id,nama_agenda')->orderBy('created_at', 'desc')->first();
             if($agendaLaporan !== null){
-                $laporan = LinkLaporanPemeriksaanFisik::where('cabor_id', $caborPst->cabor_id)->where('agenda_pf_id', $agendaLaporan->agenda_pf_id)->with('cabor', 'agendaPemeriksaanFisik')->orderBy('gender_atlet_cabor')->get();
+                $laporan = LinkLaporanPemeriksaanFisik::where('cabor_id', $caborPst->cabor_id)->where('agenda_pf_id', $agendaLaporan->agenda_pf_id)->with('cabor', 'agendaPemeriksaanFisik', 'nomorPertandingan:id,nomor')->orderBy('gender_atlet_cabor')->get();
                 $data[] = ['caborPeserta'=>$caborPst, 'agenda_laporan'=>$agendaLaporan,'laporan'=>$laporan];
             }else{
                 $laporan = LinkLaporanPemeriksaanFisik::where('cabor_id', $caborPst->cabor_id)->with('cabor', 'agendaPemeriksaanFisik')->orderBy('created_at', 'desc')->get();
                 $data[] = ['caborPeserta'=>$caborPst, 'agenda_laporan'=>$agendaLaporan,'laporan'=>$laporan];
             }
         }
+
 
         return Inertia::render('SportsParticipant', [
             'data' => $data,

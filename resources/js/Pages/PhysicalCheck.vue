@@ -674,14 +674,19 @@
                                     </th>
                                     <th scope="row"
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                        <div class="items-center mr-3">
+                                        <div class="flex flex-col items-start mr-3">
                                             <div class="">
-                                            {{field.cabor.nama}}
+                                                {{field.cabor.nama}}
                                             </div>
                                             <div class="">
-                                            <small>
-                                                Gender Atlet: {{field.gender_atlet_cabor}}
-                                            </small>
+                                                <small>
+                                                    Gender Atlet: {{field.gender_atlet_cabor}}
+                                                </small>
+                                            </div>
+                                            <div class="">
+                                                <small>
+                                                Nomor pertandingan: {{field.nomor_pertandingan !== null ? field.nomor_pertandingan.nomor : '-'}}
+                                                </small>
                                             </div>
                                         </div>
                                     </th>
@@ -789,7 +794,7 @@
                                     v-model="form.agenda"
                                     required=""
                                     />
-                            </div> -->
+                                </div> -->
                                 <div>
                                     <div class="flex justify-between">
                                         <label for="nomor-pertandingan"
@@ -821,6 +826,45 @@
                                     <input type="text" v-model="formLaporan.agenda_baru" name="agendaBaru" id="agendaBaru"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                         placeholder="Masukkan Nama Agenda">
+                                </div>
+                                <div>
+                                    <label
+                                        for="event"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                        >
+                                        Pilih Event
+                                    </label>
+                                    <button id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch1" data-dropdown-placement="bottom"
+                                        class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" type="button">
+                                        {{formLaporan.event == '' ? 'Pilih event' : eventNama}}
+                                        <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                    </button>
+                                    <!-- Dropdown menu -->
+                                    <div id="dropdownSearch1" class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                                        <div class="p-3">
+                                            <label for="input-group-search" class="sr-only">Cari</label>
+                                            <div class="relative">
+                                                <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                                <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                                                </svg>
+                                            </div>
+                                            <input v-model="cariEvent" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari event">
+                                        </div>
+                                    </div>
+                                        <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
+                                            <li v-for="item in filteredEvent">
+                                            <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                                <button
+                                                @click="changeEvent($event, item)"
+                                                class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300"
+                                                    >
+                                                    {{item.nama}}
+                                                </button>
+                                            </div>
+                                            </li>
+                                        </ul>
+                                    </div>
                                 </div>
                                 <div>
                                     <label for="cabor"
@@ -868,6 +912,85 @@
                                             </li>
                                         </ul>
                                     </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between">
+                                        <label
+                                        for="nomor-pertandingan"
+                                        class="mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                        >
+                                        Pilih Nomor Pertandingan
+                                    </label>
+                                    <label
+                                        for="nomor-pertandingan"
+                                        class="mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                        >
+                                    </label>
+                                    </div>
+                                    <select
+                                        :disabled="formLaporan.cabor == '' || formLaporan.event == ''"
+                                        v-model="formLaporan.nomor_pertandingan"
+                                        id="nomor_pertandingan"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        >
+                                        <option value="" disabled>
+                                            {{ nomorPertandingan.length == 0 ? 'Nomor pertandingan tidak tersedia' : 'Pilih nomor pertandingan'}}
+                                        </option>
+                                        <option value="baru">
+                                            Tambah Nomor Pertandingan
+                                        </option>
+                                        <option
+                                            v-for="item in nomorPertandingan"
+                                            :key="item.id"
+                                            :value="item.id"
+                                            >
+                                            {{item.nomor }} - {{item.gender}}
+                                        </option>
+                                    </select>
+                                </div>
+                                <div
+                                    v-if="formLaporan.nomor_pertandingan === 'baru'"
+                                    >
+                                    <div class="flex justify-start">
+                                        <label
+                                        for="nomor-pertandingan"
+                                        class="mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                        >
+                                        Nomor Pertandingan Baru
+                                    </label>
+                                    </div>
+                                    <input
+                                        type="text"
+                                        v-model="formLaporan.nomor_pertandingan_baru"
+                                        name="nomor"
+                                        id="nomor"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        placeholder="Masukkan nomor pertandingan"
+                                        />
+                                </div>
+                                <div
+                                    v-if="formLaporan.nomor_pertandingan === 'baru'"
+                                    >
+                                    <label
+                                        for="gender"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                        >
+                                        Pilih sports gender
+                                    </label>
+                                    <select
+                                        v-model="formLaporan.gender"
+                                        id="gender"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        >
+                                        <option value="" disabled>Pilih sport gender</option>
+                                        <option
+                                            v-for="item in ['PUTRA', 'PUTRI', 'TERBUKA', 'CAMPURAN']"
+                                            :key="item"
+                                            :value="item"
+                                            >
+                                            {{item}}
+                                        </option>
+                                    </select>
                                 </div>
                                 <div>
                                     <label for="gender"
@@ -1003,7 +1126,8 @@ const props = defineProps({
     link_laporan: {
         type: Array,
         required: true
-    }
+    },
+    event:Array
 });
 
 onMounted(() => {
@@ -1018,14 +1142,19 @@ const currentPage = ref(1)
 const perPage = ref(5)
 const caborSelected = ref('')
 const caborNama = ref('')
-const atlet = ref([])
+const atlet = ref([]);
+const nomorPertandingan = ref([]);
 const search = ref('')
 const cariCabor = ref('')
 const cariAtlet = ref('')
+const cariEvent = ref('')
+const eventNama = ref('')
 const totalFilteredData = ref(0)
 const perPageItems = ref([5, 10, 25, 50, 100])
 const atletNama = ref('')
 let caborArray = ref([])
+const eventSelected = ref('')
+const nomorPertandinganNama = ref('')
 const isDocumentRemoved = ref(false)
 const selectedAtlet = ref([])
 const selectedCabor = ref([])
@@ -1229,6 +1358,12 @@ const resetFilter = () => {
     })
 };
 
+const filteredEvent = computed(() => {
+    return props.event.filter((item) => {
+        return item.nama.toLowerCase().includes(cariEvent.value.toLowerCase())
+    })
+})
+
 const levelKondisiFisik = [
     {id:1, level:'OMEGA'},
     {id:2, level:'ALPHA'},
@@ -1314,7 +1449,10 @@ const formLaporan = reactive({
     agenda_baru: '',
     cabor: '',
     gender_atlet: '',
-    link_laporan: ''
+    link_laporan: '',
+    event: '',
+    nomor_pertandingan: '',
+    nomor_pertandingan_baru: '',  
 });
 
 const genderAtlet = [
@@ -1323,7 +1461,6 @@ const genderAtlet = [
 ];
 
 function submitDataLaporan() {
-console.log('ini');
     router.post('/physical-check/add-link', formLaporan,
         {
             onSuccess: () => {
@@ -1345,6 +1482,14 @@ const changeCaborLaporan = (event, item) => {
     const dropdown = document.querySelector('#dropdownSearch2')
     dropdown.classList.remove('show')
     dropdown.classList.add('hidden')
+
+    axios.get(`/getNomorPertandingan/${eventSelected.value}/${caborSelected.value}`)
+        .then((response) => {
+            nomorPertandingan.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
 };
 
 const changeGenderAtlet = (event, item) => {
@@ -1358,7 +1503,6 @@ const changeGenderAtlet = (event, item) => {
 };
 
 const deleteModalLaporan = (field) => {
-    console.log(field);
     selectedDataLaporan.value = field
     selectedDataLaporanGender.value = field.gender_atlet_cabor
     selectedDataLaporanNamaCabor.value = field.cabor.nama
@@ -1380,6 +1524,26 @@ const deleteDataLaporan = (id) => {
             console.log(e)
         }
     })
+};
+
+const changeEvent = (event, item) => {
+    // dont submit form when button click changeEvent
+    event.preventDefault()
+
+    eventSelected.value = item.id
+    formLaporan.event = item.id
+    eventNama.value = item.nama
+    formLaporan.cabor = ''
+    caborSelected.value = ''
+    caborNama.value = ''
+    formLaporan.nomor_pertandingan = ''
+    nomorPertandingan.value = ''
+    nomorPertandinganNama.value = ''
+
+    // close dropdown
+    const dropdown = document.querySelector('#dropdownSearch1')
+    dropdown.classList.remove('show')
+    dropdown.classList.add('hidden')
 };
 
 </script>

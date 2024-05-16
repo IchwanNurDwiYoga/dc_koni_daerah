@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AgendaPemeriksaanFisik;
 use App\Models\LinkLaporanPemeriksaanFisik;
+use App\Models\NomorPertandingan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -22,6 +23,7 @@ class LinkLaporanPemeriksaanFisikController extends Controller
      */
     public function create(Request $request)
     {
+
         $validator = Validator::make($request->all(),[
             'agenda'=>'required',
             'cabor'=>'required',
@@ -35,7 +37,15 @@ class LinkLaporanPemeriksaanFisikController extends Controller
             return to_route('physicalCheck')->with('error', $validator->errors()->first());
         }
 
-        if($request->agenda === 'Agenda Baru'){
+        if($request->agenda === 'Agenda Baru' && $request->nomor_pertandingan === 'baru'){
+            // return response()->json($request);
+            $nomor_pertandingan = NomorPertandingan::create([
+                'event_id' => $request->event,
+                'cabor_id' => $request->cabor,
+                'nomor' => $request->nomor_pertandingan_baru,
+                'gender' => $request->gender
+            ]);
+            
             $agenda_id = AgendaPemeriksaanFisik::create([
                 'nama_agenda' => $request->agenda_baru
             ]);
@@ -43,20 +53,50 @@ class LinkLaporanPemeriksaanFisikController extends Controller
             LinkLaporanPemeriksaanFisik::create([
                 'agenda_pf_id'=>$agenda_id->id,
                 'cabor_id'=>$request->cabor,
+                'nomor_pertandingan_id' => $nomor_pertandingan->id,
                 'gender_atlet_cabor'=> $request->gender_atlet,
                 'link_laporan'=> $request->link_laporan,
             ]);
-        return to_route('physicalCheck')->with('success', 'File Pemeriksaan Fisik Berhasil Di Tambahkan');
+            return to_route('physicalCheck')->with('success', 'Link File Pemeriksaan Fisik Berhasil Di Tambahkan');
+        }else if($request->agenda === 'Agenda Baru' && $request->nomor_pertandingan !== 'baru'){
+            $agenda_id = AgendaPemeriksaanFisik::create([
+                'nama_agenda' => $request->agenda_baru
+            ]);
+
+            LinkLaporanPemeriksaanFisik::create([
+                'agenda_pf_id'=>$agenda_id->id,
+                'cabor_id'=>$request->cabor,
+                'nomor_pertandingan_id' => $request->nomor_pertandingan,
+                'gender_atlet_cabor'=> $request->gender_atlet,
+                'link_laporan'=> $request->link_laporan,
+            ]);
+            return to_route('physicalCheck')->with('success', 'Link File Pemeriksaan Fisik Berhasil Di Tambahkan');
+        }else if($request->agenda !== 'Agenda Baru' && $request->nomor_pertandingan === 'baru'){
+            $nomor_pertandingan = NomorPertandingan::create([
+                'event_id' => $request->event,
+                'cabor_id' => $request->cabor,
+                'nomor' => $request->nomor_pertandingan_baru,
+                'gender' => $request->gender
+            ]);
+
+            LinkLaporanPemeriksaanFisik::create([
+                'agenda_pf_id'=>$request->agenda,
+                'cabor_id'=>$request->cabor,
+                'nomor_pertandingan_id' => $nomor_pertandingan->id,
+                'gender_atlet_cabor'=> $request->gender_atlet,
+                'link_laporan'=> $request->link_laporan,
+            ]);
+            return to_route('physicalCheck')->with('success', 'Link File Pemeriksaan Fisik Berhasil Di Tambahkan');
+        }else{
+            LinkLaporanPemeriksaanFisik::create([
+                'agenda_pf_id'=>$request->agenda,
+                'cabor_id'=>$request->cabor,
+                'nomor_pertandingan_id' => $request->nomor_pertandingan,
+                'gender_atlet_cabor'=> $request->gender_atlet,
+                'link_laporan'=> $request->link_laporan,
+            ]);
+            return to_route('physicalCheck')->with('success', 'Link File Pemeriksaan Fisik Berhasil Di Tambahkan');
         }
-
-        LinkLaporanPemeriksaanFisik::create([
-            'agenda_pf_id'=>$request->agenda,
-            'cabor_id'=>$request->cabor,
-            'gender_atlet_cabor'=> $request->gender_atlet,
-            'link_laporan'=> $request->link_laporan,
-        ]);
-
-        return to_route('physicalCheck')->with('success', 'File Pemeriksaan Fisik Berhasil Di Tambahkan');
     }
 
     /**

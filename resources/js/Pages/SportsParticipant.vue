@@ -524,12 +524,13 @@
                                 <br>
                                 <b>{{selectedDataNamaAgendaPF}}</b>
                             </h3>
-                            <div class="flex flex-row items-center w-full justify-center">
+                            <div class="grid grid-cols-2 space-y-2 space-x-0 items-center w-full justify-center">
                                 <div v-for="link in selectedData.laporan"
                                     class="">
                                     <button @click="linkLaporan(link.link_laporan)" type="button"
                                     class="text-white bg-sky-600 hover:bg-sky-800 focus:ring-4 focus:outline-none focus:ring-sky-300 dark:focus:ring-sky-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
-                                    {{ link.gender_atlet_cabor }}
+                                    {{ link.gender_atlet_cabor }} <br>
+                                    {{ link.nomor_pertandingan !== null ? link.nomor_pertandingan.nomor : '' }}
                                     </button>
                                 </div>
                             </div>
