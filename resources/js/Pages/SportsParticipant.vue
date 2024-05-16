@@ -178,7 +178,9 @@
                                     <!-- <th scope="col" colspan="3" class="p-4">Cabor</th> -->
                                     <th scope="col" colspan="3" class="p-4">Cabor</th>
                                     <th scope="col" class="p-4">Aksi</th>
-                                    <th scope="col" class="p-4">Pemeriksaan Fisik</th>
+                                    <th 
+                                        v-if="$page.props.user.permissions.includes('physicalCheck.download') || $page.props.auth.user.email === 'admin@koniriau.org'"                                        
+                                        scope="col" class="p-4">Pemeriksaan Fisik</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -246,7 +248,9 @@
                                             </button>
                                         </div>
                                     </td>
-                                    <td>
+                                    <td 
+                                    v-if="$page.props.user.permissions.includes('physicalCheck.download') || $page.props.auth.user.email === 'admin@koniriau.org'"                                        
+                                        >
                                         <div class="items-center">
                                             <button v-if="field.agenda_laporan !== null"
                                                 @click="linkLaporanModal(field)"

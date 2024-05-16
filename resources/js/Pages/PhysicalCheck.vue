@@ -176,6 +176,7 @@
                                             <div class="shadow-lg rounded-lg opacity-0 group-hover:opacity-100 duration-300 absolute inset-x-0 bottom-0 flex justify-center items-end text-sm bg-amber-400 text-amber-100 font-semibold">File Tidak Tersedia</div>
                                         </div>
                                         <div v-else 
+                                            v-if="$page.props.user.permissions.includes('physicalCheck.download') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                             @click="download(field)" type="button"
                                             class="shadow-lg rounded-lg flex flex-col items-center py-2 px-8 bg-blue-700 relative group cursor-pointer">
                                             <IconDownload class="text-white font-extrabold " />
@@ -213,7 +214,7 @@
                                         Preview
                                     </button> -->
                                             <button
-                                                v-if="$page.props.user.permissions.includes('event.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                v-if="$page.props.user.permissions.includes('physicalCheck.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                                 @click="deleteModal(field)" type="button"
                                                 class="flex items-center text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 py-2 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900">
                                                 <IconTrash class="w-4 h-4 mr-2 -ml-0.5" />
@@ -547,7 +548,7 @@
                         <div
                             class="w-full md:w-auto flex flex-col md:flex-row space-y-2 md:space-y-0 items-stretch md:items-center justify-end md:space-x-3 flex-shrink-0">
                             <button @click="createModalLaporan"
-                                v-if="$page.props.user.permissions.includes('pshysicalCheck.store') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                v-if="$page.props.user.permissions.includes('physicalCheck.addLink') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                 type="button" id="crete-product-button"
                                 class="flex items-center justify-center text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800">
                                 <IconPlus class="w-4 h-4 mr-1.5" />
@@ -686,6 +687,7 @@
                                     </th>
                                     <td class="px-4 py-3">
                                         <div 
+                                        v-if="$page.props.user.permissions.includes('physicalCheck.download') || $page.props.auth.user.email === 'admin@koniriau.org'"                                        
                                             @click="downloadLink(field)" type="button"
                                             class="shadow-lg rounded-lg flex flex-col items-center py-2 px-8 bg-sky-300 relative group cursor-pointer"
                                             >
@@ -717,7 +719,7 @@
                                         Preview
                                     </button> -->
                                             <button
-                                                v-if="$page.props.user.permissions.includes('event.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                v-if="$page.props.user.permissions.includes('physicalCheck.deleteLink') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                                 @click="deleteModalLaporan(field)" type="button"
                                                 class="flex items-center text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 py-2 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900">
                                                 <IconTrash class="w-4 h-4 mr-2 -ml-0.5" />
