@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Cabor;
 use App\Models\CaborPeserta;
 use App\Models\Event;
+use App\Models\LinkLaporanPemeriksaanFisik;
 use App\Models\PesertaEvent;
 use Illuminate\Auth\Events\Validated;
 use Illuminate\Http\Request;
@@ -61,7 +62,19 @@ class CaborPesertaController extends Controller
     {
         $cabor = Cabor::orderBy('nama')->get();
         $event = Event::orderBy('nama')->get();
-        $data = CaborPeserta::with('cabor', 'event')->get();
+        $caborPeserta = CaborPeserta::with('cabor', 'event')->orderBy('created_at', 'desc')->get();
+        $data = [];
+
+        foreach($caborPeserta as $caborPst){
+            $agendaLaporan = LinkLaporanPemeriksaanFisik::where('cabor_id', $caborPst->cabor_id)->with('agendaPemeriksaanFisik:id,nama_agenda')->orderBy('created_at', 'desc')->first();
+            if($agendaLaporan !== null){
+                $laporan = LinkLaporanPemeriksaanFisik::where('cabor_id', $caborPst->cabor_id)->where('agenda_pf_id', $agendaLaporan->agenda_pf_id)->with('cabor', 'agendaPemeriksaanFisik')->orderBy('gender_atlet_cabor')->get();
+                $data[] = ['caborPeserta'=>$caborPst, 'agenda_laporan'=>$agendaLaporan,'laporan'=>$laporan];
+            }else{
+                $laporan = LinkLaporanPemeriksaanFisik::where('cabor_id', $caborPst->cabor_id)->with('cabor', 'agendaPemeriksaanFisik')->orderBy('created_at', 'desc')->get();
+                $data[] = ['caborPeserta'=>$caborPst, 'agenda_laporan'=>$agendaLaporan,'laporan'=>$laporan];
+            }
+        }
 
         return Inertia::render('SportsParticipant', [
             'data' => $data,

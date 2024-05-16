@@ -178,6 +178,7 @@
                                     <!-- <th scope="col" colspan="3" class="p-4">Cabor</th> -->
                                     <th scope="col" colspan="3" class="p-4">Cabor</th>
                                     <th scope="col" class="p-4">Aksi</th>
+                                    <th scope="col" class="p-4">Pemeriksaan Fisik</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -188,14 +189,14 @@
                                         </span>
                                     </td>
                                 </tr>
-                                <tr v-for="field in filteredData" :key="field.id"
+                                <tr v-for="field in filteredData" :key="field.caborPeserta.id"
                                     class="border-b dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700">
                                     <td class="p-4 w-4">
                                         <div class="flex items-center">
-                                            <input :id="`checkbox-table-search-${field.id}`" type="checkbox"
-                                                @click="handleCheckboxClick($event, field.id)"
+                                            <input :id="`checkbox-table-search-${field.caborPeserta.id}`" type="checkbox"
+                                                @click="handleCheckboxClick($event, field.caborPeserta.id)"
                                                 class="w-4 h-4 text-primary-600 bg-gray-100 rounded border-gray-300 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" />
-                                            <label :for="`checkbox-table-search-${field.id}`" class="sr-only">
+                                            <label :for="`checkbox-table-search-${field.caborPeserta.id}`" class="sr-only">
                                                 checkbox
                                             </label>
                                         </div>
@@ -209,10 +210,10 @@
                                     <th scope="row" colspan="3"
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex items-center mr-3">
-                                            {{ field.event.nama }}
+                                            {{ field.caborPeserta.event.nama }}
                                         </div>
                                         <div class="flex items-center mr-3 font-normal text-xs">
-                                            Jenis Event: {{ field.event.jenis }}
+                                            Jenis Event: {{ field.caborPeserta.event.jenis }}
                                         </div>
                                     </th>
                                     <!-- <th scope="row" colspan="3"
@@ -224,25 +225,34 @@
                                     <th scope="row" colspan="3"
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex items-center mr-3">
-                                            {{ field.cabor.nama }}
+                                            {{ field.caborPeserta.cabor.nama }}
                                         </div>
                                     </th>
                                     <td class=" px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                            <div class="flex items-center space-x-4">
-                                                    <button
-                                                        v-if="$page.props.user.permissions.includes('sportsParticipant.detail') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                                                        @click="caborDetail(field)" type="button"
-                                                        class="flex items-center text-black hover:text-blue-500 border border-gray-200  focus:ring-4 focus:outline-none focus:ring-gray-200 font-medium rounded-lg text-sm px-3 py-2 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900">
-                                                        <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
-                                                        Detail
-                                                    </button>
-                                                    <button
-                                                        v-if="$page.props.user.permissions.includes('sportsParticipant.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                                                        @click="deleteModal(field)" type="button"
-                                                        class="flex items-center text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 py-2 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900">
-                                                        <IconTrash class="w-4 h-4 mr-2 -ml-0.5" />
-                                                        Delete
-                                                    </button>
+                                        <div class="flex flex-row items-center space-x-4">
+                                            <button
+                                                v-if="$page.props.user.permissions.includes('sportsParticipant.detail') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                @click="caborDetail(field)" type="button"
+                                                class="flex items-center text-black hover:text-blue-500 border border-gray-200  focus:ring-4 focus:outline-none focus:ring-gray-200 font-medium rounded-lg text-sm px-3 py-2 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900">
+                                                <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
+                                                Detail
+                                            </button>
+                                            <button
+                                                v-if="$page.props.user.permissions.includes('sportsParticipant.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                @click="deleteModal(field)" type="button"
+                                                class="flex items-center text-red-700 hover:text-white border border-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-3 py-2 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900">
+                                                <IconTrash class="w-4 h-4 mr-2 -ml-0.5" />
+                                                Delete
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="items-center">
+                                            <button v-if="field.agenda_laporan !== null"
+                                                @click="linkLaporanModal(field)"
+                                                class="flex items-center text-black hover:text-blue-500 border border-gray-200  focus:ring-4 focus:outline-none focus:ring-gray-200 font-medium rounded-lg text-sm px-3 py-2 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900">
+                                                {{ field.agenda_laporan.agenda_pemeriksaan_fisik.nama_agenda }}
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>
@@ -481,7 +491,7 @@
                             <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
                                 Apakah anda yakin menghapus cabor dari event?
                             </h3>
-                            <button @click="deleteData(selectedData.id)" type="button"
+                            <button @click="deleteData(selectedData.caborPeserta.id)" type="button"
                                 class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
                                 Ya, saya yakin
                             </button>
@@ -489,6 +499,36 @@
                                 class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
                                 Tidak, batalkan
                             </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Link Laporan Modal -->
+            <div id="link-laporan-modal" tabindex="-1"
+                class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
+                <div class="relative w-full h-auto max-w-md max-h-full">
+                    <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+                        <button type="button" @click="closeModal()"
+                            class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white">
+                            <IconX class="w-5 h-5" />
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                        <div class="p-6 text-center">
+                            <IconFileText class="w-16 h-16 mx-auto text-gray-400" />
+                            <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
+                                Buka tutan file pemeriksaan fisik
+                                <br>
+                                <b>{{selectedDataNamaAgendaPF}}</b>
+                            </h3>
+                            <div class="flex flex-row items-center w-full justify-center">
+                                <div v-for="link in selectedData.laporan"
+                                    class="">
+                                    <button @click="linkLaporan(link.link_laporan)" type="button"
+                                    class="text-white bg-sky-600 hover:bg-sky-800 focus:ring-4 focus:outline-none focus:ring-sky-300 dark:focus:ring-sky-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
+                                    {{ link.gender_atlet_cabor }}
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -511,6 +551,7 @@ import {
     IconInfoCircle,
     IconEyeFilled,
     IconUserPlus,
+    IconFileText
 
 } from '@tabler/icons-vue';
 import Pagination from './Pagination.vue'
@@ -580,19 +621,20 @@ const filteredData = computed(() => {
     if (search.value && caborArray.value.length <= 0)
     {
         data = props.data.filter((item) => {
-            return item.event.nama.toLowerCase().includes(search.value.toLowerCase())
+        console.log(item);
+            return item.caborPeserta.event.nama.toLowerCase().includes(search.value.toLowerCase())
         });
         totalFilteredData.value = data.length
     }else if(!search.value && caborArray.value.length > 0)
     {
         data = props.data.filter((item)=>{
-            return caborArray.value.includes(item.cabor.nama)
+            return caborArray.value.includes(item.caborPeserta.cabor.nama)
         })
         totalFilteredData.value = data.length
     }else if(search.value && caborArray.value.length > 0)
     {
         data = props.data.filter((item)=>{
-            return item.event.nama.toLowerCase().includes(search.value.toLowerCase()) && caborArray.value.includes(item.cabor.nama)
+            return item.caborPeserta.event.nama.toLowerCase().includes(search.value.toLowerCase()) && caborArray.value.includes(item.cabor.nama)
         })
         totalFilteredData.value = data.length
     }
@@ -818,7 +860,21 @@ const deleteAllModal = () => {
 };
 
 const caborDetail = (field) => {
-    router.get('/sports-participant/' + field.id);
+    router.get('/sports-participant/' + field.caborPeserta.id);
+};
+
+const selectedDataNamaAgendaPF = ref('');
+
+const linkLaporanModal = (field) => {
+    selectedData.value = field
+    selectedDataNamaAgendaPF.value = field.agenda_laporan.agenda_pemeriksaan_fisik.nama_agenda
+    const targetEl = document.querySelector('#link-laporan-modal')
+    const modal = initModal(targetEl)
+    modal.show()
+};
+
+const linkLaporan = (link) => {
+    window.open(link)
 };
 
 </script>
