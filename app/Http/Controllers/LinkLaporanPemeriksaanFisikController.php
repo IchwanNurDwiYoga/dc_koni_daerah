@@ -41,11 +41,12 @@ class LinkLaporanPemeriksaanFisikController extends Controller
             ]);
 
             LinkLaporanPemeriksaanFisik::create([
-                'agenda_id'=>$agenda_id->id,
-                'cabor_id'=>$request->cabor_id,
-                'gender_atlet_cabor'=> $request->gender_atlet_cabor,
+                'agenda_pf_id'=>$agenda_id->id,
+                'cabor_id'=>$request->cabor,
+                'gender_atlet_cabor'=> $request->gender_atlet,
                 'link_laporan'=> $request->link_laporan,
             ]);
+        return to_route('physicalCheck')->with('success', 'File Pemeriksaan Fisik Berhasil Di Tambahkan');
         }
 
         LinkLaporanPemeriksaanFisik::create([

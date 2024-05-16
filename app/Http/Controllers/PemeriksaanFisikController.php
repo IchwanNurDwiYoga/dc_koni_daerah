@@ -144,7 +144,7 @@ class PemeriksaanFisikController extends Controller
         // $cabor = Cabor::all();
         $agenda = AgendaPemeriksaanFisik::all();
 
-        $laporan = LinkLaporanPemeriksaanFisik::with('agendaPemeriksaanFisik', 'cabor')->get();
+        $laporan = LinkLaporanPemeriksaanFisik::with('agendaPemeriksaanFisik', 'cabor')->orderBy('created_at', 'desc')->get();
 
         // return response()->json(['laporan pemeriksaan fisik'=>$laporan, 'agenda pf'=>$agenda]);
         return Inertia::render('PhysicalCheck', 
