@@ -327,9 +327,10 @@
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                                         >
                                         <div class="flex items-center mr-3">
-                                            <img v-if="field.foto !== null" :src="'public/'+field.foto" :alt="field.nama" class="h-8 w-auto mr-3"/>
+                                            <img v-if="field.foto !== null" :src="'https://dc.koniriau.org/storage/'+field.foto" :alt="field.nama" class="h-8 w-auto mr-3"/>
                                             <img v-else :src="'/assets/img/profil.png'" :alt="field.nama" class="h-8 w-auto mr-3"/>
                                                 {{field.nama}}
+                                                {{field.foto}}
                                         </div>
                                     </th>
                                     <td
