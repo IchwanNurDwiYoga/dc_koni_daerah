@@ -26,4 +26,26 @@ class PemeriksaanFisik extends Model
     {
         return $this->belongsTo(AgendaPemeriksaanFisik::class, 'agenda_id');
     }
+
+    public static function getByRoleCabor()
+    {
+        $peserta = self::query();
+
+        $caborId = Cabor::getIdByRole();
+
+        if ($caborId > 0) {
+            /*
+             * Get Cabor ID
+             * and filter it
+             */
+            $peserta = $peserta
+                ->where('pemeriksaan_fisik.cabor_id', $caborId);
+        } else if ($caborId === 0) {
+            /*
+             * return empty data
+             */
+            $peserta = $peserta->limit(0);
+        }
+        return $peserta;
+    }
 }

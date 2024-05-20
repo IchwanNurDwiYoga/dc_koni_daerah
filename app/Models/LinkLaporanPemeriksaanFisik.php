@@ -32,4 +32,26 @@ class LinkLaporanPemeriksaanFisik extends Model
     {
         return $this->belongsTo(NomorPertandingan::class, 'nomor_pertandingan_id');
     }
+
+    public static function getByRoleCabor()
+    {
+        $cabor = self::query();
+
+        $caborId = Cabor::getIdByRole();
+
+        if ($caborId > 0) {
+            /*
+             * Get Cabor ID
+             * and filter it
+             */
+            $cabor = $cabor
+                ->where('cabor_id', $caborId);
+        } else if ($caborId === 0) {
+            /*
+             * return empty data
+             */
+            $cabor = $cabor->limit(0);
+        }
+        return $cabor;
+    }
 }

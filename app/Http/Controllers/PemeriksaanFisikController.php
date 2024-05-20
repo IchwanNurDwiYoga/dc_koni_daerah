@@ -109,11 +109,12 @@ class PemeriksaanFisikController extends Controller
      */
     public function show(PemeriksaanFisik $pemeriksaanFisik)
     {
-        $pemeriksaan_fisik = PemeriksaanFisik::with('cabor','agendaPemeriksaanFisik')->orderBy('pemeriksaan_fisik.created_at', 'desc')
+        $pemeriksaan_fisik = PemeriksaanFisik::getByRoleCabor()->with('cabor','agendaPemeriksaanFisik')->orderBy('pemeriksaan_fisik.created_at', 'desc')
         ->join('atlet', 'atlet.id', '=', 'pemeriksaan_fisik.atlet_id')
         ->join('profil', 'profil.id', '=', 'atlet.profil_id')
         ->select('pemeriksaan_fisik.*','atlet.id AS atlet_id', 'profil.nama AS nama')
         ->get();
+        // return response()->json($pemeriksaan_fisik);
         $atlet = PesertaEvent::getByRoleCabor()
         ->join('event', 'event.id', '=', 'peserta_event.event_id')
         ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
@@ -145,7 +146,7 @@ class PemeriksaanFisikController extends Controller
         // $cabor = Cabor::all();
         $agenda = AgendaPemeriksaanFisik::all();
 
-        $laporan = LinkLaporanPemeriksaanFisik::with('agendaPemeriksaanFisik', 'cabor', 'nomorPertandingan')->orderBy('created_at', 'desc')->get();
+        $laporan = LinkLaporanPemeriksaanFisik::getByRoleCabor()->with('agendaPemeriksaanFisik', 'cabor', 'nomorPertandingan')->orderBy('created_at', 'desc')->get();
 
         $event = Event::orderBy('created_at', 'desc')->get();
 
