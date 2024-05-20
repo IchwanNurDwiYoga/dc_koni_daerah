@@ -81,6 +81,11 @@ class Cabor extends Model
         return $this->hasMany(CaborPeserta::class);
     }
 
+    Public Function linkLaporanPemeriksaanFisik()
+    {
+        return $this->hasMany(LinkLaporanPemeriksaanFisik::class);
+    }
+
     public static function getByRoleCabor()
     {
         $cabor = Cabor::query();
@@ -160,5 +165,30 @@ class Cabor extends Model
             return $pengurusCabor->cabor_id;
         }
         return -1;
+    }
+
+    /**
+     * Get all of the lokasiPertandingan for the Cabor
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function lokasiPertandingan()
+    {
+        return $this->hasMany(LokasiPertandingan::class);
+    }
+
+    /**
+     * Get all of the jadwalPertandingan for the Cabor
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function jadwalPertandingan()
+    {
+        return $this->hasMany(JadwalPertandingan::class);
+    }
+
+    Public Function monev()
+    {
+        return $this->hasMany(MonitorDanEvaluasi::class);
     }
 }

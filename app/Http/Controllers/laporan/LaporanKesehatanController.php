@@ -15,7 +15,8 @@ class LaporanKesehatanController extends Controller
     Public Function index()
     {
 
-        $atlet = PesertaEvent::join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
+        $atlet = PesertaEvent::getByRoleCabor()
+            ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
             ->join('profil', 'profil.id', '=', 'atlet.profil_id')
             ->join('cabor', 'cabor.id', '=', 'atlet.cabor_id')
             ->select('profil.nama as nama_atlet', 'profil.nik', 'cabor.nama as cabor', 'atlet.id as atlet_id')

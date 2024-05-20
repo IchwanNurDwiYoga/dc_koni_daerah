@@ -24,4 +24,26 @@ class CaborPeserta extends Model
     {
         return $this->belongsTo(Cabor::class);
     }
+
+    public static function getByRoleCabor()
+    {
+        $cabor = self::query();
+
+        $caborId = Cabor::getIdByRole();
+
+        if ($caborId > 0) {
+            /*
+             * Get Cabor ID
+             * and filter it
+             */
+            $cabor = $cabor
+                ->where('cabor_id', $caborId);
+        } else if ($caborId === 0) {
+            /*
+             * return empty data
+             */
+            $cabor = $cabor->limit(0);
+        }
+        return $cabor;
+    }
 }

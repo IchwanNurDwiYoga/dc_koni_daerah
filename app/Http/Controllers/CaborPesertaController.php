@@ -62,7 +62,8 @@ class CaborPesertaController extends Controller
     {
         $cabor = Cabor::orderBy('nama')->get();
         $event = Event::orderBy('nama')->get();
-        $caborPeserta = CaborPeserta::with('cabor', 'event')->orderBy('created_at', 'desc')->get();
+        $caborPeserta = CaborPeserta::getByRoleCabor()
+            ->with('cabor', 'event')->orderBy('created_at', 'desc')->get();
         $data = [];
 
         foreach($caborPeserta as $caborPst){

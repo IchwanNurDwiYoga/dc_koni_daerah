@@ -109,7 +109,7 @@ class PemeriksaanFisikController extends Controller
      */
     public function show(PemeriksaanFisik $pemeriksaanFisik)
     {
-        $pemeriksaan_fisik = PemeriksaanFisik::with( 'cabor', 'agendaPemeriksaanFisik')->orderBy('pemeriksaan_fisik.created_at', 'desc')
+        $pemeriksaan_fisik = PemeriksaanFisik::with('cabor','agendaPemeriksaanFisik')->orderBy('pemeriksaan_fisik.created_at', 'desc')
         ->join('atlet', 'atlet.id', '=', 'pemeriksaan_fisik.atlet_id')
         ->join('profil', 'profil.id', '=', 'atlet.profil_id')
         ->select('pemeriksaan_fisik.*','atlet.id AS atlet_id', 'profil.nama AS nama')
@@ -141,7 +141,7 @@ class PemeriksaanFisikController extends Controller
         ->orderBy('profil.nama', 'desc')
         ->get();
         // $atlet = PesertaEvent::all();
-        $cabor = CaborPeserta::with('cabor', 'event')->get();
+        $cabor = CaborPeserta::getByRoleCabor()->with('cabor', 'event')->get();
         // $cabor = Cabor::all();
         $agenda = AgendaPemeriksaanFisik::all();
 
