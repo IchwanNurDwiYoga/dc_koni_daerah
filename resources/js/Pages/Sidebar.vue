@@ -218,32 +218,49 @@
                             </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('physicalCheck') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                        <li aria-controls="dropdown-example" data-collapse-toggle="dropdown-example"
                             class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/physical-check" method="GET"
-                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
-                                    'selected': route().current('physicalCheck'),
-                                    'hover:text-sky-600': !route().current('physicalCheck')
+                            <div class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('physicalCheck') || route().current('laporan.kesehatan'),
+                                    'hover:text-sky-600': !route().current('physicalCheck') || !route().current('laporan.kesehatan') 
                                 }">
-                            <div class="w-max flex items-center px-3 gap-4">
-                                <IconReportAnalytics class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Pemeriksaan Fisik</span>
+                            <div class="w-max flex items-center px-3 gap-4" >
+                                <IconReport class="h-7 w-7" />
+                                <span class="group-hover:block hidden lg:block">Laporan</span>
+                                <svg sidebar-toggle-item class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
                             </div>
-                            </Link>
-                        </li>
-                        <li v-if="$page.props.user.permissions.includes('laporan.kesehatan') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                            class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/laporan-kesehatan" method="GET"
-                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
-                                    'selected': route().current('laporan.kesehatan'),
-                                    'hover:text-sky-600': !route().current('laporan.kesehatan')
-                                }">
-                            <div class="w-max flex items-center px-3 gap-4">
-                                <IconReportMedical class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Laporan Kesehatan</span>
                             </div>
-                            </Link>
                         </li>
+                        <ul v-if="$page.props.user.permissions.includes('physicalCheck') || $page.props.user.permissions.includes('laporan.kesehatan') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                            id="dropdown-example" class="hidden py-2 space-y-2">
+					        <li v-if="$page.props.user.permissions.includes('physicalCheck') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="w-max space-y-4 group-hover:w-full lg:w-full">
+                                <Link href="/physical-check" method="GET"
+                                    class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
+                                        'selected': route().current('physicalCheck'),
+                                        'hover:text-sky-600': !route().current('physicalCheck')
+                                    }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconBodyScan class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Pemeriksaan Fisik</span>
+                                </div>
+                                </Link>
+                            </li>
+					    	<li v-if="$page.props.user.permissions.includes('laporan.kesehatan') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="w-max space-y-4 group-hover:w-full lg:w-full">
+                                <Link href="/laporan-kesehatan" method="GET"
+                                    class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
+                                        'selected': route().current('laporan.kesehatan'),
+                                        'hover:text-sky-600': !route().current('laporan.kesehatan')
+                                    }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconClipboardHeart class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Kesehatan</span>
+                                </div>
+                                </Link>
+                            </li>
+					    </ul>
                         <li v-if="$page.props.user.permissions.includes('training') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link href="/training" method="GET"
@@ -380,7 +397,10 @@ import {
     IconReportMedical,
     IconAward,
     IconAffiliate,
-    IconReportAnalytics
+    IconReportAnalytics,
+    IconBodyScan,
+    IconClipboardHeart,
+    IconReport
 } from '@tabler/icons-vue';
 
 export default {
@@ -409,7 +429,10 @@ export default {
     IconFriends,
     IconReportMedical,
     IconCertificate,
-    IconReportAnalytics
+    IconReportAnalytics,
+    IconBodyScan,
+    IconClipboardHeart,
+    IconReport
 },
     data() {
         return {
