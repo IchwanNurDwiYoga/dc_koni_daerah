@@ -33,7 +33,7 @@
                         <div
                             class="w-full md:w-auto flex flex-col md:flex-row space-y-2 md:space-y-0 items-stretch md:items-center justify-end md:space-x-3 flex-shrink-0">
                             <button @click="createModal"
-                                v-if="$page.props.user.permissions.includes('pshysicalCheck.store') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                v-if="$page.props.user.permissions.includes('physicalCheck.store') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                 type="button" id="crete-product-button"
                                 class="flex items-center justify-center text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800">
                                 <IconPlus class="w-4 h-4 mr-1.5" />
@@ -1076,6 +1076,15 @@
                     </div>
                 </div>
             </div>
+
+            <!-- table monev -->
+            <!-- table monev end -->
+
+            <!-- monev create -->
+            <!-- monev create end -->
+            
+            <!-- monev delete -->
+            <!-- monev delete end -->
         </div>
     </Layout>
 </template>
