@@ -340,6 +340,7 @@
                                                 Edit
                                             </button>
                                             <button
+                                                v-if="$page.props.user.permissions.includes('coach.showDetail') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                                 @click="pelatihDetail(field)"
                                                 id="btn-drawer-preview"
                                                 type="button"
