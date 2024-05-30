@@ -269,6 +269,10 @@
                                             <span class="text-[10px]" >
                                                 {{'Status : ' + field.status_peserta }}
                                             </span>
+                                            <span v-if="field.cabor_id !== null"
+                                                class="text-[10px]" >
+                                                {{'Cabor :'+field.cabor.nama}}
+                                            </span>
                                         </div>
                                     </td>
                                     <!-- <td class="px-4 py-3  text-gray-900 whitespace-nowrap dark:text-white">
@@ -394,9 +398,54 @@
                                 <div>
                                     <label for="atlet"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                        Pilih Cabor
+                                    </label>
+                                    <button :disabled="form.status_peserta == ''" id="dropdownSearchButton"
+                                        data-dropdown-toggle="dropdownSearch3" data-dropdown-placement="bottom"
+                                        class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        type="button">
+                                        {{ form.cabor == '' ? 'Pilih cabor' : caborNama }}
+                                        <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                    </button>
+                                    <div id="dropdownSearch3"
+                                        class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                                        <div class="p-3">
+                                            <label for="input-group-search" class="sr-only">Cari</label>
+                                            <div class="relative">
+                                                <div
+                                                    class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                                    <svg class="w-4 h-4 text-gray-500 dark:text-gray-400"
+                                                        aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                                        fill="none" viewBox="0 0 20 20">
+                                                        <path stroke="currentColor" stroke-linecap="round"
+                                                            stroke-linejoin="round" stroke-width="2"
+                                                            d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                                                    </svg>
+                                                </div>
+                                                <input v-model="cariCabor" type="text" id="input-group-search"
+                                                    class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                                    placeholder="Cari peserta">
+                                            </div>
+                                        </div>
+                                        <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200"
+                                            aria-labelledby="dropdownSearchButton">
+                                            <li v-for="item in filteredCabor">
+                                                <div
+                                                    class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                                    <button @click="changeCabor($event, item)"
+                                                        class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">
+                                                        {{ item.nama }}
+                                                    </button>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="atlet"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                         Pilih Peserta
                                     </label>
-
                                     <button :disabled="form.status_peserta == ''" id="dropdownSearchButton"
                                         data-dropdown-toggle="dropdownSearch1" data-dropdown-placement="bottom"
                                         class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
@@ -404,7 +453,6 @@
                                         {{ form.peserta_id == '' ? 'Pilih peserta' : pesertaNama }}
                                         <IconChevronDown class="w-4 h-4 ml-1.5" />
                                     </button>
-
                                     <div id="dropdownSearch1"
                                         class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
                                         <div class="p-3">
@@ -430,7 +478,7 @@
                                             <li v-for="item in dropdownPeserta">
                                                 <div
                                                     class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
-                                                    <button @click="changeEvent($event, item)"
+                                                    <button @click="changeAtlet($event, item)"
                                                         class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">
                                                         {{ item.profil.nama }}
                                                     </button>
@@ -438,7 +486,6 @@
                                             </li>
                                         </ul>
                                     </div>
-
                                 </div>
                                 <div>
                                     <label for="kegiatan"
@@ -961,6 +1008,9 @@ const props = defineProps({
     lokasiLatihan: {
         type: Array
     },
+    cabor: {
+        type: Array
+    },
 })
 
 onMounted(() => {
@@ -1034,20 +1084,13 @@ const excelFields = ref({
     "Keterangan": "keterangan"
 })
 
-
-const changeEvent = (event, item) => {
+const changeAtlet = (event, item) => {
     // dont submit form when button click changeEvent
     event.preventDefault()
 
     eventSelected.value = item.id
     form.peserta_id = item.id
     pesertaNama.value = item.profil.nama
-    form.cabor_id = ''
-    caborSelected.value = ''
-    caborNama.value = ''
-    form.nomor = ''
-    nomorPertandingan.value = ''
-    nomorPertandinganNama.value = ''
     selectedData.value.peserta_id = item.id
 
 
@@ -1055,16 +1098,19 @@ const changeEvent = (event, item) => {
     // close dropdown
     const dropdown = document.querySelector('#dropdownSearch1')
     const dropdown2 = document.querySelector('#dropdownSearch2')
+    const dropdown3 = document.querySelector('#dropdownSearch3')
     dropdown.classList.remove('show')
     dropdown.classList.add('hidden')
     dropdown2.classList.remove('show')
     dropdown2.classList.add('hidden')
+    dropdown3.classList.remove('show')
+    dropdown3.classList.add('hidden')
 }
 
 const changeCabor = (event, item) => {
     event.preventDefault()
     caborSelected.value = item.id
-    form.cabor_id = item.id
+    form.cabor = item.id
     caborNama.value = item.nama
     form.nomor_pertandingan = ''
     nomorPertandingan.value = ''
@@ -1081,21 +1127,21 @@ const changeCabor = (event, item) => {
     const dropdown = document.querySelector('#dropdownSearch2')
     dropdown.classList.remove('show')
     dropdown.classList.add('hidden')
-    axios.get(`/getNomorPertandingan/${eventSelected.value}/${caborSelected.value}`)
-        .then((response) => {
-            nomorPertandingan.value = response.data
-        })
-        .catch((error) => {
-            console.log(error)
-        })
+    // axios.get(`/getNomorPertandingan/${eventSelected.value}/${caborSelected.value}`)
+    //     .then((response) => {
+    //         nomorPertandingan.value = response.data
+    //     })
+    //     .catch((error) => {
+    //         console.log(error)
+    //     })
 
-    axios.get(`/getAtlet/${caborSelected.value}`)
-        .then((response) => {
-            atlet.value = response.data
-        })
-        .catch((error) => {
-            console.log(error)
-        })
+    // axios.get(`/getAtlet/${caborSelected.value}`)
+    //     .then((response) => {
+    //         atlet.value = response.data
+    //     })
+    //     .catch((error) => {
+    //         console.log(error)
+    //     })
 
 }
 
@@ -1265,6 +1311,7 @@ const onPageChanged = (page) => {
 const form = reactive({
     status_peserta: '',
     peserta_id: '',
+    cabor:'',
     kegiatan: '',
     tanggal: '',
     durasi: '',

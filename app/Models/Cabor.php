@@ -187,8 +187,8 @@ class Cabor extends Model
         return $this->hasMany(JadwalPertandingan::class);
     }
 
-    Public Function monev()
+    Public Function diklat()
     {
-        return $this->hasMany(MonitorDanEvaluasi::class);
+        return $this->hasMany(Diklat::class);
     }
 }

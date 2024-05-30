@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Atlet;
+use App\Models\Cabor;
 use App\Models\Diklat;
 use App\Models\LokasiLatihan;
 use App\Models\Pelatih;
@@ -36,7 +37,6 @@ class DiklatController extends Controller
      */
     public function store(Request $request)
     {
-        // return response()->json($request);
         if($request->foto === null){
             $validator = Validator::make($request->all(), [
                 'kegiatan' => 'required',
@@ -44,6 +44,7 @@ class DiklatController extends Controller
                 'status_peserta' => 'required',
                 'tanggal' => 'required',
                 'lokasi' => 'required',
+                'cabor' => 'required'
             ]);
         }else{
             $validator = Validator::make($request->all(), [
@@ -54,6 +55,7 @@ class DiklatController extends Controller
                 'lokasi' => 'required',
                 'foto' => 'required',
                 'fotoFile' => ['mimes:jpg,jpeg,svg,png,gif', 'max:1024'],
+                'cabor' => 'required'
             ]);
         }
         
@@ -76,20 +78,35 @@ class DiklatController extends Controller
 
         if($request->lokasi === 'baru'){
             $lokasi_latihan = LokasiLatihan::create(['lokasi'=>$request->lokasi_baru]);
+            
+            Diklat::create([
+                'kegiatan' => $request->kegiatan,
+                'peserta_id' => $request->peserta_id,
+                'cabor_id' => $request->cabor,
+                'status_peserta' => $request->status_peserta, // 'ATLET', 'PELATIH', 'WASIT
+                'tanggal' => $request->tanggal,
+                'durasi' => $request->durasi,
+                'lokasi' => $lokasi_latihan->lokasi,
+                'keterangan' => $request->keterangan,
+                'satuan_durasi' => $request->satuan_durasi,
+                'bukti_sertifikat' => $buktiSertifikat
+            ]);
+            
+            return to_route('training')->with('success', 'Data berhasil ditambahkan');
         }
         
         Diklat::create([
             'kegiatan' => $request->kegiatan,
             'peserta_id' => $request->peserta_id,
+            'cabor_id' => $request->cabor,
             'status_peserta' => $request->status_peserta, // 'ATLET', 'PELATIH', 'WASIT
             'tanggal' => $request->tanggal,
             'durasi' => $request->durasi,
-            'lokasi' => $lokasi_latihan->lokasi,
+            'lokasi' => $request->lokasi,
             'keterangan' => $request->keterangan,
             'satuan_durasi' => $request->satuan_durasi,
             'bukti_sertifikat' => $buktiSertifikat
         ]);
-
         return to_route('training')->with('success', 'Data berhasil ditambahkan');
     }
 
@@ -100,8 +117,9 @@ class DiklatController extends Controller
     {
         $diklat = Diklat::getByRoleCabor()
             ->orderBy('created_at', 'desc')
-            ->with('atlet.profil')->get();
-
+            ->with('cabor')
+            ->get();
+        $cabor = Cabor::getByRoleCabor()->get();
         $atlet = Atlet::getByRoleCabor()
             ->with(['profil'])
             ->get();
@@ -125,6 +143,7 @@ class DiklatController extends Controller
         // return response()->json($diklat);
         return Inertia::render('TrainingCamp', [
             'data' => $diklat,
+            'cabor' => $cabor,
             'atlet' => $atlet,
             'pelatih' => $pelatih,
             'wasit' => $wasit,

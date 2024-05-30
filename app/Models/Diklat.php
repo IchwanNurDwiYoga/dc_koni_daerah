@@ -10,6 +10,7 @@ class Diklat extends Model
 
     protected $fillable = [
         'peserta_id',
+        'cabor_id',
         'kegiatan',
         'tanggal',
         'durasi',
@@ -28,6 +29,11 @@ class Diklat extends Model
     public function atlet()
     {
         return $this->belongsTo(Atlet::class);
+    }
+
+    Public Function cabor()
+    {
+        return $this->belongsTo(Cabor::class);
     }
 
     public static function getByRoleCabor()
