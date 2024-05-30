@@ -101,6 +101,13 @@ class WasitController extends Controller
         ]);
     }
 
+    Public Function refereeByCabor($id)
+    {
+        $wasit = Wasit::getByRoleCabor()->where('cabor_id', $id)->with('profil','cabor')->get();
+
+        return response()->json($wasit);
+    }
+
     /**
      * Show the form for editing the specified resource.
      */

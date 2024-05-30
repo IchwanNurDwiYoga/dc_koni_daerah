@@ -382,25 +382,11 @@
                         <form @submit.prevent="submitData">
                             <div class="grid gap-4 mb-4 sm:grid-cols-2">
                                 <div>
-                                    <label for="event"
-                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Pilih Jenis Peserta
-                                    </label>
-                                    <select v-model="form.status_peserta" @change="changeTypeDiklat($event)" id="jenis"
-                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        required>
-                                        <option value="" disabled>Pilih jenis peserta</option>
-                                        <option v-for="item in ['ATLET', 'PELATIH', 'WASIT']" :key="item" :value="item">
-                                            {{ item }}
-                                        </option>
-                                    </select>
-                                </div>
-                                <div>
                                     <label for="atlet"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                         Pilih Cabor
                                     </label>
-                                    <button :disabled="form.status_peserta == ''" id="dropdownSearchButton"
+                                    <button id="dropdownSearchButton"
                                         data-dropdown-toggle="dropdownSearch3" data-dropdown-placement="bottom"
                                         class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                         type="button">
@@ -440,6 +426,20 @@
                                             </li>
                                         </ul>
                                     </div>
+                                </div>
+                                <div>
+                                    <label for="event"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                        Pilih Jenis Peserta
+                                    </label>
+                                    <select v-model="form.status_peserta" @change="changeTypeDiklat($event)" id="jenis"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        required>
+                                        <option value="" disabled>Pilih jenis peserta</option>
+                                        <option v-for="item in ['ATLET', 'PELATIH', 'WASIT']" :key="item" :value="item">
+                                            {{ item }}
+                                        </option>
+                                    </select>
                                 </div>
                                 <div>
                                     <label for="atlet"
@@ -1067,7 +1067,7 @@ const pesertaNama = ref('')
 const caborNama = ref('')
 const nomorPertandinganNama = ref('')
 const faseNama = ref('')
-// const atlet = ref([])
+const atlet = ref([])
 const selectedAtlet = ref([])
 
 const excelFields = ref({
@@ -1107,6 +1107,9 @@ const changeAtlet = (event, item) => {
     dropdown3.classList.add('hidden')
 }
 
+const pelatih = ref([]);
+const wasit = ref([])
+
 const changeCabor = (event, item) => {
     event.preventDefault()
     caborSelected.value = item.id
@@ -1122,8 +1125,6 @@ const changeCabor = (event, item) => {
         checkbox.checked = false
     })
 
-
-
     const dropdown = document.querySelector('#dropdownSearch2')
     dropdown.classList.remove('show')
     dropdown.classList.add('hidden')
@@ -1135,13 +1136,29 @@ const changeCabor = (event, item) => {
     //         console.log(error)
     //     })
 
-    // axios.get(`/getAtlet/${caborSelected.value}`)
-    //     .then((response) => {
-    //         atlet.value = response.data
-    //     })
-    //     .catch((error) => {
-    //         console.log(error)
-    //     })
+    axios.get(`/getAtletByCabor/${caborSelected.value}`)
+        .then((response) => {
+            atlet.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+
+    axios.get(`/getCoach/${caborSelected.value}`)
+        .then((response) => {
+            pelatih.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+
+    axios.get(`/refereeByCabor/${caborSelected.value}`)
+        .then((response) => {
+            wasit.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
 
 }
 
@@ -1196,19 +1213,19 @@ const cariCabor = ref('')
 const cariPeserta = ref('')
 
 const filteredAtlet = computed(() => {
-    return props.atlet.filter((item) => {
+    return atlet.value.filter((item) => {
         return item.profil.nama.toLowerCase().includes(cariPeserta.value.toLowerCase())
     })
 })
 
 const filteredWasit = computed(() => {
-    return props.wasit.filter((item) => {
+    return wasit.value.filter((item) => {
         return item.profil.nama.toLowerCase().includes(cariPeserta.value.toLowerCase())
     })
 })
 
 const filteredPelatih = computed(() => {
-    return props.pelatih.filter((item) => {
+    return pelatih.value.filter((item) => {
         return item.profil.nama.toLowerCase().includes(cariPeserta.value.toLowerCase())
     })
 })
@@ -1218,6 +1235,7 @@ const filteredCabor = computed(() => {
         return item.nama.toLowerCase().includes(cariCabor.value.toLowerCase())
     })
 })
+
 
 const dropdownPeserta = computed(() => {
     switch (typeDiklat.value) {

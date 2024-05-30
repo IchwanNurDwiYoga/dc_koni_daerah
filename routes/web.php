@@ -125,6 +125,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
 
     Route::get('/referee', [WasitController::class, 'show'])->name('referee');
     Route::post('/referee', [WasitController::class, 'store'])->name('referee.store');
+    Route::get('/refereeByCabor/{cabor_id}', [WasitController::class, 'refereeByCabor'])->name('referee.byCabor');
     Route::put('/referee/{id}', [WasitController::class, 'update'])->name('referee.update');
     Route::delete('/referee/{id}', [WasitController::class, 'destroy'])->name('referee.destroy');
     Route::delete('/referee', [WasitController::class, 'destroySelected'])->name('referee.destroySelected');
