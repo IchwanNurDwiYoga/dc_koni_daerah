@@ -267,7 +267,6 @@
                                     </th>
                                     <th scope="col" class="p-4">Nama Pelatih</th>
                                     <th scope="col" class="p-4">Cabang Olahraga</th>
-                                    <th scope="col" class="p-4">Jumlah Diklat</th>
                                     <th scope="col" class="p-4">Aksi</th>
                                 </tr>
                             </thead>
@@ -317,11 +316,6 @@
                                             class="text-xs font-medium px-2 py-0.5 rounded"
                                             >
                                                 {{field.cabor.nama}}
-                                        </span>
-                                    </td>
-                                    <td class="px-4 py-3">
-                                        <span>
-                                            <span class="bg-blue-100 text-blue-800 text-2xs font-semibold ml-2 px-1.5 py-0.5 rounded dark:bg-gray-700 dark:text-blue-400 border border-blue-100 dark:border-blue-400"> {{field.diklat.length}} diklat</span>
                                         </span>
                                     </td>
                                     <td
