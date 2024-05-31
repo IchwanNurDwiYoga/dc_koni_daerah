@@ -16,7 +16,9 @@
                     <form method="post" @submit.prevent="submit">
                         <div>
                             <div class="text-sm font-bold text-gray-700 tracking-wide">Email Address</div>
-                            <input v-model="form.email" id="email" name="email" type="email" autocomplete="off" class="w-full text-lg py-2 border-b border-gray-300 focus:outline-none focus:border-indigo-500" placeholder="nama@koniriau.org">
+                            <input v-model="form.email" id="email" name="email" type="email" autocomplete="off"
+                                class="w-full text-lg py-2 border-b border-gray-300 focus:outline-none focus:border-indigo-500"
+                                placeholder="nama@koniriau.org">
                         </div>
                         <div class="mt-8">
                             <div class="flex justify-between items-center">
@@ -31,9 +33,15 @@
                                 </div>
                             </div>
                             <input v-model="form.password" id="password" name="password" type="password"
-                                   autocomplete="current-password" required class="w-full text-lg py-2 border-b border-gray-300 focus:outline-none focus:border-indigo-500" placeholder="Enter your password">
+                                autocomplete="current-password" required
+                                class="w-full text-lg py-2 border-b border-gray-300 focus:outline-none focus:border-indigo-500"
+                                placeholder="Enter your password">
+                                <div class="flex items-center mt-4">
+                                    <input type="checkbox" name="" id="" class="mr-4" @click="showPassword()" > Tampilkan password
+                                </div>
                         </div>
-                        <div v-if="form.errors.email" v-text="form.errors.email" class="text-red-700 text-xs mt-1"></div>
+                        <div v-if="form.errors.email" v-text="form.errors.email" class="text-red-700 text-xs mt-1">
+                        </div>
                         <div class="mt-10">
                             <button type="submit" class="bg-indigo-500 text-gray-100 p-4 w-full rounded-full tracking-wide
                                 font-semibold font-display focus:outline-none focus:shadow-outline hover:bg-indigo-600
@@ -45,9 +53,15 @@
                 </div>
             </div>
         </div>
-        <div class="hidden lg:flex items-center justify-center bg-indigo-100 flex-1 h-screen">
+        <div class="
+        hidden
+        lg:flex
+        items-center
+        justify-center
+        bg-indigo-100
+        flex-1 h-screen">
+            <img alt="illustration" class="object-fill h-full w-full" src="/assets/img/login/gedung_koni.jpg">
             <div class="max-w-xs transform duration-200 hover:scale-110 cursor-pointer">
-                <img alt="illustration" src="/assets/img/svg/run.svg">
             </div>
         </div>
     </div>
@@ -69,5 +83,15 @@ const props = defineProps({
 
 let submit = () => {
     form.post('/login');
+};
+
+const showPassword = () => {
+    var pass = document.getElementById('password')
+    if (pass.type === 'password') {
+        pass.type = 'text'
+    } else {
+        pass.type = 'password'
+    }
 }
+
 </script>
