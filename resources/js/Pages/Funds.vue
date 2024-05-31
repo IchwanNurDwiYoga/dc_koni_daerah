@@ -496,6 +496,46 @@
                     <div class="space-y-4 sm:col-span-3 sm:space-y-6">
                         <div>
                             <label
+                                for="cabor"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                Pilih Atlet
+                            </label>
+
+                            <button id="dropdownSearchButton" data-dropdown-toggle="dropdownSearchCabor2" data-dropdown-placement="bottom"
+                                class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" type="button">
+                                {{caborSelected.cabor_id == '' ? 'Pilih cabor' : caborNama}}
+                                <IconChevronDown class="w-4 h-4 ml-1.5" />
+                            </button>
+
+                            <div id="dropdownSearchCabor2" class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                                <div class="p-3">
+                                    <label for="input-group-search" class="sr-only">Cari</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                                            </svg>
+                                        </div>
+                                        <input v-model="cariCabor" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari event">
+                                    </div>
+                                </div>
+                                <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
+                                    <li v-for="item in filteredCabor">
+                                        <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                            <button
+                                                @click="changeCabor($event, item)"
+                                                class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300"
+                                                >
+                                                {{item.nama}}
+                                            </button>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <label
                                 for="atlet"
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
@@ -889,7 +929,7 @@ const changeEvent = (event, item) => {
 
     // close dropdown
     const dropdown = document.querySelector('#dropdownSearch1')
-    const dropdown2 = document.querySelector('#dropdownSearchCabor')
+    const dropdown2 = document.querySelector('#dropdownSearch2')
     dropdown.classList.remove('show')
     dropdown.classList.add('hidden')
     dropdown2.classList.remove('show')
@@ -907,7 +947,9 @@ const changeCabor = (event,item) => {
     form.nomor_pertandingan = ''
     nomorPertandingan.value = ''
     nomorPertandinganNama.value = ''
-
+    atletNama.value = ''
+    selectedData.value.atlet_id = ''
+    selectedData.value.cabor_id = item.id
     // remove all checked checkbox-atlet
     const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
     checkboxes.forEach((checkbox) => {
@@ -917,8 +959,11 @@ const changeCabor = (event,item) => {
 
 
     const dropdown = document.querySelector('#dropdownSearchCabor')
+    const dropdown2 = document.querySelector('#dropdownSearchCabor2')
     dropdown.classList.remove('show')
     dropdown.classList.add('hidden')
+    dropdown2.classList.remove('show')
+    dropdown2.classList.add('hidden')
 
     axios.get(`/getAtletByCabor/${caborSelected.value}`)
         .then((response) => {
@@ -1134,6 +1179,8 @@ const updateDrawer = (field) => {
     selectedData.value = Object.assign({}, field)
     selectedData.atlet_id = field.atlet.id
     atletNama.value = field.atlet.profil.nama
+    caborSelected.value = field.cabor_id
+    caborNama.value = field.cabor.nama
     const targetEl = document.querySelector('#drawer-update-product')
     const drawer = initDrawer(targetEl)
     drawer.show()
@@ -1161,6 +1208,7 @@ const editData = () => {
 
     editedData = {
         atlet_id: selectedData.value.atlet_id,
+        cabor_id: selectedData.value.cabor_id,
         tahun: selectedData.value.tahun,
         nominal: selectedData.value.nominal,
     }

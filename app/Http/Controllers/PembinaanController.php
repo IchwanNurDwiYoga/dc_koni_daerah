@@ -87,6 +87,7 @@ class PembinaanController extends Controller
 
         $validator = Validator::make($request->all(), [
             'data.atlet_id' => 'required',
+            'data.cabor_id' => 'required',
             'data.tahun' => 'required',
             'data.nominal' => 'required',
         ]);
@@ -99,6 +100,7 @@ class PembinaanController extends Controller
 
         $pembinaan->update([
             'atlet_id' => $request->data['atlet_id'],
+            'cabor_id' => $request->data['cabor_id'],
             'tahun' => $request->data['tahun'],
             'nominal' => $request->data['nominal'],
         ]);
