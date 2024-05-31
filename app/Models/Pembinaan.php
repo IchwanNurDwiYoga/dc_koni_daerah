@@ -12,6 +12,7 @@ class Pembinaan extends Model
 
     protected $fillable = [
         'atlet_id',
+        'cabor_id',
         'tahun',
         'nominal',
     ];
@@ -29,8 +30,35 @@ class Pembinaan extends Model
         );
     }
 
+    public static function getByRoleCabor()
+    {
+        $pembinaan = self::query();
+
+        $caborId = Cabor::getIdByRole();
+
+        if($caborId > 0){
+            /*
+             * Get Cabor ID
+             * and filter it
+             */
+            $pembinaan = $pembinaan
+                ->where('cabor_id', $caborId);
+        }else if($caborId === 0){
+            /*
+             * return empty data
+             */
+            $pembinaan = $pembinaan->limit(0);
+        }
+        return $pembinaan;
+    }
+
     public function atlet(): BelongsTo
     {
         return $this->belongsTo(Atlet::class);
+    }
+
+    Public Function cabor()
+    {
+        return $this->belongsTo(Cabor::class);
     }
 }

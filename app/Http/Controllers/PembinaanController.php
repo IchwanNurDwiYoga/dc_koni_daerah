@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Atlet;
+use App\Models\Cabor;
 use App\Models\Pembinaan;
 use App\Models\Sarpras;
 use Illuminate\Http\Request;
@@ -35,6 +36,7 @@ class PembinaanController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'atlet_id' => 'required',
+            'cabor_id' => 'required',
             'tahun' => 'required',
             'nominal' => 'required',
         ]);
@@ -45,6 +47,7 @@ class PembinaanController extends Controller
 
         Pembinaan::create([
             'atlet_id' => $request->atlet_id,
+            'cabor_id' => $request->cabor_id,
             'tahun' => $request->tahun,
             'nominal' => $request->nominal,
         ]);
@@ -57,11 +60,13 @@ class PembinaanController extends Controller
      */
     public function show(Sarpras $sarpras)
     {
-        $pembinaan = Pembinaan::orderBy('created_at', 'desc')->with('atlet.profil')->get();
-        $atlet = Atlet::with('profil')->get();
+        $pembinaan = Pembinaan::getByRoleCabor()->orderBy('created_at', 'desc')->with('atlet.profil','cabor')->get();
+        $atlet = Atlet::getByRoleCabor()->with('profil')->get();
+        $cabor = Cabor::getByRoleCabor()->get();
         return Inertia::render('Funds', [
             'data' => $pembinaan,
             'atlet' => $atlet,
+            'cabor' => $cabor
         ]);
     }
 

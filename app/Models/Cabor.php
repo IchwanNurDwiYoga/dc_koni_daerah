@@ -191,4 +191,9 @@ class Cabor extends Model
     {
         return $this->hasMany(Diklat::class);
     }
+
+    Public Function pembinaan()
+    {
+        return $this->hasMany(Pembinaan::class);
+    }
 }

@@ -213,8 +213,9 @@
                                         scope="row"
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                                         >
-                                        <div class="flex items-center mr-3">
+                                        <div class="flex items-start mr-3 flex-col">
                                                 {{field.atlet.profil.nama}}
+                                                <small>Cabor : {{ field.cabor.nama }}</small>
                                         </div>
                                     </th>
                                     <td class="px-4 py-3">
@@ -322,6 +323,47 @@
                     <!-- Modal body -->
                     <form @submit.prevent="submitData">
                         <div class="grid gap-4 mb-4 sm:grid-cols-2">
+                            <div>
+                                <label
+                                    for="cabor"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih Cabor
+                                </label>
+
+                                <button id="dropdownSearchButton" data-dropdown-toggle="dropdownSearchCabor" data-dropdown-placement="bottom"
+                                    class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" type="button">
+                                    {{form.cabor_id == '' ? 'Pilih cabor' : caborNama}}
+                                    <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                </button>
+
+                                <div id="dropdownSearchCabor" class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                                    <div class="p-3">
+                                        <label for="input-group-search" class="sr-only">Cari</label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                                <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                                                </svg>
+                                            </div>
+                                            <input v-model="cariCabor" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari cabor">
+                                        </div>
+                                    </div>
+                                    <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
+                                        <li v-for="item in filteredCabor">
+                                            <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                                <button
+                                                    @click="changeCabor($event, item)"
+                                                    class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300"
+                                                    >
+                                                        {{item.nama}}
+                                                </button>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                            </div>
                             <div>
                                 <label
                                     for="atlet"
@@ -766,7 +808,10 @@ const props = defineProps({
     },
     atlet: {
         type: Array
-    }
+    },
+    cabor: {
+        type: Array
+    },
 })
 
 onMounted(() => {
@@ -827,7 +872,7 @@ const atletNama = ref('')
 const caborNama = ref('')
 const nomorPertandinganNama = ref('')
 const faseNama = ref('')
-// const atlet = ref([])
+const atlet = ref([])
 const selectedAtlet = ref([])
 
 
@@ -838,19 +883,13 @@ const changeEvent = (event, item) => {
     eventSelected.value = item.id
     form.atlet_id = item.id
     atletNama.value = item.profil.nama
-    form.cabor_id = ''
-    caborSelected.value = ''
-    caborNama.value = ''
-    form.nomor = ''
-    nomorPertandingan.value = ''
-    nomorPertandinganNama.value = ''
     selectedData.value.atlet_id = item.id
 
 
 
     // close dropdown
     const dropdown = document.querySelector('#dropdownSearch1')
-    const dropdown2 = document.querySelector('#dropdownSearch2')
+    const dropdown2 = document.querySelector('#dropdownSearchCabor')
     dropdown.classList.remove('show')
     dropdown.classList.add('hidden')
     dropdown2.classList.remove('show')
@@ -862,6 +901,9 @@ const changeCabor = (event,item) => {
     caborSelected.value = item.id
     form.cabor_id = item.id
     caborNama.value = item.nama
+    form.atlet_id = ''
+    atletNama.value = ''
+    selectedData.value.atlet_id = ''
     form.nomor_pertandingan = ''
     nomorPertandingan.value = ''
     nomorPertandinganNama.value = ''
@@ -874,18 +916,11 @@ const changeCabor = (event,item) => {
 
 
 
-    const dropdown = document.querySelector('#dropdownSearch2')
+    const dropdown = document.querySelector('#dropdownSearchCabor')
     dropdown.classList.remove('show')
     dropdown.classList.add('hidden')
-    axios.get(`/getNomorPertandingan/${eventSelected.value}/${caborSelected.value}`)
-        .then((response) => {
-            nomorPertandingan.value = response.data
-        })
-        .catch((error) => {
-            console.log(error)
-        })
 
-    axios.get(`/getAtlet/${caborSelected.value}`)
+    axios.get(`/getAtletByCabor/${caborSelected.value}`)
         .then((response) => {
             atlet.value = response.data
         })
@@ -925,7 +960,7 @@ const cariCabor = ref('')
 const cariAtlet = ref('')
 
 const filteredAtlet = computed(() => {
-    return props.atlet.filter((item) => {
+    return atlet.value.filter((item) => {
         return item.profil.nama.toLowerCase().includes(cariAtlet.value.toLowerCase())
     })
 })
@@ -1010,6 +1045,7 @@ const onPageChanged = (page) => {
 
 const form = reactive({
     atlet_id: '',
+    cabor_id: '',
     kegiatan: '',
     tanggal: '',
     durasi: '',
