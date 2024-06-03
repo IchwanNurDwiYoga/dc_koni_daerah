@@ -24,7 +24,8 @@ class HomeController extends Controller
         $coach = Pelatih::with('cabor')->get();
         $venue = Venue::all();
         $referee = Wasit::with('cabor')->get();
-        $administrator = PengurusKoni::all();
+        $administrator = PengurusKoni::whereNotIn('unit_id', [15])->get();
+        $administratorRegency = PengurusKoni::where('unit_id', 15)->get();
         $sportsAdministrator = PengurusProvinsiCabor::with('cabor')->get();
         $event = Event::where('tanggal_mulai', '>=', date('Y-m-d'))->orderBy('tanggal_mulai')->take(3)->get();
         $allEvent = Event::all();
@@ -58,6 +59,7 @@ class HomeController extends Controller
             'venue' => $venue,
             'referee' => $referee,
             'administrator' => $administrator,
+            'administratorRegency' => $administratorRegency,
             'sportsAdministrator' => $sportsAdministrator,
             'event' => $event,
             'totalMedali' => $totalMedali,

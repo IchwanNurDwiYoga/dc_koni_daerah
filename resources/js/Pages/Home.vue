@@ -113,6 +113,23 @@
                 </div>
             </div>
             <!-- Card Item End -->
+            <!-- Card Item Start -->
+            <div class="rounded-lg shadow bg-white py-6 px-7.5 shadow-default">
+                <div class="m-4 flex">
+                    <div
+                        class="flex h-11.5 w-11.5 items-center justify-center rounded-full bg-meta-2 dark:bg-meta-4">
+                        <img src="/assets/img/dashboard/people.png" alt="football" class="w-22 h-16"/>
+                    </div>
+
+                    <div class="ml-8">
+                        <h1 class="font-bold text-3xl text-black">
+                            {{administratorRegency.length}}
+                        </h1>
+                        <Link href="/admin" class="text-sm font-medium">Pengurus KONI Kabupaten/Kota</Link>
+                    </div>
+                </div>
+            </div>
+            <!-- Card Item End -->
 
             <!-- Card Item Start -->
             <div class="rounded-lg shadow bg-white py-6 px-7.5 shadow-default">
@@ -783,6 +800,7 @@ const props = defineProps({
   referee: Array,
   venue: Array,
   administrator: Array,
+  administratorRegency: Array,
   sportsAdministrator: Array,
   // topFiveAthlete: Object,
   // prestasi: Array,
