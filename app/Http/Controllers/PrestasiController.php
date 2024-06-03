@@ -38,6 +38,7 @@ class PrestasiController extends Controller
      */
     public function store(Request $request)
     {
+        return response()->json();
         if($request->fileBuktiPrestasi === null && $request->fileHasilPertandingan === null){
             $validator = Validator::make($request->all(), [
                 'atlet_id' => 'required',
@@ -114,7 +115,7 @@ class PrestasiController extends Controller
             ]);
 
             Prestasi::create([
-                'atlet_id' => $request->atlet_id,
+                'atlet_id' => array_map('intval', $request->atlet_id),
                 'pelatih_id' => $request->pelatih_id,
                 'event_id' => $request->event,
                 'nomor_pertandingan_id' => $nomor_pertandingan->id,
@@ -132,7 +133,7 @@ class PrestasiController extends Controller
             return to_route('achievement')->with('success', 'Prestasi berhasil ditambahkan');
         }
         Prestasi::create([
-            'atlet_id' => $request->atlet_id,
+            'atlet_id' => array_map('intval', $request->atlet_id),
             'pelatih_id' => $request->pelatih_id,
             'event_id' => $request->event,
             'nomor_pertandingan_id' => $request->nomor_pertandingan,
