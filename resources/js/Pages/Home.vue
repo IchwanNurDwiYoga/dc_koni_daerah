@@ -108,7 +108,7 @@
                         <h1 class="font-bold text-3xl text-black">
                             {{administrator.length}}
                         </h1>
-                        <Link href="/admin" class="text-sm font-medium">Pengurus</Link>
+                        <Link href="/admin" class="text-sm font-medium">Pengurus KONI Riau</Link>
                     </div>
                 </div>
             </div>
