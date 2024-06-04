@@ -865,31 +865,35 @@ const downloadMCUResult = ((field) => {
                                             <tbody>
                                                 <!-- TODO prestasi -->
                                                 <tr v-for="item in filteredMCUData">
-                                                    <td class="border-b px-4 py-2">{{dateFormat(item.maap_created_at)}}</td>
-                                                    <td class="border-b px-4 py-2">{{item.ps_nama}}</td>
-                                                    <td v-if="item.rmrj_kesimpulan = 0" class="border-b px-4 py-2">Fit</td>
-                                                    <td v-else-if="item.rmrj_kesimpulan = 1" class="border-b px-4 py-2">Fit Dengan Catatan</td>
-                                                    <td v-else="item.rmrj_kesimpulan = 2" class="border-b px-4 py-2">Unfit</td>
+                                                    <td class="border-b px-4 py-2 font-bold">{{dateFormat(item.maap_created_at)}}</td>
+                                                    <td class="border-b px-4 py-2 font-bold">{{item.ps_nama}}</td>
+                                                    <td v-if="item.rmrj_kesimpulan === 0" class="border-b px-4 py-2 font-bold text-gray-50">
+                                                        <div class="flex flex-col w-full">
+                                                            <div class="bg-lime-500 text-center py-2 rounded-lg">
+                                                                Fit
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td v-else-if="item.rmrj_kesimpulan === 1" class="border-b px-4 py-2 font-bold text-gray-50">
+                                                        <div class="flex flex-col w-full">
+                                                            <div class="bg-amber-500 text-center py-2 rounded-lg">
+                                                                Fit Dengan Catatan
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td v-else="item.rmrj_kesimpulan === 2" class="border-b px-4 py-2 font-bold text-gray-50">
+                                                        <div class="flex flex-col w-full">
+                                                            <div class="bg-red-500 text-center py-2 rounded-lg">
+                                                                Unfit
+                                                            </div>
+                                                        </div>
+                                                    </td>
                                                     <td class="border-b px-4 py-2">
                                                         <button 
                                                                 v-if="$page.props.user.permissions.includes('mcu.result') || $page.props.auth.user.email === 'admin@koniriau.org'"   
                                                                 @click="downloadMCUResult(item)"
-                                                                class="relative mb-4">
-                                                                <div class="absolute inset-x-0 h-full -bottom-2 bg-sky-100 border border-sky-500 rounded-lg"></div>
-                                                            <div class="
-                                                                        relative 
-                                                                        px-5 py-2 
-                                                                        bg-sky-500 
-                                                                        font-bold 
-                                                                        text-sm 
-                                                                        text-white 
-                                                                        rounded-lg
-                                                                        transition
-                                                                        transform
-                                                                        hover:translate-y-2
-                                                                        duration-500">
-                                                                lihat detail
-                                                            </div>
+                                                                class="">
+                                                                <div class="bg-sky-400 border border-sky-500 rounded-lg p-2 text-white font-bold">Lihat Detail</div>
                                                         </button>
                                                     </td>
                                                 </tr>
@@ -952,10 +956,52 @@ const downloadMCUResult = ((field) => {
                                             <!-- TODO prestasi -->
                                             <tr v-for="pemeriksaan in filteredPemeriksaanFisikData"
                                                 :key="pemeriksaan.id">
-                                                <td class="border-b px-4 py-2 text-left">
+                                                <td class="border-b px-4 py-2 text-left font-medium">
                                                     {{pemeriksaan.agenda_pemeriksaan_fisik.nama_agenda}}</td>
                                                 <td class="border-b px-4 py-2 text-center">
-                                                    {{pemeriksaan.level_fisik}}</td>
+                                                    <div v-if="pemeriksaan.level_fisik === 'OMEGA'"
+                                                        class="flex flex-col w-full">
+                                                        <div class="bg-lime-500 text-center py-2 text-gray-100 font-medium rounded-lg mx-[30%]">
+                                                            {{pemeriksaan.level_fisik}}
+                                                        </div>
+                                                    </div>
+                                                    <div v-else-if="pemeriksaan.level_fisik === 'ALPHA'" 
+                                                        class="flex flex-col w-full">
+                                                        <div class="bg-sky-500 text-center py-2 text-gray-100 font-medium rounded-lg mx-[30%]">
+                                                            {{pemeriksaan.level_fisik}}
+                                                        </div>
+                                                    </div>
+                                                    <div v-else-if="pemeriksaan.level_fisik === 'BETA'" 
+                                                        class="flex flex-col w-full">
+                                                        <div class="bg-yellow-500 text-center py-2 text-gray-100 font-medium rounded-lg mx-[30%]">
+                                                            {{pemeriksaan.level_fisik}}
+                                                        </div>
+                                                    </div>
+                                                    <div v-else-if="pemeriksaan.level_fisik === 'DELTA'"
+                                                        class="flex flex-col w-full">
+                                                        <div class="bg-amber-500 text-center py-2 text-gray-100 font-medium rounded-lg mx-[30%]">
+                                                            {{pemeriksaan.level_fisik}}
+                                                        </div>
+                                                    </div>
+                                                    <div v-else-if="pemeriksaan.level_fisik === 'EPSILON'"
+                                                        class="flex flex-col w-full">
+                                                        <div class="bg-red-500 text-center py-2 text-gray-100 font-medium rounded-lg mx-[30%]">
+                                                            {{pemeriksaan.level_fisik}}
+                                                        </div>
+                                                    </div>
+                                                    <div v-else-if="pemeriksaan.level_fisik === 'THETA'"
+                                                        class="flex flex-col w-full">
+                                                        <div class="bg-rose-600 text-center py-2 text-gray-100 font-medium rounded-lg mx-[30%]">
+                                                            {{pemeriksaan.level_fisik}}
+                                                        </div>
+                                                    </div>
+                                                    <div v-else-if="pemeriksaan.level_fisik === 'ZETA'"
+                                                        class="flex flex-col w-full">
+                                                        <div class="bg-violet-500 text-center py-2 text-gray-100 font-medium rounded-lg mx-[30%]">
+                                                            {{pemeriksaan.level_fisik}}
+                                                        </div>
+                                                    </div>
+                                                </td>
                                                 <td class="border-b px-4 py-2 text-center">
                                                     <div v-if="pemeriksaan.file_pemeriksaan.trim() === '' " 
                                                         class="shadow-lg rounded-lg flex flex-col items-center py-2 px-8 bg-amber-400 relative group cursor-not-allowed">

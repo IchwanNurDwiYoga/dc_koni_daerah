@@ -206,8 +206,23 @@
                                     </div>
                                 </th>
                                 <td class="px-4 py-3 text-center">
-                                    <div class="text-md font-bold">
-                                        {{ field.kesimpulan }}
+                                    <div class="text-md font-bold flex flex-col justify-center">
+                                        <div v-if="field.kesimpulan === 'Tidak Ada Data'" 
+                                            class="bg-gray-500 py-2 rounded-lg text-gray-200 mx-[35%]">
+                                            {{ field.kesimpulan }}
+                                        </div>
+                                        <div v-else-if="field.kesimpulan === 'Fit'"
+                                            class="bg-lime-500 py-2 rounded-lg text-gray-200 mx-[35%]">
+                                            {{ field.kesimpulan }}
+                                        </div>
+                                        <div v-else-if="field.kesimpulan === 'Fit Dengan Catatan'"
+                                            class="bg-amber-500 py-2 rounded-lg text-gray-200 mx-[35%]">
+                                            {{ field.kesimpulan }}
+                                        </div>
+                                        <div v-else
+                                            class="bg-red-500 py-2 rounded-lg text-gray-200 mx-[35%]">
+                                            {{ field.kesimpulan }}
+                                        </div>
                                     </div>
                                 </td>
                             </tr>
