@@ -37,7 +37,7 @@
                                 class="w-full text-lg py-2 border-b border-gray-300 focus:outline-none focus:border-indigo-500"
                                 placeholder="Enter your password">
                                 <div class="flex items-center mt-4">
-                                    <input type="checkbox" name="" id="" class="mr-4" @click="showPassword()" > Tampilkan password
+                                    <input type="checkbox" name="" id="" class="mr-2" @click="showPassword()" > <small>Tampilkan password</small>
                                 </div>
                         </div>
                         <div v-if="form.errors.email" v-text="form.errors.email" class="text-red-700 text-xs mt-1">
@@ -60,7 +60,7 @@
         justify-center
         bg-indigo-100
         flex-1 h-screen">
-            <img alt="illustration" class="object-fill h-full w-full" src="/assets/img/login/gedung_koni.jpg">
+            <img alt="illustration" class="object-fill h-full w-full" src="/assets/img/svg/run.svg">
             <div class="max-w-xs transform duration-200 hover:scale-110 cursor-pointer">
             </div>
         </div>
