@@ -319,11 +319,11 @@
                                                 {{field.cabor.nama}}
                                         </span>
                                     </td>
-                                    <td class="px-4 py-3">
+                                    <!-- <td class="px-4 py-3">
                                         <span>
                                             <span class="bg-blue-100 text-blue-800 text-2xs font-semibold ml-2 px-1.5 py-0.5 rounded dark:bg-gray-700 dark:text-blue-400 border border-blue-100 dark:border-blue-400"> {{field.diklat.length}} diklat</span>
                                         </span>
-                                    </td>
+                                    </td> -->
                                     <td
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                                         >
