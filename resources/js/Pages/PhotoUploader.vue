@@ -63,7 +63,7 @@ watchEffect(() => {
 
 const uploadInfo = computed(() => {
   return files.value.length === 1
-    ? files.value[0].name + ' terpilih'
+    ? files.value[0].name + ' terpilih. Size ' + (files.value[0].size/1000000).toFixed(2)+' MB'
     : `${files.value.length} file terpilih`
 })
 

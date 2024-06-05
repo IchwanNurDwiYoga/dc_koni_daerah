@@ -277,7 +277,13 @@
                         <div
                             class="flex justify-between items-center pb-4 mb-4 rounded-t border-b sm:mb-5 dark:border-gray-600">
                             <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                                Tambah Atlet
+                                <div class="flex flex-col">
+                                    Tambah Atlet
+                                    <div class="flex flex-row">
+                                        <small class="text-red-800 pr-2">*</small>
+                                        <small class="text-[12px] font-normal text-gray-500">Wajib Diisi</small>
+                                    </div>
+                                </div>
                             </h3>
                             <button @click="closeModal" type="button"
                                 class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white">
@@ -291,7 +297,7 @@
                                 <div>
                                     <label for="nama"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Nama
-                                        Atlet</label>
+                                        Atlet<sup class="text-red-900">*</sup></label>
                                     <input type="text" name="nama" id="nama"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                         placeholder="Masukkan nama atlet" v-model="form.nama" required="" />
@@ -299,7 +305,7 @@
                                 <div>
                                     <label for="cabor"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Pilih Cabang Olahraga
+                                        Pilih Cabang Olahraga<sup class="text-red-900">*</sup>
                                     </label>
                                     <select @change="getCabor($event.target.value)" v-model="form.cabor_id" id="cabor"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
@@ -326,7 +332,7 @@
                                 <div>
                                     <label for="nik"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Nomor Induk Keluarga
+                                        Nomor Induk Keluarga<sup class="text-red-900">*</sup>
                                     </label>
                                     <input v-model="form.nik" type="number" name="nik" id="nik"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
@@ -335,12 +341,12 @@
                                 <div>
                                     <label for="nomor-kartu-keluarga"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Nomor Kartu Keluarga
+                                        <!-- Nomor Kartu Keluarga<sup class="text-red-900">*</sup> -->
                                     </label>
                                     <input v-model="form.nomor_kartu_keluarga" type="number" name="nomor_kartu_keluarga"
                                         id="nomor-kartu-keluarga"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        placeholder="Masukkan Nomor Kartu Keluarga" required="" />
+                                        placeholder="Masukkan Nomor Kartu Keluarga"/>
                                 </div>
                                 <div>
                                     <label for="nomor-bpjs-kesehatan"
@@ -634,7 +640,7 @@
                                 <div class="sm:col-span-2">
                                     <label for="alamat_domisili"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Alamat Domisili
+                                        Alamat Domisili<sup class="text-red-900">*</sup>
                                     </label>
                                     <textarea required v-model="form.alamat_domisili" id="alamat_domisili" rows="4"
                                         class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
@@ -682,6 +688,21 @@
                                     Foto
                                 </span>
                                 <PhotoUploader id="upload-foto" @input="upFoto($event)" :isDestroyed="isDestroyed">
+                                    <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                        <span class="font-semibold">
+                                            Klik untuk <i>upload</i> foto anda
+                                        </span>
+                                        atau '<i>drag and drop</i>'
+                                    </p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                                        SVG, PNG, JPG atau GIF (1024 Kb atau 1 MB)
+                                    </p>
+                                    <div
+                                        v-if="form.foto.size > 1000000"
+                                        class="flex flex-row items-center justify-center pt-2">
+                                        <IconAlertTriangle class="text-red-700 mr-2"/>
+                                        <small class="text-red-700">File terlalu besar !</small>
+                                    </div>
                                 </PhotoUploader>
                             </div>
                             <div class="mb-4">
@@ -697,15 +718,27 @@
                                         atau '<i>drag and drop</i>'
                                     </p>
                                     <p class="text-xs text-gray-500 dark:text-gray-400">
-                                        SVG, PNG, JPG atau GIF (MAX. 800x400px)
+                                        SVG, PNG, JPG atau GIF (1024 Kb atau 1 MB)
                                     </p>
+                                    <div
+                                        v-if="form.foto_ktp.size > 1000000"
+                                        class="flex flex-row items-center justify-center pt-2">
+                                        <IconAlertTriangle class="text-red-700 mr-2"/>
+                                        <small class="text-red-700">File terlalu besar !</small>
+                                    </div>
                                 </PhotoUploader>
                             </div>
+                            <!-- <div v-for="foto_ktp in form" class="">
+                                {{ foto_ktp }}
+                            </div> -->
+                            <div class="">
+                            </div>
                             <div class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
-                                <button type="submit"
-                                    class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
-                                    Simpan Data
-                                </button>
+                                    <button
+                                        type="submit"
+                                        class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+                                        Simpan Data
+                                    </button>
                                 <button type="button"
                                     class="w-full justify-center sm:w-auto text-gray-500 inline-flex items-center bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-primary-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600"
                                     @click="closeModal()">
@@ -759,7 +792,23 @@
                             </div>
                             <div v-else class="flex items-center justify-center w-full ">
                                 <PhotoUploader class="w-full" id="edit-foto" @input="editFoto($event)"
-                                    :isDestroyed="isDestroyed" />
+                                    :isDestroyed="isDestroyed">
+                                    <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                        <span class="font-semibold">
+                                            Klik untuk <i>upload</i> foto anda
+                                        </span>
+                                        atau '<i>drag and drop</i>'
+                                    </p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                                        SVG, PNG, JPG atau GIF (1024 Kb atau 1 MB)
+                                    </p>
+                                    <div
+                                        v-if="editedPhoto !== null && editedPhoto.size > 1000000"
+                                        class="flex flex-row items-center justify-center pt-2">
+                                        <IconAlertTriangle class="text-red-700 mr-2"/>
+                                        <small class="text-red-700">File terlalu besar !</small>
+                                    </div>
+                                </PhotoUploader>
                             </div>
                         </div>
                         <div class="mb-4">
@@ -782,7 +831,23 @@
                             </div>
                             <div v-else class="flex items-center justify-center w-full">
                                 <PhotoUploader class="w-full" id="edit-foto-ktp" @input="editFotoKtp($event)"
-                                    :isDestroyed="isDestroyed" />
+                                    :isDestroyed="isDestroyed" >
+                                    <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                        <span class="font-semibold">
+                                            Klik untuk <i>upload</i> foto anda
+                                        </span>
+                                        atau '<i>drag and drop</i>'
+                                    </p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                                        SVG, PNG, JPG atau GIF (1024 Kb atau 1 MB)
+                                    </p>
+                                    <div
+                                        v-if="editedPhotoKtp !== null && editedPhotoKtp.size > 1000000"
+                                        class="flex flex-row items-center justify-center pt-2">
+                                        <IconAlertTriangle class="text-red-700 mr-2"/>
+                                        <small class="text-red-700">File terlalu besar !</small>
+                                    </div>
+                                </PhotoUploader>
                             </div>
                         </div>
                         <div>
@@ -1151,6 +1216,7 @@
                         @click="editData(selectedData)">
                         Update data
                     </button>
+                    
                     <button type="button"
                         class="text-red-600 inline-flex justify-center items-center hover:text-white border border-red-600 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
                         @click="deleteModal(selectedData)">
@@ -1260,6 +1326,7 @@ import {
     IconTrash,
     IconX,
     IconMapPinFilled,
+    IconAlertTriangle
 } from '@tabler/icons-vue';
 import PhotoUploader from './PhotoUploader.vue';
 import Pagination from './Pagination.vue';
@@ -1364,7 +1431,9 @@ const perPageItems = ref([5, 10, 25, 50 , 100])
 const isPhotoRemoved = ref(false)
 const isPhotoKtpRemoved = ref(false)
 const editedPhoto = ref(null)
+const editedPhotoFile = ref(null)
 const editedPhotoKtp = ref(null)
+const editedPhotoKtpFile = ref(null)
 let editedData = useForm({
     nama: '',
     nik: '',
@@ -1554,7 +1623,9 @@ const form = reactive({
     kondisi_kesehatan: '',
     pendidikan_terakhir: '',
     foto: '',
+    fotoFile: '',
     foto_ktp: '',
+    foto_ktpFile: '',
     cabor_id: '',
     pelatih_id: '',
     ukuran_baju: '',
@@ -1676,29 +1747,39 @@ const closeDrawer = () => {
 }
 
 const upFoto = (event) => {
-    form.foto = event.value
+    form.foto = event.value[0]
+    form.fotoFile = event.value
 }
 
 const upFotoKtp = (event) => {
-    form.foto_ktp = event.value
+    form.foto_ktp = event.value[0]
+    form.foto_ktpFile = event.value
 }
 
 const editFoto = (event) => {
-    editedPhoto.value = event.value
+    editedPhoto.value = event.value[0]
+    editedPhotoFile.value = event.value
 }
 
 const editFotoKtp = (event) => {
-    editedPhotoKtp.value = event.value
+    editedPhotoKtp.value = event.value[0]
+    editedPhotoKtpFile.value = event.value
 }
 
 const editData = () => {
     let foto = null
     let foto_ktp = null
+    let fotoFile = null
+    let foto_ktpFile = null
 
-    !isPhotoRemoved.value ? foto = selectedData.value.foto : foto = editedPhoto.value
-    !isPhotoKtpRemoved.value ? foto_ktp = selectedData.value.foto_ktp : foto_ktp = editedPhotoKtp.value
+    !isPhotoRemoved.value ? foto = selectedData.value.foto : foto = editedPhotoFile.value
+    !isPhotoRemoved.value ? foto = selectedData.value.foto : fotoFile = editedPhoto.value
+    !isPhotoKtpRemoved.value ? foto_ktp = selectedData.value.foto_ktp : foto_ktp = editedPhotoKtpFile.value
+    !isPhotoKtpRemoved.value ? foto_ktp = selectedData.value.foto_ktp : foto_ktpFile = editedPhotoKtp.value
 
     editedData = {
+        fotoFile: fotoFile,
+        foto_ktpFile: foto_ktpFile,
         nama: selectedData.value.nama,
         nik: selectedData.value.nik,
         no_kk: selectedData.value.no_kk,

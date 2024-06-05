@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\DB;
 use App\Models\PengurusProvinsiCabor;
 use App\Models\ResumeMedisRawatJalan;
 use Illuminate\Support\Facades\Validator;
+use PhpParser\Node\Stmt\TryCatch;
 
 class AtletController extends Controller
 {
@@ -44,14 +45,39 @@ class AtletController extends Controller
      */
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'nama' => 'required',
-            'nik' => 'required | unique:profil,nik',
-            'nomor_kartu_keluarga' => 'required',
-            'cabor_id' => 'required',
-            'alamat_domisili' => 'required'
-
-        ]);
+        if($request->fotoFile === null && $request->foto_ktpFile === null){
+            $validator = Validator::make($request->all(), [
+                'nama' => 'required',
+                'nik' => 'required | unique:profil,nik',
+                'cabor_id' => 'required',
+                'alamat_domisili' => 'required'
+            ]);
+        }else if($request->fotoFile !== null && $request->foto_ktpFile === null){
+            $validator = Validator::make($request->all(), [
+                'nama' => 'required',
+                'nik' => 'required | unique:profil,nik',
+                'cabor_id' => 'required',
+                'alamat_domisili' => 'required',
+                'foto'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
+            ]);
+        }else if($request->fotoFile === null && $request->foto_ktpFile !== null){
+            $validator = Validator::make($request->all(), [
+                'nama' => 'required',
+                'nik' => 'required | unique:profil,nik',
+                'cabor_id' => 'required',
+                'alamat_domisili' => 'required',
+                'foto_ktp'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'nama' => 'required',
+                'nik' => 'required | unique:profil,nik',
+                'cabor_id' => 'required',
+                'alamat_domisili' => 'required',
+                'foto'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
+                'foto_ktp'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
+            ]);
+        }
 
         $validator->getTranslator()->setLocale('id');
 
@@ -64,7 +90,7 @@ class AtletController extends Controller
 
         if ($request->foto )
         {
-            $image = $request->file('foto');
+            $image = $request->file('fotoFile');
             foreach ($image as $uploadedFile) {
                 $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
                 $destinationPath = storage_path('app/public/atlet');
@@ -77,7 +103,7 @@ class AtletController extends Controller
 
         if ($request->foto_ktp )
         {
-            $image = $request->file('foto_ktp');
+            $image = $request->file('foto_ktpFile');
             foreach ($image as $uploadedFile) {
                 $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
                 $destinationPath = storage_path('app/public/atlet');
@@ -366,24 +392,49 @@ class AtletController extends Controller
      */
     public function update(Request $request, $id)
     {
-
         $atlet = Atlet::find($id);
         $profil = Profil::find($atlet->profil_id);
 
-        $validator = Validator::make($request->all(), [
-            'data.nama' => 'required',
-            'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
-            'data.no_kk' => 'required',
-            'data.cabor_id' => 'required',
-            'data.alamat_domisili' => 'required'
-        ]);
-
+        if($request->data['is_photo_removed'] && $request->data['is_photo_ktp_removed']){
+            $validator = Validator::make($request->all(), [
+                'data.nama' => 'required',
+                'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
+                'data.cabor_id' => 'required',
+                'data.alamat_domisili' => 'required',
+                'data.fotoFile'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
+                'data.foto_ktpFile'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
+            ]);
+        }else if($request->data['is_photo_ktp_removed']){
+            $validator = Validator::make($request->all(), [
+                'data.nama' => 'required',
+                'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
+                'data.cabor_id' => 'required',
+                'data.alamat_domisili' => 'required',
+                'data.foto_ktpFile'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
+            ]);
+        }else if($request->data['is_photo_removed']){
+            $validator = Validator::make($request->all(), [
+                'data.nama' => 'required',
+                'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
+                'data.cabor_id' => 'required',
+                'data.alamat_domisili' => 'required',
+                'data.fotoFile'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'data.nama' => 'required',
+                'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
+                'data.cabor_id' => 'required',
+                'data.alamat_domisili' => 'required'
+            ]);            
+        }
+        
         $validator->getTranslator()->setLocale('id');
-
+        
         if ($validator->fails()) {
             return to_route('athlete')->with('error', $validator->errors()->first());
         }
-
+        
         $foto = '';
         $foto_ktp = '';
 
@@ -479,8 +530,12 @@ class AtletController extends Controller
     public function destroy($id)
     {
         $image = Atlet::find($id);
-        $image_path = public_path() . $image->profil->foto;
-        $image_path_ktp = public_path() . $image->profil->foto_ktp;
+        if($image->profil->foto !== null){
+            $image_path = public_path() . $image->profil->foto;
+        }
+        if($image->profil->foto_ktp !== null){
+            $image_path_ktp = public_path() . $image->profil->foto_ktp;
+        }
 
         Atlet::destroy($id);
         Profil::destroy($image->profil_id);
