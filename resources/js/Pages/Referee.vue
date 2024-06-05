@@ -267,7 +267,7 @@
                                     </th>
                                     <th scope="col" class="p-4">Nama Wasit</th>
                                     <th scope="col" class="p-4">Cabang Olahraga</th>
-                                    <th scope="col" class="p-4">Jumlah diklat</th>
+                                    <!-- <th scope="col" class="p-4">Jumlah diklat</th> -->
                                     <th scope="col" class="p-4">Aksi</th>
                                 </tr>
                             </thead>
@@ -454,7 +454,7 @@
                                     </option>
                                 </select>
                             </div>
-                            <div>
+                            <!-- <div>
                                 <label
                                     for="nik"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
@@ -521,7 +521,7 @@
                                     placeholder="Masukkan alamat lengkap"
                                     >
                                 </textarea>
-                            </div>
+                            </div> -->
                         </div>
                         <div class="mb-4">
                             <span
@@ -636,7 +636,7 @@
                                     />
                             </div>
                         </div>
-                        <div class="relative">
+                        <!-- <div class="relative">
                             <span
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
@@ -653,7 +653,7 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500 datepicker-input"
                                 >
                             </textarea>
-                        </div>
+                        </div> -->
                     </div>
                     <div class="space-y-4 sm:space-y-6">
                         <div>
@@ -678,7 +678,7 @@
                                 </option>
                             </select>
                         </div>
-                        <div>
+                        <!-- <div>
                             <label
                                 for="nik"
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
@@ -726,7 +726,7 @@
                                 placeholder="Masukkan nomor HP"
                                 required=""
                                 />
-                        </div>
+                        </div> -->
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-4 mt-6 sm:w-1/2">
@@ -782,7 +782,7 @@
                         <img :src="selectedData.foto_image" alt="Foto" />
                     </div>
                 </div>
-                <dl class="grid grid-cols-2 gap-4 mb-4">
+                <!-- <dl class="grid grid-cols-2 gap-4 mb-4">
                     <div
                         class="col-span-2 p-3 bg-gray-100 rounded-lg border border-gray-200 dark:bg-gray-700 sm:col-span-1 dark:border-gray-600"
                         >
@@ -855,7 +855,7 @@
                             <em>Tidak ada diklat</em>
                         </div>
                     </dd>
-                </div>
+                </div> -->
                 <div class="flex bottom-0 left-0 justify-center pb-4 space-x-4 w-full">
                     <button
                         v-if="$page.props.user.permissions.includes('referee.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
