@@ -330,7 +330,6 @@
                                             <img v-if="field.foto !== null" :src="'https://dc.koniriau.org/storage/'+field.foto" :alt="field.nama" class="h-8 w-auto mr-3"/>
                                             <img v-else :src="'/assets/img/profil.png'" :alt="field.nama" class="h-8 w-auto mr-3"/>
                                                 {{field.nama}}
-                                                {{field.foto}}
                                         </div>
                                     </th>
                                     <td
