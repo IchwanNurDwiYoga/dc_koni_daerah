@@ -44,11 +44,6 @@
                             Official
                         </button>
                     </li>
-                    <li class="mr-2" role="presentation">
-                        <button class="inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300 dark:hover:text-gray-300" id="prestasi-tab" data-tabs-target="#prestasi" type="button" role="tab" aria-controls="prestasi" aria-selected="false">
-                            Prestasi
-                        </button>
-                    </li>
                 </ul>
             </div>
             <div id="myTabContent">
@@ -202,22 +197,6 @@
                                                 {{field.masa_bakti}}
                                         </span>
                                     </td>
-                                    <!-- <td
-                                        class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-                                        >
-                                        <div class="flex items-center space-x-4">
-                                            <button
-                                                @click="athleteDetail(field)"
-                                                id="btn-drawer-preview"
-                                                type="button"
-                                                aria-controls="drawer-read-product-advanced"
-                                                class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
-                                                >
-                                                <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
-                                                Preview
-                                            </button>
-                                        </div>
-                                    </td> -->
                                 </tr>
                             </tbody>
                         </table>
@@ -615,9 +594,6 @@
                 <!-- end tabel pelatih -->
                 <div class="hidden p-4 rounded-lg bg-gray-50 dark:bg-gray-800" id="official" role="tabpanel" aria-labelledby="official-tab">
                     tabel official
-                </div>
-                <div class="hidden p-4 rounded-lg bg-gray-50 dark:bg-gray-800" id="prestasi" role="tabpanel" aria-labelledby="prestasi-tab">
-                    tabel prestasi cabor
                 </div>
             </div>
         </div>
