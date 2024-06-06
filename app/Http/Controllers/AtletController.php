@@ -432,7 +432,7 @@ class AtletController extends Controller
         $validator->getTranslator()->setLocale('id');
         
         if ($validator->fails()) {
-            return to_route('athlete')->with('error', $validator->errors()->first());
+            return redirect('athlete/detail/'.$id)->with('error', $validator->errors()->first());
         }
         
         $foto = '';
@@ -521,7 +521,7 @@ class AtletController extends Controller
         ]);
 
 
-        return to_route('athlete')->with('success', 'Data berhasil diubah');
+        return redirect('athlete/detail/'.$id)->with('success', 'Data berhasil diubah');
     }
 
     /**
