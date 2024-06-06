@@ -38,7 +38,6 @@ class PrestasiController extends Controller
      */
     public function store(Request $request)
     {
-        return response()->json();
         if($request->fileBuktiPrestasi === null && $request->fileHasilPertandingan === null){
             $validator = Validator::make($request->all(), [
                 'atlet_id' => 'required',
@@ -106,6 +105,41 @@ class PrestasiController extends Controller
                 $fileHasilPertandingan = 'file_hasil_pertandingan/'.$name;
             }
         }
+
+        if($request->event === 'eventbaru'){
+            $event = Event::create([
+                'nama' => $request->nama_event_baru,
+                'jenis' => $request->jenis_event,
+                'lokasi' => $request->lokasi,
+                'tahun' => $request->tahun
+            ]);
+
+            $nomor_pertandingan = NomorPertandingan::create([
+                'event_id' => $event->id,
+                'cabor_id' => $request->cabor,
+                'nomor' => $request->nomor_pertandingan_baru,
+                'gender' => $request->gender,
+            ]);
+
+            Prestasi::create([
+                'atlet_id' => array_map('intval', $request->atlet_id),
+                'pelatih_id' => $request->pelatih_id,
+                'event_id' => $event->id,
+                'nomor_pertandingan_id' => $nomor_pertandingan->id,
+                'medali' => $request->medali,
+                'cabor_id' => $request->cabor,
+                'fase_id' => $request->fase,
+                'peringkat_atlet' => $request->peringkatAtlet,
+                'peringkat_lawan' => $request->peringkatLawan,
+                'capaian_atlet' => $request->capaianAtlet,
+                'capaianl_lawan' => $request->capaianLawan,
+                'satuan' => $request->satuan,
+                'bukti_prestasi'=> $fileBuktiPrestasi,
+                'hasil_pertandingan'=> $fileHasilPertandingan
+            ]);
+            return to_route('achievement')->with('success', 'Prestasi berhasil ditambahkan');
+        }
+
         if($request->nomor_pertandingan === 'Tidak Ada'){
             $nomor_pertandingan = NomorPertandingan::create([
                 'event_id' => $request->event,

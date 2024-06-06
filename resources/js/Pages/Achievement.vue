@@ -543,12 +543,97 @@
                                             class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300"
                                               >
                                                 {{item.nama}}
-                                          </button>
+                                          </button> 
+                                        </div>
+                                      </li>
+                                      <li v-if="filteredEvent.length === 0">
+                                        <div class="flex flex-col bg-gray-100 rounded-md">
+                                            <div  class="text-center font-medium">Event Tidak Ditemukan</div>
+                                            <div  class="text-center text-red-400"><small>silahkan periksa ejaan anda kembali</small></div>
+                                        </div>
+                                        <div class="text-center">Atau</div>
+                                        <div @click="eventBaru($event)"
+                                            class="text-center font-medium bg-sky-100 text-black py-1 rounded-md cursor-pointer">
+                                            Tambah Event Baru
                                         </div>
                                       </li>
                                     </ul>
                                 </div>
-
+                            </div>
+                            <div class="" v-if="form.event === 'eventbaru'"></div>
+                            <div v-if="form.event === 'eventbaru'" 
+                                class="">
+                                <label
+                                    for="nama"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >Nama Event</label
+                                >
+                                <input
+                                    type="text"
+                                    name="nama"
+                                    id="nama"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan nama event"
+                                    v-model="form.nama_event_baru"
+                                    required=""
+                                    />
+                            </div>
+                            <div v-if="form.event === 'eventbaru'">
+                                <label
+                                    for="event"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih Level Kejuaraan Event
+                                </label>
+                                <select
+                                    v-model="form.jenis_event"
+                                    id="jenis"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="" disabled>Pilih Level Kejuaraan Event</option>
+                                    <option
+                                        v-for="item in jenis_event"
+                                        :key="item.nama"
+                                        :value="item.nama"
+                                        >
+                                        {{item.nama}}
+                                    </option>
+                                </select>
+                            </div>
+                            <div v-if="form.event === 'eventbaru'" 
+                                class="">
+                                <label
+                                    for="nama"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >Tahun Event</label
+                                >
+                                <input
+                                    type="text"
+                                    name="nama"
+                                    id="nama"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan nama event"
+                                    v-model="form.tahun"
+                                    required=""
+                                    />
+                            </div>
+                            <div v-if="form.event === 'eventbaru'" 
+                                class="">
+                                <label
+                                    for="nama"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >Lokasi Event</label
+                                >
+                                <input
+                                    type="text"
+                                    name="nama"
+                                    id="nama"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan nama event"
+                                    v-model="form.lokasi"
+                                    required=""
+                                    />
                             </div>
                             <div>
                                 <label
@@ -634,7 +719,10 @@
                                 </select>
                             </div>
                             <div
-                                v-if="form.nomor_pertandingan === 'Tidak Ada'"
+                                v-if="form.nomor_pertandingan === 'Tidak Ada' && form.event === 'eventbaru'"
+                                class="" hidden></div>
+                            <div
+                                v-else-if="form.nomor_pertandingan === 'Tidak Ada'"
                                 class=""></div>
                             <div
                                 v-if="form.nomor_pertandingan === 'Tidak Ada'"
@@ -758,7 +846,6 @@
                                     >
                                     Pilih Atlet
                                 </label>
-
                                 <button
                                     @click="resetAtlet"
                                     :disabled="form.nomor_pertandingan == '' || form.cabor == '' || form.event == '' || form.fase == '' || form.pelatih_id == ''"
@@ -771,7 +858,11 @@
                                     {{form.atlet_id == '' ? 'Pilih atlet' : selectedAtlet.length + ` atlet dipilih`}}
                                     <IconChevronDown class="w-4 h-4 ml-1.5" />
                                 </button>
-
+                                <div v-if="daftarAtletTerpilih.length > 0" class="h-20 bg-gray-100 mt-2 overflow-y-auto p-2 font-medium rounded-lg">
+                                    <div v-for="item in daftarAtletTerpilih" >
+                                        {{item.profil.nama}}
+                                    </div>
+                                </div>
                                 <!-- Dropdown menu -->
                                 <div id="dropdownSearch3" class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
                                     <div class="p-3">
@@ -915,7 +1006,7 @@
                                 </select>
                             </div>
                             <!-- upload bukti -->
-                            <div class="mb-4">
+                            <!-- <div class="mb-4">
                                 <span
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
@@ -962,7 +1053,7 @@
                                     SVG, PNG, JPG atau GIF (MAX. 1MB)
                                 </p>
                                 </PhotoUploader>
-                            </div>
+                            </div> -->
                         </div>
                         <div
                             class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4"
@@ -1659,6 +1750,9 @@ const changeEvent = (event, item) => {
     eventSelected.value = item.id
     form.event = item.id
     eventNama.value = item.nama
+    form.nama_event_baru = ''
+    form.jenis_event = ''
+    form.tahun = ''
     form.cabor = ''
     caborSelected.value = ''
     coachSelected.value = ''
@@ -1672,6 +1766,31 @@ const changeEvent = (event, item) => {
     form.pelatih_id = ''
     form.atlet_id = ''
 
+    // close dropdown
+    const dropdown = document.querySelector('#dropdownSearch1')
+    dropdown.classList.remove('show')
+    dropdown.classList.add('hidden')
+}
+
+const eventBaru = (event) => {
+    event.preventDefault()
+    eventSelected.value = ''
+    form.event = 'eventbaru'
+    eventNama.value = 'Event Baru'
+    form.jenis_event = ''
+    form.tahun = ''
+    form.cabor = ''
+    caborSelected.value = ''
+    coachSelected.value = ''
+    caborNama.value = ''
+    form.nomor_pertandingan = ''
+    nomorPertandingan.value = ''
+    nomorPertandinganNama.value = ''
+    form.fase = ''
+    faseNama.value = ''
+    form.medali = ''
+    form.pelatih_id = ''
+    form.atlet_id = ''
     // close dropdown
     const dropdown = document.querySelector('#dropdownSearch1')
     dropdown.classList.remove('show')
@@ -1702,13 +1821,15 @@ const changeCabor = (event,item) => {
     const dropdown = document.querySelector('#dropdownSearch2')
     dropdown.classList.remove('show')
     dropdown.classList.add('hidden')
-    axios.get(`/getNomorPertandingan/${eventSelected.value}/${caborSelected.value}`)
+    if (form.nama_event_baru === '') {
+        axios.get(`/getNomorPertandingan/${eventSelected.value}/${caborSelected.value}`)
         .then((response) => {
             nomorPertandingan.value = response.data
         })
         .catch((error) => {
             console.log(error)
         })
+    }
 
     axios.get(`/getCoach/${caborSelected.value}`)
         .then((response) => {
@@ -1759,17 +1880,21 @@ const getAtletAwarded = (atlet_id) => {
                 console.log(error)
             })
     }
+    console.log(selectedAtletNama.value);
 }
 
 const resetAtlet = (event) => {
     event.preventDefault()
     form.atlet_id = ''
     selectedAtlet.value = []
+    daftarAtletTerpilih.value = []
     const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
     checkboxes.forEach((checkbox) => {
         checkbox.checked = false
     })
 }
+
+const daftarAtletTerpilih = ref([])
 
 const addAtlet = (event) => {
     event.preventDefault()
@@ -1785,6 +1910,17 @@ const addAtlet = (event) => {
         }
     })
     form.atlet_id = selectedAtlet.value
+
+    daftarAtletTerpilih.value = []
+    for (let i = 0; i < form.atlet_id.length; i++){
+        axios.get(`/getAtletAwarded/${form.atlet_id[i]}`)
+            .then((response) => {
+                daftarAtletTerpilih.value.push(response.data[0])
+            })
+            .catch((error) => {
+                console.log(error)
+            }) 
+    }
 }
 
 const cariEvent = ref('')
@@ -1921,11 +2057,17 @@ const form = reactive({
     nomor_pertandingan_baru: '',
     fase: '',
     medali: '',
+    pelatih_id: '',
     atlet_id: '',
     fotoBuktiPrestasi: '',
     fileBuktiPrestasi: '',
     fotoHasilPertandingan: '',
     fileHasilPertandingan: '',
+    jenis_event: '',
+    tahun: '',
+    lokasi: '',
+    gender:'',
+    satuan :''
 })
 
 const initDrawer = (targetEl) => {
