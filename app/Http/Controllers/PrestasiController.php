@@ -198,7 +198,7 @@ class PrestasiController extends Controller
         
         // return response()->json($prestasi);
 
-        $event = Event::orderBy('created_at', 'desc')->get();
+        $event = Event::orderBy('nama')->get();
         $cabor = Cabor::getByRoleCabor()
             ->orderBy('nama')
             ->get();
