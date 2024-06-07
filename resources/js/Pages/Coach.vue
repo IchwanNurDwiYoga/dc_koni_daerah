@@ -463,7 +463,6 @@
                                     id="nik"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan NIK"
-                                    required=""
                                     />
                             </div>
                             <div>
@@ -480,7 +479,6 @@
                                     id="nomor-kartu-keluarga"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan Nomor Kartu Keluarga"
-                                    required=""
                                     />
                             </div>
                             <div>
@@ -497,7 +495,6 @@
                                     id="tempat-lahir"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan tempat lahir"
-                                    required=""
                                     />
                             </div>
                             <div>
@@ -514,7 +511,6 @@
                                     id="tanggal-lahir"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Pilih tanggal lahir"
-                                    required=""
                                     />
                             </div>
                             <div>
@@ -528,7 +524,6 @@
                                     v-model="form.jenis_kelamin"
                                     id="jenis-kelamin"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    required
                                     >
                                     <option value="" disabled>Pilih jenis kelamin</option>
                                     <option
@@ -551,7 +546,6 @@
                                     v-model="form.status"
                                     id="status"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    required
                                     >
                                     <option value="" disabled>Pilih status</option>
                                     <option
@@ -574,7 +568,6 @@
                                     v-model="form.agama"
                                     id="agama"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    required
                                     >
                                     <option value="" disabled>Pilih agama</option>
                                     <option
@@ -597,7 +590,6 @@
                                     v-model="form.pekerjaan"
                                     id="pekerjaan"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    required
                                     >
                                     <option value="" disabled>Pilih pekerjaan</option>
                                     <option
@@ -632,7 +624,6 @@
                                     id="tinggi"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan tinggi"
-                                    required=""
                                     />
                             </div>
                             <div>
@@ -649,7 +640,6 @@
                                     id="berat"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan berat"
-                                    required=""
                                     />
                             </div>
                             <!-- <div>
@@ -683,7 +673,6 @@
                                     id="email"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan email"
-                                    required=""
                                     />
                             </div>
                             <div>
@@ -700,7 +689,6 @@
                                     id="nomor-hp"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                     placeholder="Masukkan nomor HP"
-                                    required=""
                                     />
                             </div>
                             <div>
@@ -714,7 +702,6 @@
                                     v-model="form.pendidikan_terakhir"
                                     id="pendidikan-terakhir"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    required
                                     >
                                     <option value="" disabled>Pilih pendidikan terakhir</option>
                                     <option
@@ -746,7 +733,6 @@
                                     v-model="form.golongan_darah"
                                     id="golongan-darah"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    required
                                     >
                                     <option value="" disabled>Pilih golongan darah</option>
                                     <option
@@ -771,7 +757,6 @@
                                     v-model="form.provinsi"
                                     id="provinsi"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    required
                                     @change="getCity($event.target.value)"
                                     >
                                     <option value="" disabled>Pilih provinsi</option>
@@ -795,7 +780,6 @@
                                     v-model="form.kabupaten"
                                     id="kabupaten"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    required
                                     >
                                     <option value="" disabled>Pilih kabupaten</option>
                                     <option
@@ -1134,7 +1118,6 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.no_kk"
                                 placeholder="Masukkan Nomor Kartu Keluarga"
-                                required=""
                                 />
                         </div>
                         <div>
@@ -1150,7 +1133,6 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.email"
                                 placeholder="Masukkan email"
-                                required=""
                                 />
                         </div>
                         <div>
@@ -1166,7 +1148,6 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.nomor_hp"
                                 placeholder="Masukkan nomor HP"
-                                required=""
                                 />
                         </div>
                         <div>
@@ -1182,7 +1163,6 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.tempat_lahir"
                                 placeholder="Masukkan tempat lahir"
-                                required=""
                                 />
                         </div>
                         <div>
@@ -1198,7 +1178,6 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.tanggal_lahir"
                                 placeholder="Masukkan tanggal lahir"
-                                required=""
                                 />
                         </div>
                         <div>
@@ -1289,7 +1268,6 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.tinggi"
                                 placeholder="Masukkan tinggi"
-                                required=""
                                 />
                         </div>
                         <div>
@@ -1305,7 +1283,6 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.berat"
                                 placeholder="Masukkan berat"
-                                required=""
                                 />
                         </div>
                         <!-- <div>
@@ -1394,6 +1371,7 @@
                         Update data
                     </button>
                     <button
+                        v-if="$page.props.user.permissions.includes('coach.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
                         type="button"
                         class="text-red-600 inline-flex justify-center items-center hover:text-white border border-red-600 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
                         @click="deleteModal(selectedData)"
@@ -1786,10 +1764,14 @@ const pekerjaan = ref([
     { id: 'Lainnya', nama: 'Lainnya' },
 ])
 const golonganDarah = ref([
-    { id: 'A', nama: 'A' },
-    { id: 'B', nama: 'B' },
-    { id: 'AB', nama: 'AB' },
-    { id: 'O', nama: 'O' },
+    { id: 'A+', nama: 'A+' },
+    { id: 'A-', nama: 'A-' },
+    { id: 'B+', nama: 'B+' },
+    { id: 'B-', nama: 'B-' },
+    { id: 'AB+', nama: 'AB+' },
+    { id: 'AB+', nama: 'AB+' },
+    { id: 'O+', nama: 'O+' },
+    { id: 'O-', nama: 'O-' },
 ])
 const provinsi = ref([])
 const kota = ref([])
