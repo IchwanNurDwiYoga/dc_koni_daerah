@@ -738,6 +738,7 @@
                         Update data
                     </button>
                     <button
+                        v-if="$page.props.user.permissions.includes('referee.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
                         type="button"
                         class="text-red-600 inline-flex justify-center items-center hover:text-white border border-red-600 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
                         @click="deleteModal(selectedData)"

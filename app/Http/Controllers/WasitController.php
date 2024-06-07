@@ -124,8 +124,6 @@ class WasitController extends Controller
 
         $validator = Validator::make($request->all(), [
             'data.nama' => 'required',
-            'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
-            'data.email' => 'required | unique:profil,email,' . $profil->id . ',id',
             'data.cabor_id' => 'required'
         ]);
 
