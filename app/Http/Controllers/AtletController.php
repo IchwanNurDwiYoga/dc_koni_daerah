@@ -392,10 +392,11 @@ class AtletController extends Controller
      */
     public function update(Request $request, $id)
     {
+        // return response()->json($request);
         $atlet = Atlet::find($id);
         $profil = Profil::find($atlet->profil_id);
 
-        if($request->data['is_photo_removed'] && $request->data['is_photo_ktp_removed']){
+        if($request->data['fotoFile'] !== null && $request->data['foto_ktpFile'] !== null){
             $validator = Validator::make($request->all(), [
                 'data.nama' => 'required',
                 'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
@@ -404,7 +405,7 @@ class AtletController extends Controller
                 'data.fotoFile'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
                 'data.foto_ktpFile'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
             ]);
-        }else if($request->data['is_photo_ktp_removed']){
+        }else if($request->data['foto_ktpFile']){
             $validator = Validator::make($request->all(), [
                 'data.nama' => 'required',
                 'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
@@ -412,7 +413,7 @@ class AtletController extends Controller
                 'data.alamat_domisili' => 'required',
                 'data.foto_ktpFile'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
             ]);
-        }else if($request->data['is_photo_removed']){
+        }else if($request->data['fotoFile']){
             $validator = Validator::make($request->all(), [
                 'data.nama' => 'required',
                 'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
