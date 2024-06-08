@@ -203,6 +203,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::get('/profile', [ProfilController::class, 'show'])->name('profile.show');
     Route::get('/profile/async-search', [ProfilController::class, 'asyncSearch'])->name('profile.async-search');
     Route::get('/profile/{id}', [ProfilController::class, 'showById'])->name('profile.showById');
+    Route::put('/profile/update-password/{id}', [ProfilController::class, 'updatePasswordByUser'])->name('profile.updatePasswordByUser');
     Route::post('/profile', [ProfilController::class, 'store'])->name('profile.store');
     Route::put('/profile/{id}', [ProfilController::class, 'update'])->name('profile.update');
     Route::delete('/profile/{id}', [ProfilController::class, 'destroy'])->name('profile.destroy');

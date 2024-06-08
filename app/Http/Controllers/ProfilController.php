@@ -2,6 +2,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Profil;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -99,15 +100,22 @@ class ProfilController extends Controller
 
         if($id != auth()->user()->profil_id ){
             if(auth()->user()->hasRole('manager') || auth()->user()->email == 'admin@koniriau.org'){
+                $user = User::where('profil_id', $profile->id)->get();
+                return response()->json($user);
                 return Inertia::render('ProfileDetail', [
                     'data' => $profile,
+                    'user' => $user
                 ]);
             }
             return to_route('home')->with('error', 'Anda tidak memiliki akses ke halaman ini');
         }
 
+        $userData = User::where('profil_id', $profile->id)->first();
+
         return Inertia::render('ProfileDetail', [
             'data' => $profile,
+            'userData' => $userData
+
         ]);
     }
 
@@ -210,5 +218,31 @@ class ProfilController extends Controller
             $data = $profil;
         }
         return response()->json($data);
+    }
+
+    Public Function updatePasswordByUser(Request $request, $id)
+    {
+        $user = User::find($request->data['id']);
+        $profil = Profil::query()
+            ->where('id', $user->profil_id)
+            ->first();
+
+        if(is_null($profil)){
+            return to_route('users')->with('error', 'Profil tidak ditemukan');
+        }
+        if (isset($request->data['password'])) {
+            $user->update([
+                'name' => $profil->nama,
+                'email' => $request->data['email'],
+                'password' => $request->data['password']
+            ]);
+            return redirect('/profile/'.$request->data['profil_id'])->with('success', 'Password User berhasil diubah');
+        }else{
+            $user->update([
+                'name' => $profil->nama,
+                'email' => $request->data['email'],
+            ]);
+        }
+        return redirect('/profile/'.$request->data['profil_id'])->with('success', 'Email User berhasil diubah');
     }
 }
