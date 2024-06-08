@@ -1904,6 +1904,8 @@ const deleteModal = (field) =>{
 }
 
 const closeModal = () => {
+    fotoSize.value = 0  
+    fotoKTPSize.value = 0
     modal.value.hide()
     isDestroyed.value = true
     if (Object.keys(form).length > 0) {
