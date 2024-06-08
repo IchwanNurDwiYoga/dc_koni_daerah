@@ -395,9 +395,13 @@
                 <div class="relative p-4 bg-white rounded-lg shadow dark:bg-gray-800 sm:p-5">
                     <!-- Modal header -->
                     <div class="flex justify-between items-center pb-4 mb-4 rounded-t border-b sm:mb-5 dark:border-gray-600">
-                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                            Tambah Pelatih
-                        </h3>
+                            <h3 class="flex flex-col text-lg font-semibold text-gray-900 dark:text-white">
+                                Tambah Pelatih
+                                <div class="flex flex-row">
+                                    <small class="text-red-800 pr-2">*</small>
+                                    <small class="text-[12px] font-normal text-gray-500">Wajib Diisi</small>
+                                </div>
+                            </h3>
                         <button
                             @click="closeModal"
                             type="button"
@@ -414,7 +418,8 @@
                                 <label
                                     for="nama"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                    >Nama Pelatih</label
+                                    >Nama Pelatih<sup class="text-red-900">*</sup>
+                                    </label
                                 >
                                 <input
                                     type="text"
@@ -431,7 +436,7 @@
                                     for="cabor"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
-                                    Pilih Cabang Olahraga
+                                    Pilih Cabang Olahraga<sup class="text-red-900">*</sup>
                                 </label>
                                 <select
                                     v-model="form.cabor_id"
@@ -454,7 +459,7 @@
                                     for="nik"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
-                                    Nomor Induk Keluarga
+                                    Nomor Induk Keluarga<sup class="text-red-900">*</sup>
                                 </label>
                                 <input
                                     v-model="form.nik"
@@ -796,7 +801,7 @@
                                     for="alamat"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
-                                    Alamat Lengkap
+                                    Alamat Lengkap<sup class="text-red-900">*</sup>
                                 </label>
                                 <textarea
                                     required
@@ -1680,7 +1685,9 @@ const perPageItems = ref([5, 10, 25, 50 , 100])
 const isPhotoRemoved = ref(false)
 const isPhotoKtpRemoved = ref(false)
 const editedPhoto = ref(null)
+const editedPhotoFile = ref(null)
 const editedPhotoKtp = ref(null)
+const editedPhotoKtpFile = ref(null)
 let editedData = useForm({
     nama: '',
     nik: '',
@@ -1856,6 +1863,8 @@ const form = reactive({
     pendidikan_terakhir: '',
     foto: '',
     foto_ktp: '',
+    fotoFile: '',
+    foto_ktpFile: '',
     cabor_id: '',
 })
 
@@ -1964,41 +1973,59 @@ const fotoSize = ref(0);
 const fotoKTPSize = ref(0);
 
 const resetFotoSize = () => {
-    fotoSize.value = 0  
+    fotoSize.value = 0
+    form.foto = ''
+    form.fotoFile = ''
+    editedPhoto.value = ''
+    editedPhotoFile.value = ''  
 }
 
 const resetKTPFotoSize = () => {
     fotoKTPSize.value = 0
+    form.foto_ktp = ''
+    form.foto_ktpFile = ''
+    editedPhotoKtp.value = ''
+    editedPhotoKtpFile.value = ''
 }
 
 const upFoto = (event) => {
     form.foto = event.value
+    form.fotoFile = event.value[0]
     fotoSize.value = event.value[0].size
 }
 
 const upFotoKtp = (event) => {
     form.foto_ktp = event.value
+    form.foto_ktpFile = event.value[0]
     fotoKTPSize.value = event.value[0].size
 }
 
 const editFoto = (event) => {
     editedPhoto.value = event.value
+    editedPhotoFile.value = event.value[0]
     fotoSize.value = event.value[0].size
 }
 
 const editFotoKtp = (event) => {
     editedPhotoKtp.value = event.value
+    editedPhotoKtpFile.value = event.value[0]
     fotoKTPSize.value = event.value[0].size
 }
 
 const editData = () => {
     let foto = null
+    let fotoFile = null
     let foto_ktp = null
+    let foto_ktpFile = null
 
     !isPhotoRemoved.value ? foto = selectedData.value.foto : foto = editedPhoto.value
+    !isPhotoRemoved.value ? foto = selectedData.value.foto : fotoFile = editedPhotoFile.value
     !isPhotoKtpRemoved.value ? foto_ktp = selectedData.value.foto_ktp : foto_ktp = editedPhotoKtp.value
+    !isPhotoKtpRemoved.value ? foto_ktp = selectedData.value.foto_ktp : foto_ktpFile = editedPhotoKtpFile.value
 
     editedData = {
+        fotoFile: fotoFile,
+        foto_ktpFile: foto_ktpFile,
         nama: selectedData.value.nama,
         nik: selectedData.value.nik,
         no_kk: selectedData.value.no_kk,
