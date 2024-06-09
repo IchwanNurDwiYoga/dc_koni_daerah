@@ -523,7 +523,7 @@
                                 </textarea>
                             </div> -->
                         </div>
-                        <div class="mb-4">
+                        <div @click="resetFotoSize" class="mb-4">
                             <span
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
@@ -534,17 +534,43 @@
                                 @input="upFoto($event)"
                                 :isDestroyed="isDestroyed"
                                 >
+                                <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                    <span class="font-semibold">
+                                        Klik untuk <i>upload</i> foto anda
+                                    </span>
+                                    atau '<i>drag and drop</i>'
+                                </p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400">
+                                    SVG, PNG, JPG atau GIF (1024 Kb atau 1 MB)
+                                </p>
+                                <div
+                                    v-if="fotoSize > 1000000"
+                                    class="flex flex-row items-center justify-center pt-2">
+                                    <IconAlertTriangle class="text-red-700 mr-2"/>
+                                    <small class="text-red-700">File terlalu besar !</small>
+                                </div>
                             </PhotoUploader>
                         </div>
                         <div
                             class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4"
                             >
-                            <button
-                                type="submit"
-                                class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
-                                >
-                                Simpan Data
-                            </button>
+                            <div class="" v-if="form.nama !== '' && fotoSize <= 1000000">
+                                <button
+                                    type="submit"
+                                    class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
+                                    >
+                                    Simpan Data
+                                </button>
+                            </div>
+                            <div class="" v-else >
+                                <button
+                                    type="button"
+                                    class="w-full sm:w-auto justify-center text-white inline-flex bg-gray-500 hover:bg-gray-400 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-gray-600 dark:hover:bg-gray-500 dark:focus:ring-gray-400 cursor-not-allowed"
+                                    disabled
+                                    >
+                                    Simpan Data
+                                </button>
+                            </div>
                             <button
                                 type="button"
                                 class="w-full justify-center sm:w-auto text-gray-500 inline-flex items-center bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-primary-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600"
@@ -627,13 +653,29 @@
                                     </button>
                                 </div>
                             </div>
-                            <div v-else class="flex items-center justify-center w-full ">
+                            <div @click="resetFotoSize" v-else class="flex items-center justify-center w-full ">
                                 <PhotoUploader
                                     class="w-full"
                                     id="edit-foto"
                                     @input="editFoto($event)"
                                     :isDestroyed="isDestroyed"
-                                    />
+                                    >
+                                    <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                    <span class="font-semibold">
+                                        Klik untuk <i>upload</i> foto anda
+                                    </span>
+                                    atau '<i>drag and drop</i>'
+                                    </p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                                        SVG, PNG, JPG atau GIF (1024 Kb atau 1 MB)
+                                    </p>
+                                    <div
+                                        v-if="fotoSize > 1000000"
+                                        class="flex flex-row items-center justify-center pt-2">
+                                        <IconAlertTriangle class="text-red-700 mr-2"/>
+                                        <small class="text-red-700">File terlalu besar !</small>
+                                    </div>
+                                </PhotoUploader>
                             </div>
                         </div>
                         <!-- <div class="relative">
@@ -730,13 +772,24 @@
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-4 mt-6 sm:w-1/2">
-                    <button
-                        type="submit"
-                        class="text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
-                        @click="editData(selectedData)"
-                        >
-                        Update data
-                    </button>
+                    <div class="" v-if="selectedData.nama !== '' && fotoSize <= 1000000">
+                        <button
+                            type="submit"
+                            class="text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
+                            @click="editData(selectedData)"
+                            >
+                            Update data
+                        </button>
+                    </div>
+                    <div class="" v-else >
+                        <button
+                            type="button"
+                            class="w-full sm:w-auto justify-center text-white inline-flex bg-gray-500 hover:bg-gray-400 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-gray-600 dark:hover:bg-gray-500 dark:focus:ring-gray-400 cursor-not-allowed"
+                            disabled
+                            >
+                            Update data
+                        </button>
+                    </div>
                     <button
                         v-if="$page.props.user.permissions.includes('referee.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
                         type="button"
@@ -1021,6 +1074,7 @@ import {
     IconTrash,
     IconX,
     IconMapPinFilled,
+    IconAlertTriangle
 } from '@tabler/icons-vue';
 import PhotoUploader from './PhotoUploader.vue';
 import Pagination from './Pagination.vue';
@@ -1058,6 +1112,8 @@ const perPageItems = ref([5, 10, 25, 50 , 100])
 const isPhotoRemoved = ref(false)
 const isPhotoKtpRemoved = ref(false)
 const editedPhoto = ref(null)
+const editedPhotoFile = ref(null)
+const fotoSize = ref(0)
 let editedData = useForm({
     nama: '',
     nik: '',
@@ -1166,6 +1222,7 @@ const form = reactive({
     nomor_hp: '',
     alamat: '',
     foto: '',
+    fotoFile: '',
     cabor_id: '',
 })
 
@@ -1178,6 +1235,7 @@ const initDrawer = (targetEl) => {
         onShow: () => {
         },
         onHide: () => {
+            fotoSize.value = 0
         },
     })
     return drawer.value
@@ -1191,6 +1249,7 @@ const initModal = (targetEl) => {
         onShow: () => {
         },
         onHide: () => {
+            fotoSize.value = 0
         },
     })
     return modal.value
@@ -1259,18 +1318,43 @@ const closeDrawer = () => {
     drawer.value.hide()
 }
 
+const resetFilter = () => {
+    caborArray.value = []
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-cabor-"]')
+    checkboxes.forEach((checkbox) => {
+        checkbox.checked = false
+    })
+}
+
+const resetFotoSize = () => {
+    fotoSize.value = 0
+    form.foto = ''
+    form.fotoFile = ''
+    editedPhoto.value = ''
+    editedPhotoFile.value = ''
+
+}
+
 const upFoto = (event) => {
     form.foto = event.value
+    form.fotoFile = event.value[0]
+    fotoSize.value = event.value[0].size
+
 }
 
 const editFoto = (event) => {
     editedPhoto.value = event.value
+    editedPhotoFile.value = event.value[0]
+    fotoSize.value = event.value[0].size
+
 }
 
 const editData = () => {
     let foto = null
+    let fotoFile = null
 
     !isPhotoRemoved.value ? foto = selectedData.value.foto : foto = editedPhoto.value
+    !isPhotoRemoved.value ? foto = selectedData.value.foto : fotoFile = editedPhotoFile.value
 
     editedData = {
         nama: selectedData.value.nama,
@@ -1279,6 +1363,7 @@ const editData = () => {
         nomor_hp: selectedData.value.nomor_hp,
         alamat: selectedData.value.alamat,
         foto: foto,
+        fotoFile: fotoFile,
         cabor_id: selectedData.value.cabor_id,
         is_photo_removed: isPhotoRemoved.value,
     }
@@ -1410,13 +1495,7 @@ const showAllCabor = () => {
     isAllCaborShowed.value = !isAllCaborShowed.value
 }
 
-const resetFilter = () => {
-    caborArray.value = []
-    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-cabor-"]')
-    checkboxes.forEach((checkbox) => {
-        checkbox.checked = false
-    })
-}
+
 
 </script>
 

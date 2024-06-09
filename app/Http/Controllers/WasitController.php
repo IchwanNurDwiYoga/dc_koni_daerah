@@ -34,10 +34,19 @@ class WasitController extends Controller
      */
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'nama' => 'required ',
-            'cabor_id' => 'required'
-        ]);
+        if($request->foto !== null){
+            $validator = Validator::make($request->all(), [
+                'nama' => 'required ',
+                'cabor_id' => 'required',
+                'fotoFile' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'nama' => 'required ',
+                'cabor_id' => 'required'
+            ]);
+        }
+        
 
         $validator->getTranslator()->setLocale('id');
 
@@ -121,11 +130,18 @@ class WasitController extends Controller
     {
         $wasit = Wasit::find($id);
         $profil = Profil::find($wasit->profil_id);
-
-        $validator = Validator::make($request->all(), [
-            'data.nama' => 'required',
-            'data.cabor_id' => 'required'
-        ]);
+        if($request->data['fotoFile'] !== null){
+            $validator = Validator::make($request->all(), [
+                'data.nama' => 'required',
+                'data.cabor_id' => 'required',
+                'data.fotoFile' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'data.nama' => 'required',
+                'data.cabor_id' => 'required'
+            ]);
+        }
 
         $validator->getTranslator()->setLocale('id');
 
