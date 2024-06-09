@@ -124,10 +124,10 @@
                                             class="py-2 font-light border-b border-gray-200 dark:border-gray-600"
                                             >
                                             <ul  class="space-y-2">
-                                                <li v-for="type in cabor" class="flex items-center">
+                                                <li v-for="tipe in cabor" class="flex items-center">
                                                     <input
-                                                        @change="filterByEventType(type.nama)"
-                                                        :id="`checkbox-event-${type.id}`"
+                                                        @change="filterByEventType(tipe.nama)"
+                                                        :id="`checkbox-event-${tipe.id}`"
                                                         type="checkbox"
                                                         value=""
                                                         class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500"
@@ -136,7 +136,7 @@
                                                         for="apple"
                                                         class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100"
                                                         >
-                                                        {{type.nama}}
+                                                        {{tipe.nama}}
                                                     </label>
                                                 </li>
                                             </ul>
@@ -725,6 +725,7 @@
                         Update data
                     </button>
                     <button
+                        v-if="$page.props.user.permissions.includes('match.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
                         type="button"
                         class="text-red-600 inline-flex justify-center items-center hover:text-white border border-red-600 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
                         @click="deleteModal(selectedData)"
