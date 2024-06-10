@@ -392,7 +392,6 @@ class AtletController extends Controller
      */
     public function update(Request $request, $id)
     {
-        // return response()->json($request);
         $atlet = Atlet::find($id);
         $profil = Profil::find($atlet->profil_id);
 
@@ -530,8 +529,7 @@ class AtletController extends Controller
         $atlet->update([
             'is_aktif' => $request->data['is_aktif']
         ]);
-
-        return redirect('athlete/detail/'.$id)->with('success', 'Status Atlet berhasil diubah');
+        return redirect('athlete')->with('success', 'Status Atlet berhasil diubah');
     }
 
     /**
