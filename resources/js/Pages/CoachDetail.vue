@@ -41,6 +41,7 @@ const isComponentMounted = ref(false)
 onMounted(() => {
     initFlowbite()
     isComponentMounted.value = true
+    checkboxStatus()
     // renderCharts()
 })
 
@@ -558,6 +559,13 @@ const ubahStatus = () => {
     }
 };
 
+const checkboxStatus = () => {
+    const checkbox = document.getElementById('status-pelatih')
+    if (props.data.is_aktif === 1) {
+        checkbox.setAttribute('checked', true)
+    }
+};
+
 </script>
 <template>
     <Head :title="`${title} - ${data.profil.nama}`"/>
@@ -603,7 +611,7 @@ const ubahStatus = () => {
                         <div
                             v-if="$page.props.user.permissions.includes('coach.statusUpdate') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             class="flex flex-row-reverse items-center mt-4">
-                            <input type="checkbox" name="" id="" class="ml-2" @click="ubahStatus()" > <small>Aktifkan Pelatih</small>
+                            <input type="checkbox" name="" id="status-pelatih" class="ml-2" @click="ubahStatus()" > <small>Aktifkan Pelatih</small>
                         </div>
                     </div>
                     <!-- end of profile card -->
