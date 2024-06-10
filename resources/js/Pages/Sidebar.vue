@@ -371,8 +371,8 @@
                                 <IconBrandWhatsapp class="h-7 w-7 text-lime-500 bg-lime-600 rounded-md p-1" />
                                 <div class="flex flex-col font-medium">
                                     <span class="group-hover:block hidden lg:block">Contact Person</span>
-                                    <small class="text-[8pt]">Melayani Hanya</small>
-                                    <small class="text-[8pt]">Dihari dan Jam Kerja</small>
+                                    <small class="text-[8pt]">PULDATA Help Desk</small>
+                                    <small class="text-[8pt]">(Services in office hours only)</small>
                                 </div>
                             </div>
                         </li>
