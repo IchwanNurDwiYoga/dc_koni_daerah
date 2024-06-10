@@ -199,7 +199,7 @@ class PelatihController extends Controller
             'is_aktif' => $request->data['is_aktif'],
         ]);
 
-        return redirect('/coach/detail/'.$id)->with('success', 'Status Pelatih diubah');
+        return to_route('coach')->with('success', 'Status Pelatih diubah');
     }
 
     /**

@@ -298,17 +298,18 @@
                                             </label>
                                         </div>
                                     </td>
-                                    <th
-                                        scope="row"
-                                        class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-                                        >
+                                    <th scope="row"
+                                        class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex items-center mr-3">
-                                            <img
-                                                :src="field.profil.foto_image"
-                                                :alt="field.profil.nama"
-                                                class="h-8 w-auto mr-3"
-                                                />
-                                                {{field.profil.nama}}
+                                            <img :src="field.profil.foto_image" :alt="field.profil.nama"
+                                                class="h-12 w-auto mr-3" />
+                                            <div class="flex flex-col">
+                                                <div class="text-base">{{field.profil.nama}}</div>
+                                                <div class="flex flex-row text-[8pt] space-x-1">
+                                                    <div v-if="field.is_aktif === 1" class="bg-primary-600 px-2 text-white rounded-md" >Aktif</div>
+                                                    <div v-else class="bg-red-600 px-2 text-white rounded-md" >Nonaktif</div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </th>
                                     <td class="px-4 py-3">
@@ -322,6 +323,13 @@
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                                         >
                                         <div class="flex items-center space-x-4">
+                                            <div 
+                                                v-if="$page.props.user.permissions.includes('coach.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                class="">
+
+                                                <div @click="statusUpdate(field)" v-if="field.is_aktif === 1" class="tooltip" id="div-activation"><IconPower id="icon-activation" class="h-8 w-8 text-red-600 bg-red-50 rounded-full" /><span class="tooltiptext">Nonaktifkan</span></div>
+                                                <div @click="statusUpdate(field)" v-else class="tooltip" id="div-activation"><IconPower id="icon-activation" class="h-8 w-8 text-primary-600 bg-primary-50 rounded-full" /><span class="tooltiptext">Aktifkan</span></div>
+                                            </div>
                                             <button
                                                 v-if="$page.props.user.permissions.includes('coach.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                                 @click="updateDrawer(field)"
@@ -1614,7 +1622,8 @@ import {
     IconTrash,
     IconX,
     IconMapPinFilled,
-    IconAlertTriangle
+    IconAlertTriangle,
+    IconPower
 } from '@tabler/icons-vue';
 import PhotoUploader from './PhotoUploader.vue';
 import Pagination from './Pagination.vue';
@@ -2192,6 +2201,56 @@ const resetFilter = () => {
     })
 }
 
+let statusEdited = useForm({
+    is_aktif: '',
+    page_location:''
+})
+
+const statusUpdate = (item) => {
+    const activated = 1
+    const deactivated = 0
+    const pageLocation = 0
+    if (item.is_aktif === 1) {
+        statusEdited = {
+            is_aktif: deactivated,
+            page_location: pageLocation
+        }
+
+        router.post(`/coach/update-status/${item.id}`,
+            {
+                _method: 'PUT',
+                data: statusEdited
+            },
+            {
+                onSuccess: () => {
+                },
+                onError: (e) => {
+                    console.log(e);
+                }
+            }
+        )
+    } else {
+        statusEdited = {
+            is_aktif: activated,
+            page_location: pageLocation
+        }
+
+        router.post(`/coach/update-status/${item.id}`,
+            {
+                _method: 'PUT',
+                data:statusEdited
+            },
+            {
+                onSuccess: () => {
+                },
+                onError: (e) => {
+                    console.log(e);
+                }
+            }
+        )
+    }
+};
+
 </script>
 
 <style scoped>
@@ -2208,5 +2267,48 @@ const resetFilter = () => {
     color: #ccc; /* Ganti warna untuk menunjukkan non-interactivity */
     cursor: not-allowed; /* Ganti kursor saat hover */
 }
+
+.tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Teks tooltip */
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 120px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            padding: 5px 0;
+            border-radius: 6px;
+            /* Posisikan teks tooltip - lihat contoh di bawah! */
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -60px; /* Untuk mengatur posisi di tengah */
+            /* Animasi muncul (fade in) tooltip */
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* Panah tooltip */
+        .tooltip .tooltiptext::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #555 transparent transparent transparent;
+        }
+
+        /* Tampilkan teks tooltip saat mengarahkan mouse ke container tooltip */
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
 
 </style>
