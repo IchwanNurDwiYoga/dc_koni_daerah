@@ -227,8 +227,12 @@
                                     </td>
                                     <td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex items-center space-x-4">
-                                            <div @click="statusUpdate(field)" v-if="field.is_aktif === 1" class="tooltip" id="div-activation"><IconPower id="icon-activation" class="h-8 w-8 text-red-600 bg-red-50 rounded-full" /><span class="tooltiptext">Nonaktifkan</span></div>
-                                            <div @click="statusUpdate(field)" v-else class="tooltip" id="div-activation"><IconPower id="icon-activation" class="h-8 w-8 text-primary-600 bg-primary-50 rounded-full" /><span class="tooltiptext">Aktifkan</span></div>
+                                            <div
+                                            v-if="$page.props.user.permissions.includes('athlete.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                            class="">
+                                                <div @click="statusUpdate(field)" v-if="field.is_aktif === 1" class="tooltip" id="div-activation"><IconPower id="icon-activation" class="h-8 w-8 text-red-600 bg-red-50 rounded-full" /><span class="tooltiptext">Nonaktifkan</span></div>
+                                                <div @click="statusUpdate(field)" v-else class="tooltip" id="div-activation"><IconPower id="icon-activation" class="h-8 w-8 text-primary-600 bg-primary-50 rounded-full" /><span class="tooltiptext">Aktifkan</span></div>
+                                            </div>
                                             <button
                                                 v-if="$page.props.user.permissions.includes('athlete.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                                 @click="updateDrawer(field)" id="btn-drawer-update" type="button"

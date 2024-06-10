@@ -609,7 +609,7 @@ const checkboxStatus = () => {
                             </li>
                         </ul>
                         <div
-                            v-if="$page.props.user.permissions.includes('coach.statusUpdate') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                            v-if="$page.props.user.permissions.includes('coach.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             class="flex flex-row-reverse items-center mt-4">
                             <input type="checkbox" name="" id="status-pelatih" class="ml-2" @click="ubahStatus()" > <small>Aktifkan Pelatih</small>
                         </div>
