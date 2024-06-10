@@ -73,6 +73,7 @@ onMounted(() => {
     renderCharts()
     getProvince()
     getProvinceLatihan()
+    checkboxStatus()
     // updateDrawer()
 })
 
@@ -141,6 +142,9 @@ const eventNama = ref('')
 const caborNama = ref('')
 const nomorPertandinganNama = ref('')
 const faseNama = ref('')
+
+const activated = ref(1)
+const deactivated = ref(0)
 
 const jenisKelamin = ref([
     { id: 'L', nama: 'Laki-laki' },
@@ -685,6 +689,55 @@ const initDrawer = (targetEl) => {
     return drawer.value
 };
 
+const checkboxStatus = () => {
+    const checkbox = document.getElementById('status-atlet')
+    if (props.data.is_aktif === 1) {
+        checkbox.setAttribute('checked', true)
+    }
+}
+
+const statusUpdate = () => {
+    if (props.data.is_aktif === 0) {
+        editedData = {
+            is_aktif: activated.value
+        }
+
+        router.post(`/athlete/status-update/${props.data.id}`,
+            {
+                _method: 'PUT',
+                data: editedData
+            },
+            {
+                onSuccess: () => {
+
+                },
+                onError: (e) => {
+                    console.log(e);
+                }
+            }
+        )
+    } else {
+        editedData = {
+            is_aktif: deactivated.value
+        }
+
+        router.post(`/athlete/status-update/${props.data.id}`,
+            {
+                _method: 'PUT',
+                data: editedData
+            },
+            {
+                onSuccess: () => {
+
+                },
+                onError: (e) => {
+                    console.log(e);
+                }
+            }
+        )
+    }
+};
+
 </script>
 <template>
 
@@ -732,6 +785,11 @@ const initDrawer = (targetEl) => {
                                 </span>
                             </li>
                         </ul>
+                        <div
+                            v-if="$page.props.user.permissions.includes('athlete.statusUpdate') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                            class="flex flex-row-reverse items-center mt-4">
+                            <input type="checkbox" name="" id="status-atlet" class="ml-2" @click="statusUpdate()" > <small>Aktifkan Atlet</small>
+                        </div>
                     </div>
                     <!-- End of profile card -->
                     <div class="my-4"></div>

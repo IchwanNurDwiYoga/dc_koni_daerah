@@ -21,6 +21,7 @@ class Atlet extends Model
         'cabor_id',
         'pelatih_id',
         'kondisi_kesehatan',
+        'is_aktif'
     ];
 
     public function cabor(): BelongsTo

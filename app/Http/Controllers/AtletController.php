@@ -525,6 +525,15 @@ class AtletController extends Controller
         return redirect('athlete/detail/'.$id)->with('success', 'Data berhasil diubah');
     }
 
+    public function statusUpdate(Request $request, $id){
+        $atlet = Atlet::find($id);
+        $atlet->update([
+            'is_aktif' => $request->data['is_aktif']
+        ]);
+
+        return redirect('athlete/detail/'.$id)->with('success', 'Status Atlet berhasil diubah');
+    }
+
     /**
      * Remove the specified resource from storage.
      */

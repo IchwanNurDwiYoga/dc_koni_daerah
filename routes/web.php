@@ -66,6 +66,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/trunc/athlete', [AtletController::class, 'destroyAll'])->name('athlete.destroyAll');
     Route::get('/athlete/search/', [AtletController::class, 'search'])->name('athlete.search');
     Route::get('/athlete/detail/{id}', [AtletController::class, 'showDetail'])->name('athlete.showDetail');
+    Route::put('/athlete/status-update/{id}',[AtletController::class, 'statusUpdate'])->name('athlete.statusUpdate');
 
     Route::get('/physical-check',[PemeriksaanFisikController::class, 'show'])->name('physicalCheck');
     Route::post('/physical-check',[PemeriksaanFisikController::class, 'store'])->name('physicalCheck.store');
