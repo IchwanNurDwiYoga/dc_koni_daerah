@@ -1199,7 +1199,7 @@ const statusUpdate = () => {
                                         <table class="m-auto w-full">
                                             <thead class="border-b">
                                                 <tr>
-                                                    <th class="px-4 py-2 text-left">Tanggan Pemeriksaan</th>
+                                                    <th class="px-4 py-2 text-left">Tanggal Pemeriksaan</th>
                                                     <th class="px-4 py-2 text-left">Nama</th>
                                                     <th class="px-4 py-2 text-left">Kesimpulan</th>
                                                     <th class="px-4 py-2 text-left">Aksi</th>
