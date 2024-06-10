@@ -15,7 +15,8 @@ class Pelatih extends Model
     protected $fillable = [
         'profil_id',
         'cabor_id',
-        'email'
+        'email',
+        'is_aktif'
     ];
 
     public function cabor()

@@ -1,5 +1,5 @@
 <script setup="setup">
-    import {Head, router, usePage, Link} from '@inertiajs/vue3';
+    import {Head, router, usePage, Link, useForm} from '@inertiajs/vue3';
     import {ref, computed, reactive, onMounted} from 'vue';
     import Layout from '../Layouts/App.vue'
     import Pagination from './Pagination.vue';
@@ -79,6 +79,9 @@ const selectedCaborNama = ref('')
 const selectedNomorPertandinganNama = ref('')
 const selectedFaseNama = ref('')
 const selectedPelatihNama = ref([])
+
+const activated = ref(1)
+const deactivated = ref(0) 
 
 const changeEvent = (event, item) => {
     // dont submit form when button click changeEvent
@@ -499,7 +502,7 @@ function submitData(){
 
 const getAtletAwarded = (atlet_id) => {
     selectedAtletNama.value = []
-    for(let i = 0; i < atlet_id.length; i++){
+    for (let i = 0; i < atlet_id.length; i++) {
         axios.get(`/getAtletAwarded/${atlet_id[i]}`)
             .then((response) => {
                 selectedAtletNama.value.push(response.data[0])
@@ -510,6 +513,50 @@ const getAtletAwarded = (atlet_id) => {
     }
 }
 
+let editedData = useForm({
+    id: '',
+    is_aktif:''
+})
+
+const ubahStatus = () => {
+    if (props.data.is_aktif === 0) {
+        editedData = {
+            is_aktif: activated.value,
+        }
+
+        router.post(`/coach/update-status/${props.data.id}`,
+            {
+                _method: 'PUT',
+                data: editedData
+            },
+            {
+                onSuccess: () => {
+                },
+                onError: (e) => {
+                    console.log(e)
+                }
+            }
+        )
+    } else {
+        editedData = {
+            is_aktif: deactivated.value,
+        }
+
+        router.post(`/coach/update-status/${props.data.id}`,
+            {
+                _method: 'PUT',
+                data: editedData
+            },
+            {
+                onSuccess: () => {
+                },
+                onError: (e) => {
+                    console.log(e)
+                }
+            }
+        )
+    }
+};
 
 </script>
 <template>
@@ -549,10 +596,15 @@ const getAtletAwarded = (atlet_id) => {
                             <li class="flex items-center py-3">
                                 <span>Status</span>
                                 <span class="ml-auto"></span>
-                                <span v-if="data.is_aktif" class="bg-sky-500 py-1 px-2 rounded text-white text-sm">Aktif</span>
+                                <span v-if="data.is_aktif === 1" class="bg-sky-500 py-1 px-2 rounded text-white text-sm">Aktif</span>
                                 <span v-else class="bg-red-500 py-1 px-2 rounded text-white text-sm">Tidak Aktif</span>
                             </li>
                         </ul>
+                        <div
+                            v-if="$page.props.user.permissions.includes('coach.statusUpdate') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                            class="flex flex-row-reverse items-center mt-4">
+                            <input type="checkbox" name="" id="" class="ml-2" @click="ubahStatus()" > <small>Aktifkan Pelatih</small>
+                        </div>
                     </div>
                     <!-- end of profile card -->
                     <div class="my-4"></div>

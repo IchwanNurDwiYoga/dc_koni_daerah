@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Inertia\Inertia;
+use Throwable;
 
 class PelatihController extends Controller
 {
@@ -189,6 +190,16 @@ class PelatihController extends Controller
     public function edit(Pelatih $pelatih)
     {
         //
+    }
+
+    public function updateStatus(Request $request, $id)
+    {
+        $pelatih = Pelatih::find($id);
+        $pelatih->update([
+            'is_aktif' => $request->data['is_aktif'],
+        ]);
+
+        return redirect('/coach/detail/'.$id)->with('success', 'Status Pelatih diubah');
     }
 
     /**
@@ -377,4 +388,6 @@ class PelatihController extends Controller
         $atlet = Atlet::where('id', $atlet_id)->with('profil')->get();
         return response()->json($atlet);
     }
+
+    
 }
