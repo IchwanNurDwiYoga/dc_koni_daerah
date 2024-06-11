@@ -1701,7 +1701,7 @@ const resetKTPFotoSize = () => {
                                     </button>
                                 </div>
                             </div>
-                            <div v-else class="flex items-center justify-center w-full">
+                            <div @click="resetKTPFotoSize" v-else class="flex items-center justify-center w-full">
                                 <PhotoUploader class="w-full" id="edit-foto-ktp" @input="editFotoKtp($event)"
                                     :isDestroyed="isDestroyed" >
                                     <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">

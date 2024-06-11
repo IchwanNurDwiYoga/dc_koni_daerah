@@ -719,8 +719,6 @@ const resetKTPFotoSize = () => {
     fotoKTPSize.value = 0
     editedPhotoKtp.value = ''
     editedPhotoKtpFile.value = ''
-    console.log(editedPhotoKtp.value);
-    console.log(editedPhotoKtpFile.value);
 }
 
 const editFoto = (event) => {
