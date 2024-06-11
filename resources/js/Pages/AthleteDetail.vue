@@ -758,8 +758,6 @@ const fotoKTPSize = ref(0);
 
 const resetFotoSize = () => {
     fotoSize.value = 0
-    form.foto = ''
-    form.fotoFile = ''
     editedPhoto.value = ''
     editedPhotoFile.value = ''
 
@@ -767,11 +765,9 @@ const resetFotoSize = () => {
 
 const resetKTPFotoSize = () => {
     fotoKTPSize.value = 0
-    form.foto_ktp = ''
-    form.foto_ktpFile = ''
     editedPhotoKtp.value = ''
     editedPhotoKtpFile.value = ''
-}
+};
 
 </script>
 <template>
