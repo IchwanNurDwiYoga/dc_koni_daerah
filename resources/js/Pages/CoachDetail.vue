@@ -4,13 +4,24 @@
     import Layout from '../Layouts/App.vue'
     import Pagination from './Pagination.vue';
     import {initFlowbite} from 'flowbite';
-    import {IconFileDescription, IconClipboardHeart, IconPlus, IconX, IconChevronDown} from '@tabler/icons-vue';
-    import {IconInfoCircle} from '@tabler/icons-vue';
-    import {IconHeartRateMonitor} from '@tabler/icons-vue';
-    import ApexCharts from 'apexcharts';
-    import {IconBusinessplan} from '@tabler/icons-vue';
-    import {IconUserPlus} from '@tabler/icons-vue';
-    import axios from 'axios';
+import {
+    IconFileDescription,
+    IconClipboardHeart,
+    IconPlus,
+    IconX,
+    IconChevronDown,
+    IconTrash,
+    IconAlertTriangle,
+
+} from '@tabler/icons-vue';
+import { IconInfoCircle } from '@tabler/icons-vue';
+import { IconHeartRateMonitor } from '@tabler/icons-vue';
+import ApexCharts from 'apexcharts';
+import { IconBusinessplan } from '@tabler/icons-vue';
+import { IconUserPlus } from '@tabler/icons-vue';
+import axios from 'axios';
+import PhotoUploader from './PhotoUploader.vue';
+    
 
 const title = 'Detail Pelatih';
 
@@ -42,6 +53,8 @@ onMounted(() => {
     initFlowbite()
     isComponentMounted.value = true
     checkboxStatus()
+    getProvince()
+    getCity()
     // renderCharts()
 })
 
@@ -59,9 +72,19 @@ const filteredDiklatData = computed(() => {
     return data.slice(start, end)
 });
 
-const props = defineProps({ data: Object, atlet: Object, diklat: Array, prestasi:{type: Array, require: true}, atlet2:Object });
+const props = defineProps({
+    data: Object,
+    atlet: Object,
+    diklat: Array,
+    prestasi: {
+        type: Array,
+        require: true
+    },
+    atlet2: Object,
+    cabor: Array
+});
 
-const selectedData = ref(null)
+const selectedData = ref({})
 const isKtpShowed = ref(false);
 
 const selectedAtletNama = ref([])
@@ -83,6 +106,43 @@ const selectedPelatihNama = ref([])
 
 const activated = ref(1)
 const deactivated = ref(0) 
+
+const jenisKelamin = ref([
+    { id: 'L', nama: 'Laki-laki' },
+    { id: 'P', nama: 'Perempuan' },
+]);
+const status = ref([
+    { id: 'Belum Menikah', nama: 'Belum Menikah' },
+    { id: 'Menikah', nama: 'Menikah' },
+])
+const agama = ref([
+    { id: 'Islam', nama: 'Islam' },
+    { id: 'Kristen', nama: 'Kristen' },
+    { id: 'Katolik', nama: 'Katolik' },
+    { id: 'Hindu', nama: 'Hindu' },
+    { id: 'Budha', nama: 'Budha' },
+    { id: 'Konghucu', nama: 'Konghucu' },
+    { id: 'Lainnya', nama: 'Lainnya' },
+])
+const pekerjaan = ref([
+    { id: 'Pelajar/Mahasiswa', nama: 'Pelajar/Mahasiswa' },
+    { id: 'PNS', nama: 'PNS' },
+    { id: 'TNI/Polri', nama: 'TNI/Polri' },
+    { id: 'Pegawai Swasta', nama: 'Pegawai Swasta' },
+    { id: 'Pegawai BUMN', nama: 'Pegawai BUMN' },
+    { id: 'Wiraswasta', nama: 'Wiraswasta' },
+    { id: 'Lainnya', nama: 'Lainnya' },
+])
+const golonganDarah = ref([
+    { id: 'A+', nama: 'A+' },
+    { id: 'A-', nama: 'A-' },
+    { id: 'B+', nama: 'B+' },
+    { id: 'B-', nama: 'B-' },
+    { id: 'AB+', nama: 'AB+' },
+    { id: 'AB+', nama: 'AB+' },
+    { id: 'O+', nama: 'O+' },
+    { id: 'O-', nama: 'O-' },
+])
 
 const changeEvent = (event, item) => {
     // dont submit form when button click changeEvent
@@ -514,21 +574,21 @@ const getAtletAwarded = (atlet_id) => {
     }
 }
 
-let editedData = useForm({
+let editedStatus = useForm({
     id: '',
     is_aktif:''
 })
 
 const ubahStatus = () => {
     if (props.data.is_aktif === 0) {
-        editedData = {
+        editedStatus = {
             is_aktif: activated.value,
         }
 
         router.post(`/coach/update-status/${props.data.id}`,
             {
                 _method: 'PUT',
-                data: editedData
+                data: editedStatus
             },
             {
                 onSuccess: () => {
@@ -539,14 +599,14 @@ const ubahStatus = () => {
             }
         )
     } else {
-        editedData = {
+        editedStatus = {
             is_aktif: deactivated.value,
         }
 
         router.post(`/coach/update-status/${props.data.id}`,
             {
                 _method: 'PUT',
-                data: editedData
+                data: editedStatus
             },
             {
                 onSuccess: () => {
@@ -558,6 +618,191 @@ const ubahStatus = () => {
         )
     }
 };
+
+const drawer = ref(null)
+const isPhotoRemoved = ref(false)
+const isPhotoKtpRemoved = ref(false)
+const editedPhoto = ref(null)
+const editedPhotoFile = ref(null)
+const editedPhotoKtp = ref(null)
+const editedPhotoKtpFile = ref(null)
+const isDestroyed = ref(false)
+const provinsi = ref([])
+const kota = ref([])
+let editedData = useForm({
+    nama: '',
+    nik: '',
+    email: '',
+    nomor_hp: '',
+    alamat: '',
+    foto: '',
+    cabor_id: '',
+})
+
+const getProvince = () => {
+    axios.get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json')
+        .then((response) => {
+            provinsi.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+        console.log(provinsi.value);
+}
+
+const getCity = (nama) => {
+    let idProvinsi = ''
+    provinsi.value.forEach((item) => {
+        if (item.name == nama) {
+            idProvinsi = item.id
+        }
+    })
+
+    selectedData.value.kabupaten = ''
+    axios.get(`https://www.emsifa.com/api-wilayah-indonesia/api/regencies/${idProvinsi}.json`)
+        .then((response) => {
+            kota.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+}
+
+const initDrawer = (targetEl) => {
+    isDestroyed.value = false
+    drawer.value = new Drawer(targetEl, {
+        backdrop: true,
+        backdropClass: 'bg-gray-900 bg-opacity-50',
+        transition: 'transform',
+        onShow: () => {
+        },
+        onHide: () => {
+            fotoSize.value = 0
+            fotoKTPSize.value = 0
+        },
+    })
+    return drawer.value
+}
+
+const updateDrawer = (field) => {
+    isPhotoRemoved.value = false
+    isPhotoKtpRemoved.value = false
+    getCity(field.profil.provinsi)
+    selectedData.value = Object.assign({}, field.profil)
+    selectedData.value.cabor_id = field.cabor.id
+    selectedData.value.pelatih_id = field.id
+    const targetEl = document.querySelector('#drawer-update-product')
+    const drawer = initDrawer(targetEl)
+    drawer.show()
+};
+
+const closeDrawer = () => {
+    isDestroyed.value = true
+    isPhotoRemoved.value = false
+    isPhotoKtpRemoved.value = false
+    fotoSize.value = 0  
+    fotoKTPSize.value = 0
+    selectedData.value = Object.assign({}, {})
+    drawer.value.hide()
+}
+
+const fotoSize = ref(0);
+const fotoKTPSize = ref(0);
+
+const resetFotoSize = () => {
+    fotoSize.value = 0
+    form.foto = ''
+    form.fotoFile = ''
+    editedPhoto.value = ''
+    editedPhotoFile.value = ''  
+}
+
+const resetKTPFotoSize = () => {
+    fotoKTPSize.value = 0
+    form.foto_ktp = ''
+    form.foto_ktpFile = ''
+    editedPhotoKtp.value = ''
+    editedPhotoKtpFile.value = ''
+}
+
+const editFoto = (event) => {
+    editedPhoto.value = event.value
+    editedPhotoFile.value = event.value[0]
+    fotoSize.value = event.value[0].size
+}
+
+const editFotoKtp = (event) => {
+    editedPhotoKtp.value = event.value
+    editedPhotoKtpFile.value = event.value[0]
+    fotoKTPSize.value = event.value[0].size
+}
+
+const editData = () => {
+    let foto = null
+    let fotoFile = null
+    let foto_ktp = null
+    let foto_ktpFile = null
+
+    !isPhotoRemoved.value ? foto = selectedData.value.foto : foto = editedPhoto.value
+    !isPhotoRemoved.value ? foto = selectedData.value.foto : fotoFile = editedPhotoFile.value
+    !isPhotoKtpRemoved.value ? foto_ktp = selectedData.value.foto_ktp : foto_ktp = editedPhotoKtp.value
+    !isPhotoKtpRemoved.value ? foto_ktp = selectedData.value.foto_ktp : foto_ktpFile = editedPhotoKtpFile.value
+
+    editedData = {
+        fotoFile: fotoFile,
+        foto_ktpFile: foto_ktpFile,
+        nama: selectedData.value.nama,
+        nik: selectedData.value.nik,
+        no_kk: selectedData.value.no_kk,
+        email: selectedData.value.email,
+        nomor_hp: selectedData.value.nomor_hp,
+        alamat: selectedData.value.alamat,
+        tempat_lahir: selectedData.value.tempat_lahir,
+        tanggal_lahir: selectedData.value.tanggal_lahir,
+        jenis_kelamin: selectedData.value.jenis_kelamin,
+        status: selectedData.value.status,
+        agama: selectedData.value.agama,
+        pekerjaan: selectedData.value.pekerjaan,
+        golongan_darah: selectedData.value.golongan_darah,
+        tinggi: selectedData.value.tinggi,
+        berat: selectedData.value.berat,
+        kabupaten: selectedData.value.kabupaten,
+        provinsi: selectedData.value.provinsi,
+        kondisi_kesehatan: selectedData.value.kondisi_kesehatan,
+        pendidikan_terakhir: selectedData.value.pendidikan_terakhir,
+        foto: foto,
+        foto_ktp: foto_ktp,
+        cabor_id: selectedData.value.cabor_id,
+        is_photo_removed: isPhotoRemoved.value,
+        is_photo_ktp_removed: isPhotoKtpRemoved.value,
+    }
+
+
+    router.post(`/coach/${selectedData.value.pelatih_id}`,
+        {
+            _method: 'PUT',
+            data: editedData
+        },
+        {
+            onSuccess: () => {
+                closeDrawer()
+            },
+            onError: (e) => {
+                console.log(e)
+            }
+        }
+    )
+}
+
+const removeFoto = (id) => {
+    delete selectedData.value.foto
+    isPhotoRemoved.value = true
+}
+
+const removeFotoKtp = (id) => {
+    delete selectedData.value.foto_ktp
+    isPhotoKtpRemoved.value = true
+}
 
 const checkboxStatus = () => {
     const checkbox = document.getElementById('status-pelatih')
@@ -623,6 +868,7 @@ const checkboxStatus = () => {
                     <!-- about section -->
                     <div class="bg-white p-3 shadow-sm rounded-sm">
                         <div class="flex items-center space-x-2 font-semibold text-gray-900 l">
+                            <div class="flex flex-row w-full items-center">
                             <span class="text-green">
                                 <svg class="h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                         stroke="currentColor">
@@ -630,7 +876,11 @@ const checkboxStatus = () => {
                                         d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                                     </svg>
                             </span>
-                            <span class="tracking-wide">Biodata</span>
+                                <span class="flex-auto tracking-wide">Biodata</span>
+                                <div 
+                                    v-if="$page.props.user.permissions.includes('coach.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                    @click="updateDrawer(data)" class="bg-primary-600 text-white px-4 py-2 rounded-lg cursor-pointer">Edit</div>
+                            </div>
                         </div>
                         <div class="tet">
                             <div class="grid md:grid-cols-2 text-sm">
@@ -648,7 +898,7 @@ const checkboxStatus = () => {
                                 </div>
                                 <div class="grid grid-cols-2">
                                     <div class="px-4 py-2 font-semibold">Jenis Kelamin</div>
-                                    <div class="px-4 py-2">{{ data.profil.jenis_kelamin }}</div>
+                                    <div class="px-4 py-2">{{ data.profil.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}</div>
                                 </div>
                                 <div class="grid grid-cols-2">
                                     <div class="px-4 py-2 font-semibold">Nomor HP</div>
@@ -894,6 +1144,570 @@ const checkboxStatus = () => {
                 </div>
             </div>
         </div>
+        <!-- drawer component -->
+        <form
+                @submit.prevent="editData"
+                id="drawer-update-product"
+                class="fixed top-0 left-0 z-40 w-full h-screen max-w-3xl p-4 overflow-y-auto transition-transform -translate-x-full bg-white dark:bg-gray-800"
+                tabindex="-1"
+                aria-labelledby="drawer-update-product-label"
+                aria-hidden="true"
+                >
+                <h3
+                    id="drawer-label"
+                    class="inline-flex items-center mb-6 text-sm font-bold  uppercase"
+                    >
+                    Edit Data
+                </h3>
+                    <button
+                        @click="closeDrawer()"
+                        type="button"
+                        aria-controls="drawer-update-product"
+                        class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 absolute top-2.5 right-2.5 inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white"
+                        >
+                        <IconX class="w-5 h-5" />
+                        <span class="sr-only">Close menu</span>
+                    </button>
+                <div class="grid gap-4 sm:grid-cols-3 sm:gap-6">
+                    <div class="space-y-4 sm:col-span-2 sm:space-y-6">
+                        <div>
+                            <label
+                                for="nama"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Nama</b>
+                            </label>
+                            <input
+                                type="text"
+                                name="nama"
+                                id="nama"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.nama"
+                                placeholder="Masukkan nama atlet"
+                                required=""
+                                />
+                        </div>
+                        <div class="mb-4">
+                            <span
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Foto</b>
+                            </span>
+                            <div v-if="!isPhotoRemoved" class="grid grid-cols-3 gap-4 mb-4">
+                                <div
+                                    class="relative p-2 bg-gray-100 rounded-lg justify-center align-items-center flex"
+                                    >
+                                    <div
+                                        class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
+                                        >
+                                        <img :src="selectedData.foto_image" alt="Foto" />
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        @click="removeFoto(selectedData.id)"
+                                        class="absolute text-red-600 dark:text-red-500 hover:text-red-500 dark:hover:text-red-400 bottom-1 left-1"
+                                        >
+                                        <IconTrash class="w-5 h-5" />
+                                        <span class="sr-only">Hapus foto</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div @click="resetFotoSize" 
+                                v-else 
+                                class="flex items-center justify-center w-full ">
+                                <PhotoUploader
+                                    class="w-full"
+                                    id="edit-foto"
+                                    @input="editFoto($event)"
+                                    :isDestroyed="isDestroyed"
+                                    
+                                >
+                                    <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                        <span class="font-semibold">
+                                            Klik untuk <i>upload</i> foto anda
+                                        </span>
+                                        atau '<i>drag and drop</i>'
+                                    </p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                                        SVG, PNG, JPG atau GIF (1024 Kb atau 1 MB)
+                                    </p>
+                                    <div
+                                        v-if="fotoSize > 1000000"
+                                        class="flex flex-row items-center justify-center pt-2">
+                                        <IconAlertTriangle class="text-red-700 mr-2"/>
+                                        <small class="text-red-700">File terlalu besar !</small>
+                                    </div>
+                                </PhotoUploader>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <span
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Foto KTP</b>
+                            </span>
+                            <div v-if="!isPhotoKtpRemoved" class="grid grid-cols-3 gap-4 mb-4">
+                                <div
+                                    class="relative p-2 bg-gray-100 rounded-lg  justify-center align-items-center flex"
+                                    >
+                                    <div
+                                        class="col col-span-2 p-2 w-auto bg-gray-100 rounded-lg flex items-center justify-center"
+                                        >
+                                        <img :src="selectedData.foto_ktp_image" alt="Foto KTP" />
+                                    </div>
+                                    <button
+                                        type="button"
+                                        @click="removeFotoKtp(selectedData.id)"
+                                        class="absolute text-red-600 dark:text-red-500 hover:text-red-500 dark:hover:text-red-400 bottom-1 left-1"
+                                        >
+                                        <IconTrash class="w-5 h-5" />
+                                        <span class="sr-only">Hapus foto KTP</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div v-else 
+                                @click="resetKTPFotoSize"
+                                class="flex items-center justify-center w-full">
+                                <PhotoUploader
+                                class="w-full"
+                                id="edit-foto-ktp"
+                                @input="editFotoKtp($event)"
+                                :isDestroyed="isDestroyed"
+                                >
+                                    <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                        <span class="font-semibold">
+                                            Klik untuk <i>upload</i> foto KTP anda
+                                        </span>
+                                        atau '<i>drag and drop</i>'
+                                    </p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                                        SVG, PNG, JPG atau GIF (MAX. 800x400px)
+                                    </p>
+                                    <div
+                                        v-if="fotoKTPSize > 1000000"
+                                        class="flex flex-row items-center justify-center pt-2">
+                                        <IconAlertTriangle class="text-red-700 mr-2"/>
+                                        <small class="text-red-700">File terlalu besar !</small>
+                                    </div>
+                                </PhotoUploader>
+                            </div>
+                        </div>
+                        <div>
+                            <label
+                                for="provinsi"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Provinsi</b>
+                            </label>
+                            <select
+                                @change="getCity($event.target.value)"
+                                v-model="selectedData.provinsi"
+                                id="provinsi"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih provinsi</option>
+                                <option
+                                    v-for="item in provinsi"
+                                    :key="item.id"
+                                    :value="item.name"
+                                    >
+                                    {{item.name}}
+                                </option>
+                            </select>
+                        </div>
+                        <div>
+                            <label
+                                for="kabupaten"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Kabupaten</b>
+                            </label>
+                            <select
+                                v-model="selectedData.kabupaten"
+                                id="kabupaten"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih kabupaten</option>
+                                <option
+                                    v-for="item in kota"
+                                    :key="item.id"
+                                    :value="item.name"
+                                    >
+                                    {{item.name}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="relative">
+                            <span
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Alamat Lengkap</b>
+                            </span>
+                            <textarea
+                                required
+                                v-model="selectedData.alamat"
+                                placeholder="Masukkan alamat"
+                                name="alamat"
+                                id="alamat"
+                                cols="30"
+                                rows="10"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500 datepicker-input"
+                                >
+                            </textarea>
+                        </div>
+                    </div>
+                    <div class="space-y-4 sm:space-y-6">
+                        <div>
+                            <label
+                                for="cabor"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Cabang Olahraga</b>
+                            </label>
+                            <select
+                                v-model="selectedData.cabor_id"
+                                id="cabor"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih cabang olahraga</option>
+                                <option
+                                    v-for="item in cabor"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{ item.nama }}
+                                </option>
+                            </select>
+                        </div>
+                        <div>
+                            <label
+                                for="jenis-kelamin"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Jenis Kelamin</b>
+                            </label>
+                            <select
+                                v-model="selectedData.jenis_kelamin"
+                                id="jenis-kelamin"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih jenis kelamin</option>
+                                <option
+                                    v-for="item in jenisKelamin"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{ item.nama }}
+                                </option>
+                            </select>
+                        </div>
+                        <div>
+                            <label
+                                for="nik"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>NIK</b>
+                            </label>
+                            <input
+                                type="number"
+                                name="nik"
+                                id="nik"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.nik"
+                                placeholder="Masukkan NIK"
+                                required=""
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="nomor-kartu-keluarga"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Nomor Kartu Keluarga</b>
+                            </label>
+                            <input
+                                type="number"
+                                name="nomor_kartu_keluarga"
+                                id="nomor-kartu-keluarga"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.no_kk"
+                                placeholder="Masukkan Nomor Kartu Keluarga"
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="email"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Email</b>
+                            </label>
+                            <input
+                                type="email"
+                                id="email"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.email"
+                                placeholder="Masukkan email"
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="nomor-hp"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Nomor HP</b>
+                            </label>
+                            <input
+                                type="number"
+                                id="nomor-hp"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.nomor_hp"
+                                placeholder="Masukkan nomor HP"
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="Tempat Lahir"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Tempat Lahir</b>
+                            </label>
+                            <input
+                                type="text"
+                                id="tempat-lahir"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.tempat_lahir"
+                                placeholder="Masukkan tempat lahir"
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="tanggal-lahir"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Tanggal Lahir</b>
+                            </label>
+                            <input
+                                type="date"
+                                id="tanggal-lahir"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.tanggal_lahir"
+                                placeholder="Masukkan tanggal lahir"
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="status"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Status</b>
+                            </label>
+                            <select
+                                v-model="selectedData.status"
+                                id="status"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih status</option>
+                                <option
+                                    v-for="item in status"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{item.nama}}
+                                </option>
+                            </select>
+                        </div>
+                        <div>
+                            <label
+                                for="agama"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Agama</b>
+                            </label>
+                            <select
+                                v-model="selectedData.agama"
+                                id="agama"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih agama</option>
+                                <option
+                                    v-for="item in agama"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{item.nama}}
+                                </option>
+                            </select>
+                        </div>
+                        <div>
+                            <label
+                                for="pekerjaan"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Pekerjaan</b>
+                            </label>
+                            <select
+                                v-model="selectedData.pekerjaan"
+                                id="pekerjaan"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5
+                                dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih pekerjaan</option>
+                                <option
+                                    v-for="item in pekerjaan"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{item.nama}}
+                                </option>
+                            </select>
+                            <!-- <input
+                                type="text"
+                                id="pekerjaan"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.pekerjaan"
+                                placeholder="Masukkan pekerjaan"
+                                required=""
+                                /> -->
+                        </div>
+                        <div>
+                            <label
+                                for="tinggi"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Tinggi</b>
+                            </label>
+                            <input
+                                type="number"
+                                id="tinggi"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.tinggi"
+                                placeholder="Masukkan tinggi"
+                                />
+                        </div>
+                        <div>
+                            <label
+                                for="berat"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Berat</b>
+                            </label>
+                            <input
+                                type="number"
+                                id="berat"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.berat"
+                                placeholder="Masukkan berat"
+                                />
+                        </div>
+                        <!-- <div>
+                            <label
+                                for="kondisi-kesehatan"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Kondisi Kesehatan</b>
+                            </label>
+                            <input
+                                type="text"
+                                id="kondisi-kesehatan"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.kondisi_kesehatan"
+                                placeholder="Masukkan kondisi kesehatan"
+                                required=""
+                                />
+                        </div> -->
+                        <div>
+                            <label
+                                for="pendidikan-terakhir"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Pendidikan Terakhir</b>
+                            </label>
+                            <select
+                                v-model="selectedData.pendidikan_terakhir"
+                                id="pendidikan-terakhir"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500
+                                focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400
+                                dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih pendidikan terakhir</option>
+                                <option
+                                    v-for="item in ['SD', 'SMP', 'SMA', 'D3', 'S1', 'S2', 'S3', 'Lainnya']"
+                                    :key="item"
+                                    :value="item"
+                                    >
+                                    {{item}}
+                                </option>
+
+                            </select>
+                        </div>
+                        <div>
+                            <label
+                                for="golongan-darah"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                <b>Golongan Darah</b>
+                            </label>
+                            <select
+                                v-model="selectedData.golongan_darah"
+                                id="golongan-darah"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500
+                                focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400
+                                dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                >
+                                <option value="" disabled>Pilih golongan darah</option>
+                                <option
+                                    v-for="item in golonganDarah"
+                                    :key="item.id"
+                                    :value="item.id"
+                                    >
+                                    {{item.id}}
+                                </option>
+
+                            </select>
+                            <!-- <input
+                                type="text"
+                                id="golongan-darah"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                v-model="selectedData.golongan_darah"
+                                placeholder="Masukkan golongan darah"
+                                required=""
+                                /> -->
+                        </div>
+
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mt-6 sm:w-1/2">
+                    <div v-if="selectedData.nama !== '' && fotoSize <= 1000000 && fotoKTPSize <= 1000000" class="">
+                        <button
+                            type="submit"
+                            class="text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
+                            @click="editData(selectedData)"
+                            >
+                            Update data
+                        </button>
+                    </div>
+                    <div v-else class="">
+                        <button
+                            type="submit"
+                            class="text-white bg-gray-500 hover:bg-gray-400 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800 cursor-not-allowed"
+                            disabled
+                            >
+                            Update data
+                        </button>
+                    </div>
+                    
+                    <button
+                        v-if="$page.props.user.permissions.includes('coach.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                        type="button"
+                        class="text-red-600 inline-flex justify-center items-center hover:text-white border border-red-600 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
+                        @click="deleteModal(selectedData)"
+                        >
+                        <IconTrash class="w-4 h-4 mr-2 -ml-1" />
+                        Delete
+                    </button>
+                </div>
+            </form>
     </Layout>
 </template>
 <style scoped>

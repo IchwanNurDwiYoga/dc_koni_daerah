@@ -168,6 +168,7 @@ class PelatihController extends Controller
         $atlet = Atlet::where('pelatih_id', $pelatih->id)->with('cabor', 'profil')->get();
         $atlet2 = Atlet::with('cabor', 'profil');
         $prestasi = Prestasi::where('pelatih_id', $id)->with('event', 'cabor', 'nomor_pertandingan', 'fase')->get();
+        $cabor = Cabor::getByRoleCabor()->get();
 
         foreach($prestasi as $key){
             $key->athletes = Atlet::whereIn('id', $key->atlet_id)->with('profil', 'cabor')->get();
@@ -180,7 +181,8 @@ class PelatihController extends Controller
             'atlet' => $atlet,
             'diklat' => $diklat,
             'prestasi' => $prestasi,
-            'atlet2' => $atlet2
+            'atlet2' => $atlet2,
+            'cabor' => $cabor
         ]);
     }
 
@@ -318,7 +320,7 @@ class PelatihController extends Controller
             'cabor_id' => $request->data['cabor_id'],
         ]);
 
-        return to_route('coach')->with('success', 'Data berhasil diubah');
+        return redirect('/coach/detail/'.$id)->with('success', 'Data berhasil diubah');
     }
 
     /**
