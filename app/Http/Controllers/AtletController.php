@@ -217,7 +217,7 @@ class AtletController extends Controller
         // $pelatih = Pelatih::where('cabor_id', $atlet->cabor_id)->with('cabor', 'profil')->get();
         $pelatih = Pelatih::where('id', $atlet->pelatih_id)->with('cabor', 'profil')->get();
         $event = Event::orderBy('created_at', 'desc')->get();
-        $cabor = Cabor::orderBy('created_at', 'desc')->get();
+        $cabor = Cabor::getByRoleCabor()->orderBy('created_at', 'desc')->get();
         $nomorPertandingan = NomorPertandingan::orderBy('created_at', 'desc')->get();
         $fase = FasePertandingan::orderBy('created_at', 'desc')->get();
         $diklat = Diklat::where('peserta_id', $id)->where('status_peserta', 'ATLET')->get();
@@ -439,12 +439,13 @@ class AtletController extends Controller
         $foto_ktp = '';
 
         if ($request->data['is_photo_removed']) {
-            $image_path = public_path() . $atlet->profil->foto;
+            $image_path = storage_path() . $atlet->profil->foto;
             if (file_exists($image_path) && !is_dir($image_path)) {
                 unlink($image_path);
             }
             $image = $request->data['foto'];
             if ($image) {
+                return response()->json($image);
                 foreach ($image as $uploadedFile) {
                     $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
                     $destinationPath = storage_path('app/public/atlet');
