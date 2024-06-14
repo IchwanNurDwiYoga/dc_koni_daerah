@@ -6,10 +6,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 class PengurusKoni extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsActivity;
 
     protected $table = 'pengurus_koni';
 
@@ -27,6 +29,13 @@ class PengurusKoni extends Model
         'tanggal_akhir' => 'date:Y-m-d',
         'is_aktif' => 'boolean',
     ];
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+        ->logFillable(['*']);
+        // Chain fluent methods for configuration options
+    }
 
     public function profil(): BelongsTo
     {

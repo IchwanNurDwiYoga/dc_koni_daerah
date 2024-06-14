@@ -365,6 +365,19 @@
                             </div>
                             </Link>
                         </li>
+                        <li v-if="$page.props.user.permissions.includes('activityLog') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                            class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link href="/log-activities" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('activityLog'),
+                                    'hover:text-sky-600': !route().current('activityLog')
+                                }">
+                            <div class="w-max flex items-center px-3 gap-4">
+                                <IconRefreshAlert class="h-7 w-7" />
+                                <span class="group-hover:block hidden lg:block">Aktivitas User</span>
+                            </div>
+                            </Link>
+                        </li>
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <div @click="contactPerson()"
                                 class="w-max flex items-center px-3 gap-4 cursor-pointer bg-yellow-50 rounded-md">
@@ -412,7 +425,8 @@ import {
     IconBodyScan,
     IconClipboardHeart,
     IconReport,
-    IconBrandWhatsapp
+    IconBrandWhatsapp,
+    IconRefreshAlert
 } from '@tabler/icons-vue';
 
 export default {
@@ -445,7 +459,8 @@ export default {
     IconBodyScan,
     IconClipboardHeart,
         IconReport,
-        IconBrandWhatsapp
+        IconBrandWhatsapp,
+        IconRefreshAlert
 },
     data() {
         return {

@@ -33,6 +33,7 @@ class LoginController extends Controller
         ]);
 
         if (Auth::attempt($credentials)) {
+            activity()->causedBy(Auth::user())->log('User '.auth()->user()->name.' Melakukan Login');
             $request->session()->regenerate();
 
             return redirect()->intended();

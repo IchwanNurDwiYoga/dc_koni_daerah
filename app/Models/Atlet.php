@@ -7,10 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 class Atlet extends Model
 {
     use HasFactory;
+    use LogsActivity;
 
     protected $table = 'atlet';
 
@@ -23,6 +26,13 @@ class Atlet extends Model
         'kondisi_kesehatan',
         'is_aktif'
     ];
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+        ->logFillable(['*']);
+        // Chain fluent methods for configuration options
+    }
 
     public function cabor(): BelongsTo
     {

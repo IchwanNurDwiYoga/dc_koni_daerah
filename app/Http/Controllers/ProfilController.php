@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 use App\Models\Profil;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Inertia\Inertia;
+use Spatie\Activitylog\Models\Activity;
 
 class ProfilController extends Controller
 {

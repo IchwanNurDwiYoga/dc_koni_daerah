@@ -5,9 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 class Pembinaan extends Model
 {
+    use LogsActivity;
+
     protected $table = 'pembinaan';
 
     protected $fillable = [
@@ -20,6 +24,13 @@ class Pembinaan extends Model
     protected $appends = [
         'nominal_rupiah'
     ];
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+        ->logFillable(['*']);
+        // Chain fluent methods for configuration options
+    }
 
     protected function nominalRupiah(): Attribute{
         return new Attribute(

@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use Spatie\Activitylog\LogOptions;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 class NomorPertandingan extends Model
 {
+
+    use LogsActivity;
+
     protected $table = 'nomor_pertandingan';
 
     protected $fillable = [
@@ -21,6 +26,13 @@ class NomorPertandingan extends Model
         'PUTRI',
         'TERBUKA'
     ];
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+        ->logFillable(['*']);
+        // Chain fluent methods for configuration options
+    }
 
     public static function getGender(): array
     {
