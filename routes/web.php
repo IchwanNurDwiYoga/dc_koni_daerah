@@ -191,6 +191,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
 
     Route::get('/training', [DiklatController::class, 'show'])->name('training');
     Route::post('/training', [DiklatController::class, 'store'])->name('training.store');
+    Route::post('/training/atlet', [DiklatController::class, 'storeTrainingAtlet'])->name('training.storeAtlet');
     Route::put('/training/{id}', [DiklatController::class, 'update'])->name('training.update');
     Route::delete('/training/{id}', [DiklatController::class, 'destroy'])->name('training.destroy');
     Route::delete('/training', [DiklatController::class, 'destroySelected'])->name('training.destroySelected');

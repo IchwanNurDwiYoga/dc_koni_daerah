@@ -110,6 +110,84 @@ class DiklatController extends Controller
         return to_route('training')->with('success', 'Data berhasil ditambahkan');
     }
 
+    public function storeTrainingAtlet(Request $request)
+    {
+        if($request->foto === null){
+            $validator = Validator::make($request->all(), [
+                'kegiatan' => 'required',
+                'peserta_id' => 'required',
+                'status_peserta' => 'required',
+                'tanggal' => 'required',
+                'lokasi' => 'required',
+                'cabor' => 'required'
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'kegiatan' => 'required',
+                'peserta_id' => 'required',
+                'status_peserta' => 'required',
+                'tanggal' => 'required',
+                'lokasi' => 'required',
+                'foto' => 'required',
+                'fotoFile' => ['mimes:jpg,jpeg,svg,png,gif', 'max:1024'],
+                'cabor' => 'required'
+            ]);
+        }
+        
+        
+        if ($validator->fails()) {
+            return redirect('athlete/detail/'.$request->peserta_id)->with('error', $validator->errors()->first());
+        }
+        
+        $bukti='';
+        $buktiSertifikat = '';
+        if($request->foto !== null){
+            $file = $request->file('foto');
+            foreach($file as $uploadedFile){
+                $name = time().'.'.$uploadedFile->getClientOriginalExtension();
+                $destinationPath = public_path('/diklat/');
+                $uploadedFile->move($destinationPath, $name);
+                $bukti = $name;
+            }
+            $buktiSertifikat = 'diklat/'.$bukti;
+        }else{
+            $buktiSertifikat = null;
+        }
+
+        if($request->lokasi === 'baru'){
+            $lokasi_latihan = LokasiLatihan::create(['lokasi'=>$request->lokasi_baru]);
+            
+            Diklat::create([
+                'kegiatan' => $request->kegiatan,
+                'peserta_id' => $request->peserta_id,
+                'cabor_id' => $request->cabor,
+                'status_peserta' => $request->status_peserta, // 'ATLET', 'PELATIH', 'WASIT
+                'tanggal' => $request->tanggal,
+                'durasi' => $request->durasi,
+                'lokasi' => $lokasi_latihan->lokasi,
+                'keterangan' => $request->keterangan,
+                'satuan_durasi' => $request->satuan_durasi,
+                'bukti_sertifikat' => $buktiSertifikat
+            ]);
+            
+            return redirect('athlete/detail/'.$request->peserta_id)->with('success', 'Data berhasil ditambahkan');
+        }
+        
+        Diklat::create([
+            'kegiatan' => $request->kegiatan,
+            'peserta_id' => $request->peserta_id,
+            'cabor_id' => $request->cabor,
+            'status_peserta' => $request->status_peserta, // 'ATLET', 'PELATIH', 'WASIT
+            'tanggal' => $request->tanggal,
+            'durasi' => $request->durasi,
+            'lokasi' => $request->lokasi,
+            'keterangan' => $request->keterangan,
+            'satuan_durasi' => $request->satuan_durasi,
+            'bukti_sertifikat' => $buktiSertifikat
+        ]);
+        return redirect('athlete/detail/'.$request->peserta_id)->with('success', 'Data berhasil ditambahkan');
+    }
+
     /**
      * Display the specified resource.
      */

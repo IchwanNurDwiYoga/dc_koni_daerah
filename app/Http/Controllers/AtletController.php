@@ -14,6 +14,7 @@ use App\Models\Pembinaan;
 use Illuminate\Http\Request;
 use App\Models\AsesmenAwalMedis;
 use App\Models\FasePertandingan;
+use App\Models\LokasiLatihan;
 use App\Models\PemeriksaanFisik;
 use App\Models\NomorPertandingan;
 use Illuminate\Support\Facades\DB;
@@ -178,12 +179,11 @@ class AtletController extends Controller
         $pelatih = Pelatih::getByRoleCabor()
                     ->with('profil')
                     ->get();
-                    
 
         return Inertia::render('Athlete', [
             'data' => $atlet,
             'cabor' => $cabor,
-            'pelatih' => $pelatih
+            'pelatih' => $pelatih,
         ]);
     }
 
@@ -220,17 +220,11 @@ class AtletController extends Controller
         $cabor = Cabor::getByRoleCabor()->orderBy('created_at', 'desc')->get();
         $nomorPertandingan = NomorPertandingan::orderBy('created_at', 'desc')->get();
         $fase = FasePertandingan::orderBy('created_at', 'desc')->get();
-        $diklat = Diklat::where('peserta_id', $id)->where('status_peserta', 'ATLET')->get();
+        $diklat = Diklat::latest()->where('peserta_id', $id)->where('status_peserta', 'ATLET')->get();
         $lokasiDiklat = Diklat::where('peserta_id', $id)->where('status_peserta', 'ATLET')->orderBy('tanggal', 'desc')->first();
-        // $diklat = Diklat::where('atlet_id', $id)->with('atlet.profil')->get();
-
         $pemeriksaanFisik = PemeriksaanFisik::where('atlet_id', $id)->orderBy('created_at', 'desc')->with('agendaPemeriksaanFisik')->get();
-
-
         $pembinaan = $this->getTotalPembinaanPerTahun($id);
-
         $monitoring = $this->formatMonitoringData($this->getMedaliPerEvent($id));
-
         $mcu = ResumeMedisRawatJalan::join('pendaftaran_layanan', 'pendaftaran_layanan.pl_id', '=', 'medis_resume_medis_rj.rmrj_pl_id')
         ->join('medis_asesmen_awal_perawat', 'medis_asesmen_awal_perawat.maap_pl_id', '=', 'pendaftaran_layanan.pl_id')
         ->join('pendaftaran_registrasi', 'pendaftaran_registrasi.reg_kode', '=', 'pendaftaran_layanan.pl_reg_kode')
@@ -240,8 +234,8 @@ class AtletController extends Controller
         ->select('medis_asesmen_awal_perawat.maap_created_at', 'medis_resume_medis_rj.rmrj_id', 'medis_resume_medis_rj.rmrj_kesimpulan', 'pendaftaran_pasien.ps_nama')
         ->get();
 
-        $resume_medis = ResumeMedisRawatJalan::join('pendaftaran_layanan', 'pendaftaran_layanan.pl_id', '=', 'medis_resume_medis_rj.rmrj_pl_id')
-        ->get();
+        $lokasiLatihan = LokasiLatihan::all();
+
 
         return Inertia::render('AthleteDetail', [
             'data' => $atlet,
@@ -256,7 +250,9 @@ class AtletController extends Controller
             'diklat' => $diklat,
             'pemeriksaanFisik' => $pemeriksaanFisik,
             'lokasiDiklat' => $lokasiDiklat,
-            'mcu' => $mcu
+            'mcu' => $mcu,
+            'lokasiLatihan' => $lokasiLatihan
+
         ]);
     }
 
