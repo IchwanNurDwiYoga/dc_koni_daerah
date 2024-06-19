@@ -383,7 +383,7 @@
                                     <div 
                                         class="">
                                         <button
-                                            v-if="$page.props.user.permissions.includes('training.store') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                            v-if="$page.props.user.permissions.includes('training.storeAtlet') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                             @click="createModalDiklat(data)" type="button" id="create-product-button"
                                             class="flex items-center justify-center text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800">
                                             <IconPlus class="w-4 h-4 mr-1.5" />
@@ -692,6 +692,7 @@
                                         </div>
                                         <div 
                                             @click="createModalPembinaan(data)"
+                                            v-if="$page.props.user.permissions.includes('fund.storeAtlet') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                             class="flex flex-row items-center bg-sky-500 hover:bg-sky-400 rounded-lg px-4 py-2 cursor-pointer text-white font-semibold">
                                             <IconPlus class="w-5 mr-2"/>
                                             Tambah Dana Pembinaan
