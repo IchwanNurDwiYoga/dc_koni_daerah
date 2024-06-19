@@ -533,12 +533,29 @@
                                 >
                                 Foto
                             </span>
-                            <PhotoUploader
-                                id="upload-foto"
-                                @input="upFoto($event)"
-                                :isDestroyed="isDestroyed"
-                                >
-                            </PhotoUploader>
+                            <div @click="resetFotoSize" class="">
+                                <PhotoUploader
+                                    id="upload-foto"
+                                    @input="upFoto($event)"
+                                    :isDestroyed="isDestroyed"
+                                    >
+                                    <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                        <span class="font-semibold">
+                                            Klik untuk <i>upload</i> foto anda
+                                        </span>
+                                        atau '<i>drag and drop</i>'
+                                    </p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                                        SVG, PNG, JPG atau GIF (1024 Kb atau 1 MB)
+                                    </p>
+                                    <div
+                                        v-if="fotoSize > 1000000"
+                                        class="flex flex-row items-center justify-center pt-2">
+                                        <IconAlertTriangle class="text-red-700 mr-2"/>
+                                        <small class="text-red-700">File terlalu besar !</small>
+                                    </div>
+                                </PhotoUploader>
+                            </div>
                         </div>
                         <div class="mb-4">
                             <span
@@ -546,31 +563,49 @@
                                 >
                                 Foto KTP
                             </span>
-                            <PhotoUploader
-                                id="upload-foto-ktp"
-                                @input="upFotoKtp($event)"
-                                :isDestroyed="isDestroyed"
-                                >
-                                <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
-                                    <span class="font-semibold">
-                                        Klik untuk <i>upload</i> foto KTP anda
-                                    </span>
-                                    atau '<i>drag and drop</i>'
-                                </p>
-                                <p class="text-xs text-gray-500 dark:text-gray-400">
-                                    SVG, PNG, JPG atau GIF (MAX. 800x400px)
-                                </p>
-                            </PhotoUploader>
+                            <div @click="resetFotoKTPSize" class="">
+                                <PhotoUploader
+                                    id="upload-foto-ktp"
+                                    @input="upFotoKtp($event)"
+                                    :isDestroyed="isDestroyed"
+                                    >
+                                    <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                        <span class="font-semibold">
+                                            Klik untuk <i>upload</i> foto KTP anda
+                                        </span>
+                                        atau '<i>drag and drop</i>'
+                                    </p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                                        SVG, PNG, JPG atau GIF (MAX. 800x400px)
+                                    </p>
+                                    <div
+                                        v-if="fotoKTPSize > 1000000"
+                                        class="flex flex-row items-center justify-center pt-2">
+                                        <IconAlertTriangle class="text-red-700 mr-2"/>
+                                        <small class="text-red-700">File terlalu besar !</small>
+                                    </div>
+                                </PhotoUploader>
+                            </div>
                         </div>
                         <div
                             class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4"
                             >
-                            <button
-                                type="submit"
-                                class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
-                                >
-                                Simpan Data
-                            </button>
+                            <div v-if="form.nama != '' && fotoSize <= 1000000 && fotoKTPSize <= 1000000" class="">
+                                <button
+                                    type="submit"
+                                    class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
+                                    >
+                                    Simpan Data
+                                </button>
+                            </div>
+                            <div v-else class="">
+                                <button
+                                    disabled
+                                    class="w-full sm:w-auto justify-center text-white inline-flex bg-gray-500 hover:bg-gray-400 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-gray-500 dark:hover:bg-gray-400 dark:focus:ring-gray-500 cursor-not-allowed"
+                                    >
+                                    Simpan Data
+                                </button>
+                            </div>
                             <button
                                 type="button"
                                 class="w-full justify-center sm:w-auto text-gray-500 inline-flex items-center bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-primary-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600"
@@ -637,30 +672,44 @@
                                 <div
                                     class="relative p-2 bg-gray-100 rounded-lg justify-center align-items-center flex"
                                     >
-                    <div
-                        class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
-                        >
-                        <img :src="selectedData.foto_image" alt="Foto" />
-                    </div>
-
-                                    <!-- <img :src="selectedData.foto" alt="Foto KTP" class="" /> -->
-                                    <button
-                                        type="button"
-                                        @click="removeFoto(selectedData.id)"
-                                        class="absolute text-red-600 dark:text-red-500 hover:text-red-500 dark:hover:text-red-400 bottom-1 left-1"
-                                        >
-                                        <IconTrash class="w-5 h-5" />
-                                        <span class="sr-only">Hapus foto</span>
-                                    </button>
+                                <div
+                                    class="p-2 w-auto flex align-middle justify-center items-center bg-gray-100 rounded-lg"
+                                    >
+                                    <img :src="selectedData.foto_image" alt="Foto" />
+                                </div>
+                                <!-- <img :src="selectedData.foto" alt="Foto KTP" class="" /> -->
+                                <button
+                                    type="button"
+                                    @click="removeFoto(selectedData.id)"
+                                    class="absolute text-red-600 dark:text-red-500 hover:text-red-500 dark:hover:text-red-400 bottom-1 left-1"
+                                    >
+                                    <IconTrash class="w-5 h-5" />
+                                    <span class="sr-only">Hapus foto</span>
+                                </button>
                                 </div>
                             </div>
-                            <div v-else class="flex items-center justify-center w-full ">
+                            <div @click="resetFotoSize"  v-else class="flex items-center justify-center w-full ">
                                 <PhotoUploader
                                     class="w-full"
                                     id="edit-foto"
                                     @input="editFoto($event)"
-                                    :isDestroyed="isDestroyed"
-                                    />
+                                    :isDestroyed="isDestroyed">
+                                    <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                        <span class="font-semibold">
+                                            Klik untuk <i>upload</i> foto anda
+                                        </span>
+                                        atau '<i>drag and drop</i>'
+                                    </p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                                        SVG, PNG, JPG atau GIF (MAX. 800x400px)
+                                    </p>
+                                    <div
+                                        v-if="fotoSize > 1000000"
+                                        class="flex flex-row items-center justify-center pt-2">
+                                        <IconAlertTriangle class="text-red-700 mr-2"/>
+                                        <small class="text-red-700">File terlalu besar !</small>
+                                    </div>
+                                </PhotoUploader>
                             </div>
                         </div>
                         <div class="mb-4">
@@ -689,13 +738,28 @@
                                     </button>
                                 </div>
                             </div>
-                            <div v-else class="flex items-center justify-center w-full">
+                            <div @click="resetFotoKTPSize"  v-else class="flex items-center justify-center w-full">
                                 <PhotoUploader
                                     class="w-full"
                                     id="edit-foto-ktp"
                                     @input="editFotoKtp($event)"
-                                    :isDestroyed="isDestroyed"
-                                    />
+                                    :isDestroyed="isDestroyed">
+                                    <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                                        <span class="font-semibold">
+                                            Klik untuk <i>upload</i> foto KTP anda
+                                        </span>
+                                        atau '<i>drag and drop</i>'
+                                    </p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                                        SVG, PNG, JPG atau GIF (MAX. 800x400px)
+                                    </p>
+                                    <div
+                                        v-if="fotoKTPSize > 1000000"
+                                        class="flex flex-row items-center justify-center pt-2">
+                                        <IconAlertTriangle class="text-red-700 mr-2"/>
+                                        <small class="text-red-700">File terlalu besar !</small>
+                                    </div>
+                                </PhotoUploader>
                             </div>
                         </div>
                         <div class="relative">
@@ -791,13 +855,24 @@
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-4 mt-6 sm:w-1/2">
-                    <button
+                    <div v-if="selectedData.nama !== '' && fotoSize <= 1000000 && fotoKTPSize <= 1000000" class="">
+                        <button
                         type="submit"
                         class="text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
                         @click="editData(selectedData)"
                         >
                         Update data
                     </button>
+                    </div>
+                    <div v-else class="">
+                        <button
+                        disabled
+                        class="text-white bg-gray-500 hover:bg-gray-400 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-gray-500 dark:hover:bg-gray-400 dark:focus:ring-gray-300 cursor-not-allowed"
+                        @click="editData(selectedData)"
+                        >
+                        Update data
+                    </button>
+                    </div>
                     <button
                         type="button"
                         class="text-red-600 inline-flex justify-center items-center hover:text-white border border-red-600 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
@@ -1066,6 +1141,7 @@ import {
     IconTrash,
     IconX,
     IconMapPinFilled,
+    IconAlertTriangle,
 } from '@tabler/icons-vue';
 import PhotoUploader from './PhotoUploader.vue';
 import Pagination from './Pagination.vue';
@@ -1103,7 +1179,9 @@ const perPageItems = ref([5, 10, 25, 50 , 100])
 const isPhotoRemoved = ref(false)
 const isPhotoKtpRemoved = ref(false)
 const editedPhoto = ref(null)
+const editedPhotoFile = ref(null)
 const editedPhotoKtp = ref(null)
+const editedPhotoKtpFile = ref(null)
 let editedData = useForm({
     nama: '',
     alamat: '',
@@ -1219,7 +1297,9 @@ const form = reactive({
     nama: '',
     alamat: '',
     foto: '',
+    fotoFile: '',
     foto_ktp: '',
+    foto_ktpFile: '',
     jabatan: '',
     masa_bakti: '',
     nik: '',
@@ -1235,6 +1315,8 @@ const initDrawer = (targetEl) => {
         onShow: () => {
         },
         onHide: () => {
+            fotoSize.value = 0
+            fotoKTPSize.value = 0
         },
     })
     return drawer.value
@@ -1248,6 +1330,8 @@ const initModal = (targetEl) => {
         onShow: () => {
         },
         onHide: () => {
+            fotoSize.value = 0
+            fotoKTPSize.value = 0
         },
     })
     return modal.value
@@ -1319,34 +1403,62 @@ const closeDrawer = () => {
     drawer.value.hide()
 }
 
+const fotoSize = ref(0)
+const fotoKTPSize = ref(0)
+
+const resetFotoSize = ()=>{
+    fotoSize.value = 0
+    editedPhotoFile.value = null
+}
+
+const resetFotoKTPSize = ()=>{
+    fotoKTPSize.value = 0
+    editedPhotoKtpFile.value = null
+}
+
 const upFoto = (event) => {
     form.foto = event.value
+    form.fotoFile = event.value[0]
+    fotoSize.value = event.value[0].size
 }
 
 const upFotoKtp = (event) => {
     form.foto_ktp = event.value
+    form.foto_ktpFile = event.value[0]
+    fotoKTPSize.value = event.value[0].size
+    
 }
 
 const editFoto = (event) => {
     editedPhoto.value = event.value
+    editedPhotoFile.value = event.value[0]
+    fotoSize.value = event.value[0].size
 }
 
 const editFotoKtp = (event) => {
     editedPhotoKtp.value = event.value
+    editedPhotoKtpFile.value = event.value[0]
+    fotoKTPSize.value = event.value[0].size
 }
 
 const editData = () => {
     let foto = null
+    let fotoFile = null
     let foto_ktp = null
+    let foto_ktpFile = null
 
     !isPhotoRemoved.value ? foto = selectedData.value.foto : foto = editedPhoto.value
+    !isPhotoRemoved.value ? foto = selectedData.value.foto : fotoFile = editedPhotoFile.value
     !isPhotoKtpRemoved.value ? foto_ktp = selectedData.value.foto_ktp : foto_ktp =  editedPhotoKtp.value
+    !isPhotoKtpRemoved.value ? foto_ktp = selectedData.value.foto_ktp : foto_ktpFile =  editedPhotoKtpFile.value
 
     editedData = {
         nama: selectedData.value.nama,
         alamat: selectedData.value.alamat,
         foto: foto,
+        fotoFile: fotoFile,
         foto_ktp: foto_ktp,
+        foto_ktpFile: foto_ktpFile,
         jabatan: selectedData.value.jabatan,
         masa_bakti: selectedData.value.masa_bakti,
         nik: selectedData.value.nik,
@@ -1493,7 +1605,7 @@ const resetFilter = () => {
     checkboxes.forEach((checkbox) => {
         checkbox.checked = false
     })
-}
+};
 
 </script>
 

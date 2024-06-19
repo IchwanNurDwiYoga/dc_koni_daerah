@@ -33,18 +33,42 @@ class PengurusProvinsiCaborController extends Controller
      */
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'nama' => 'required',
-            'nik' => 'required | unique:profil,nik',
-            'cabor_id' => 'required'
-        ]);
-
+        if($request->foto !== null && $request->foto_ktp !== null){
+            $validator = Validator::make($request->all(), [
+                'nama' => 'required',
+                'nik' => 'required | unique:profil,nik',
+                'cabor_id' => 'required',
+                'fotoFile' => ['mimes:jpg,jpeg,svg,png,gif', 'max:1024'],
+                'foto_ktpFile' => ['mimes:jpg,jpeg,svg,png,gif', 'max:1024']
+            ]);
+        }else if($request->foto !== null){
+            $validator = Validator::make($request->all(), [
+                'nama' => 'required',
+                'nik' => 'required | unique:profil,nik',
+                'cabor_id' => 'required',
+                'fotoFile' => ['mimes:jpg,jpeg,svg,png,gif', 'max:1024'],
+            ]);
+        }else if($request->foto_ktp !== null){
+            $validator = Validator::make($request->all(), [
+                'nama' => 'required',
+                'nik' => 'required | unique:profil,nik',
+                'cabor_id' => 'required',
+                'foto_ktpFile' => ['mimes:jpg,jpeg,svg,png,gif', 'max:1024']
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'nama' => 'required',
+                'nik' => 'required | unique:profil,nik',
+                'cabor_id' => 'required'
+            ]);
+        }
+        
         $validator->getTranslator()->setLocale('id');
-
+        
         if ($validator->fails()) {
             return to_route('sports-admin')->with('error', $validator->errors()->first());
         }
-
+        
         $foto = '';
         $foto_ktp = '';
 
@@ -123,11 +147,35 @@ class PengurusProvinsiCaborController extends Controller
         $pengurusProvinsiCabor = PengurusProvinsiCabor::find($id);
         $profil = Profil::find($pengurusProvinsiCabor->profil_id);
 
-        $validator = Validator::make($request->all(), [
-            'data.nama' => 'required',
-            'data.nik' => 'required | unique:profil,nik,' . $profil->id,
-            'data.cabor_id' => 'required',
-        ]);
+        if($request->data['fotoFile'] !== null && $request->data['foto_ktpFile'] !== null){
+            $validator = Validator::make($request->all(), [
+                'data.nama' => 'required',
+                'data.nik' => 'required | unique:profil,nik,' . $profil->id,
+                'data.cabor_id' => 'required',
+                'data.fotoFile' => ['mimes:jpg,jpeg,png,svg,gi', 'max:1024'],
+                'data.foto_ktpFile' => ['mimes:jpg,jpeg,png,svg,gi', 'max:1024']
+            ]);
+        }else if($request->data['fotoFile'] !== null){
+            $validator = Validator::make($request->all(), [
+                'data.nama' => 'required',
+                'data.nik' => 'required | unique:profil,nik,' . $profil->id,
+                'data.cabor_id' => 'required',
+                'data.fotoFile' => ['mimes:jpg,jpeg,png,svg,gi', 'max:1024']
+            ]);
+        }else if($request->data['foto_ktpFile'] !== null){
+            $validator = Validator::make($request->all(), [
+                'data.nama' => 'required',
+                'data.nik' => 'required | unique:profil,nik,' . $profil->id,
+                'data.cabor_id' => 'required',
+                'data.foto_ktpFile' => ['mimes:jpg,jpeg,png,svg,gi', 'max:1024']
+            ]);
+        }else{
+            $validator = Validator::make($request->all(), [
+                'data.nama' => 'required',
+                'data.nik' => 'required | unique:profil,nik,' . $profil->id,
+                'data.cabor_id' => 'required',
+            ]);
+        }
 
         $validator->getTranslator()->setLocale('id');
 
