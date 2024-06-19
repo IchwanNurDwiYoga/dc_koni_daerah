@@ -199,6 +199,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
 
     Route::get('/fund', [PembinaanController::class, 'show'])->name('fund');
     Route::post('/fund', [PembinaanController::class, 'store'])->name('fund.store');
+    Route::post('/fund/atlet',[PembinaanController::class, 'storeFundAtlet'])->name('fund.storeAtlet');
     Route::put('/fund/{id}', [PembinaanController::class, 'update'])->name('fund.update');
     Route::delete('/fund/{id}', [PembinaanController::class, 'destroy'])->name('fund.destroy');
     Route::delete('/fund', [PembinaanController::class, 'destroySelected'])->name('fund.destroySelected');

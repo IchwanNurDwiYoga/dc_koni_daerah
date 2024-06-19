@@ -32,6 +32,28 @@ class PembinaanController extends Controller
     /**
      * Store a newly created resource in storage.
      */
+    public function storeFundAtlet(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'atlet_id' => 'required',
+            'cabor_id' => 'required',
+            'tahun' => 'required',
+            'nominal' => 'required',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect('/athlete/detail/'.$request->atlet_id)->with('error', $validator->errors()->first());
+        }
+
+        Pembinaan::create([
+            'atlet_id' => $request->atlet_id,
+            'cabor_id' => $request->cabor_id,
+            'tahun' => $request->tahun,
+            'nominal' => $request->nominal,
+        ]);
+
+        return redirect('/athlete/detail/'.$request->atlet_id)->with('success', 'Data berhasil ditambahkan');
+    }
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
