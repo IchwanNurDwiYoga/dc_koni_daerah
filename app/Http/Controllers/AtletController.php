@@ -46,37 +46,37 @@ class AtletController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->fotoFile === null && $request->foto_ktpFile === null){
+        if ($request->fotoFile === null && $request->foto_ktpFile === null) {
             $validator = Validator::make($request->all(), [
                 'nama' => 'required',
                 'nik' => 'required | unique:profil,nik',
                 'cabor_id' => 'required',
                 'alamat_domisili' => 'required'
             ]);
-        }else if($request->fotoFile !== null && $request->foto_ktpFile === null){
+        } else if ($request->fotoFile !== null && $request->foto_ktpFile === null) {
             $validator = Validator::make($request->all(), [
                 'nama' => 'required',
                 'nik' => 'required | unique:profil,nik',
                 'cabor_id' => 'required',
                 'alamat_domisili' => 'required',
-                'foto'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
+                'foto' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
             ]);
-        }else if($request->fotoFile === null && $request->foto_ktpFile !== null){
+        } else if ($request->fotoFile === null && $request->foto_ktpFile !== null) {
             $validator = Validator::make($request->all(), [
                 'nama' => 'required',
                 'nik' => 'required | unique:profil,nik',
                 'cabor_id' => 'required',
                 'alamat_domisili' => 'required',
-                'foto_ktp'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
+                'foto_ktp' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
             ]);
-        }else{
+        } else {
             $validator = Validator::make($request->all(), [
                 'nama' => 'required',
                 'nik' => 'required | unique:profil,nik',
                 'cabor_id' => 'required',
                 'alamat_domisili' => 'required',
-                'foto'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
-                'foto_ktp'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
+                'foto' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
+                'foto_ktp' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
             ]);
         }
 
@@ -89,8 +89,7 @@ class AtletController extends Controller
         $foto = '';
         $foto_ktp = '';
 
-        if ($request->foto )
-        {
+        if ($request->foto) {
             $image = $request->file('fotoFile');
             foreach ($image as $uploadedFile) {
                 $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
@@ -102,8 +101,7 @@ class AtletController extends Controller
             $foto = null;
         }
 
-        if ($request->foto_ktp )
-        {
+        if ($request->foto_ktp) {
             $image = $request->file('foto_ktpFile');
             foreach ($image as $uploadedFile) {
                 $name = time() + 1 . '.' . $uploadedFile->getClientOriginalExtension();
@@ -150,8 +148,8 @@ class AtletController extends Controller
 
         Atlet::create([
             'profil_id' => $profil->id,
-            'provinsi_latihan'=>$request->provinsi_latihan,
-            'kabupaten_latihan'=>$request->kabupaten_latihan,
+            'provinsi_latihan' => $request->provinsi_latihan,
+            'kabupaten_latihan' => $request->kabupaten_latihan,
             'kondisi_kesehatan' => $request->kondisi_kesehatan,
             'cabor_id' => $request->cabor_id,
             'pelatih_id' => $request->pelatih_id,
@@ -177,8 +175,8 @@ class AtletController extends Controller
             ->get();
 
         $pelatih = Pelatih::getByRoleCabor()
-                    ->with('profil')
-                    ->get();
+            ->with('profil')
+            ->get();
 
         return Inertia::render('Athlete', [
             'data' => $atlet,
@@ -191,7 +189,7 @@ class AtletController extends Controller
     {
         $query = $request->all();
 
-        $profil = Profil::orderBy('created_at', 'DESC')->where('nama', 'LIKE', '%' . $query['search']. '%')->get();
+        $profil = Profil::orderBy('created_at', 'DESC')->where('nama', 'LIKE', '%' . $query['search'] . '%')->get();
 
         $atlet = [];
 
@@ -209,7 +207,7 @@ class AtletController extends Controller
 
     public function showDetail($id)
     {
-        $atlet = Atlet::where('id', $id)->with('cabor','pelatih')->with('profil')->first();
+        $atlet = Atlet::where('id', $id)->with('cabor', 'pelatih')->with('profil')->first();
 
         $id = intval($id);
 
@@ -226,13 +224,13 @@ class AtletController extends Controller
         $pembinaan = $this->getTotalPembinaanPerTahun($id);
         $monitoring = $this->formatMonitoringData($this->getMedaliPerEvent($id));
         $mcu = ResumeMedisRawatJalan::join('pendaftaran_layanan', 'pendaftaran_layanan.pl_id', '=', 'medis_resume_medis_rj.rmrj_pl_id')
-        ->join('medis_asesmen_awal_perawat', 'medis_asesmen_awal_perawat.maap_pl_id', '=', 'pendaftaran_layanan.pl_id')
-        ->join('pendaftaran_registrasi', 'pendaftaran_registrasi.reg_kode', '=', 'pendaftaran_layanan.pl_reg_kode')
-        ->join('pendaftaran_pasien', 'pendaftaran_pasien.ps_kode', '=', 'pendaftaran_registrasi.reg_pasien_kode')
-        ->join('sdm_m_pegawai', 'sdm_m_pegawai.pgw_id', '=', 'medis_resume_medis_rj.rmrj_dokter_id')
-        ->where('ps_no_identitas', $atlet->profil->nik)
-        ->select('medis_asesmen_awal_perawat.maap_created_at', 'medis_resume_medis_rj.rmrj_id', 'medis_resume_medis_rj.rmrj_kesimpulan', 'pendaftaran_pasien.ps_nama')
-        ->get();
+            ->join('medis_asesmen_awal_perawat', 'medis_asesmen_awal_perawat.maap_pl_id', '=', 'pendaftaran_layanan.pl_id')
+            ->join('pendaftaran_registrasi', 'pendaftaran_registrasi.reg_kode', '=', 'pendaftaran_layanan.pl_reg_kode')
+            ->join('pendaftaran_pasien', 'pendaftaran_pasien.ps_kode', '=', 'pendaftaran_registrasi.reg_pasien_kode')
+            ->join('sdm_m_pegawai', 'sdm_m_pegawai.pgw_id', '=', 'medis_resume_medis_rj.rmrj_dokter_id')
+            ->where('ps_no_identitas', $atlet->profil->nik)
+            ->select('medis_asesmen_awal_perawat.maap_created_at', 'medis_resume_medis_rj.rmrj_id', 'medis_resume_medis_rj.rmrj_kesimpulan', 'pendaftaran_pasien.ps_nama')
+            ->get();
 
         $lokasiLatihan = LokasiLatihan::all();
 
@@ -391,46 +389,46 @@ class AtletController extends Controller
         $atlet = Atlet::find($id);
         $profil = Profil::find($atlet->profil_id);
 
-        if($request->data['fotoFile'] !== null && $request->data['foto_ktpFile'] !== null){
+        if ($request->data['fotoFile'] !== null && $request->data['foto_ktpFile'] !== null) {
             $validator = Validator::make($request->all(), [
                 'data.nama' => 'required',
                 'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
                 'data.cabor_id' => 'required',
                 'data.alamat_domisili' => 'required',
-                'data.fotoFile'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
-                'data.foto_ktpFile'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
+                'data.fotoFile' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
+                'data.foto_ktpFile' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
             ]);
-        }else if($request->data['foto_ktpFile']){
+        } else if ($request->data['foto_ktpFile']) {
             $validator = Validator::make($request->all(), [
                 'data.nama' => 'required',
                 'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
                 'data.cabor_id' => 'required',
                 'data.alamat_domisili' => 'required',
-                'data.foto_ktpFile'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
+                'data.foto_ktpFile' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
             ]);
-        }else if($request->data['fotoFile']){
+        } else if ($request->data['fotoFile']) {
             $validator = Validator::make($request->all(), [
                 'data.nama' => 'required',
                 'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
                 'data.cabor_id' => 'required',
                 'data.alamat_domisili' => 'required',
-                'data.fotoFile'=>['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
+                'data.fotoFile' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
             ]);
-        }else{
+        } else {
             $validator = Validator::make($request->all(), [
                 'data.nama' => 'required',
                 'data.nik' => 'required | unique:profil,nik,' . $profil->id . ',id',
                 'data.cabor_id' => 'required',
                 'data.alamat_domisili' => 'required'
-            ]);            
+            ]);
         }
-        
+
         $validator->getTranslator()->setLocale('id');
-        
+
         if ($validator->fails()) {
-            return redirect('athlete/detail/'.$id)->with('error', $validator->errors()->first());
+            return redirect('athlete/detail/' . $id)->with('error', $validator->errors()->first());
         }
-        
+
         $foto = '';
         $foto_ktp = '';
 
@@ -449,9 +447,8 @@ class AtletController extends Controller
                     $foto = 'atlet' . '/' . $name;
                 }
             } else {
-                $foto = null;
+                $foto = 'https://via.placeholder.com/150x200';
             }
-
         } else {
             $foto = $atlet->profil->foto;
         }
@@ -470,7 +467,7 @@ class AtletController extends Controller
                     $foto_ktp = 'atlet' . '/' . $name;
                 }
             } else {
-                $foto_ktp = null;
+                $foto_ktp = 'https://via.placeholder.com/150x200';
             }
         } else {
             $foto_ktp = $atlet->profil->foto_ktp;
@@ -510,18 +507,19 @@ class AtletController extends Controller
         ]);
 
         $atlet->update([
-            'provinsi_latihan'=>$request->data['provinsi_latihan'],
-            'kabupaten_latihan'=>$request->data['kabupaten_latihan'],
+            'provinsi_latihan' => $request->data['provinsi_latihan'],
+            'kabupaten_latihan' => $request->data['kabupaten_latihan'],
             'kondisi_kesehatan' => $request->data['kondisi_kesehatan'],
             'cabor_id' => $request->data['cabor_id'],
             'pelatih_id' => $request->data['pelatih_id'],
         ]);
 
 
-        return redirect('athlete/detail/'.$id)->with('success', 'Data berhasil diubah');
+        return redirect('athlete/detail/' . $id)->with('success', 'Data berhasil diubah');
     }
 
-    public function statusUpdate(Request $request, $id){
+    public function statusUpdate(Request $request, $id)
+    {
         $atlet = Atlet::find($id);
         $atlet->update([
             'is_aktif' => $request->data['is_aktif']
@@ -535,10 +533,10 @@ class AtletController extends Controller
     public function destroy($id)
     {
         $image = Atlet::find($id);
-        if($image->profil->foto !== null){
+        if ($image->profil->foto !== null) {
             $image_path = public_path() . $image->profil->foto;
         }
-        if($image->profil->foto_ktp !== null){
+        if ($image->profil->foto_ktp !== null) {
             $image_path_ktp = public_path() . $image->profil->foto_ktp;
         }
 
@@ -574,7 +572,6 @@ class AtletController extends Controller
             if (file_exists($image_path_ktp)) {
                 unlink($image_path_ktp);
             }
-
         }
 
         Atlet::whereIn('id', $ids)->delete();
