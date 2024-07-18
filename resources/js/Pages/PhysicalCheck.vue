@@ -747,7 +747,7 @@
                                     <td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex items-center space-x-4">
                                             <button
-                                                v-if="$page.props.user.permissions.includes('event.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                v-if="$page.props.user.permissions.includes('physicalCheck.updateLink') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                                 @click="updateDrawer(field)" id="btn-drawer-update" type="button"
                                                 aria-controls="drawer-update-product"
                                                 class="py-2 px-3 flex items-center text-sm font-medium text-center text-white bg-primary-700 rounded-lg hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
