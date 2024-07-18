@@ -48,7 +48,7 @@ Route::get('/login', [LoginController::class, 'login'])->name('login');
 Route::post('/login', [LoginController::class, 'authenticate']);
 Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
 
-Route::middleware(['auth', 'authorize.route'])->group(function(){
+Route::middleware(['auth', 'authorize.route'])->group(function () {
     Route::get('/', [HomeController::class, 'show'])->name('home');
     Route::get('/about', [AboutController::class, 'show'])->name('about');
 
@@ -67,23 +67,24 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/trunc/athlete', [AtletController::class, 'destroyAll'])->name('athlete.destroyAll');
     Route::get('/athlete/search/', [AtletController::class, 'search'])->name('athlete.search');
     Route::get('/athlete/detail/{id}', [AtletController::class, 'showDetail'])->name('athlete.showDetail');
-    Route::put('/athlete/status-update/{id}',[AtletController::class, 'statusUpdate'])->name('athlete.statusUpdate');
+    Route::put('/athlete/status-update/{id}', [AtletController::class, 'statusUpdate'])->name('athlete.statusUpdate');
 
-    Route::get('/physical-check',[PemeriksaanFisikController::class, 'show'])->name('physicalCheck');
-    Route::post('/physical-check',[PemeriksaanFisikController::class, 'store'])->name('physicalCheck.store');
-    Route::delete('/physical-check/{id}',[PemeriksaanFisikController::class, 'destroy'])->name('physicalCheck.destroy');
-    Route::get('/physical-check/download/{file}',[PemeriksaanFisikController::class, 'downloadFile'])->name('physicalCheck.download');
-    Route::post('/physical-check/add-link',[LinkLaporanPemeriksaanFisikController::class, 'create'])->name('physicalCheck.addLink');
-    Route::delete('/physical-check/delete-link/{id}',[LinkLaporanPemeriksaanFisikController::class, 'destroy'])->name('physicalCheck.deleteLink');
+    Route::get('/physical-check', [PemeriksaanFisikController::class, 'show'])->name('physicalCheck');
+    Route::post('/physical-check', [PemeriksaanFisikController::class, 'store'])->name('physicalCheck.store');
+    Route::delete('/physical-check/{id}', [PemeriksaanFisikController::class, 'destroy'])->name('physicalCheck.destroy');
+    Route::get('/physical-check/download/{file}', [PemeriksaanFisikController::class, 'downloadFile'])->name('physicalCheck.download');
+    Route::post('/physical-check/add-link', [LinkLaporanPemeriksaanFisikController::class, 'create'])->name('physicalCheck.addLink');
+    Route::put('/physical-check/update-link/{id}', [LinkLaporanPemeriksaanFisikController::class, 'update'])->name('physicalCheck.updateLink');
+    Route::delete('/physical-check/delete-link/{id}', [LinkLaporanPemeriksaanFisikController::class, 'destroy'])->name('physicalCheck.deleteLink');
 
-    Route::get('/jenis-event',[JenisEventController::class, 'show'])->name('jenisEvent');
-    Route::post('/jenis-event',[JenisEventController::class, 'store'])->name('jenisEvent.store');
+    Route::get('/jenis-event', [JenisEventController::class, 'show'])->name('jenisEvent');
+    Route::post('/jenis-event', [JenisEventController::class, 'store'])->name('jenisEvent.store');
     Route::put('/jenis-event/{id}', [JenisEventController::class, 'update'])->name('jenisEvent.update');
     Route::delete('/jenis-event/{id}', [JenisEventController::class, 'destroy'])->name('jenisEvent.destroy');
     Route::delete('/jenis-event', [JenisEventController::class, 'destroySelected'])->name('jenisEvent.destroySelected');
     Route::delete('/trunc/jenis-event', [JenisEventController::class, 'destroyAll'])->name('jenisEvent.destroyAll');
 
-    Route::get('/official',[OfficialController::class, 'show'])->name('official');
+    Route::get('/official', [OfficialController::class, 'show'])->name('official');
 
     Route::get('/event', [EventController::class, 'show'])->name('event');
     Route::post('/event', [EventController::class, 'store'])->name('event.store');
@@ -143,12 +144,12 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/trunc/sports', [CaborController::class, 'destroyAll'])->name('sports.destroyAll');
     Route::get('/sports/download/{file}', [CaborController::class, 'downloadFile'])->name('sports.download');
 
-    Route::get('/sports-participant',[CaborPesertaController::class, 'show'])->name('sportsParticipant');
-    Route::get('/sports-participant/{id}',[CaborPesertaController::class, 'sportDetail'])->name('sportsParticipant.detail');
-    Route::post('/sports-participant',[CaborPesertaController::class, 'store'])->name('sportsParticipant.store');
-    Route::delete('/sports-participant/{id}',[CaborPesertaController::class, 'destroy'])->name('sportsParticipant.destroy');
-    Route::delete('/sports-participant',[CaborPesertaController::class, 'destroySelected'])->name('sportsParticipant.destroySelected');
-    Route::delete('/trunc/sports-participant',[CaborPesertaController::class, 'destroyAll'])->name('sportsParticipant.destroyAll');
+    Route::get('/sports-participant', [CaborPesertaController::class, 'show'])->name('sportsParticipant');
+    Route::get('/sports-participant/{id}', [CaborPesertaController::class, 'sportDetail'])->name('sportsParticipant.detail');
+    Route::post('/sports-participant', [CaborPesertaController::class, 'store'])->name('sportsParticipant.store');
+    Route::delete('/sports-participant/{id}', [CaborPesertaController::class, 'destroy'])->name('sportsParticipant.destroy');
+    Route::delete('/sports-participant', [CaborPesertaController::class, 'destroySelected'])->name('sportsParticipant.destroySelected');
+    Route::delete('/trunc/sports-participant', [CaborPesertaController::class, 'destroyAll'])->name('sportsParticipant.destroyAll');
 
     Route::get('/achievement', [PrestasiController::class, 'show'])->name('achievement');
     Route::post('/achievement', [PrestasiController::class, 'store'])->name('achievement.store');
@@ -199,7 +200,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
 
     Route::get('/fund', [PembinaanController::class, 'show'])->name('fund');
     Route::post('/fund', [PembinaanController::class, 'store'])->name('fund.store');
-    Route::post('/fund/atlet',[PembinaanController::class, 'storeFundAtlet'])->name('fund.storeAtlet');
+    Route::post('/fund/atlet', [PembinaanController::class, 'storeFundAtlet'])->name('fund.storeAtlet');
     Route::put('/fund/{id}', [PembinaanController::class, 'update'])->name('fund.update');
     Route::delete('/fund/{id}', [PembinaanController::class, 'destroy'])->name('fund.destroy');
     Route::delete('/fund', [PembinaanController::class, 'destroySelected'])->name('fund.destroySelected');
@@ -215,11 +216,11 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/profile', [ProfilController::class, 'destroySelected'])->name('profile.destroySelected');
     Route::delete('/trunc/profile', [ProfilController::class, 'destroyAll'])->name('profile.destroyAll');
 
-    Route::get('/satlak',[SatlakController::class, 'show'])->name('satlak');
-    Route::post('/satlak',[SatlakController::class, 'store'])->name('satlak.store');
-    Route::delete('/satlak/{id}',[SatlakController::class, 'destroy'])->name('satlak.destroy');
-    Route::delete('/satlak',[SatlakController::class, 'destroySelected'])->name('satlak.destroySelected');
-    Route::delete('/trunc/satlak',[SatlakController::class, 'destroyAll'])->name('satlak.destroyAll');
+    Route::get('/satlak', [SatlakController::class, 'show'])->name('satlak');
+    Route::post('/satlak', [SatlakController::class, 'store'])->name('satlak.store');
+    Route::delete('/satlak/{id}', [SatlakController::class, 'destroy'])->name('satlak.destroy');
+    Route::delete('/satlak', [SatlakController::class, 'destroySelected'])->name('satlak.destroySelected');
+    Route::delete('/trunc/satlak', [SatlakController::class, 'destroyAll'])->name('satlak.destroyAll');
 
     Route::get('/users', [UserController::class, 'show'])->name('users');
     Route::post('/users', [UserController::class, 'store'])->name('users.store');
@@ -227,21 +228,21 @@ Route::middleware(['auth', 'authorize.route'])->group(function(){
     Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
     Route::delete('/users', [UserController::class, 'destroySelected'])->name('users.destroySelected');
 
-    Route::get('/getAsesmenAwalMedis/{nik}',[MediaclCheckUpController::class, 'getAsesmenAwalMedis'])->name('mcu.getAsesmenAwalMedis');
-    Route::get('/getMCUResult/{id}',[MediaclCheckUpController::class, 'getMCUResult'])->name('mcu.result');
+    Route::get('/getAsesmenAwalMedis/{nik}', [MediaclCheckUpController::class, 'getAsesmenAwalMedis'])->name('mcu.getAsesmenAwalMedis');
+    Route::get('/getMCUResult/{id}', [MediaclCheckUpController::class, 'getMCUResult'])->name('mcu.result');
 
-    Route::get('/mcu/atlet/{id}/blanko',[MedicalCheckUpController::class, 'getBlankoMCUAtlet'])->name('mcu.bankoAtlet');
+    Route::get('/mcu/atlet/{id}/blanko', [MedicalCheckUpController::class, 'getBlankoMCUAtlet'])->name('mcu.bankoAtlet');
 
-    Route::get('/laporan-kesehatan',[LaporanKesehatanController::class, 'index'])->name('laporan.kesehatan');
+    Route::get('/laporan-kesehatan', [LaporanKesehatanController::class, 'index'])->name('laporan.kesehatan');
 
-    Route::get('/log-activities',[LogActivityController::class, 'show'])->name('activityLog');
+    Route::get('/log-activities', [LogActivityController::class, 'show'])->name('activityLog');
 
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');
     Route::post('/role-permission/assign-permissoin2roles', [RolePermissionController::class, 'assignPermission2Roles'])->name('role-permission.assignPermission2Roles');
 });
 
-Route::middleware(['auth'])->prefix('secret')->name('secret.')->group(function (){
+Route::middleware(['auth'])->prefix('secret')->name('secret.')->group(function () {
     Route::get('/force-create', [RolePermissionController::class, 'forceCreate'])->name('forceCreate');
     Route::get('/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('assignUser2Roles');
     Route::get('/assign-permission2roles', [RolePermissionController::class, 'assignPermission2Roles'])->name('assignPermission2Roles');

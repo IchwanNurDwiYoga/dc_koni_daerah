@@ -54,9 +54,9 @@
                             data-dropdown-toggle="filterDropdown"
                             class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
                             type="button" :class="{
-                        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
-                        'disabled-link': filteredData.length == 0
-                    }">
+        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
+        'disabled-link': filteredData.length == 0
+    }">
                             <IconFilterFilled class="w-4 h-4 mr-1.5" />
                             Opsi filter
                             <IconChevronDown class="w-4 h-4 ml-1.5" />
@@ -97,7 +97,7 @@
                                                     class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500" />
                                                 <label for="apple"
                                                     class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-                                                    {{cab.cabor.nama}}
+                                                    {{ cab.cabor.nama }}
                                                 </label>
                                             </li>
                                         </ul>
@@ -110,9 +110,9 @@
                                 data-dropdown-toggle="perPageActionDropdown"
                                 class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 focus:z-10 focus:ring-4 focus:ring-gray-200"
                                 :class="{
-                                        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
-                                        'disabled-link': filteredData.length == 0
-                                    }" type="button">
+        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
+        'disabled-link': filteredData.length == 0
+    }" type="button">
                                 Tampilkan
                                 <IconChevronDown class="w-4 h-4 ml-1.5" />
                             </button>
@@ -124,7 +124,7 @@
                                         <a type="button" href="#"
                                             class=" block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                                             @click="showPage(perPageItem)">
-                                            {{perPageItem}} data per tabel
+                                            {{ perPageItem }} data per tabel
                                         </a>
                                     </li>
                                 </ul>
@@ -155,7 +155,7 @@
                                 <tr v-if="filteredData.length === 0">
                                     <td colspan="5" class="p-4 text-center">
                                         <span class="text-gray-400 dark:text-gray-300">
-                                            {{search ? 'Event tidak ditemukan' : 'Tidak ada data event'}}
+                                            {{ search ? 'Event tidak ditemukan' : 'Tidak ada data event' }}
                                         </span>
                                     </td>
                                 </tr>
@@ -164,33 +164,38 @@
                                     <th scope="row"
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex items-center mr-3">
-                                            {{field.agenda_pemeriksaan_fisik.nama_agenda}}
+                                            {{ field.agenda_pemeriksaan_fisik.nama_agenda }}
                                         </div>
                                     </th>
                                     <th scope="row"
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                        <div @click="athleteDetail(field)" class="flex items-center mr-3 cursor-pointer">
-                                            {{field.nama}}
+                                        <div @click="athleteDetail(field)"
+                                            class="flex items-center mr-3 cursor-pointer">
+                                            {{ field.nama }}
                                         </div>
                                     </th>
                                     <th scope="row"
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex items-center mr-3">
-                                            {{field.cabor.nama}}
+                                            {{ field.cabor.nama }}
                                         </div>
                                     </th>
                                     <td class="px-4 py-3">
-                                        <div v-if="field.file_pemeriksaan.trim() === '' " 
+                                        <div v-if="field.file_pemeriksaan.trim() === ''"
                                             class="shadow-lg rounded-lg flex flex-col items-center py-2 px-8 bg-amber-400 relative group cursor-not-allowed">
                                             <IconFileOff class="text-white font-extrabold " />
-                                            <div class="shadow-lg rounded-lg opacity-0 group-hover:opacity-100 duration-300 absolute inset-x-0 bottom-0 flex justify-center items-end text-sm bg-amber-400 text-amber-100 font-semibold">File Tidak Tersedia</div>
+                                            <div
+                                                class="shadow-lg rounded-lg opacity-0 group-hover:opacity-100 duration-300 absolute inset-x-0 bottom-0 flex justify-center items-end text-sm bg-amber-400 text-amber-100 font-semibold">
+                                                File Tidak Tersedia</div>
                                         </div>
-                                        <div v-else 
+                                        <div v-else
                                             v-if="$page.props.user.permissions.includes('physicalCheck.download') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                             @click="download(field)" type="button"
                                             class="shadow-lg rounded-lg flex flex-col items-center py-2 px-8 bg-blue-700 relative group cursor-pointer">
                                             <IconDownload class="text-white font-extrabold " />
-                                            <div class="shadow-lg rounded-lg opacity-0 group-hover:opacity-100 duration-300 absolute inset-x-0 bottom-0 flex justify-center items-end text-sm bg-blue-700 text-amber-100 font-semibold">Download File</div>
+                                            <div
+                                                class="shadow-lg rounded-lg opacity-0 group-hover:opacity-100 duration-300 absolute inset-x-0 bottom-0 flex justify-center items-end text-sm bg-blue-700 text-amber-100 font-semibold">
+                                                Download File</div>
                                         </div>
                                         <!-- <div
                                             v-else
@@ -203,16 +208,13 @@
                                     <td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex items-center space-x-4">
                                             <!-- <button
-                                        v-if="$page.props.user.permissions.includes('event.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                                        @click="updateDrawer(field)"
-                                        id="btn-drawer-update"
-                                        type="button"
-                                        aria-controls="drawer-update-product"
-                                        class="py-2 px-3 flex items-center text-sm font-medium text-center text-white bg-primary-700 rounded-lg hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
-                                        >
-                                        <IconEdit class="w-4 h-4 mr-2 -ml-0.5" />
-                                        Edit
-                                    </button> -->
+                                                v-if="$page.props.user.permissions.includes('event.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                @click="updateDrawer(field)" id="btn-drawer-update" type="button"
+                                                aria-controls="drawer-update-product"
+                                                class="py-2 px-3 flex items-center text-sm font-medium text-center text-white bg-primary-700 rounded-lg hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+                                                <IconEdit class="w-4 h-4 mr-2 -ml-0.5" />
+                                                Edit
+                                            </button> -->
                                             <!-- <button
                                         @click="eventDetail(field)"
                                         id="btn-drawer-preview"
@@ -241,13 +243,13 @@
                         <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
                             Menampilkan
                             <span class="font-semibold text-gray-900 dark:text-white">
-                                {{ filteredData.length?(currentPage - 1) * perPage + 1 : 0 }}
+                                {{ filteredData.length ? (currentPage - 1) * perPage + 1 : 0 }}
                                 -
                                 {{ filteredData.length ? (currentPage - 1) * perPage + filteredData.length : 0 }}
                             </span>
                             dari
                             <span class="font-semibold text-gray-900 dark:text-white">
-                                {{ search || caborArray.length ? totalFilteredData : data.length}}
+                                {{ search || caborArray.length ? totalFilteredData : data.length }}
                             </span>
                             data
                         </span>
@@ -307,7 +309,8 @@
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                         required>
                                         <option value="" disabled>
-                                            {{ agenda.length == 0 ? 'Belum Ada Agenda Pemeriksaan' : 'Pilih agenda pemeriksaan'}}
+                                            {{ agenda.length == 0 ? 'Belum Ada Agenda Pemeriksaan' :
+        'Pilih agenda pemeriksaan' }}
                                         </option>
                                         <option value="Agenda Baru">
                                             Tambah Agenda Pemeriksaan Baru
@@ -333,7 +336,7 @@
                                     <button :disabled="form.agenda == ''" id="dropdownSearchButton"
                                         data-dropdown-toggle="dropdownSearch2" data-dropdown-placement="bottom"
                                         class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        :class="{'disabled-link': form.agenda == ''}" type="button">
+                                        :class="{ 'disabled-link': form.agenda == '' }" type="button">
                                         {{ form.cabor == '' ? 'Pilih cabor' : caborNama }}
                                         <IconChevronDown class="w-4 h-4 ml-1.5" />
                                     </button>
@@ -380,7 +383,8 @@
                                     <button :disabled="form.agenda == '' || form.cabor == ''" id="dropdownSearchButton"
                                         data-dropdown-toggle="dropdownSearch3" data-dropdown-placement="bottom"
                                         class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        :class="{'disabled-link': form.agenda == '' || form.cabor == ''}" type="button">
+                                        :class="{ 'disabled-link': form.agenda == '' || form.cabor == '' }"
+                                        type="button">
                                         {{ form.atlet == '' ? 'Pilih atlet' : atletNama }}
                                         <IconChevronDown class="w-4 h-4 ml-1.5" />
                                     </button>
@@ -432,9 +436,11 @@
                                             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                             required>
                                             <option value="" disabled>
-                                                {{ levelKondisiFisik.length > 0 ? 'Pilih Kelas Kondisi Fisik' : 'Belum Ada Kelas Kondisi Fisik' }}
+                                                {{ levelKondisiFisik.length > 0 ? 'Pilih Kelas Kondisi Fisik' :
+        'Belum Ada Kelas Kondisi Fisik' }}
                                             </option>
-                                            <option v-for="item in levelKondisiFisik" :key="item.id" :value="item.level">
+                                            <option v-for="item in levelKondisiFisik" :key="item.id"
+                                                :value="item.level">
                                                 {{ item.level }}
                                             </option>
                                         </select>
@@ -442,25 +448,43 @@
                                     <div class="grid grid-cols-2 gap-3">
                                         <div class="text-center mt-2 bg-gray-100 p-2 rounded-lg">
                                             <p><b>Definisi Kelas</b></p>
-                                            <p v-if="form.level_fisik === 'OMEGA'" >Atlet puncak dengan kondisi fisik optimal, kinerja tinggi, dan menjadi pemimpin dalam olahraga.</p>
-                                            <p v-if="form.level_fisik === 'ALPHA'" > Atlet dengan kondisi fisik yang sangat baik, memiliki kinerja tinggi dalam olahraga.</p>
-                                            <p v-if="form.level_fisik === 'BETA'" >Atlet dengan kondisi fisik yang baik, namun perlu perbaikan di beberapa area.</p>
-                                            <p v-if="form.level_fisik === 'DELTA'" >Atlet dengan kondisi fisik yang cukup, tetapi memerlukan perbaikan signifikan untuk bersaing.</p>
-                                            <p v-if="form.level_fisik === 'EPSILON'" >Atlet dengan kondisi fisik yang cukup, namun masih dalam tahap pengembangan.</p>
-                                            <p v-if="form.level_fisik === 'THETA'" >Atlet dengan kondisi fisik yang sedang, memerlukan banyak peningkatan untuk bersaing.</p>
-                                            <p v-if="form.level_fisik === 'ZETA'" > Atlet dengan kondisi fisik yang rendah, memerlukan perhatian medis dan pelatihan intensif.</p>
-                                            <p v-else >Pilih kelas</p>
+                                            <p v-if="form.level_fisik === 'OMEGA'">Atlet puncak dengan kondisi fisik
+                                                optimal, kinerja tinggi, dan menjadi pemimpin dalam olahraga.</p>
+                                            <p v-if="form.level_fisik === 'ALPHA'"> Atlet dengan kondisi fisik yang
+                                                sangat baik, memiliki kinerja tinggi dalam olahraga.</p>
+                                            <p v-if="form.level_fisik === 'BETA'">Atlet dengan kondisi fisik yang baik,
+                                                namun perlu perbaikan di beberapa area.</p>
+                                            <p v-if="form.level_fisik === 'DELTA'">Atlet dengan kondisi fisik yang
+                                                cukup, tetapi memerlukan perbaikan signifikan untuk bersaing.</p>
+                                            <p v-if="form.level_fisik === 'EPSILON'">Atlet dengan kondisi fisik yang
+                                                cukup, namun masih dalam tahap pengembangan.</p>
+                                            <p v-if="form.level_fisik === 'THETA'">Atlet dengan kondisi fisik yang
+                                                sedang, memerlukan banyak peningkatan untuk bersaing.</p>
+                                            <p v-if="form.level_fisik === 'ZETA'"> Atlet dengan kondisi fisik yang
+                                                rendah, memerlukan perhatian medis dan pelatihan intensif.</p>
+                                            <p v-else>Pilih kelas</p>
                                         </div>
                                         <div class="text-center mt-2 bg-gray-100 p-2 rounded-lg">
                                             <p><b>Deskripsi Kelas</b></p>
-                                            <p v-if="form.level_fisik === 'OMEGA'" >Mereka adalah teladan kebugaran dan kesehatan, memberikan standar tinggi dalam performa.</p>
-                                            <p v-if="form.level_fisik === 'ALPHA'" >Mereka adalah pemain yang terampil dan berpengalaman, memberikan kontribusi yang signifikan dalam kompetisi.</p>
-                                            <p v-if="form.level_fisik === 'BETA'" >Mereka mampu menghasilkan performa yang solid tetapi memerlukan fokus tambahan untuk meningkatkan potensi mereka.</p>
-                                            <p v-if="form.level_fisik === 'DELTA'" >Memiliki potensi kompetitif tetapi perlu upaya tambahan untuk mengatasi batasan fisik.</p>
-                                            <p v-if="form.level_fisik === 'EPSILON'" >Mereka mungkin belum mencapai potensi penuh mereka dan membutuhkan waktu dan latihan tambahan untuk mencapai performa yang optimal.</p>
-                                            <p v-if="form.level_fisik === 'THETA'" >Memiliki kemampuan tetapi memerlukan pengembangan lebih lanjut dalam berbagai aspek olahraga.</p>
-                                            <p v-if="form.level_fisik === 'ZETA'" >Menghadapi tantangan serius dalam kondisi fisik, memerlukan intervensi medis dan pelatihan khusus untuk memperbaiki kesehatan dan kinerja.</p>
-                                            <p v-else >Pilih kelas</p>
+                                            <p v-if="form.level_fisik === 'OMEGA'">Mereka adalah teladan kebugaran dan
+                                                kesehatan, memberikan standar tinggi dalam performa.</p>
+                                            <p v-if="form.level_fisik === 'ALPHA'">Mereka adalah pemain yang terampil
+                                                dan berpengalaman, memberikan kontribusi yang signifikan dalam
+                                                kompetisi.</p>
+                                            <p v-if="form.level_fisik === 'BETA'">Mereka mampu menghasilkan performa
+                                                yang solid tetapi memerlukan fokus tambahan untuk meningkatkan potensi
+                                                mereka.</p>
+                                            <p v-if="form.level_fisik === 'DELTA'">Memiliki potensi kompetitif tetapi
+                                                perlu upaya tambahan untuk mengatasi batasan fisik.</p>
+                                            <p v-if="form.level_fisik === 'EPSILON'">Mereka mungkin belum mencapai
+                                                potensi penuh mereka dan membutuhkan waktu dan latihan tambahan untuk
+                                                mencapai performa yang optimal.</p>
+                                            <p v-if="form.level_fisik === 'THETA'">Memiliki kemampuan tetapi memerlukan
+                                                pengembangan lebih lanjut dalam berbagai aspek olahraga.</p>
+                                            <p v-if="form.level_fisik === 'ZETA'">Menghadapi tantangan serius dalam
+                                                kondisi fisik, memerlukan intervensi medis dan pelatihan khusus untuk
+                                                memperbaiki kesehatan dan kinerja.</p>
+                                            <p v-else>Pilih kelas</p>
                                         </div>
                                     </div>
                                 </div>
@@ -512,7 +536,7 @@
                         <div class="p-6 text-center">
                             <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" />
                             <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
-                                Apakah anda yakin menghapus data pemeriksaan fisik {{selectedData.nama}}?
+                                Apakah anda yakin menghapus data pemeriksaan fisik {{ selectedData.nama }}?
                             </h3>
                             <button @click="deleteData(selectedData.id)" type="button"
                                 class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
@@ -549,8 +573,8 @@
                                     <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                                         <IconSearch class="w-5 h-5 text-gray-400" />
                                     </div>
-                                    <input type="text" id="simple-search" placeholder="Cari Agenda Pemeriksaan Fisik" v-model="searchLaporan"
-                                        required=""
+                                    <input type="text" id="simple-search" placeholder="Cari Agenda Pemeriksaan Fisik"
+                                        v-model="searchLaporan" required=""
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" />
                                 </div>
                             </form>
@@ -579,9 +603,9 @@
                             data-dropdown-toggle="filterDropdown"
                             class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
                             type="button" :class="{
-                        'hover:bg-gray-100 hover:text-primary-700': filteredDataLaporan.length != 0,
-                        'disabled-link': filteredDataLaporan.length == 0
-                    }">
+        'hover:bg-gray-100 hover:text-primary-700': filteredDataLaporan.length != 0,
+        'disabled-link': filteredDataLaporan.length == 0
+    }">
                             <IconFilterFilled class="w-4 h-4 mr-1.5" />
                             Opsi filter
                             <IconChevronDown class="w-4 h-4 ml-1.5" />
@@ -622,7 +646,7 @@
                                                     class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500" />
                                                 <label for="apple"
                                                     class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-                                                    {{cab.cabor.nama}}
+                                                    {{ cab.cabor.nama }}
                                                 </label>
                                             </li>
                                         </ul>
@@ -635,9 +659,9 @@
                                 data-dropdown-toggle="perPageActionDropdownLaporan"
                                 class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 focus:z-10 focus:ring-4 focus:ring-gray-200"
                                 :class="{
-                                        'hover:bg-gray-100 hover:text-primary-700': filteredDataLaporan.length != 0,
-                                        'disabled-link': filteredDataLaporan.length == 0
-                                    }" type="button">
+        'hover:bg-gray-100 hover:text-primary-700': filteredDataLaporan.length != 0,
+        'disabled-link': filteredDataLaporan.length == 0
+    }" type="button">
                                 Tampilkan
                                 <IconChevronDown class="w-4 h-4 ml-1.5" />
                             </button>
@@ -649,7 +673,7 @@
                                         <a type="button" href="#"
                                             class=" block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                                             @click="showPageLaporan(perPageItem)">
-                                            {{perPageItem}} data per tabel
+                                            {{ perPageItem }} data per tabel
                                         </a>
                                     </li>
                                 </ul>
@@ -679,60 +703,57 @@
                                 <tr v-if="filteredDataLaporan.length === 0">
                                     <td colspan="5" class="p-4 text-center">
                                         <span class="text-gray-400 dark:text-gray-300">
-                                            {{searchLaporan ? 'Event tidak ditemukan' : 'Tidak ada data event'}}
+                                            {{ searchLaporan ? 'Event tidak ditemukan' : 'Tidak ada data event' }}
                                         </span>
                                     </td>
                                 </tr>
-                                <tr v-else
-                                    v-for="field in filteredDataLaporan" :key="field.llpf_id"
+                                <tr v-else v-for="field in filteredDataLaporan" :key="field.llpf_id"
                                     class="border-b dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700">
                                     <th scope="row"
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex items-center mr-3">
-                                            {{field.agenda_pemeriksaan_fisik.nama_agenda}}
+                                            {{ field.agenda_pemeriksaan_fisik.nama_agenda }}
                                         </div>
                                     </th>
                                     <th scope="row"
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex flex-col items-start mr-3">
                                             <div class="">
-                                                {{field.cabor.nama}}
+                                                {{ field.cabor.nama }}
                                             </div>
                                             <div class="">
                                                 <small>
-                                                    Gender Atlet: {{field.gender_atlet_cabor}}
+                                                    Gender Atlet: {{ field.gender_atlet_cabor }}
                                                 </small>
                                             </div>
                                             <div class="">
                                                 <small>
-                                                Nomor pertandingan: {{field.nomor_pertandingan !== null ? field.nomor_pertandingan.nomor : '-'}}
+                                                    Nomor pertandingan: {{ field.nomor_pertandingan !== null ?
+        field.nomor_pertandingan.nomor : '-' }}
                                                 </small>
                                             </div>
                                         </div>
                                     </th>
                                     <td class="px-4 py-3">
-                                        <div 
-                                        v-if="$page.props.user.permissions.includes('physicalCheck.download') || $page.props.auth.user.email === 'admin@koniriau.org'"                                        
+                                        <div v-if="$page.props.user.permissions.includes('physicalCheck.download') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                             @click="downloadLink(field)" type="button"
-                                            class="shadow-lg rounded-lg flex flex-col items-center py-2 px-8 bg-sky-300 relative group cursor-pointer"
-                                            >
+                                            class="shadow-lg rounded-lg flex flex-col items-center py-2 px-8 bg-sky-300 relative group cursor-pointer">
                                             <IconBrandGoogleDrive class="text-white font-extrabold" />
-                                            <div class="shadow-lg rounded-lg opacity-0 group-hover:opacity-100 duration-300 absolute inset-x-0 bottom-0 flex justify-center items-end text-sm bg-sky-500 text-amber-100 font-semibold">Lihat File</div>
+                                            <div
+                                                class="shadow-lg rounded-lg opacity-0 group-hover:opacity-100 duration-300 absolute inset-x-0 bottom-0 flex justify-center items-end text-sm bg-sky-500 text-amber-100 font-semibold">
+                                                Lihat File</div>
                                         </div>
                                     </td>
                                     <td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex items-center space-x-4">
-                                            <!-- <button
-                                        v-if="$page.props.user.permissions.includes('event.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                                        @click="updateDrawer(field)"
-                                        id="btn-drawer-update"
-                                        type="button"
-                                        aria-controls="drawer-update-product"
-                                        class="py-2 px-3 flex items-center text-sm font-medium text-center text-white bg-primary-700 rounded-lg hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
-                                        >
-                                        <IconEdit class="w-4 h-4 mr-2 -ml-0.5" />
-                                        Edit
-                                    </button> -->
+                                            <button
+                                                v-if="$page.props.user.permissions.includes('event.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                @click="updateDrawer(field)" id="btn-drawer-update" type="button"
+                                                aria-controls="drawer-update-product"
+                                                class="py-2 px-3 flex items-center text-sm font-medium text-center text-white bg-primary-700 rounded-lg hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+                                                <IconEdit class="w-4 h-4 mr-2 -ml-0.5" />
+                                                Edit
+                                            </button>
                                             <!-- <button
                                         @click="eventDetail(field)"
                                         id="btn-drawer-preview"
@@ -761,18 +782,19 @@
                         <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
                             Menampilkan
                             <span class="font-semibold text-gray-900 dark:text-white">
-                                {{ filteredDataLaporan.length?(currentPageLaporan - 1) * perPageLaporan + 1 : 0 }}
+                                {{ filteredDataLaporan.length ? (currentPageLaporan - 1) * perPageLaporan + 1 : 0 }}
                                 -
-                                {{ filteredDataLaporan.length ? (currentPageLaporan - 1) * perPageLaporan + filteredDataLaporan.length : 0 }}
+                                {{ filteredDataLaporan.length ? (currentPageLaporan - 1) * perPageLaporan +
+        filteredDataLaporan.length : 0 }}
                             </span>
                             dari
                             <span class="font-semibold text-gray-900 dark:text-white">
-                                {{ search || caborArray.length ? totalFilteredDataLaporan : link_laporan.length}}
+                                {{ search || caborArray.length ? totalFilteredDataLaporan : link_laporan.length }}
                             </span>
                             data
                         </span>
-                        <Pagination :totalPages="totalPagesLaporan" :perPage="perPageLaporan" :currentPage="currentPageLaporan"
-                            @pageChanged="onPageChangedLaporan" />
+                        <Pagination :totalPages="totalPagesLaporan" :perPage="perPageLaporan"
+                            :currentPage="currentPageLaporan" @pageChanged="onPageChangedLaporan" />
                     </nav>
                 </div>
             </div>
@@ -829,7 +851,8 @@
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                         required>
                                         <option value="" disabled>
-                                            {{ agenda.length == 0 ? 'Belum Ada Agenda Pemeriksaan' : 'Pilih agenda pemeriksaan'}}
+                                            {{ agenda.length == 0 ? 'Belum Ada Agenda Pemeriksaan' :
+        'Pilih agenda pemeriksaan' }}
                                         </option>
                                         <option value="Agenda Baru">
                                             Tambah Agenda Pemeriksaan Baru
@@ -843,45 +866,54 @@
                                     <label for="agendaBaru"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Tambah
                                         Agenda Pemeriksaan Baru</label>
-                                    <input type="text" v-model="formLaporan.agenda_baru" name="agendaBaru" id="agendaBaru"
+                                    <input type="text" v-model="formLaporan.agenda_baru" name="agendaBaru"
+                                        id="agendaBaru"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                         placeholder="Masukkan Nama Agenda">
                                 </div>
                                 <div>
-                                    <label
-                                        for="event"
-                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                        >
+                                    <label for="event"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                         Pilih Event
                                     </label>
-                                    <button id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch1" data-dropdown-placement="bottom"
-                                        class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" type="button">
-                                        {{formLaporan.event == '' ? 'Pilih event' : eventNama}}
+                                    <button id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch1"
+                                        data-dropdown-placement="bottom"
+                                        class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        type="button">
+                                        {{ formLaporan.event == '' ? 'Pilih event' : eventNama }}
                                         <IconChevronDown class="w-4 h-4 ml-1.5" />
                                     </button>
                                     <!-- Dropdown menu -->
-                                    <div id="dropdownSearch1" class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                                    <div id="dropdownSearch1"
+                                        class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
                                         <div class="p-3">
                                             <label for="input-group-search" class="sr-only">Cari</label>
                                             <div class="relative">
-                                                <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
-                                                <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
-                                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
-                                                </svg>
+                                                <div
+                                                    class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                                    <svg class="w-4 h-4 text-gray-500 dark:text-gray-400"
+                                                        aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                                        fill="none" viewBox="0 0 20 20">
+                                                        <path stroke="currentColor" stroke-linecap="round"
+                                                            stroke-linejoin="round" stroke-width="2"
+                                                            d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                                                    </svg>
+                                                </div>
+                                                <input v-model="cariEvent" type="text" id="input-group-search"
+                                                    class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                                    placeholder="Cari event">
                                             </div>
-                                            <input v-model="cariEvent" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari event">
                                         </div>
-                                    </div>
-                                        <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
+                                        <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200"
+                                            aria-labelledby="dropdownSearchButton">
                                             <li v-for="item in filteredEvent">
-                                            <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
-                                                <button
-                                                @click="changeEvent($event, item)"
-                                                class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300"
-                                                    >
-                                                    {{item.nama}}
-                                                </button>
-                                            </div>
+                                                <div
+                                                    class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                                    <button @click="changeEvent($event, item)"
+                                                        class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">
+                                                        {{ item.nama }}
+                                                    </button>
+                                                </div>
                                             </li>
                                         </ul>
                                     </div>
@@ -894,7 +926,7 @@
                                     <button :disabled="formLaporan.agenda == ''" id="dropdownSearchButton"
                                         data-dropdown-toggle="dropdownSearchCabor" data-dropdown-placement="bottom"
                                         class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        :class="{'disabled-link': formLaporan.agenda == ''}" type="button">
+                                        :class="{ 'disabled-link': formLaporan.agenda == '' }" type="button">
                                         {{ formLaporan.cabor == '' ? 'Pilih cabor' : caborNama }}
                                         <IconChevronDown class="w-4 h-4 ml-1.5" />
                                     </button>
@@ -935,80 +967,52 @@
                                 </div>
                                 <div>
                                     <div class="flex justify-between">
-                                        <label
-                                        for="nomor-pertandingan"
-                                        class="mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                        >
-                                        Pilih Nomor Pertandingan
-                                    </label>
-                                    <label
-                                        for="nomor-pertandingan"
-                                        class="mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                        >
-                                    </label>
+                                        <label for="nomor-pertandingan"
+                                            class="mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                            Pilih Nomor Pertandingan
+                                        </label>
+                                        <label for="nomor-pertandingan"
+                                            class="mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                        </label>
                                     </div>
-                                    <select
-                                        :disabled="formLaporan.cabor == '' || formLaporan.event == ''"
-                                        v-model="formLaporan.nomor_pertandingan"
-                                        id="nomor_pertandingan"
-                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        >
+                                    <select :disabled="formLaporan.cabor == '' || formLaporan.event == ''"
+                                        v-model="formLaporan.nomor_pertandingan" id="nomor_pertandingan"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                         <option value="" disabled>
-                                            {{ nomorPertandingan.length == 0 ? 'Nomor pertandingan tidak tersedia' : 'Pilih nomor pertandingan'}}
+                                            {{ nomorPertandingan.length == 0 ? 'Nomor pertandingan tidak tersedia' :
+        'Pilih nomor pertandingan' }}
                                         </option>
                                         <option value="baru">
                                             Tambah Nomor Pertandingan
                                         </option>
-                                        <option
-                                            v-for="item in nomorPertandingan"
-                                            :key="item.id"
-                                            :value="item.id"
-                                            >
-                                            {{item.nomor }} - {{item.gender}}
+                                        <option v-for="item in nomorPertandingan" :key="item.id" :value="item.id">
+                                            {{ item.nomor }} - {{ item.gender }}
                                         </option>
                                     </select>
                                 </div>
-                                <div
-                                    v-if="formLaporan.nomor_pertandingan === 'baru'"
-                                    >
+                                <div v-if="formLaporan.nomor_pertandingan === 'baru'">
                                     <div class="flex justify-start">
-                                        <label
-                                        for="nomor-pertandingan"
-                                        class="mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                        >
-                                        Nomor Pertandingan Baru
-                                    </label>
+                                        <label for="nomor-pertandingan"
+                                            class="mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                            Nomor Pertandingan Baru
+                                        </label>
                                     </div>
-                                    <input
-                                        type="text"
-                                        v-model="formLaporan.nomor_pertandingan_baru"
-                                        name="nomor"
+                                    <input type="text" v-model="formLaporan.nomor_pertandingan_baru" name="nomor"
                                         id="nomor"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        placeholder="Masukkan nomor pertandingan"
-                                        />
+                                        placeholder="Masukkan nomor pertandingan" />
                                 </div>
-                                <div
-                                    v-if="formLaporan.nomor_pertandingan === 'baru'"
-                                    >
-                                    <label
-                                        for="gender"
-                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                        >
+                                <div v-if="formLaporan.nomor_pertandingan === 'baru'">
+                                    <label for="gender"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                         Pilih sports gender
                                     </label>
-                                    <select
-                                        v-model="formLaporan.gender"
-                                        id="gender"
-                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        >
+                                    <select v-model="formLaporan.gender" id="gender"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                         <option value="" disabled>Pilih sport gender</option>
-                                        <option
-                                            v-for="item in ['PUTRA', 'PUTRI', 'TERBUKA', 'CAMPURAN']"
-                                            :key="item"
-                                            :value="item"
-                                            >
-                                            {{item}}
+                                        <option v-for="item in ['PUTRA', 'PUTRI', 'TERBUKA', 'CAMPURAN']" :key="item"
+                                            :value="item">
+                                            {{ item }}
                                         </option>
                                     </select>
                                 </div>
@@ -1017,10 +1021,12 @@
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                         Pilih Gender Atlet
                                     </label>
-                                    <button :disabled="formLaporan.agenda == '' || formLaporan.cabor == ''" id="dropdownSearchButton"
-                                        data-dropdown-toggle="dropdownSearchGender" data-dropdown-placement="bottom"
+                                    <button :disabled="formLaporan.agenda == '' || formLaporan.cabor == ''"
+                                        id="dropdownSearchButton" data-dropdown-toggle="dropdownSearchGender"
+                                        data-dropdown-placement="bottom"
                                         class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        :class="{'disabled-link': formLaporan.agenda == '' || formLaporan.cabor == ''}" type="button">
+                                        :class="{ 'disabled-link': formLaporan.agenda == '' || formLaporan.cabor == '' }"
+                                        type="button">
                                         {{ formLaporan.gender_atlet == '' ? 'Pilih Gender' : genderAtlets }}
                                         <IconChevronDown class="w-4 h-4 ml-1.5" />
                                     </button>
@@ -1048,9 +1054,96 @@
                                     <label for="linkLaporan"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Tambah
                                         Link Laporan</label>
-                                    <input type="text" v-model="formLaporan.link_laporan" name="linkLaporan" id="agendaBaru"
+                                    <input type="text" v-model="formLaporan.link_laporan" name="linkLaporan"
+                                        id="agendaBaru"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                         placeholder="Masukkan Nama Agenda">
+                                </div>
+                            </div>
+                            <div class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
+                                <button type="submit"
+                                    class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+                                    Simpan Data
+                                </button>
+                                <button type="button"
+                                    class="w-full justify-center sm:w-auto text-gray-500 inline-flex items-center bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-primary-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600"
+                                    @click="closeModal()">
+                                    <IconX class="w-4 h-4 mr-2 -ml-1" />
+                                    Discard
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Update modal Laporan-->
+            <div id="modal-update-product" tabindex="-1" aria-hidden="true"
+                class="hidden mt-4 overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] md:h-full">
+                <div class="relative w-full max-w-3xl h-full md:h-full">
+                    <!-- Modal content -->
+                    <div class="relative p-4 bg-white rounded-lg shadow dark:bg-gray-800 sm:p-5">
+                        <!-- Modal header -->
+                        <div
+                            class="flex justify-between items-center pb-4 mb-4 rounded-t border-b sm:mb-5 dark:border-gray-600">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                                Tambah Laporan Pemeriksaan Fisik Atlet
+                            </h3>
+                            <button @click="closeModal" type="button"
+                                class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white">
+                                <IconX class="w-5 h-5" />
+                                <span class="sr-only">Close modal</span>
+                            </button>
+                        </div>
+                        <!-- Modal body -->
+                        <form @submit.prevent="editDataLaporan">
+                            <div class="">
+                                <div>
+                                    <label for="agendaBaru"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                        Agenda Pemeriksaan Fisik</label>
+                                    <input type="text" v-model="selectedData.agenda" name="nomor" id="nomor"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        disabled />
+                                </div>
+                                <div>
+                                    <label for="cabor"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                        Cabor
+                                    </label>
+                                    <input type="text" v-model="selectedData.cabor" name="nomor" id="nomor"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        disabled />
+                                </div>
+                                <div>
+                                    <div class="flex justify-start">
+                                        <label for="nomor-pertandingan"
+                                            class="mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                            Nomor Pertandingan
+                                        </label>
+                                    </div>
+                                    <input type="text" v-model="selectedData.nomor" name="nomor" id="nomor"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        disabled />
+                                </div>
+                                <div>
+                                    <label for="gender"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                        Gender Atlet
+                                    </label>
+                                    <input type="text" v-model="selectedData.gender_atlet_cabor" name="linkLaporan"
+                                        id="gender"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        disabled>
+                                </div>
+                                <div class="my-2">
+                                    <label for="linkLaporan"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                        Link Laporan</label>
+                                    <input type="text" v-model="selectedData.link_laporan" name="linkLaporan"
+                                        id="linkLaporan"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        placeholder="Link Laporan">
                                 </div>
                             </div>
                             <div class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
@@ -1082,7 +1175,10 @@
                         <div class="p-6 text-center">
                             <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" />
                             <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
-                                Apakah anda yakin menghapus link pemeriksaan fisik cabor <b>{{selectedDataLaporanNamaCabor}}</b> <br> dengan gender atlet <b>{{selectedDataLaporanGender}}</b> <br> diagenda <b>{{selectedDataLaporanNamaAgendaPemeriksaanFisik}}</b>?
+                                Apakah anda yakin menghapus link pemeriksaan fisik cabor
+                                <b>{{ selectedDataLaporanNamaCabor }}</b> <br> dengan gender atlet
+                                <b>{{selectedDataLaporanGender}}</b> <br> diagenda
+                                <b>{{selectedDataLaporanNamaAgendaPemeriksaanFisik}}</b>?
                             </h3>
                             <button @click="deleteDataLaporan(selectedDataLaporan.llpf_id)" type="button"
                                 class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
@@ -1102,7 +1198,7 @@
 
             <!-- monev create -->
             <!-- monev create end -->
-            
+
             <!-- monev delete -->
             <!-- monev delete end -->
         </div>
@@ -1112,7 +1208,7 @@
 import { Drawer, initFlowbite, Modal } from 'flowbite'
 import { watch, ref, reactive, computed, onMounted } from 'vue'
 import Layout from '../Layouts/App.vue'
-import { Head, router, Link } from '@inertiajs/vue3'
+import { Head, router, Link, useForm } from '@inertiajs/vue3'
 import axios from 'axios';
 import {
     IconInfoCircle,
@@ -1157,7 +1253,7 @@ const props = defineProps({
         type: Array,
         required: true
     },
-    event:Array
+    event: Array
 });
 
 onMounted(() => {
@@ -1189,14 +1285,17 @@ const isDocumentRemoved = ref(false)
 const selectedAtlet = ref([])
 const selectedCabor = ref([])
 const isAllCaborShowed = ref(false)
+let editedData = useForm({
+    link_laporan: ''
+})
 
 const initModal = (targetEl) => {
     isDestroyed.value = false
     modal.value = new Modal(targetEl, {
         backdropClass: 'bg-gray-900 bg-opacity-50',
         closable: false,
-        onShow: () => {},
-        onHide: () => {}
+        onShow: () => { },
+        onHide: () => { }
     })
     return modal.value
 }
@@ -1220,7 +1319,7 @@ const filteredData = computed(() => {
             return caborArray.value.includes(item.cabor.nama) && item.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
-    }else {
+    } else {
         data = props.data
     }
     return data.slice(start, end)
@@ -1229,7 +1328,7 @@ const filteredData = computed(() => {
 const totalPages = computed(() => {
     if (search.value || caborArray.value.length > 0) {
         return Math.ceil(totalFilteredData.value / perPage.value)
-    }else {
+    } else {
         return Math.ceil(props.data.length / perPage.value)
     }
 })
@@ -1254,7 +1353,7 @@ const form = reactive({
     atlet: '',
     pemeriksaanFisik: '',
     file: '',
-    level_fisik:''
+    level_fisik: ''
 })
 
 const createModal = () => {
@@ -1283,7 +1382,7 @@ const changeCabor = (event, item) => {
     form.cabor = item.cabor_id
     caborNama.value = item.cabor.nama
     form.atlet = ''
-    
+
     // remove all checked checkbox-atlet
     const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
     checkboxes.forEach((checkbox) => {
@@ -1330,7 +1429,7 @@ const upPemeriksaanFisik = (event) => {
     form.file = event.value
 }
 
-function submitData(){
+function submitData() {
     router.post('/physical-check', form,
         {
             onSuccess: () => {
@@ -1343,7 +1442,7 @@ function submitData(){
     )
 }
 
-const deleteModal = (field) =>{
+const deleteModal = (field) => {
     selectedData.value = Object.assign({}, field)
     const targetEl = document.querySelector('#delete-modal')
     const modal = initModal(targetEl)
@@ -1374,9 +1473,9 @@ const athleteDetail = (field) => {
 }
 
 const filterByCabor = (namaCabor) => {
-    if(!caborArray.value.includes(namaCabor)){
+    if (!caborArray.value.includes(namaCabor)) {
         caborArray.value.push(namaCabor)
-    }else{
+    } else {
         const index = caborArray.value.indexOf(namaCabor)
         if (index > -1) {
             caborArray.value.splice(index, 1)
@@ -1399,13 +1498,13 @@ const filteredEvent = computed(() => {
 })
 
 const levelKondisiFisik = [
-    {id:1, level:'OMEGA'},
-    {id:2, level:'ALPHA'},
-    {id:3, level:'BETA'},
-    {id:4, level:'DELTA'},
-    {id:5, level:'EPSILON'},
-    {id:6, level:'THETA'},
-    {id:7, level:'ZETA'},
+    { id: 1, level: 'OMEGA' },
+    { id: 2, level: 'ALPHA' },
+    { id: 3, level: 'BETA' },
+    { id: 4, level: 'DELTA' },
+    { id: 5, level: 'EPSILON' },
+    { id: 6, level: 'THETA' },
+    { id: 7, level: 'ZETA' },
 ];
 
 // Laporan
@@ -1440,7 +1539,7 @@ const filteredDataLaporan = computed(() => {
             return caborArray.value.includes(item.cabor.nama) && item.agenda_pemeriksaan_fisik.nama_agenda.toLowerCase().includes(searchLaporan.value.toLowerCase())
         })
         totalFilteredDataLaporan.value = data.length
-    }else {
+    } else {
         data = props.link_laporan
     }
     return data.slice(start, end)
@@ -1486,7 +1585,7 @@ const formLaporan = reactive({
     link_laporan: '',
     event: '',
     nomor_pertandingan: '',
-    nomor_pertandingan_baru: '',  
+    nomor_pertandingan_baru: '',
 });
 
 const genderAtlet = [
@@ -1579,5 +1678,45 @@ const changeEvent = (event, item) => {
     dropdown.classList.remove('show')
     dropdown.classList.add('hidden')
 };
+
+const updateDrawer = (field) => {
+
+    selectedData.value = Object.assign({}, field)
+    selectedData.value.cabor_id = field.cabor.id
+    selectedData.value.agenda = field.agenda_pemeriksaan_fisik.nama_agenda
+    selectedData.value.nomor = field.nomor_pertandingan?.nomor
+    selectedData.value.cabor = field.cabor.nama
+
+    console.log(field);
+
+    const targetEl = document.querySelector('#modal-update-product')
+    const drawer = initModal(targetEl)
+    drawer.show()
+}
+
+const editDataLaporan = () => {
+
+
+    editedData = {
+        link_laporan: selectedData.value.link_laporan
+    }
+
+    router.post(`/physical-check/update-link/${selectedData.value.llpf_id}`,
+        {
+            _method: 'PUT',
+            data: editedData,
+        },
+        {
+            onSuccess: () => {
+                closeModal()
+            },
+            onError: (e) => {
+                console.log(e)
+            }
+        }
+    )
+}
+
+
 
 </script>
