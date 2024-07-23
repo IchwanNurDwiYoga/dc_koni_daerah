@@ -30,6 +30,7 @@ use App\Http\Controllers\MedicalCheckUpController;
 use App\Http\Controllers\OfficialController;
 use App\Http\Controllers\PemeriksaanFisikController;
 use App\Http\Controllers\PesertaEventController;
+use App\Http\Controllers\RekapDataAtletPelatihCaborController;
 use App\Http\Controllers\SatlakController;
 use Illuminate\Support\Facades\Route;
 
@@ -236,6 +237,8 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
     Route::get('/laporan-kesehatan', [LaporanKesehatanController::class, 'index'])->name('laporan.kesehatan');
 
     Route::get('/log-activities', [LogActivityController::class, 'show'])->name('activityLog');
+
+    Route::get('/rekap-cabor', [RekapDataAtletPelatihCaborController::class, 'index'])->name('rekapDataCabor');
 
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');

@@ -16,8 +16,8 @@
                         <li class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link href="/" method="GET" class="block py-3 w-[52px] group-hover:w-full  lg:w-full"
                                 :class="{
-                                'selected': route().current('home'),
-                                'hover:text-sky-600': !route().current('home')
+                                    'selected': route().current('home'),
+                                    'hover:text-sky-600': !route().current('home')
                                 }">
                             <div class="w-max flex items-center px-3 gap-4">
                                 <IconHome class="h-7 w-7" />
@@ -25,7 +25,7 @@
                             </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('about')  || $page.props.auth.user.email === 'admin@koniriau.org'"
+                        <li v-if="$page.props.user.permissions.includes('about') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link href="/about" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
                                 :class="{
@@ -38,7 +38,7 @@
                             </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('admin')  ||$page.props.auth.user.email === 'admin@koniriau.org'"
+                        <li v-if="$page.props.user.permissions.includes('admin') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link href="/admin" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
                                 :class="{
@@ -51,7 +51,7 @@
                             </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('sports')  || $page.props.auth.user.email === 'admin@koniriau.org'"
+                        <li v-if="$page.props.user.permissions.includes('sports') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link href="/sports" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
                                 :class="{
@@ -244,7 +244,7 @@
                             </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('coach')  || $page.props.auth.user.email === 'admin@koniriau.org'"
+                        <li v-if="$page.props.user.permissions.includes('coach') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link href="/coach" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
                                 :class="{
@@ -297,48 +297,65 @@
                             </Link>
                         </li>
                         <li aria-controls="dropdown-example" data-collapse-toggle="dropdown-example"
-                            class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <div class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                                :class="{
-                                    'selected': route().current('physicalCheck') || route().current('laporan.kesehatan'),
-                                    'hover:text-sky-600': !route().current('physicalCheck') || !route().current('laporan.kesehatan') 
+                            class="w-max space-y-4 group-hover:w-full lg:w-full cursor-pointer">
+                            <div class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
+                                    'selected': route().current('physicalCheck') || route().current('laporan.kesehatan') || route().current('rekapDataCabor'),
+                                    'hover:text-sky-600': !route().current('physicalCheck') || !route().current('laporan.kesehatan') || !route().current('rekapDataCabor')
                                 }">
-                            <div class="w-max flex items-center px-3 gap-4" >
-                                <IconReport class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Laporan</span>
-                                <svg sidebar-toggle-item class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
-                            </div>
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconReport class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Laporan</span>
+                                    <svg sidebar-toggle-item class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd"
+                                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                            clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
                             </div>
                         </li>
                         <ul v-if="$page.props.user.permissions.includes('physicalCheck') || $page.props.user.permissions.includes('laporan.kesehatan') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             id="dropdown-example" class="hidden py-2 space-y-2">
-					        <li v-if="$page.props.user.permissions.includes('physicalCheck') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                            <li v-if="$page.props.user.permissions.includes('physicalCheck') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                 class="w-max space-y-4 group-hover:w-full lg:w-full">
                                 <Link href="/physical-check" method="GET"
                                     class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
-                                        'selected': route().current('physicalCheck'),
-                                        'hover:text-sky-600': !route().current('physicalCheck')
-                                    }">
+                                    'selected': route().current('physicalCheck'),
+                                    'hover:text-sky-600': !route().current('physicalCheck')
+                                }">
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconBodyScan class="h-7 w-7" />
                                     <span class="group-hover:block hidden lg:block">Pemeriksaan Fisik</span>
                                 </div>
                                 </Link>
                             </li>
-					    	<li v-if="$page.props.user.permissions.includes('laporan.kesehatan') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                            <li v-if="$page.props.user.permissions.includes('laporan.kesehatan') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                 class="w-max space-y-4 group-hover:w-full lg:w-full">
                                 <Link href="/laporan-kesehatan" method="GET"
                                     class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
-                                        'selected': route().current('laporan.kesehatan'),
-                                        'hover:text-sky-600': !route().current('laporan.kesehatan')
-                                    }">
+                                    'selected': route().current('laporan.kesehatan'),
+                                    'hover:text-sky-600': !route().current('laporan.kesehatan')
+                                }">
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconClipboardHeart class="h-7 w-7" />
                                     <span class="group-hover:block hidden lg:block">Kesehatan</span>
                                 </div>
                                 </Link>
                             </li>
-					    </ul>
+                            <li v-if="$page.props.user.permissions.includes('rekapDataCabor') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="w-max space-y-4 group-hover:w-full lg:w-full">
+                                <Link href="/rekap-cabor" method="GET"
+                                    class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
+                                    'selected': route().current('rekapDataCabor'),
+                                    'hover:text-sky-600': !route().current('rekapDataCabor')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconFileText class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Rekap Data Cabor</span>
+                                </div>
+                                </Link>
+                            </li>
+                        </ul>
                         <li v-if="$page.props.user.permissions.includes('users') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link href="/users" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
@@ -367,8 +384,8 @@
                         </li>
                         <li v-if="$page.props.user.permissions.includes('activityLog') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/log-activities" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                                :class="{
+                            <Link href="/log-activities" method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
                                     'selected': route().current('activityLog'),
                                     'hover:text-sky-600': !route().current('activityLog')
                                 }">
@@ -398,14 +415,14 @@
 
 <script>
 import { Link } from '@inertiajs/vue3';
-import {IconBusinessplan, IconUserCircle} from '@tabler/icons-vue';
-import {IconUser} from '@tabler/icons-vue';
-import {IconBrandOauth} from '@tabler/icons-vue';
+import { IconBusinessplan, IconUserCircle } from '@tabler/icons-vue';
+import { IconUser } from '@tabler/icons-vue';
+import { IconBrandOauth } from '@tabler/icons-vue';
 import { IconCertificate } from '@tabler/icons-vue';
 import { IconFriends } from '@tabler/icons-vue';
-import {IconLayersSubtract} from '@tabler/icons-vue';
-import {IconTrafficCone} from '@tabler/icons-vue';
-import {IconCategory} from '@tabler/icons-vue';
+import { IconLayersSubtract } from '@tabler/icons-vue';
+import { IconTrafficCone } from '@tabler/icons-vue';
+import { IconCategory } from '@tabler/icons-vue';
 import {
     IconBuildingWarehouse,
     IconHome,
@@ -426,42 +443,44 @@ import {
     IconClipboardHeart,
     IconReport,
     IconBrandWhatsapp,
-    IconRefreshAlert
+    IconRefreshAlert,
+    IconFileText
 } from '@tabler/icons-vue';
 
 export default {
     name: "Sidebar",
     components: {
-    Link,
-    IconHome,
-    IconListNumbers,
-    IconUserPentagon,
-    IconUsersGroup,
-    IconOlympics,
-    IconRun,
-    IconMeeple,
-    IconUsers,
-    IconBuildingEstate,
-    IconCalendarEvent,
-    IconBuildingWarehouse,
-    IconAward,
-    IconCategory,
-    IconTrafficCone,
-    IconBusinessplan,
-    IconLayersSubtract,
-    IconUser,
-    IconBrandOauth,
-    IconUserCircle,
-    IconFriends,
-    IconReportMedical,
-    IconCertificate,
-    IconReportAnalytics,
-    IconBodyScan,
-    IconClipboardHeart,
+        Link,
+        IconHome,
+        IconListNumbers,
+        IconUserPentagon,
+        IconUsersGroup,
+        IconOlympics,
+        IconRun,
+        IconMeeple,
+        IconUsers,
+        IconBuildingEstate,
+        IconCalendarEvent,
+        IconBuildingWarehouse,
+        IconAward,
+        IconCategory,
+        IconTrafficCone,
+        IconBusinessplan,
+        IconLayersSubtract,
+        IconUser,
+        IconBrandOauth,
+        IconUserCircle,
+        IconFriends,
+        IconReportMedical,
+        IconCertificate,
+        IconReportAnalytics,
+        IconBodyScan,
+        IconClipboardHeart,
         IconReport,
         IconBrandWhatsapp,
-        IconRefreshAlert
-},
+        IconRefreshAlert,
+        IconFileText
+    },
     data() {
         return {
         };
@@ -480,6 +499,6 @@ export default {
 
 <style>
 .selected {
-   @apply bg-gradient-to-r from-sky-600 to-cyan-400  hover:bg-gradient-to-r hover:from-cyan-400 hover:to-sky-600 text-white;
+    @apply bg-gradient-to-r from-sky-600 to-cyan-400 hover:bg-gradient-to-r hover:from-cyan-400 hover:to-sky-600 text-white;
 }
 </style>
