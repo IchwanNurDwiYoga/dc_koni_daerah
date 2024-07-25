@@ -39,19 +39,31 @@
                                             {{ field.nama_cabor }}
                                         </span>
                                     </td>
-                                    <td class="px-4 py-3">
+                                    <td v-if="field.atlet <= 5">
+                                        <div
+                                            class="mr-2 text-xl font-medium px-2 py-0.5 rounded text-center text-red-700">
+                                            {{ field.atlet < 10 ? '0' + field.atlet : field.atlet }} <sub>
+                                                <small>Orang</small></sub>
+                                        </div>
+                                    </td>
+                                    <td v-else class="px-4 py-3">
                                         <div class="mr-2 text-xl font-medium px-2 py-0.5 rounded text-center">
                                             {{ field.atlet < 10 ? '0' + field.atlet : field.atlet }} <sub>
                                                 <small>Orang</small></sub>
                                         </div>
                                     </td>
-                                    <td class="px-4 py-3">
-                                        <!-- <span class="flex flex-row text-xs "> -->
+                                    <td v-if="field.pelatih <= 5">
+                                        <div
+                                            class="mr-2 text-xl font-medium px-2 py-0.5 rounded text-center text-red-700">
+                                            {{ field.pelatih < 10 ? '0' + field.pelatih : field.pelatih }} <sub>
+                                                <small>Orang</small></sub>
+                                        </div>
+                                    </td>
+                                    <td v-else class="px-4 py-3">
                                         <div class="mr-2 text-xl font-medium px-2 py-0.5 rounded text-center">
                                             {{ field.pelatih < 10 ? '0' + field.pelatih : field.pelatih }} <sub>
                                                 <small>Orang</small></sub>
                                         </div>
-                                        <!-- </span> -->
                                     </td>
                                 </tr>
                             </tbody>
