@@ -18,6 +18,7 @@ class Profil extends Model
     protected $table = 'profil';
 
     const AGE_FORMAT = '%y TAHUN, %m BULAN, %d HARI';
+    const FORMAT_USIA = '%y';
 
     protected $fillable = [
         'nama',
@@ -64,7 +65,8 @@ class Profil extends Model
         'foto_image',
         'foto_ktp_image',
         'fullname',
-        'usia'
+        'usia',
+        'usia_tahun'
     ];
 
     public function getActivitylogOptions(): LogOptions
@@ -123,9 +125,20 @@ class Profil extends Model
         return new Attribute(
             get : function(){
                 if(empty($this->tanggal_lahir)){
-                    return 'Unknown';
+                    return 'Data Tanggal dan Tahun Lahir Belum Ditambahkan';
                 }
                 return Carbon::parse($this->tanggal_lahir)->diff(now())->format(self::AGE_FORMAT);
+            }
+        );
+    }
+
+    protected function usiaTahun() : Attribute{
+        return new Attribute(
+            get : function(){
+                if(empty($this->tanggal_lahir)){
+                    return 'Data Tanggal dan Tahun Lahir Belum Ditambahkan';
+                }
+                return Carbon::parse($this->tanggal_lahir)->diff(now())->format(self::FORMAT_USIA);
             }
         );
     }
