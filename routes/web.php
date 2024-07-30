@@ -27,11 +27,13 @@ use App\Http\Controllers\LinkLaporanPemeriksaanFisikController;
 use App\Http\Controllers\LogActivityController;
 use App\Http\Controllers\MediaclCheckUpController;
 use App\Http\Controllers\MedicalCheckUpController;
+use App\Http\Controllers\MonevFisikAtletController;
 use App\Http\Controllers\OfficialController;
 use App\Http\Controllers\PemeriksaanFisikController;
 use App\Http\Controllers\PesertaEventController;
 use App\Http\Controllers\RekapDataAtletPelatihCaborController;
 use App\Http\Controllers\SatlakController;
+use App\Models\MonevFisikAtlet;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -240,6 +242,12 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
 
     Route::get('/rekap-cabor', [RekapDataAtletPelatihCaborController::class, 'index'])->name('rekapDataCabor');
 
+    Route::get('/monev-fisik',[MonevFisikAtletController::class, 'index'])->name('monevFisikAtlet');
+    Route::post('/monev-fisik',[MonevFisikAtletController::class, 'store'])->name('monevFisikAtlet.store');
+    Route::delete('/monev-fisik/{id}',[MonevFisikAtletController::class, 'destroy'])->name('monevFisikAtlet.delete');
+    Route::get('/monev-fisik/getAtlet/{caborId}',[MonevFisikAtletController::class, 'getAtletCabor'])->name('monevFisikAtlet.getAtletCabor');
+    Route::get('/monev-fisik/getAtletDetail/{id}',[MonevFisikAtletController::class, 'getAtletDetail'])->name('monevFisikAtlet.getAtletDetail');
+    
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');
     Route::post('/role-permission/assign-permissoin2roles', [RolePermissionController::class, 'assignPermission2Roles'])->name('role-permission.assignPermission2Roles');

@@ -205,4 +205,9 @@ class Cabor extends Model
     {
         return $this->hasMany(Pembinaan::class);
     }
+
+    Public Function monevFisikAtlet()
+    {
+        return $this->hasMany(MonevFisikAtlet::class);
+    }
 }
