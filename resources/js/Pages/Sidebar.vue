@@ -218,6 +218,19 @@
                             </div>
                             </Link>
                         </li>
+                        <li v-if="$page.props.user.permissions.includes('monevFisikAtlet') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                            class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link href="/monev-fisik" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('athlete'),
+                                    'hover:text-sky-600': !route().current('monevFisikAtlet')
+                                }">
+                            <div class="w-max flex items-center px-3 gap-4">
+                                <IconHeartRateMonitor class="h-7 w-7" />
+                                <span class="group-hover:block hidden lg:block">Monev Fisik Atlet</span>
+                            </div>
+                            </Link>
+                        </li>
                         <li v-if="$page.props.user.permissions.includes('training') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link href="/training" method="GET"
@@ -444,7 +457,8 @@ import {
     IconReport,
     IconBrandWhatsapp,
     IconRefreshAlert,
-    IconFileText
+    IconFileText,
+    IconHeartRateMonitor
 } from '@tabler/icons-vue';
 
 export default {
@@ -479,7 +493,8 @@ export default {
         IconReport,
         IconBrandWhatsapp,
         IconRefreshAlert,
-        IconFileText
+        IconFileText,
+        IconHeartRateMonitor
     },
     data() {
         return {
