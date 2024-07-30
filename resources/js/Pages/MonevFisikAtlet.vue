@@ -188,9 +188,9 @@
                             </thead>
                             <tbody>
                                 <tr v-if="filteredData.length === 0">
-                                    <td colspan="4" class="p-4 text-center">
+                                    <td colspan="10" class="p-4 text-center">
                                         <span class="text-gray-400 dark:text-gray-300">
-                                            {{ search ? 'Atlet tidak ditemukan' : 'Tidak ada data atlet' }}
+                                            {{ search ? 'Atlet tidak ditemukan' : 'Tidak ada data monev atlet' }}
                                         </span>
                                     </td>
                                 </tr>
