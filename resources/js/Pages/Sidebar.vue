@@ -98,24 +98,100 @@
                                     'hover:text-sky-600': !route().current('jenisEvent')
                                 }">
                             <div class="w-max flex items-center px-3 gap-4">
-                                <IconCalendarEvent class="h-7 w-7" />
+                                <IconCursorText class="h-7 w-7" />
                                 <span class="group-hover:block hidden lg:block">Jenis Event</span>
                             </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('event') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                            class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/event" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                                :class="{
+                        <li aria-controls="dropdown-event" data-collapse-toggle="dropdown-event"
+                            class="w-max space-y-4 group-hover:w-full lg:w-full cursor-pointer">
+                            <div class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
+                                    'selected': route().current('event') || route().current('sportsParticipant') || route().current('pesertaEvent') || route().current('venueEvent'),
+                                    'hover:text-sky-600': !route().current('event') || !route().current('sportsParticipant') || !route().current('pesertaEvent') || !route().current('venueEvent')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconConfetti class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Event</span>
+                                    <svg sidebar-toggle-item class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd"
+                                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                            clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </li>
+                        <ul v-if="$page.props.user.permissions.includes('event') || $page.props.user.permissions.includes('sportsParticipant') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                            id="dropdown-event" class="hidden py-2 space-y-2 bg-gray-50">
+                            <!-- list item event start -->
+                            <li v-if="$page.props.user.permissions.includes('event') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="w-max space-y-4 group-hover:w-full lg:w-full">
+                                <Link href="/event" method="GET"
+                                    class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
                                     'selected': route().current('event'),
                                     'hover:text-sky-600': !route().current('event')
                                 }">
-                            <div class="w-max flex items-center px-3 gap-4">
-                                <IconCalendarEvent class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Event</span>
-                            </div>
-                            </Link>
-                        </li>
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconLicense class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Daftar Event</span>
+                                </div>
+                                </Link>
+                            </li>
+                            <li v-if="$page.props.user.permissions.includes('sportsParticipant') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="w-max space-y-4 group-hover:w-full lg:w-full">
+                                <Link href="/sports-participant" method="GET"
+                                    class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
+                                    'selected': route().current('sportsParticipant'),
+                                    'hover:text-sky-600': !route().current('sportsParticipant')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconOlympics class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Cabor Peserta Event</span>
+                                </div>
+                                </Link>
+                            </li>
+                            <li v-if="$page.props.user.permissions.includes('pesertaEvent') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="w-max space-y-4 group-hover:w-full lg:w-full">
+                                <Link href="/peserta-event" method="GET"
+                                    class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
+                                    'selected': route().current('pesertaEvent'),
+                                    'hover:text-sky-600': !route().current('pesertaEvent')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconFriends class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Peserta Event</span>
+                                </div>
+                                </Link>
+                            </li>
+                            <li v-if="$page.props.user.permissions.includes('venueEvent') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="w-max space-y-4 group-hover:w-full lg:w-full">
+                                <Link href="/venue-event" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                    :class="{
+                                    'selected': route().current('venueEvent'),
+                                    'hover:text-sky-600': !route().current('venueEvent')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconBuildingStadium class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Venue Event</span>
+                                </div>
+                                </Link>
+                            </li>
+                            <li v-if="$page.props.user.permissions.includes('jadwalPertandingan') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="w-max space-y-4 group-hover:w-full lg:w-full">
+                                <Link href="/jadwal-pertandingan" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                    :class="{
+                                    'selected': route().current('jadwalPertandingan'),
+                                    'hover:text-sky-600': !route().current('jadwalPertandingan')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconCalendarEvent class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Jadwal Pertandingan</span>
+                                </div>
+                                </Link>
+                            </li>
+                        </ul>
+
+                        <!-- list item event end -->
                         <li v-if="$page.props.user.permissions.includes('satlak') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link href="/satlak" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
@@ -140,32 +216,7 @@
                             </div>
                             </Link>
                         </li>
-                        <li v-if="$page.props.user.permissions.includes('sportsParticipant') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                            class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/sports-participant" method="GET"
-                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
-                                    'selected': route().current('sportsParticipant'),
-                                    'hover:text-sky-600': !route().current('sportsParticipant')
-                                }">
-                            <div class="w-max flex items-center px-3 gap-4">
-                                <IconOlympics class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Cabor Peserta Event</span>
-                            </div>
-                            </Link>
-                        </li>
-                        <li v-if="$page.props.user.permissions.includes('pesertaEvent') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                            class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/peserta-event" method="GET"
-                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
-                                    'selected': route().current('pesertaEvent'),
-                                    'hover:text-sky-600': !route().current('pesertaEvent')
-                                }">
-                            <div class="w-max flex items-center px-3 gap-4">
-                                <IconFriends class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Peserta Event</span>
-                            </div>
-                            </Link>
-                        </li>
+
                         <li v-if="$page.props.user.permissions.includes('match') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link href="/match" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
@@ -220,8 +271,8 @@
                         </li>
                         <li v-if="$page.props.user.permissions.includes('monevFisikAtlet') || $page.props.auth.user.email === 'admin@koniriau.org'"
                             class="w-max space-y-4 group-hover:w-full lg:w-full">
-                            <Link href="/monev-fisik" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                                :class="{
+                            <Link href="/monev-fisik" method="GET"
+                                class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
                                     'selected': route().current('athlete'),
                                     'hover:text-sky-600': !route().current('monevFisikAtlet')
                                 }">
@@ -309,6 +360,7 @@
                             </div>
                             </Link>
                         </li>
+
                         <li aria-controls="dropdown-example" data-collapse-toggle="dropdown-example"
                             class="w-max space-y-4 group-hover:w-full lg:w-full cursor-pointer">
                             <div class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
@@ -431,6 +483,7 @@ import { Link } from '@inertiajs/vue3';
 import { IconBusinessplan, IconUserCircle } from '@tabler/icons-vue';
 import { IconUser } from '@tabler/icons-vue';
 import { IconBrandOauth } from '@tabler/icons-vue';
+import { IconCalendar } from '@tabler/icons-vue';
 import { IconCertificate } from '@tabler/icons-vue';
 import { IconFriends } from '@tabler/icons-vue';
 import { IconLayersSubtract } from '@tabler/icons-vue';
@@ -458,7 +511,11 @@ import {
     IconBrandWhatsapp,
     IconRefreshAlert,
     IconFileText,
-    IconHeartRateMonitor
+    IconHeartRateMonitor,
+    IconConfetti,
+    IconLicense,
+    IconCursorText,
+    IconBuildingStadium
 } from '@tabler/icons-vue';
 
 export default {
@@ -494,7 +551,11 @@ export default {
         IconBrandWhatsapp,
         IconRefreshAlert,
         IconFileText,
-        IconHeartRateMonitor
+        IconHeartRateMonitor,
+        IconConfetti,
+        IconLicense,
+        IconCursorText,
+        IconBuildingStadium
     },
     data() {
         return {

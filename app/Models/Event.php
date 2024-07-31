@@ -64,4 +64,9 @@ class Event extends Model
         return $this->hasMany(CaborPeserta::class);
     }
 
+    Public Function venueEvent()
+    {
+        return $this->hasMany(VenueEvent::class);
+    }
+
 }

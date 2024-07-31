@@ -10,6 +10,7 @@ use App\Http\Controllers\CaborPesertaController;
 use App\Http\Controllers\DiklatController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FasePertandinganController;
+use App\Http\Controllers\JadwalPertandinganController;
 use App\Http\Controllers\NomorPertandinganController;
 use App\Http\Controllers\PelatihController;
 use App\Http\Controllers\PembinaanController;
@@ -33,6 +34,7 @@ use App\Http\Controllers\PemeriksaanFisikController;
 use App\Http\Controllers\PesertaEventController;
 use App\Http\Controllers\RekapDataAtletPelatihCaborController;
 use App\Http\Controllers\SatlakController;
+use App\Http\Controllers\VenueEventController;
 use App\Models\MonevFisikAtlet;
 use Illuminate\Support\Facades\Route;
 
@@ -247,6 +249,12 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
     Route::delete('/monev-fisik/{id}',[MonevFisikAtletController::class, 'destroy'])->name('monevFisikAtlet.delete');
     Route::get('/monev-fisik/getAtlet/{caborId}',[MonevFisikAtletController::class, 'getAtletCabor'])->name('monevFisikAtlet.getAtletCabor');
     Route::get('/monev-fisik/getAtletDetail/{id}',[MonevFisikAtletController::class, 'getAtletDetail'])->name('monevFisikAtlet.getAtletDetail');
+
+    Route::get('/venue-event',[VenueEventController::class, 'show'])->name('venueEvent');
+    Route::post('/venue-event',[VenueEventController::class, 'store'])->name('venueEvent.store');
+    Route::delete('/venue-event/{id}',[VenueEventController::class, 'destroy'])->name('venueEvent.delete');
+
+    Route::get('/jadwal-pertandingan',[JadwalPertandinganController::class, 'show'])->name('jadwalPertandingan');
     
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');

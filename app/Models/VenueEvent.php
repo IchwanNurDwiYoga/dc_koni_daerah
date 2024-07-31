@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class VenueEvent extends Model
+{
+    use HasFactory;
+    protected $fillable = [
+        'event_id',
+        'nama_venue',
+        'alamat',
+        'lokasi_map',
+        'foto'
+    ];
+
+    Public Function jadwalPertandingan()
+    {
+        return $this->hasMany(JadwalPertandingan::class);
+    }
+
+    Public Function event()
+    {
+        return $this->belongsTo(Event::class);
+    }
+}
