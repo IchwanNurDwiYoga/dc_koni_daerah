@@ -11,7 +11,8 @@ class VenueEvent extends Model
     protected $fillable = [
         'event_id',
         'nama_venue',
-        'alamat',
+        'provinsi',
+        'kabupaten',
         'lokasi_map',
         'foto'
     ];

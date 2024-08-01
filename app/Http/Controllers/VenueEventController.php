@@ -63,11 +63,11 @@ class VenueEventController extends Controller
             $foto = null;
         }
 
-        $alamat = $request->kabupaten.', '.$request->provinsi;
         $venue = VenueEvent::create([
             'event_id'=>$request->event_id,
             'nama_venue'=>$request->nama_venue,
-            'alamat' => $alamat,
+            'provinsi' => $request->provinsi,
+            'kabupaten' => $request->kabupaten,
             'lokasi_map' => $request->lokasi_map,
             'foto' =>$foto
         ]);
@@ -117,5 +117,10 @@ class VenueEventController extends Controller
             return to_route('venueEvent')->with('success', 'Data berhasil dihapus.');
         }
         return to_route('venueEvent')->with('error', 'Data gagal dihapus.');
+    }
+    Public Function getVenueEvent($id)
+    {   
+        $venue = VenueEvent::where('id', $id)->orderBy('nama_venue')->first();
+        return response()->json($venue);
     }
 }

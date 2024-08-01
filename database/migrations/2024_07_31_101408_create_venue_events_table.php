@@ -16,7 +16,8 @@ return new class extends Migration
             $table->bigInteger('event_id');
             $table->string('foto');
             $table->string('nama_venue');
-            $table->string('alamat');
+            $table->string('provinsi');
+            $table->string('kabupaten');
             $table->string('lokasi_map')->nullable();
             $table->timestamps();
         });

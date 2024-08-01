@@ -195,7 +195,7 @@
                                                 {{field.event.nama}}
                                             </span>
                                             <span class="text-xs font-medium px-2 py-0.5 rounded">
-                                                {{field.alamat}}
+                                                {{field.kabupaten +', '+field.provinsi}}
                                             </span>
                                             <span class="text-xs font-medium px-2 py-0.5 rounded">
                                                 <div @click="openMapLocation(field.lokasi_map)"

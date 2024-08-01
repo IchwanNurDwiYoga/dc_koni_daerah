@@ -106,8 +106,8 @@
                         <li aria-controls="dropdown-event" data-collapse-toggle="dropdown-event"
                             class="w-max space-y-4 group-hover:w-full lg:w-full cursor-pointer">
                             <div class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
-                                    'selected': route().current('event') || route().current('sportsParticipant') || route().current('pesertaEvent') || route().current('venueEvent'),
-                                    'hover:text-sky-600': !route().current('event') || !route().current('sportsParticipant') || !route().current('pesertaEvent') || !route().current('venueEvent')
+                                    'selected': route().current('event') || route().current('sportsParticipant') || route().current('pesertaEvent') || route().current('venueEvent') || route().current('jadwalPertandingan'),
+                                    'hover:text-sky-600': !route().current('event') || !route().current('sportsParticipant') || !route().current('pesertaEvent') || !route().current('venueEvent') || !route().current('jadwalPertandingan')
                                 }">
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconConfetti class="h-7 w-7" />
