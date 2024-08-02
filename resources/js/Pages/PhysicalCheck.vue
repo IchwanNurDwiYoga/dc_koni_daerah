@@ -1026,7 +1026,7 @@
                                     <div class="flex justify-between">
                                         <label for="nomor-pertandingan"
                                             class="mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                            Pilih Nomor Pertandingan<sup class="text-red-700">*</sup>
+                                            Pilih Nomor Pertandingan
                                         </label>
                                         <label for="nomor-pertandingan"
                                             class="mb-2 text-sm font-medium text-gray-900 dark:text-white">
