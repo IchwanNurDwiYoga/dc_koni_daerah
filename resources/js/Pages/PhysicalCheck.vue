@@ -845,7 +845,7 @@
                                     <div class="flex justify-between">
                                         <label for="nomor-pertandingan"
                                             class="mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                            Pilih Agenda Pemeriksaan
+                                            Pilih Agenda Pemeriksaan<sup class="text-red-700">*</sup>
                                         </label>
                                         <label for="nomor-pertandingan"
                                             class="mb-2 text-sm font-medium text-gray-900 dark:text-white">
@@ -869,16 +869,16 @@
                                 <div v-if="formLaporan.agenda === 'Agenda Baru'" class="mt-2">
                                     <label for="agendaBaru"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Tambah
-                                        Agenda Pemeriksaan Baru</label>
+                                        Agenda Pemeriksaan Baru<sup class="text-red-700">*</sup></label>
                                     <input type="text" v-model="formLaporan.agenda_baru" name="agendaBaru"
                                         id="agendaBaru"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        placeholder="Masukkan Nama Agenda">
+                                        placeholder="Masukkan Nama Agenda" required>
                                 </div>
                                 <div>
                                     <label for="event"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Pilih Event
+                                        Pilih Event<sup class="text-red-700">*</sup>
                                     </label>
                                     <button id="dropdownSearchButton" data-dropdown-toggle="dropdownSearch1"
                                         data-dropdown-placement="bottom"
@@ -925,7 +925,7 @@
                                 <div>
                                     <label for="cabor"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Pilih Cabor
+                                        Pilih Cabor<sup class="text-red-700">*</sup>
                                     </label>
                                     <button :disabled="formLaporan.agenda == ''" id="dropdownSearchButton"
                                         data-dropdown-toggle="dropdownSearchCabor" data-dropdown-placement="bottom"
@@ -974,7 +974,7 @@
                                         for="atlet"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                         >
-                                        Pilih Atlet
+                                        Pilih Atlet<sup class="text-red-700">*</sup>
                                     </label>
                                     <button
                                         @click="resetAtlet"
@@ -1026,7 +1026,7 @@
                                     <div class="flex justify-between">
                                         <label for="nomor-pertandingan"
                                             class="mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                            Pilih Nomor Pertandingan
+                                            Pilih Nomor Pertandingan<sup class="text-red-700">*</sup>
                                         </label>
                                         <label for="nomor-pertandingan"
                                             class="mb-2 text-sm font-medium text-gray-900 dark:text-white">
@@ -1051,21 +1051,22 @@
                                     <div class="flex justify-start">
                                         <label for="nomor-pertandingan"
                                             class="mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                            Nomor Pertandingan Baru
+                                            Nomor Pertandingan Baru<sup class="text-red-700">*</sup>
                                         </label>
                                     </div>
                                     <input type="text" v-model="formLaporan.nomor_pertandingan_baru" name="nomor"
                                         id="nomor"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        placeholder="Masukkan nomor pertandingan" />
+                                        placeholder="Masukkan nomor pertandingan" required/>
                                 </div>
                                 <div v-if="formLaporan.nomor_pertandingan === 'baru'">
                                     <label for="gender"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Pilih sports gender nomor pertandingan
+                                        Pilih sports gender nomor pertandingan<sup class="text-red-700">*</sup>
                                     </label>
                                     <select v-model="formLaporan.gender" id="gender"
-                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        required>
                                         <option value="" disabled>Pilih sport gender</option>
                                         <option v-for="item in ['PUTRA', 'PUTRI', 'TERBUKA', 'CAMPURAN']" :key="item"
                                             :value="item">
@@ -1076,7 +1077,7 @@
                                 <div>
                                     <label for="gender"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Pilih Gender Atlet
+                                        Pilih Gender Atlet<sup class="text-red-700">*</sup>
                                     </label>
                                     <button :disabled="formLaporan.agenda == '' || formLaporan.cabor == ''"
                                         id="dropdownSearchButton" data-dropdown-toggle="dropdownSearchGender"
@@ -1093,7 +1094,7 @@
                                         <ul class="h-25 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200"
                                             aria-labelledby="dropdownSearchButton">
                                             <li class="disabled text-center text-gray-500">
-                                                Pilih Gender Atlet
+                                                Pilih Gender Atlet<sup class="text-red-700">*</sup>
                                             </li>
                                             <li v-for="item in genderAtlet">
                                                 <div
@@ -1110,11 +1111,11 @@
                                 <div class="my-2">
                                     <label for="linkLaporan"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Tambah
-                                        Link Laporan</label>
+                                        Link Laporan<sup class="text-red-700">*</sup></label>
                                     <input type="text" v-model="formLaporan.link_laporan" name="linkLaporan"
                                         id="agendaBaru"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        placeholder="Masukkan Nama Agenda">
+                                        placeholder="Masukkan Link Laporan" required>
                                 </div>
                             </div>
                             <div class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
