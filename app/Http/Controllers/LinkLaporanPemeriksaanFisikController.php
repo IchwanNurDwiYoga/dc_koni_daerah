@@ -23,22 +23,21 @@ class LinkLaporanPemeriksaanFisikController extends Controller
      */
     public function create(Request $request)
     {
-
         $validator = Validator::make($request->all(), [
             'agenda' => 'required',
             'cabor' => 'required',
             'gender_atlet' => 'required',
+            'atlet_id' =>'required',
             'link_laporan' => 'required',
         ]);
-
-        $validator->getTranslator()->setLocale('id');
-
+        
+        $validator->getTranslator()->setLocale('id_ID');
+        
         if ($validator->fails()) {
             return to_route('physicalCheck')->with('error', $validator->errors()->first());
         }
 
         if ($request->agenda === 'Agenda Baru' && $request->nomor_pertandingan === 'baru') {
-            // return response()->json($request);
             $nomor_pertandingan = NomorPertandingan::create([
                 'event_id' => $request->event,
                 'cabor_id' => $request->cabor,
@@ -56,6 +55,7 @@ class LinkLaporanPemeriksaanFisikController extends Controller
                 'nomor_pertandingan_id' => $nomor_pertandingan->id,
                 'gender_atlet_cabor' => $request->gender_atlet,
                 'link_laporan' => $request->link_laporan,
+                'atlets_id' => json_encode($request->atlet_id)
             ]);
             return to_route('physicalCheck')->with('success', 'Link File Pemeriksaan Fisik Berhasil Di Tambahkan');
         } else if ($request->agenda === 'Agenda Baru' && $request->nomor_pertandingan !== 'baru') {
@@ -69,6 +69,7 @@ class LinkLaporanPemeriksaanFisikController extends Controller
                 'nomor_pertandingan_id' => $request->nomor_pertandingan,
                 'gender_atlet_cabor' => $request->gender_atlet,
                 'link_laporan' => $request->link_laporan,
+                'atlets_id' => json_encode($request->atlet_id)
             ]);
             return to_route('physicalCheck')->with('success', 'Link File Pemeriksaan Fisik Berhasil Di Tambahkan');
         } else if ($request->agenda !== 'Agenda Baru' && $request->nomor_pertandingan === 'baru') {
@@ -85,6 +86,7 @@ class LinkLaporanPemeriksaanFisikController extends Controller
                 'nomor_pertandingan_id' => $nomor_pertandingan->id,
                 'gender_atlet_cabor' => $request->gender_atlet,
                 'link_laporan' => $request->link_laporan,
+                'atlets_id' => json_encode($request->atlet_id)
             ]);
             return to_route('physicalCheck')->with('success', 'Link File Pemeriksaan Fisik Berhasil Di Tambahkan');
         } else {
@@ -94,6 +96,7 @@ class LinkLaporanPemeriksaanFisikController extends Controller
                 'nomor_pertandingan_id' => $request->nomor_pertandingan,
                 'gender_atlet_cabor' => $request->gender_atlet,
                 'link_laporan' => $request->link_laporan,
+                'atlets_id' => json_encode($request->atlet_id)
             ]);
             return to_route('physicalCheck')->with('success', 'Link File Pemeriksaan Fisik Berhasil Di Tambahkan');
         }

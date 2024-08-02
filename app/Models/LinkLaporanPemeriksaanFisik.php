@@ -13,6 +13,7 @@ class LinkLaporanPemeriksaanFisik extends Model
     protected $fillable = [
         'agenda_pf_id',
         'cabor_id',
+        'atlets_id',
         'nomor_pertandingan_id',
         'gender_atlet_cabor',
         'link_laporan'

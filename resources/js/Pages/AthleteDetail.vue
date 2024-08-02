@@ -575,22 +575,23 @@
                                 <!--         <IconPlus class="w-4 h-4 mr-1.5" /> -->
                                 <!--     </button> -->
                                 <!-- </div> -->
-                                <div class="col-span-6 overflow-x-auto" v-if="filteredPemeriksaanFisikData != 0">
+                                <div class="col-span-6 overflow-x-auto" v-if="filteredlink_laporanData != 0">
                                     <table class="m-auto w-full">
                                         <thead class="border-b">
                                             <tr>
                                                 <th colspan="" class="px-4 py-2 w-1/2">Agenda Pemeriksaan</th>
-                                                <th colspan="" class="px-4 py-2 w-1/2">Level Fisik</th>
+                                                <!-- <th colspan="" class="px-4 py-2 w-1/2">Level Fisik</th> -->
                                                 <th colspan="" class="px-4 py-2 w-1/2">Aksi</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <!-- TODO prestasi -->
-                                            <tr v-for="pemeriksaan in filteredPemeriksaanFisikData"
+                                            <tr v-for="pemeriksaan in filteredlink_laporanData"
                                                 :key="pemeriksaan.id">
                                                 <td class="border-b px-4 py-2 text-left font-medium">
-                                                    {{pemeriksaan.agenda_pemeriksaan_fisik.nama_agenda}}</td>
-                                                <td class="border-b px-4 py-2 text-center">
+                                                    {{pemeriksaan.agenda_pemeriksaan_fisik.nama_agenda}}
+                                                </td>
+                                                <!-- <td class="border-b px-4 py-2 text-center">
                                                     <div v-if="pemeriksaan.level_fisik === 'OMEGA'"
                                                         class="flex flex-col w-full">
                                                         <div class="bg-lime-500 text-center py-2 text-gray-100 font-medium rounded-lg mx-[30%]">
@@ -633,9 +634,9 @@
                                                             {{pemeriksaan.level_fisik}}
                                                         </div>
                                                     </div>
-                                                </td>
+                                                </td> -->
                                                 <td class="border-b px-4 py-2 text-center">
-                                                    <div v-if="pemeriksaan.file_pemeriksaan.trim() === '' " 
+                                                    <div v-if="pemeriksaan.file_pemeriksaan === '' " 
                                                         class="shadow-lg rounded-lg flex flex-col items-center py-2 px-8 bg-amber-400 relative group cursor-not-allowed">
                                                         <IconFileOff class="text-white font-extrabold " />
                                                         <div class="shadow-lg rounded-lg opacity-0 group-hover:opacity-100 duration-300 absolute inset-x-0 bottom-0 flex justify-center items-end text-sm bg-amber-400 text-amber-100 font-semibold">File Tidak Tersedia</div>
@@ -659,22 +660,22 @@
                                         <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
                                             Menampilkan
                                             <span class="font-semibold text-gray-900 dark:text-white">
-                                                {{ filteredPemeriksaanFisikData.length?(currentPagePemeriksaanFisik - 1)
-                                                * perPagePemeriksaanFisik + 1 : 0 }} - {{ filteredPemeriksaanFisikData.length ?
-                                                (currentPagePemeriksaanFisik - 1) * perPagePemeriksaanFisik +
-                                                filteredPemeriksaanFisikData.length : 0 }}
+                                                {{ filteredlink_laporanData.length?(currentPagelink_laporan - 1)
+                                                * perPagelink_laporan + 1 : 0 }} - {{ filteredlink_laporanData.length ?
+                                                (currentPagelink_laporan - 1) * perPagelink_laporan +
+                                                filteredlink_laporanData.length : 0 }}
 
                                             </span>
                                             dari
                                             <span class="font-semibold text-gray-900 dark:text-white">
-                                                {{ pemeriksaanFisik.length}}
+                                                {{ link_laporan.length}}
                                             </span>
                                             data
                                         </span>
-                                        <Pagination :totalPages="totalPagesPemeriksaanFisik"
-                                            :perPage="perPagePemeriksaanFisik"
-                                            :currentPage="currentPagePemeriksaanFisik"
-                                            @pageChanged="onPageChangedPemeriksaanFisik" />
+                                        <Pagination :totalPages="totalPageslink_laporan"
+                                            :perPage="perPagelink_laporan"
+                                            :currentPage="currentPagelink_laporan"
+                                            @pageChanged="onPageChangedlink_laporan" />
                                     </nav>
                                 </div>
                                 <div v-else class="text-center col-span-6 text-gray-400">
@@ -1583,8 +1584,8 @@ const totalPagesDiklat = computed(() => {
     return Math.ceil(usePage().props.diklat.length / perPageDiklat.value)
 })
 
-const totalPagesPemeriksaanFisik = computed(() => {
-    return Math.ceil(usePage().props.pemeriksaanFisik.length / perPagePemeriksaanFisik.value)
+const totalPageslink_laporan = computed(() => {
+    return Math.ceil(usePage().props.link_laporan.length / perPagelink_laporan.value)
 })
 
 const totalPagesMCU = computed(() => {
@@ -1598,8 +1599,8 @@ const onPageChanged = (page) => {
 const onPageChangedDiklat = (page) => {
     currentPageDiklat.value = page
 }
-const onPageChangedPemeriksaanFisik = (page) => {
-    currentPagePemeriksaanFisik.value = page
+const onPageChangedlink_laporan = (page) => {
+    currentPagelink_laporan.value = page
 }
 const onPageChangedMCU = (page) => {
     currentPageMCU.value = page
@@ -1610,8 +1611,8 @@ const currentPage = ref(1)
 const perPageDiklat = ref(5)
 const currentPageDiklat = ref(1)
 
-const perPagePemeriksaanFisik = ref(5)
-const currentPagePemeriksaanFisik = ref(1)
+const perPagelink_laporan = ref(5)
+const currentPagelink_laporan = ref(1)
 
 const perPageMCU = ref(5)
 const currentPageMCU = ref(1)
@@ -1641,10 +1642,10 @@ const filteredDiklatData = computed(() => {
     const end = currentPage.value * perPage.value
     return data.slice(start, end)
 })
-const filteredPemeriksaanFisikData = computed(() => {
-    const data = usePage().props.pemeriksaanFisik
-    const start = (currentPage.value - 1) * perPage.value
-    const end = currentPage.value * perPage.value
+const filteredlink_laporanData = computed(() => {
+    const data = usePage().props.link_laporan
+    const start = (currentPagelink_laporan.value - 1) * perPagelink_laporan.value
+    const end = currentPagelink_laporan.value * perPagelink_laporan.value
     return data.slice(start, end)
 })
 
@@ -1666,10 +1667,11 @@ const props = defineProps({
     pembinaan: Array,
     monitoring: Array,
     diklat: Array,
-    pemeriksaanFisik: Object,
+    link_laporan: Object,
     mcu: Object,
     atletAll: Array,
-    lokasiLatihan: Array
+    lokasiLatihan: Array,
+    link_laporan: Array
 })
 
 const selectedData = ref({})
@@ -2010,8 +2012,7 @@ const closeModal = () => {
 }
 
 const download = ((field) => {
-    const url = '/physical-check/download/' + field.file_pemeriksaan
-    window.location.href = url
+    window.open(field.link_laporan)
 })
 
 const AsesmenAwalMedis = ref({});

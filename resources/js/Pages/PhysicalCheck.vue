@@ -811,6 +811,10 @@
                             class="flex justify-between items-center pb-4 mb-4 rounded-t border-b sm:mb-5 dark:border-gray-600">
                             <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
                                 Tambah Laporan Pemeriksaan Fisik Atlet
+                                <div class="flex flex-row">
+                                    <small class="text-red-800 pr-2">*</small>
+                                    <small class="text-[12px] font-normal text-gray-500">Wajib Diisi</small>
+                                </div>
                             </h3>
                             <button @click="closeModal" type="button"
                                 class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white">
@@ -966,6 +970,59 @@
                                     </div>
                                 </div>
                                 <div>
+                                    <label
+                                        for="atlet"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                        >
+                                        Pilih Atlet
+                                    </label>
+                                    <button
+                                        @click="resetAtlet"
+                                        :disabled="formLaporan.cabor == ''"
+                                        id="dropdownSearchButton" data-dropdown-toggle="dropdownatlet" data-dropdown-placement="bottom"
+                                        class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                        type="button">
+                                        {{formLaporan.atlet_id == '' ? 'Pilih atlet' : selectedAtlet.length + ` atlet dipilih`}}
+                                        <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                    </button>
+                                    <div v-if="daftarAtletTerpilih.length > 0" class="h-20 bg-gray-100 mt-2 overflow-y-auto p-2 font-medium rounded-lg">
+                                        <div v-for="item in daftarAtletTerpilih" >
+                                            {{item.nama_atlet}}
+                                        </div>
+                                    </div>
+                                    <!-- Dropdown menu -->
+                                    <div id="dropdownatlet" class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                                        <!-- <div class="p-3">
+                                        <label for="input-group-search" class="sr-only">Cari</label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                                            </svg>
+                                            </div>
+                                            <input v-model="cariAtlet" type="text" id="input-group-search" class="block w-full p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Cari atlet">
+                                        </div>
+                                        </div> -->
+                                        <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200" aria-labelledby="dropdownSearchButton">
+                                        <li v-for="item in atlet">
+                                            <div class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                                <input :id="`checkbox-atlet-${item.id_atlet}`"
+                                                type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500">
+                                            <label
+                                                :for="`checkbox-atlet-${item.id_atlet}`"
+                                                class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">{{item.nama_atlet}}</label>
+                                            </div>
+                                        </li>
+                                        </ul>
+                                        <button
+                                            @click="addAtlet($event)"
+                                            class="flex w-full items-center p-3 text-sm font-medium text-green-600 border-t border-gray-200 rounded-b-lg bg-gray-50 dark:border-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-red-500 hover:underline">
+                                            <IconUserPlus class="w-4 h-4 me-2" />
+                                        Tambah atlet
+                                    </button>
+                                    </div>
+                                </div>
+                                <div>
                                     <div class="flex justify-between">
                                         <label for="nomor-pertandingan"
                                             class="mb-2 text-sm font-medium text-gray-900 dark:text-white">
@@ -1005,7 +1062,7 @@
                                 <div v-if="formLaporan.nomor_pertandingan === 'baru'">
                                     <label for="gender"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Pilih sports gender
+                                        Pilih sports gender nomor pertandingan
                                     </label>
                                     <select v-model="formLaporan.gender" id="gender"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
@@ -1285,6 +1342,7 @@ const isDocumentRemoved = ref(false)
 const selectedAtlet = ref([])
 const selectedCabor = ref([])
 const isAllCaborShowed = ref(false)
+const daftarAtletTerpilih = ref([])
 let editedData = useForm({
     link_laporan: ''
 })
@@ -1372,6 +1430,12 @@ const closeModal = () => {
     if (Object.keys(form).length > 0) {
         Object.keys(form).forEach((key) => {
             form[key] = ''
+        })
+    }
+    if (Object.keys(formLaporan).length > 0) {
+        Object.keys(formLaporan).forEach((key) => {
+            formLaporan[key] = ''
+            selectedAtlet.value = ''
         })
     }
 }
@@ -1582,6 +1646,8 @@ const formLaporan = reactive({
     agenda_baru: '',
     cabor: '',
     gender_atlet: '',
+    gender: '',
+    atlet_id: '',
     link_laporan: '',
     event: '',
     nomor_pertandingan: '',
@@ -1606,11 +1672,16 @@ function submitDataLaporan() {
     )
 };
 
+// const atletByCabor = ref({})
+
 const changeCaborLaporan = (event, item) => {
     event.preventDefault()
     caborSelected.value = item.cabor.id
     formLaporan.cabor = item.cabor_id
     caborNama.value = item.cabor.nama
+    daftarAtletTerpilih.value = ''
+    selectedAtlet.value = ''
+    formLaporan.atlet_id = ''
 
     const dropdown = document.querySelector('#dropdownSearch2')
     dropdown.classList.remove('show')
@@ -1619,6 +1690,14 @@ const changeCaborLaporan = (event, item) => {
     axios.get(`/getNomorPertandingan/${eventSelected.value}/${caborSelected.value}`)
         .then((response) => {
             nomorPertandingan.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+
+        axios.get(`/peserta-event-cabor/${caborSelected.value}`)
+        .then((response) => {
+            atlet.value = response.data
         })
         .catch((error) => {
             console.log(error)
@@ -1717,6 +1796,30 @@ const editDataLaporan = () => {
     )
 }
 
+const addAtlet = (event) => {
+    event.preventDefault()
+    const dropdown = document.querySelector('#dropdownatlet')
+    dropdown.classList.remove('show')
+    dropdown.classList.add('hidden')
 
+    // get all checked checkbox-atlet and push to array
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
+    checkboxes.forEach((checkbox) => {
+        if(checkbox.checked){
+            selectedAtlet.value.push(parseInt(checkbox.id.split('-')[2]))
+        }
+    })
+    formLaporan.atlet_id = selectedAtlet.value
+}
+
+const resetAtlet = (event) => {
+    event.preventDefault()
+    formLaporan.atlet_id = ''
+    selectedAtlet.value = []
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
+    checkboxes.forEach((checkbox) => {
+        checkbox.checked = false
+    })
+}
 
 </script>

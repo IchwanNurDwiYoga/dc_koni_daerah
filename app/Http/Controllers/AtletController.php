@@ -14,6 +14,7 @@ use App\Models\Pembinaan;
 use Illuminate\Http\Request;
 use App\Models\AsesmenAwalMedis;
 use App\Models\FasePertandingan;
+use App\Models\LinkLaporanPemeriksaanFisik;
 use App\Models\LokasiLatihan;
 use App\Models\PemeriksaanFisik;
 use App\Models\NomorPertandingan;
@@ -234,6 +235,7 @@ class AtletController extends Controller
 
         $lokasiLatihan = LokasiLatihan::all();
 
+        $link_laporan_pemeriksaan_fisik = LinkLaporanPemeriksaanFisik::whereJsonContains('atlets_id', $id)->with('agendaPemeriksaanFisik')->orderBy('created_at', 'desc')->get();
 
         return Inertia::render('AthleteDetail', [
             'data' => $atlet,
@@ -249,7 +251,8 @@ class AtletController extends Controller
             'pemeriksaanFisik' => $pemeriksaanFisik,
             'lokasiDiklat' => $lokasiDiklat,
             'mcu' => $mcu,
-            'lokasiLatihan' => $lokasiLatihan
+            'lokasiLatihan' => $lokasiLatihan,
+            'link_laporan' => $link_laporan_pemeriksaan_fisik
 
         ]);
     }

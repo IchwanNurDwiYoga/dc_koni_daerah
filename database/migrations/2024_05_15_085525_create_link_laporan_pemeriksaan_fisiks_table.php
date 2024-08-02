@@ -12,10 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('link_laporan_pemeriksaan_fisik', function (Blueprint $table) {
-            $table->id();
-            $table->bigInteger('agenda_id');
+            $table->id('llpf_id');
+            $table->bigInteger('agenda_pf_id');
             $table->bigInteger('cabor_id');
+            $table->bigInteger('nomor_pertandingan_id');
+            $table->jsonb('atlets_id')->comment('Atlet ids');
             $table->string('gender_atlet_cabor');
+            $table->string('link_laporan');
             $table->timestamps();
         });
     }
