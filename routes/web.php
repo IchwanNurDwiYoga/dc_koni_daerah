@@ -253,8 +253,11 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
     Route::get('/venue-event',[VenueEventController::class, 'show'])->name('venueEvent');
     Route::post('/venue-event',[VenueEventController::class, 'store'])->name('venueEvent.store');
     Route::delete('/venue-event/{id}',[VenueEventController::class, 'destroy'])->name('venueEvent.delete');
+    Route::get('/venue-event/{id}',[VenueEventController::class, 'getVenueEvent'])->name('venueEvent.getVenueEvent');
 
     Route::get('/jadwal-pertandingan',[JadwalPertandinganController::class, 'show'])->name('jadwalPertandingan');
+    Route::post('/jadwal-pertandingan',[JadwalPertandinganController::class, 'store'])->name('jadwalPertandingan.store');
+    Route::delete('/jadwal-pertandingan/{id}',[JadwalPertandinganController::class, 'destroy'])->name('jadwalPertandingan.destroy');
     
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');
