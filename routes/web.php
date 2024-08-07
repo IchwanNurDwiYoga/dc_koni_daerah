@@ -10,6 +10,7 @@ use App\Http\Controllers\CaborPesertaController;
 use App\Http\Controllers\DiklatController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FasePertandinganController;
+use App\Http\Controllers\JadwalKeberangkatanCaborController;
 use App\Http\Controllers\JadwalPertandinganController;
 use App\Http\Controllers\NomorPertandinganController;
 use App\Http\Controllers\PelatihController;
@@ -35,6 +36,7 @@ use App\Http\Controllers\PesertaEventController;
 use App\Http\Controllers\RekapDataAtletPelatihCaborController;
 use App\Http\Controllers\SatlakController;
 use App\Http\Controllers\VenueEventController;
+use App\Models\JadwalPertandingan;
 use App\Models\MonevFisikAtlet;
 use Illuminate\Support\Facades\Route;
 
@@ -258,6 +260,11 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
     Route::get('/jadwal-pertandingan',[JadwalPertandinganController::class, 'show'])->name('jadwalPertandingan');
     Route::post('/jadwal-pertandingan',[JadwalPertandinganController::class, 'store'])->name('jadwalPertandingan.store');
     Route::delete('/jadwal-pertandingan/{id}',[JadwalPertandinganController::class, 'destroy'])->name('jadwalPertandingan.destroy');
+
+    Route::get('/jadwal-keberangkatan',[JadwalKeberangkatanCaborController::class, 'show'])->name('jadwalKeberangkatan');
+    Route::post('/jadwal-keberangkatan',[JadwalKeberangkatanCaborController::class, 'store'])->name('jadwalKeberangkatan.store');
+    Route::put('/jadwal-keberangkatan/{id}',[JadwalKeberangkatanCaborController::class, 'update'])->name('jadwalKeberangkatan.update');
+    Route::delete('/jadwal-keberangkatan/{id}',[JadwalKeberangkatanCaborController::class, 'destroy'])->name('jadwalKeberangkatan.delete');
     
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');

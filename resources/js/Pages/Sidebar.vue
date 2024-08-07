@@ -106,8 +106,18 @@
                         <li aria-controls="dropdown-event" data-collapse-toggle="dropdown-event"
                             class="w-max space-y-4 group-hover:w-full lg:w-full cursor-pointer">
                             <div class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
-                                    'selected': route().current('event') || route().current('sportsParticipant') || route().current('pesertaEvent') || route().current('venueEvent') || route().current('jadwalPertandingan'),
-                                    'hover:text-sky-600': !route().current('event') || !route().current('sportsParticipant') || !route().current('pesertaEvent') || !route().current('venueEvent') || !route().current('jadwalPertandingan')
+    'selected': route().current('event')
+        || route().current('sportsParticipant')
+        || route().current('pesertaEvent')
+        || route().current('venueEvent')
+        || route().current('jadwalPertandingan')
+        || route().current('jadwalKeberangkatan'),
+    'hover:text-sky-600': !route().current('event')
+        || !route().current('sportsParticipant')
+        || !route().current('pesertaEvent')
+        || !route().current('venueEvent')
+        || !route().current('jadwalPertandingan')
+        || !route().current('jadwalKeberangkatan')
                                 }">
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconConfetti class="h-7 w-7" />
@@ -186,6 +196,19 @@
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconCalendarEvent class="h-7 w-7" />
                                     <span class="group-hover:block hidden lg:block">Jadwal Pertandingan</span>
+                                </div>
+                                </Link>
+                            </li>
+                            <li v-if="$page.props.user.permissions.includes('jadwalKeberangkatan') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="w-max space-y-4 group-hover:w-full lg:w-full">
+                                <Link href="/jadwal-keberangkatan" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                    :class="{
+                                    'selected': route().current('jadwalKeberangkatan'),
+                                    'hover:text-sky-600': !route().current('jadwalKeberangkatan')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconCalendarEvent class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Jadwal Keberangkatan</span>
                                 </div>
                                 </Link>
                             </li>
