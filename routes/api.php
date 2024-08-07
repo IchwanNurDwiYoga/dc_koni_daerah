@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AtletApiController;
 use App\Http\Controllers\Api\AuthenticationContrller;
 use App\Http\Controllers\Api\CaborApiController;
 use App\Http\Controllers\Api\Event\CaborEventApiController;
+use App\Http\Controllers\Api\Event\HasilPertandinganApiController;
 use App\Http\Controllers\Api\Event\PrestasiApiController;
 use App\Http\Controllers\Api\Event\VenueEventApiController;
 use App\Http\Controllers\Api\PelatihApiController;
@@ -83,6 +84,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/prestasi/atlet/{id}',[PrestasiApiController::class, 'prestasiAtlet']);
 
     Route::get('/venue-event',[VenueEventApiController::class, 'getVenueEvent']);
+
+    Route::post('/hasil-pertandingan',[HasilPertandinganApiController::class, 'create']);
+    Route::get('/hasil-pertandingan',[HasilPertandinganApiController::class, 'getHasilPertandingan']);
 
     Route::get('/me',[AuthenticationContrller::class, 'me']);
     Route::get('/logout',[AuthenticationContrller::class, 'logout']);

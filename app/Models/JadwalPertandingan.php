@@ -63,4 +63,9 @@ class JadwalPertandingan extends Model
     {
         return $this->belongsTo(NomorPertandingan::class);
     }
+
+    Public Function HasilPertandingan()
+    {
+        return $this->hasMany(HasilPertandingan::class);
+    }
 }

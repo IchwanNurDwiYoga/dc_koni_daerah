@@ -69,4 +69,8 @@ class Event extends Model
         return $this->hasMany(VenueEvent::class);
     }
 
+    Public Function hasilPertandingan()
+    {
+        return $this->hasMany(HasilPertandingan::class);
+    }
 }

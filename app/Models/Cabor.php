@@ -210,4 +210,9 @@ class Cabor extends Model
     {
         return $this->hasMany(MonevFisikAtlet::class);
     }
+
+    Public Function hasilPertandingan()
+    {
+        return $this->hasMany(HasilPertandingan::class);
+    }
 }

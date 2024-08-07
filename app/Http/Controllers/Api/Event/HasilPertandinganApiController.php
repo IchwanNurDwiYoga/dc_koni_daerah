@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Http\Controllers\Api\Event;
+
+use App\Http\Controllers\Controller;
+use App\Http\Resources\HasilPertandinganResource;
+use App\Models\HasilPertandingan;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+
+class HasilPertandinganApiController extends Controller
+{
+    Public Function create(Request $request)
+    {
+        $validator = Validator::make($request->all(),[
+            'jadwal_id' => 'required',
+            'cabor_id' => 'required',
+            'event_id' => 'required',
+            'nomor_id' => 'required',
+            'babak' => 'required',
+            'peringkat' => 'required',
+        ]);
+
+        if($validator->fails()){
+            return response()->json(['error'=>true, 'message'=>$validator->errors()->all()]);
+        }
+
+        $hasil = HasilPertandingan::create([
+            'jadwal_id' => $request->jadwal_id,
+            'cabor_id' => $request->cabor_id,
+            'event_id' => $request->event_id,
+            'nomor_id' => $request->nomor_id,
+            'babak' => $request->babak,
+            'peringkat' => $request->peringkat,
+            'medali' => $request->medali,
+        ]);
+
+        return response()->json(['success'=>true, 'message'=>'Hasli pertandingan berhasil disimpan.', 'data'=>$hasil->orderBy('created_at', 'desc')->first()]);
+    }
+
+    Public Function getHasilPertandingan()
+    {
+        $data = HasilPertandingan::with('jadwal', 'cabor', 'nomorPertandingan', 'event')->get();
+        return new HasilPertandinganResource($data);
+    }
+
+    Public Function getHasilPertandinganByCabor($id)
+    {
+        
+    }
+
+    Public Function getMedali()
+    {
+    
+    }
+}
