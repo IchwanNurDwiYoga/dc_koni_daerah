@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\Api\AtletApiController;
+use App\Http\Controllers\Api\AuthenticationContrller;
 use App\Http\Controllers\Api\CaborApiController;
+use App\Http\Controllers\Api\Event\CaborEventApiController;
+use App\Http\Controllers\Api\Event\PrestasiApiController;
+use App\Http\Controllers\Api\Event\VenueEventApiController;
 use App\Http\Controllers\Api\PelatihApiController;
 use App\Http\Controllers\Api\PengurusKoniApiController;
-use App\Http\Controllers\Api\WasitApiController;
-use App\Http\Controllers\CaborController;
 use App\Http\Controllers\NomorPertandinganApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -21,9 +23,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
+// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+//     return $request->user();
+// });
 
 Route::get('/cabor', [CaborApiController::class, 'index']);
 Route::get('/cabor/search/{name}', [CaborApiController::class, 'search']);
@@ -70,3 +72,18 @@ Route::get('/atlet-pesera-event', [AtletApiController::class, 'getPesertaEvent']
 
 // pengurus koni
 Route::get('/pengurus-koni',[PengurusKoniApiController::class, 'getPengurusKoni']);
+
+
+
+Route::post('/login',[AuthenticationContrller::class, 'login']);
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/cabor-event/list',[CaborEventApiController::class, 'getCaborPesertaEvent']);
+    Route::get('/cabor-event/detail-cabor/{id}', [CaborEventApiController::class, 'getPesertaEventByCabor']);
+    Route::get('/cabor-event/detail-atlet/{id}', [CaborEventApiController::class, 'showDetail']);
+    Route::get('/prestasi/atlet/{id}',[PrestasiApiController::class, 'prestasiAtlet']);
+
+    Route::get('/venue-event',[VenueEventApiController::class, 'getVenueEvent']);
+
+    Route::get('/me',[AuthenticationContrller::class, 'me']);
+    Route::get('/logout',[AuthenticationContrller::class, 'logout']);
+    });
