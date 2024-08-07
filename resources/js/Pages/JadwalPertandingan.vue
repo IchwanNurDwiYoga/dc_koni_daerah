@@ -195,9 +195,35 @@
                                         </div>
                                     </td>
                                     <td class="px-4 py-3">
-                                        <span class=" font-medium px-2 py-0.5 rounded">
-                                            {{ field.event.nama }}
-                                        </span>
+                                        <div class="flex flex-col">
+                                            <div class="text-lg">{{ field.event.nama }}</div>
+                                            <div class="flex flex-row items-center">
+                                                <div class="flex flex-col">
+                                                    <span class=" font-medium px-2 py-0.5 rounded">
+                                                        Cabor
+                                                    </span>
+                                                    <span class=" font-medium px-2 py-0.5 rounded">
+                                                        Nomor
+                                                    </span>
+                                                </div>
+                                                <div class="flex flex-col">
+                                                    <span class=" font-medium px-2 py-0.5 rounded">
+                                                        : 
+                                                    </span>
+                                                    <span class=" font-medium px-2 py-0.5 rounded">
+                                                        :
+                                                    </span>
+                                                </div>
+                                                <div class="flex flex-col">
+                                                    <span class=" font-medium px-2 py-0.5 rounded">
+                                                        {{ field.cabor.nama }}
+                                                    </span>
+                                                    <span class=" font-medium px-2 py-0.5 rounded">
+                                                        {{ field.nomor.nomor }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </td>
                                     <td class="px-4 py-3">
                                         <div class="flex flex-col font-medium px-2 py-0.5 rounded items-center">
