@@ -181,10 +181,10 @@ class Cabor extends Model
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function lokasiPertandingan()
-    {
-        return $this->hasMany(LokasiPertandingan::class);
-    }
+    // public function lokasiPertandingan()
+    // {
+    //     return $this->hasMany(LokasiPertandingan::class);
+    // }
 
     /**
      * Get all of the jadwalPertandingan for the Cabor
@@ -219,5 +219,10 @@ class Cabor extends Model
     Public Function JadwalKeberangkatanCabor()
     {
         return $this->hasMany(JadwalKeberangkatanCabor::class);
+    }
+
+    Public Function penginapan()
+    {
+        return $this->hasMany(Penginapan::class);
     }
 }

@@ -78,4 +78,9 @@ class Event extends Model
     {
         return $this->hasMany(JadwalKeberangkatanCabor::class);
     }
+
+    Public Function penginapan()
+    {
+        return $this->hasMany(Penginapan::class);
+    }
 }

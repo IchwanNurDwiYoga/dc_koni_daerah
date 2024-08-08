@@ -111,12 +111,14 @@
         || route().current('pesertaEvent')
         || route().current('venueEvent')
         || route().current('jadwalPertandingan')
+        || route().current('penginapan')
         || route().current('jadwalKeberangkatan'),
     'hover:text-sky-600': !route().current('event')
         || !route().current('sportsParticipant')
         || !route().current('pesertaEvent')
         || !route().current('venueEvent')
         || !route().current('jadwalPertandingan')
+        || !route().current('penginapan')
         || !route().current('jadwalKeberangkatan')
                                 }">
                                 <div class="w-max flex items-center px-3 gap-4">
@@ -209,6 +211,19 @@
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconCalendarEvent class="h-7 w-7" />
                                     <span class="group-hover:block hidden lg:block">Jadwal Keberangkatan</span>
+                                </div>
+                                </Link>
+                            </li>
+                            <li v-if="$page.props.user.permissions.includes('penginapan') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="w-max space-y-4 group-hover:w-full lg:w-full">
+                                <Link href="/penginapan" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                    :class="{
+                                    'selected': route().current('penginapan'),
+                                    'hover:text-sky-600': !route().current('penginapan')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconBuildingSkyscraper class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Lokasi Penginapan</span>
                                 </div>
                                 </Link>
                             </li>
@@ -538,7 +553,8 @@ import {
     IconConfetti,
     IconLicense,
     IconCursorText,
-    IconBuildingStadium
+    IconBuildingStadium,
+    IconBuildingSkyscraper
 } from '@tabler/icons-vue';
 
 export default {
@@ -578,7 +594,8 @@ export default {
         IconConfetti,
         IconLicense,
         IconCursorText,
-        IconBuildingStadium
+        IconBuildingStadium,
+        IconBuildingSkyscraper
     },
     data() {
         return {

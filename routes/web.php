@@ -32,6 +32,7 @@ use App\Http\Controllers\MedicalCheckUpController;
 use App\Http\Controllers\MonevFisikAtletController;
 use App\Http\Controllers\OfficialController;
 use App\Http\Controllers\PemeriksaanFisikController;
+use App\Http\Controllers\PenginapanController;
 use App\Http\Controllers\PesertaEventController;
 use App\Http\Controllers\RekapDataAtletPelatihCaborController;
 use App\Http\Controllers\SatlakController;
@@ -91,7 +92,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
     Route::delete('/jenis-event', [JenisEventController::class, 'destroySelected'])->name('jenisEvent.destroySelected');
     Route::delete('/trunc/jenis-event', [JenisEventController::class, 'destroyAll'])->name('jenisEvent.destroyAll');
 
-    Route::get('/official', [OfficialController::class, 'show'])->name('official');
+    // Route::get('/official', [OfficialController::class, 'show'])->name('official');
 
     Route::get('/event', [EventController::class, 'show'])->name('event');
     Route::post('/event', [EventController::class, 'store'])->name('event.store');
@@ -265,7 +266,12 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
     Route::post('/jadwal-keberangkatan',[JadwalKeberangkatanCaborController::class, 'store'])->name('jadwalKeberangkatan.store');
     Route::put('/jadwal-keberangkatan/{id}',[JadwalKeberangkatanCaborController::class, 'update'])->name('jadwalKeberangkatan.update');
     Route::delete('/jadwal-keberangkatan/{id}',[JadwalKeberangkatanCaborController::class, 'destroy'])->name('jadwalKeberangkatan.delete');
-    
+
+    Route::get('/penginapan',[PenginapanController::class,  'show'])->name('penginapan');
+    Route::post('/penginapan',[PenginapanController::class, 'store'])->name('penginapan.create');
+    Route::put('/penginapan/{id}',[PenginapanController::class, 'update'])->name('penginapan.update');
+    Route::delete('/penginapan/{id}',[PenginapanController::class, 'destroy'])->name('penginapan.destroy');
+
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');
     Route::post('/role-permission/assign-permissoin2roles', [RolePermissionController::class, 'assignPermission2Roles'])->name('role-permission.assignPermission2Roles');
