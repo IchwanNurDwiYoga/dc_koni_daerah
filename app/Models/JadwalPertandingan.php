@@ -44,16 +44,6 @@ class JadwalPertandingan extends Model
         return $this->belongsTo(Event::class);
     }
 
-    /**
-     * Get the lokasi that owns the JadwalPertandingan
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-     */
-    public function lokasiPertandingan(): BelongsTo
-    {
-        return $this->belongsTo(LokasiPertandingan::class);
-    }
-
     Public Function venueEvent()
     {
         return $this->belongsTo(VenueEvent::class,'venue_id', 'id');
@@ -67,5 +57,28 @@ class JadwalPertandingan extends Model
     Public Function HasilPertandingan()
     {
         return $this->hasMany(HasilPertandingan::class);
+    }
+
+
+    public static function getByRoleCabor()
+    {
+        $jadwalPertandingan = self::query();
+
+        $caborId = Cabor::getIdByRole();
+
+        if ($caborId > 0) {
+            /*
+             * Get Cabor ID
+             * and filter it
+             */
+            $jadwalPertandingan = $jadwalPertandingan
+                ->where('cabor_id', $caborId);
+        } else if ($caborId === 0) {
+            /*
+             * return empty data
+             */
+            $jadwalPertandingan = $jadwalPertandingan->limit(0);
+        }
+        return $jadwalPertandingan;
     }
 }

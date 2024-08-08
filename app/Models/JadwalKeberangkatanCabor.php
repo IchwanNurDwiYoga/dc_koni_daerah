@@ -25,4 +25,26 @@ class JadwalKeberangkatanCabor extends Model
     {
         return $this->belongsTo(Cabor::class);
     }
+
+    public static function getByRoleCabor()
+    {
+        $var = self::query();
+
+        $caborId = Cabor::getIdByRole();
+
+        if ($caborId > 0) {
+            /*
+             * Get Cabor ID
+             * and filter it
+             */
+            $var = $var
+                ->where('cabor_id', $caborId);
+        } else if ($caborId === 0) {
+            /*
+             * return empty data
+             */
+            $var = $var->limit(0);
+        }
+        return $var;
+    }
 }

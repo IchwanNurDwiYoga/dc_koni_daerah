@@ -63,7 +63,7 @@ class JadwalPertandinganController extends Controller
                 'cabor_id'=>$request->cabor_id,
                 'venue_id'=>$request->venue_id,
                 'nomor_id'=>$nomor->id,
-                'provinsi'=>$request->prvinsi,
+                'provinsi'=>$request->provinsi,
                 'kabupaten'=>$request->kabupaten,
                 'alamat_lengkap_pertandingan'=>$request->alamat_lengkap_pertandingan,
                 'tanggal'=>$request->tanggal,
@@ -97,7 +97,7 @@ class JadwalPertandinganController extends Controller
      */
     public function show(JadwalPertandingan $jadwalPertandingan)
     {
-        $jadwal = JadwalPertandingan::with('cabor','event','nomor', 'venueEvent')->orderBy('created_at','desc')->get();
+        $jadwal = JadwalPertandingan::getByRoleCabor()->with('cabor','event','nomor', 'venueEvent')->orderBy('created_at','desc')->get();
         $event = Event::orderBy('nama')->get();
         $cabor = Cabor::orderBy('nama')->get();
         $venue = VenueEvent::orderBy('nama_venue')->get();

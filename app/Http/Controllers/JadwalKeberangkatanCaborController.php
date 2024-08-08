@@ -24,7 +24,7 @@ class JadwalKeberangkatanCaborController extends Controller
      */
     public function create(Request $request)
     {
-        
+
     }
 
     /**
@@ -58,7 +58,7 @@ class JadwalKeberangkatanCaborController extends Controller
      */
     public function show(JadwalKeberangkatanCabor $jadwalKeberangkatanCabor)
     {
-        $data = JadwalKeberangkatanCabor::with('cabor', 'event')->get();
+        $data = JadwalKeberangkatanCabor::getByRoleCabor()->with('cabor', 'event')->get();
         $cabor = Cabor::orderBy('nama')->get();
         $event = Event::orderBy('nama')->get();
 

@@ -63,10 +63,9 @@ class PenginapanController extends Controller
      */
     public function show()
     {
-        $data = Penginapan::with('cabor', 'event')->get();
+        $data = Penginapan::getByRoleCabor()->with('cabor', 'event')->get();
         $cabor = Cabor::orderBy('nama')->get();
         $event = Event::orderBy('nama')->get();
-
         return Inertia::render('Penginapan',[
             'data'=>$data,
             'cabor'=>$cabor,
