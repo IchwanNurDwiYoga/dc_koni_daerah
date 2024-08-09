@@ -238,7 +238,7 @@
                                 }">
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconLocationFilled class="h-7 w-7" />
-                                    <span class="group-hover:block hidden lg:block">Lokasi Penginapan</span>
+                                    <span class="group-hover:block hidden lg:block">Lokasi Pertandingan</span>
                                 </div>
                                 </Link>
                             </li>
