@@ -27,6 +27,7 @@ use App\Http\Controllers\JenisEventController;
 use App\Http\Controllers\laporan\LaporanKesehatanController;
 use App\Http\Controllers\LinkLaporanPemeriksaanFisikController;
 use App\Http\Controllers\LogActivityController;
+use App\Http\Controllers\LokasiPertandinganController;
 use App\Http\Controllers\MediaclCheckUpController;
 use App\Http\Controllers\MedicalCheckUpController;
 use App\Http\Controllers\MonevFisikAtletController;
@@ -271,6 +272,11 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
     Route::post('/penginapan',[PenginapanController::class, 'store'])->name('penginapan.create');
     Route::put('/penginapan/{id}',[PenginapanController::class, 'update'])->name('penginapan.update');
     Route::delete('/penginapan/{id}',[PenginapanController::class, 'destroy'])->name('penginapan.destroy');
+
+    Route::get('/lokasi-pertandingan',[LokasiPertandinganController::class, 'show'])->name('lokasiPertandingan');
+    Route::post('/lokasi-pertandingan',[LokasiPertandinganController::class, 'store'])->name('lokasiPertandingan.create');
+    Route::put('/lokasi-pertandingan/{id}',[LokasiPertandinganController::class, 'update'])->name('lokasiPertandingan.update');
+    Route::delete('/lokasi-pertandingan/{id}',[LokasiPertandinganController::class, 'destroy'])->name('lokasiPertandingan.destroy');
 
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');

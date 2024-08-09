@@ -26,4 +26,9 @@ class VenueEvent extends Model
     {
         return $this->belongsTo(Event::class);
     }
+
+    Public Function lokasiPertandingan()
+    {
+        return $this->hasMany(LokasiPertandingan::class);
+    }
 }

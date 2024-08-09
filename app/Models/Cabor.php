@@ -225,4 +225,9 @@ class Cabor extends Model
     {
         return $this->hasMany(Penginapan::class);
     }
+
+    Public Function lokasiPertandingan()
+    {
+        return $this->hasMany(LokasiPertandingan::class);
+    }
 }

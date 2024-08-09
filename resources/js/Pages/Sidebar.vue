@@ -112,6 +112,7 @@
         || route().current('venueEvent')
         || route().current('jadwalPertandingan')
         || route().current('penginapan')
+        || route().current('lokasiPertandingan')
         || route().current('jadwalKeberangkatan'),
     'hover:text-sky-600': !route().current('event')
         || !route().current('sportsParticipant')
@@ -119,6 +120,7 @@
         || !route().current('venueEvent')
         || !route().current('jadwalPertandingan')
         || !route().current('penginapan')
+        || !route().current('lokasiPertandingan')
         || !route().current('jadwalKeberangkatan')
                                 }">
                                 <div class="w-max flex items-center px-3 gap-4">
@@ -223,6 +225,19 @@
                                 }">
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconBuildingSkyscraper class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Lokasi Penginapan</span>
+                                </div>
+                                </Link>
+                            </li>
+                            <li v-if="$page.props.user.permissions.includes('lokasiPertandingan') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="w-max space-y-4 group-hover:w-full lg:w-full">
+                                <Link href="/lokasi-pertandingan" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                    :class="{
+                                    'selected': route().current('lokasiPertandingan'),
+                                    'hover:text-sky-600': !route().current('lokasiPertandingan')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconLocationFilled class="h-7 w-7" />
                                     <span class="group-hover:block hidden lg:block">Lokasi Penginapan</span>
                                 </div>
                                 </Link>
@@ -554,7 +569,8 @@ import {
     IconLicense,
     IconCursorText,
     IconBuildingStadium,
-    IconBuildingSkyscraper
+    IconBuildingSkyscraper,
+    IconLocationFilled
 } from '@tabler/icons-vue';
 
 export default {
@@ -595,7 +611,8 @@ export default {
         IconLicense,
         IconCursorText,
         IconBuildingStadium,
-        IconBuildingSkyscraper
+        IconBuildingSkyscraper,
+        IconLocationFilled
     },
     data() {
         return {
