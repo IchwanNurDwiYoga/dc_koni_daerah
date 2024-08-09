@@ -136,7 +136,7 @@
                             </div>
                         </li>
                         <ul v-if="$page.props.user.permissions.includes('event') || $page.props.user.permissions.includes('sportsParticipant') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                            id="dropdown-event" class="hidden py-2 space-y-2 bg-gray-50">
+                            id="dropdown-event" class="hidden py-2 space-y-2 bg-gray-200">
                             <!-- list item event start -->
                             <li v-if="$page.props.user.permissions.includes('event') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                 class="w-max space-y-4 group-hover:w-full lg:w-full">
@@ -433,7 +433,7 @@
                             </div>
                         </li>
                         <ul v-if="$page.props.user.permissions.includes('physicalCheck') || $page.props.user.permissions.includes('laporan.kesehatan') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                            id="dropdown-example" class="hidden py-2 space-y-2">
+                            id="dropdown-example" class="hidden py-2 space-y-2 bg-gray-200">
                             <li v-if="$page.props.user.permissions.includes('physicalCheck') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                 class="w-max space-y-4 group-hover:w-full lg:w-full">
                                 <Link href="/physical-check" method="GET"
