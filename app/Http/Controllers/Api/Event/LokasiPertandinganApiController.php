@@ -11,7 +11,7 @@ class LokasiPertandinganApiController extends Controller
 {
     Public Function getLokasiPertandingan()
     {
-        $data = LokasiPertandingan::getByRoleCabor()->with('cabor')->where('event_id', 62)->get();
+        $data = LokasiPertandingan::getByRoleCabor()->with('cabor:id,nama','nomor')->where('event_id', 62)->get();
         return new LokasiPertandinganResource($data);
     }
 }
