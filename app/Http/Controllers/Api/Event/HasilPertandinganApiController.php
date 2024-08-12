@@ -26,7 +26,7 @@ class HasilPertandinganApiController extends Controller
         }
 
         if($request->lanjut === 'ya'){
-            $jadwal = JadwalPertandingan::where('id', $request->id)->first();
+            $jadwal = JadwalPertandingan::where('id', $request->jadwal_id)->first();
             $jadwalNew = JadwalPertandingan::create([
                 'event_id'=> $jadwal->event_id,
                 'cabor_id'=> $request->cabor_id,
@@ -51,7 +51,7 @@ class HasilPertandinganApiController extends Controller
                 'medali' => $request->medali,
             ]);
 
-            return response()->json(['success'=>true, 'message'=>'Hasli pertandingan berhasil disimpan.', 'hasil'=>$hasil->orderBy('created_at', 'desc')->first(), 'next_match'=>$jadwalNew->first()]);
+            return response()->json(['success'=>true, 'message'=>'Hasli pertandingan berhasil disimpan.', 'hasil'=>$hasil->orderBy('created_at', 'desc')->first(), 'next_match'=>$jadwalNew]);
         }
 
         $hasil = HasilPertandingan::create([
