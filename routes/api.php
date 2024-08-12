@@ -5,6 +5,11 @@ use App\Http\Controllers\Api\AuthenticationContrller;
 use App\Http\Controllers\Api\CaborApiController;
 use App\Http\Controllers\Api\Event\CaborEventApiController;
 use App\Http\Controllers\Api\Event\HasilPertandinganApiController;
+use App\Http\Controllers\Api\Event\JadwalKeberangkatanApiController;
+use App\Http\Controllers\Api\Event\JadwalPertandinganApiController;
+use App\Http\Controllers\Api\Event\LokasiPertandinganApiController;
+use App\Http\Controllers\Api\Event\MedaliApiController;
+use App\Http\Controllers\Api\Event\PenginapanApiController;
 use App\Http\Controllers\Api\Event\PrestasiApiController;
 use App\Http\Controllers\Api\Event\VenueEventApiController;
 use App\Http\Controllers\Api\PelatihApiController;
@@ -78,15 +83,42 @@ Route::get('/pengurus-koni',[PengurusKoniApiController::class, 'getPengurusKoni'
 
 Route::post('/login',[AuthenticationContrller::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
+
+    // get cabor
     Route::get('/cabor-event/list',[CaborEventApiController::class, 'getCaborPesertaEvent']);
+
+    // detail cabor atau list atlet yg mengikuti event
     Route::get('/cabor-event/detail-cabor/{id}', [CaborEventApiController::class, 'getPesertaEventByCabor']);
+
+    // detail atlet
     Route::get('/cabor-event/detail-atlet/{id}', [CaborEventApiController::class, 'showDetail']);
+
+    // prestasi atlet
     Route::get('/prestasi/atlet/{id}',[PrestasiApiController::class, 'prestasiAtlet']);
 
     Route::get('/venue-event',[VenueEventApiController::class, 'getVenueEvent']);
 
-    Route::post('/hasil-pertandingan',[HasilPertandinganApiController::class, 'create']);
+    // cr hasil pertandingan
     Route::get('/hasil-pertandingan',[HasilPertandinganApiController::class, 'getHasilPertandingan']);
+    Route::post('/hasil-pertandingan',[HasilPertandinganApiController::class, 'create']);
+
+    // get jadwal
+    Route::get('/jadwal-pertandingan',[JadwalPertandinganApiController::class, 'getJadwalPertandingan']);
+    // input jadwal
+    Route::post('/jadwal-pertandingan',[JadwalPertandinganApiController::class, 'store']);
+
+    // rekap medali
+    Route::get('/medali',[MedaliApiController::class, 'getMedali']);
+
+    // lokasi pertandingan
+    Route::get('/lokasi-pertandingan',[LokasiPertandinganApiController::class, 'getLokasiPertandingan']);
+
+    // lokas penginapan
+    Route::get('/penginapan',[PenginapanApiController::class, 'getPenginapan']);
+
+
+    // jadwal keberangkatan dan kepulangan
+    Route::get('/keberangkatan',[JadwalKeberangkatanApiController::class, 'getJadwalKeberangkatan']);
 
     Route::get('/me',[AuthenticationContrller::class, 'me']);
     Route::get('/logout',[AuthenticationContrller::class, 'logout']);
