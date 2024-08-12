@@ -25,7 +25,7 @@ class HasilPertandinganApiController extends Controller
             return response()->json(['error'=>true, 'message'=>$validator->errors()->all()]);
         }
 
-        if($request->lanjut === true){
+        if($request->lanjut === 'ya'){
             $jadwal = JadwalPertandingan::where('id', $request->id)->first();
             $jadwalNew = JadwalPertandingan::create([
                 'event_id'=> $jadwal->event_id,
@@ -35,10 +35,10 @@ class HasilPertandinganApiController extends Controller
                 'provinsi'=> $jadwal->provinsi,
                 'kabupaten'=> $jadwal->kabupaten,
                 'alamat_lengkap_pertandingan'=> $jadwal->alamat_lengkap_pertandingan,
-                'tanggal'=> $jadwal->tanggal,
-                'jam_mulai'=> $jadwal->jam_mulai,
-                'jam_selesai'=> $jadwal->jam_selesai,
-                'keterangan'=> $jadwal->keterangan,
+                'tanggal'=> $request->tanggal,
+                'jam_mulai'=> $request->jam_mulai,
+                'jam_selesai'=> $request->jam_selesai,
+                'keterangan'=> $request->keterangan,
             ]);
 
             $hasil = HasilPertandingan::create([
