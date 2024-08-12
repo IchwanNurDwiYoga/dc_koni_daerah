@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Event;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\HasilPertandinganResource;
 use App\Models\HasilPertandingan;
+use App\Models\JadwalPertandingan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -13,7 +14,6 @@ class HasilPertandinganApiController extends Controller
     Public Function create(Request $request)
     {
         $validator = Validator::make($request->all(),[
-            'jadwal_id' => 'required',
             'cabor_id' => 'required',
             'event_id' => 'required',
             'nomor_id' => 'required',
@@ -23,6 +23,35 @@ class HasilPertandinganApiController extends Controller
 
         if($validator->fails()){
             return response()->json(['error'=>true, 'message'=>$validator->errors()->all()]);
+        }
+
+        if($request->lanjut === true){
+            $jadwal = JadwalPertandingan::where('id', $request->id)->first();
+            $jadwalNew = JadwalPertandingan::create([
+                'event_id'=> $jadwal->event_id,
+                'cabor_id'=> $request->cabor_id,
+                'venue_id'=>$jadwal->venue_id,
+                'nomor_id'=> $jadwal->nomor_id,
+                'provinsi'=> $jadwal->provinsi,
+                'kabupaten'=> $jadwal->kabupaten,
+                'alamat_lengkap_pertandingan'=> $jadwal->alamat_lengkap_pertandingan,
+                'tanggal'=> $jadwal->tanggal,
+                'jam_mulai'=> $jadwal->jam_mulai,
+                'jam_selesai'=> $jadwal->jam_selesai,
+                'keterangan'=> $jadwal->keterangan,
+            ]);
+
+            $hasil = HasilPertandingan::create([
+                'jadwal_id' => $request->jadwal_id,
+                'cabor_id' => $request->cabor_id,
+                'event_id' => $request->event_id,
+                'nomor_id' => $request->nomor_id,
+                'babak' => $request->babak,
+                'peringkat' => $request->peringkat,
+                'medali' => $request->medali,
+            ]);
+
+            return response()->json(['success'=>true, 'message'=>'Hasli pertandingan berhasil disimpan.', 'hasil'=>$hasil->orderBy('created_at', 'desc')->first(), 'next_match'=>$jadwalNew->first()]);
         }
 
         $hasil = HasilPertandingan::create([
