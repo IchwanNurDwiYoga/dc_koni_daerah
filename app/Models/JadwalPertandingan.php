@@ -11,6 +11,7 @@ class JadwalPertandingan extends Model
     use HasFactory;
     protected $table = 'jadwal_pertandingan';
     protected $fillable = [
+            'jadwal_id',
             'event_id',
             'cabor_id',
             'venue_id',
