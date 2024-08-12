@@ -91,4 +91,9 @@ class NomorPertandingan extends Model
         return $this->hasMany(HasilPertandingan::class);
     }
 
+    Public Function lokasiPertandingan()
+    {
+        return $this->hasMany(LokasiPertandingan::class);
+    }
+
 }

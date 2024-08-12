@@ -12,7 +12,8 @@ class LokasiPertandingan extends Model
     protected $fillable = [
         'cabor_id',
         'event_id',
-        'venue_id'
+        'venue_id',
+        'nomor_id'
     ];
 
     Public Function cabor()
@@ -28,6 +29,11 @@ class LokasiPertandingan extends Model
     Public Function venue()
     {
         return $this->belongsTo(VenueEvent::class);
+    }
+
+    Public Function nomor()
+    {
+        return $this->belongsTo(NomorPertandingan::class);
     }
 
     public static function getByRoleCabor()

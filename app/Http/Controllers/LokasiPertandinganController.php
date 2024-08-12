@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Cabor;
 use App\Models\Event;
 use App\Models\LokasiPertandingan;
+use App\Models\NomorPertandingan;
 use App\Models\Venue;
 use App\Models\VenueEvent;
 use Illuminate\Http\Request;
@@ -38,14 +39,34 @@ class LokasiPertandinganController extends Controller
             'cabor_id'=>'required',
             'event_id'=>'required',
             'venue_id'=>'required',
+            'nomor_pertandingan' => 'required'
         ]);
 
         if($validator->fails()) return to_route('lokasiPertandingan')->with('error', $validator->errors()->all());
+
+        if(strtolower($request->nomor_pertandingan) === 'tidak ada'){
+            $nomor = NomorPertandingan::create([
+                'event_id'=>$request->event_id,
+                'cabor_id'=>$request->cabor_id,
+                'nomor'=>$request->nomor_pertandingan_baru,
+                'gender'=>$request->gender,
+            ]);
+
+            LokasiPertandingan::create([
+                'cabor_id'=>$request->cabor_id,
+                'event_id'=>$request->event_id,
+                'venue_id'=>$request->venue_id,
+                'nomor_id' => $nomor->id
+            ]);
+        return to_route('lokasiPertandingan')->with('success','Berhasil menambah lokasi pertandingan.');
+
+        }
 
         LokasiPertandingan::create([
             'cabor_id'=>$request->cabor_id,
             'event_id'=>$request->event_id,
             'venue_id'=>$request->venue_id,
+            'nomor_id' => $request->nomor_pertandingan
         ]);
 
         return to_route('lokasiPertandingan')->with('success','Berhasil menambah lokasi pertandingan.');
@@ -56,7 +77,7 @@ class LokasiPertandinganController extends Controller
      */
     public function show(LokasiPertandingan $lokasiPertandingan)
     {
-        $data = LokasiPertandingan::getByRoleCabor()->with('event', 'cabor', 'venue')->get();
+        $data = LokasiPertandingan::getByRoleCabor()->with('event', 'cabor:id,nama', 'venue', 'nomor:id,nomor')->get();
         $event = Event::orderBy('nama')->get();
         $cabor = Cabor::getByRoleCabor()->orderBy('nama')->get();
         $venue = VenueEvent::orderBy('nama_venue')->get();

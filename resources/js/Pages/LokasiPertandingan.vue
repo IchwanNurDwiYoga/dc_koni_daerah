@@ -201,8 +201,14 @@
                                                     <span class=" font-medium px-2 py-0.5 rounded">
                                                         Cabor
                                                     </span>
+                                                    <span class=" font-medium px-2 py-0.5 rounded">
+                                                        Nomor
+                                                    </span>
                                                 </div>
                                                 <div class="flex flex-col">
+                                                    <span class=" font-medium px-2 py-0.5 rounded">
+                                                        :
+                                                    </span>
                                                     <span class=" font-medium px-2 py-0.5 rounded">
                                                         :
                                                     </span>
@@ -210,6 +216,9 @@
                                                 <div class="flex flex-col">
                                                     <span class=" font-medium px-2 py-0.5 rounded">
                                                         {{ field.cabor.nama }}
+                                                    </span>
+                                                    <span class=" font-medium px-2 py-0.5 rounded">
+                                                        {{ field.nomor !== null ? field.nomor.nomor : '-' }}
                                                     </span>
                                                 </div>
                                             </div>
@@ -316,7 +325,7 @@
                                                 Pilih Cabor<sup class="text-red-900">*</sup>
                                             </label>
                                             <select :disabled="form.event_id == ''" v-model="form.cabor_id" id="cabor"
-                                                @change="caborChange()"
+                                                @change="caborChange($event.target.value)"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 required>
                                                 <option value="" disabled>Pilih Cabor</option>
@@ -325,6 +334,92 @@
                                                 </option>
                                             </select>
                                         </div>
+                                        <div>
+                                <div class="flex justify-between">
+                                    <label
+                                    for="nomor-pertandingan"
+                                    class="mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih Nomor Pertandingan
+                                </label>
+                                <label
+                                    for="nomor-pertandingan"
+                                    class="mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                </label>
+                                </div>
+                                <select
+                                    :disabled="form.cabor_id == '' || form.event_id == ''"
+                                    v-model="form.nomor_pertandingan"
+                                    id="nomor_pertandingan"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    required
+                                    >
+                                    <option value="">
+                                        {{ nomorPertandingan.length == 0 ? 'Nomor pertandingan tidak tersedia' : 'Pilih nomor pertandingan'}}
+                                    </option>
+                                    <option value="Tidak Ada">
+                                        Tambah Nomor Pertandingan
+                                    </option>
+                                    <option
+                                        v-for="item in nomorPertandingan"
+                                        :key="item.id"
+                                        :value="item.id"
+                                        >
+                                        {{item.nomor }} - {{item.gender}}
+                                    </option>
+                                </select>
+                            </div>
+                            <div
+                                v-if="form.nomor_pertandingan === 'Tidak Ada' && form.event === 'eventbaru'"
+                                class="" hidden></div>
+                            <div
+                                v-else-if="form.nomor_pertandingan === 'Tidak Ada'"
+                                class=""></div>
+                            <div
+                                v-if="form.nomor_pertandingan === 'Tidak Ada'"
+                                >
+                                <div class="flex justify-start">
+                                    <label
+                                    for="nomor-pertandingan"
+                                    class="mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Nomor Pertandingan Baru
+                                </label>
+                                </div>
+                                <input
+                                    type="text"
+                                    v-model="form.nomor_pertandingan_baru"
+                                    name="nomor"
+                                    id="nomor"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    placeholder="Masukkan nomor pertandingan"
+                                    />
+                            </div>
+                            <div
+                                v-if="form.nomor_pertandingan === 'Tidak Ada'"
+                                >
+                                <label
+                                    for="gender"
+                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                    >
+                                    Pilih sports gender
+                                </label>
+                                <select
+                                    v-model="form.gender"
+                                    id="gender"
+                                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                    >
+                                    <option value="" disabled>Pilih sport gender</option>
+                                    <option
+                                        v-for="item in ['PUTRA', 'PUTRI', 'TERBUKA', 'CAMPURAN']"
+                                        :key="item"
+                                        :value="item"
+                                        >
+                                        {{item}}
+                                    </option>
+                                </select>
+                            </div>
                                         <div>
                                             <label for="venue"
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
@@ -433,10 +528,12 @@ onMounted(() => {
 const eventSelected = ref({})
 const nomorPertandingan = ref({})
 const venueSelected = ref({})
+const caborSelected = ref('')
 
 const eventChange = (item) => {
     eventSelected.value = item
     form.cabor_id = ''
+    form.nomor_pertandingan = ''
     venueSelected.value = ''
 
 }
@@ -446,8 +543,23 @@ const nomorChange = () => {
     form.gender = ''
 }
 
+
 const caborChange = (item) => {
+    caborSelected.value = item
     form.venue_id = ''
+    form.nomor_pertandingan = ''
+    axios.get(`/getNomorPertandingan/${eventSelected.value}/${item}`)
+    .then((response) => {
+        console.log(response);
+        nomorPertandingan.value = response.data
+    })
+    .catch((error) => {
+        console.log(error)
+    })
+
+    // console.log('cabor id = '+caborSelected.value);
+    // console.log('event id = '+eventSelected.value);
+    // console.log(nomorPertandingan.value);
 
 }
 
@@ -604,6 +716,9 @@ const form = reactive({
     event_id: '',
     cabor_id: '',
     venue_id: '',
+    nomor_pertandingan: '',
+    nomor_pertandingan_baru: '',
+    gender: '',
 })
 
 const initDrawer = (targetEl) => {
