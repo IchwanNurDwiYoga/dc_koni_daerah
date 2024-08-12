@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Event;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\JadwalPertandinganResource;
+use App\Models\HasilPertandingan;
 use App\Models\JadwalPertandingan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -51,5 +52,14 @@ class JadwalPertandinganApiController extends Controller
 
         return response()->json(['success'=>true, 'message'=>'Jadwal Pertandingan berhasil ditambah.', 'data'=>$jadwal->orderBy('created_at', 'desc')->first()]);
 
+    }
+
+    Public Function getJadwalDetail($id)
+    {
+        $jadwal = JadwalPertandingan::where('id', $id)->with('event:id,nama', 'cabor:id,nama', 'venueEvent')->first();
+        $hasilPertandingan = HasilPertandingan::where('jadwal_id', $id)->with('cabor:id,nama', 'nomor')->firts();
+        $nextMatch = JadwalPertandingan::where('jadwal_id', $id)->with('event:id,nama', 'cabor:id,nama', 'venueEvent')->first();
+
+        return response()->json(['data'=>['jadwal'=>$jadwal, 'hasil'=>$hasilPertandingan, 'nextMatch'=>$nextMatch]]);
     }
 }

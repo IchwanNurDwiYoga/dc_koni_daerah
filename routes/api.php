@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\Event\PrestasiApiController;
 use App\Http\Controllers\Api\Event\VenueEventApiController;
 use App\Http\Controllers\Api\PelatihApiController;
 use App\Http\Controllers\Api\PengurusKoniApiController;
+use App\Http\Controllers\JadwalPertandinganController;
 use App\Http\Controllers\NomorPertandinganApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -106,6 +107,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/jadwal-pertandingan',[JadwalPertandinganApiController::class, 'getJadwalPertandingan']);
     // input jadwal
     Route::post('/jadwal-pertandingan',[JadwalPertandinganApiController::class, 'store']);
+    // jadwal Detail
+    Route::get('/jadwal-pertandingan/{id}',[JadwalPertandinganApiController::class, 'getJadwalDetail']);
 
     // rekap medali
     Route::get('/medali',[MedaliApiController::class, 'getMedali']);
