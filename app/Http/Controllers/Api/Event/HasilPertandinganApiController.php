@@ -28,6 +28,7 @@ class HasilPertandinganApiController extends Controller
         if($request->lanjut === 'ya'){
             $jadwal = JadwalPertandingan::where('id', $request->jadwal_id)->first();
             $jadwalNew = JadwalPertandingan::create([
+                'jadwal_id'=>$request->jadwal_id,
                 'event_id'=> $jadwal->event_id,
                 'cabor_id'=> $request->cabor_id,
                 'venue_id'=>$jadwal->venue_id,
