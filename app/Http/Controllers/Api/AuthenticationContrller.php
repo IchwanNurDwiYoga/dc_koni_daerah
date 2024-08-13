@@ -29,9 +29,11 @@ class AuthenticationContrller extends Controller
             ->first();
             
         if(!$user || ! Hash::check($request->password, $user->password)){
-            throw ValidationException::withMessages(['email'=>['data yang dimasukkan salah']]); 
+        return response()->json(['success'=>false,'message'=>'Login gagal. Email atau Password salah.', 'user'=>$user, 'token'=>null]);
+            // throw ValidationException::withMessages(['success'=>false,'message'=>'Login gagal. Email atau Password salah.', 'user'=>$user, 'token'=>null]); 
         }
-        return $user->createToken('token')->plainTextToken;
+        $token = $user->createToken('token')->plainTextToken;
+        return response()->json(['success'=>true,'message'=>'Login Berhasil.', 'user'=>$user, 'token'=>$token]);
     }
 
     Public Function me()
