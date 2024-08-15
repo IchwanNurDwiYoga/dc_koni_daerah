@@ -11,7 +11,10 @@ class PenginapanApiController extends Controller
 {
     Public Function getPenginapan()
     {
-        $data = Penginapan::getByRoleCabor()->with('cabor')->get();
+        $data = Penginapan::getByRoleCabor()
+        ->join('cabor', 'cabor.id','=', 'penginapan.cabor_id')
+        ->select('penginapan.*', 'cabor.nama as nama_cabor')
+        ->get();
         return new PenginapanResource($data);
     }
 }
