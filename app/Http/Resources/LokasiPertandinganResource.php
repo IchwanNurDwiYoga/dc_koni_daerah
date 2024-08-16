@@ -14,13 +14,6 @@ class LokasiPertandinganResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return [
-            "id"=> $this->id,
-            "cabor_id"=> $this->cabor_id,
-            "event_id"=> $this->event_id,
-            "tanggal_berangkat"=> $this->tanggal_berangkat,
-            "tanggal_pulang"=> $this->tanggal_pulang,
-            "cabor"=> $this->cabor->nama
-        ];
+        return parent::toArray($request);
     }
 }
