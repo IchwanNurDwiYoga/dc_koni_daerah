@@ -13,6 +13,6 @@ class JadwalKeberangkatanApiController extends Controller
     {
         $data = JadwalKeberangkatanCabor::getByRoleCabor()->with('cabor')->where('event_id', 62)->get();
 
-        return new JadwalKeberangkatanResource($data);
+        return JadwalKeberangkatanResource::collection($data);
     }
 }
