@@ -14,11 +14,8 @@ class JadwalPertandinganApiController extends Controller
     Public Function getJadwalPertandingan()
     {
         $data = JadwalPertandingan::getByRoleCabor()
-            ->join('cabor', 'cabor.id', '=', 'jadwal_pertandingan.cabor_id')
-            ->join('venue_events', 'venue_events.id', '=', 'jadwal_pertandingan.venue_id')
-            ->select("jadwal_pertandingan.*", 'cabor.nama as nama_cabor', 'venue_events.nama_venue')
-            ->get();
-        return new JadwalPertandinganResource($data);
+        ->with('cabor', 'nomor', 'venueEvent')->get();
+        return JadwalPertandinganResource::collection($data);
     }
 
     Public Function store(Request $request)
