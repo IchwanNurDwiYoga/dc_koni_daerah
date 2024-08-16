@@ -190,32 +190,7 @@
                                 </div>
                                 </Link>
                             </li>
-                            <li v-if="$page.props.user.permissions.includes('jadwalPertandingan') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                                class="w-max space-y-4 group-hover:w-full lg:w-full">
-                                <Link href="/jadwal-pertandingan" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                                    :class="{
-                                    'selected': route().current('jadwalPertandingan'),
-                                    'hover:text-sky-600': !route().current('jadwalPertandingan')
-                                }">
-                                <div class="w-max flex items-center px-3 gap-4">
-                                    <IconCalendarEvent class="h-7 w-7" />
-                                    <span class="group-hover:block hidden lg:block">Jadwal Pertandingan</span>
-                                </div>
-                                </Link>
-                            </li>
-                            <li v-if="$page.props.user.permissions.includes('jadwalKeberangkatan') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                                class="w-max space-y-4 group-hover:w-full lg:w-full">
-                                <Link href="/jadwal-keberangkatan" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
-                                    :class="{
-                                    'selected': route().current('jadwalKeberangkatan'),
-                                    'hover:text-sky-600': !route().current('jadwalKeberangkatan')
-                                }">
-                                <div class="w-max flex items-center px-3 gap-4">
-                                    <IconCalendarEvent class="h-7 w-7" />
-                                    <span class="group-hover:block hidden lg:block">Jadwal Keberangkatan</span>
-                                </div>
-                                </Link>
-                            </li>
+                            
                             <li v-if="$page.props.user.permissions.includes('penginapan') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                 class="w-max space-y-4 group-hover:w-full lg:w-full">
                                 <Link href="/penginapan" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
@@ -239,6 +214,32 @@
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconLocationFilled class="h-7 w-7" />
                                     <span class="group-hover:block hidden lg:block">Lokasi Pertandingan</span>
+                                </div>
+                                </Link>
+                            </li>
+                            <li v-if="$page.props.user.permissions.includes('jadwalPertandingan') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="w-max space-y-4 group-hover:w-full lg:w-full">
+                                <Link href="/jadwal-pertandingan" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                    :class="{
+                                    'selected': route().current('jadwalPertandingan'),
+                                    'hover:text-sky-600': !route().current('jadwalPertandingan')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconCalendarEvent class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Jadwal Pertandingan</span>
+                                </div>
+                                </Link>
+                            </li>
+                            <li v-if="$page.props.user.permissions.includes('jadwalKeberangkatan') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="w-max space-y-4 group-hover:w-full lg:w-full">
+                                <Link href="/jadwal-keberangkatan" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                    :class="{
+                                    'selected': route().current('jadwalKeberangkatan'),
+                                    'hover:text-sky-600': !route().current('jadwalKeberangkatan')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconCalendarEvent class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Jadwal Keberangkatan</span>
                                 </div>
                                 </Link>
                             </li>
