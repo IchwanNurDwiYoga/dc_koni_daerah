@@ -81,6 +81,10 @@ class HasilPertandinganApiController extends Controller
         ->with('nomor:id,nomor', 'cabor:id,nama')
         ->orderBy('created_at', 'desc')->first();
 
+        if($data==null){
+            return response()->json(['data'=>null]);
+        }
+
         return new HasilPertandinganByJadwalResource($data);
     }
 
