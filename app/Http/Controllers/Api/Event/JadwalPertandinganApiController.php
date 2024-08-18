@@ -58,7 +58,9 @@ class JadwalPertandinganApiController extends Controller
     Public Function getJadwalDetail($id)
     {
         $nextMatch = JadwalPertandingan::where('jadwal_id', $id)->with('event:id,nama', 'cabor:id,nama', 'venueEvent')->orderBy('created_at', 'desc')->first();
-
+        if($nextMatch==null){
+            return response()->json(['data'=>null]);
+        }
         return new JadwalPertandinganResource($nextMatch);
     }
 }
