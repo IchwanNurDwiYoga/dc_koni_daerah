@@ -101,6 +101,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // cr hasil pertandingan
     Route::get('/hasil-pertandingan',[HasilPertandinganApiController::class, 'getHasilPertandingan']);
+    Route::get('/hasil-pertandingan/{id}',[HasilPertandinganApiController::class, 'getHasilPertandinganByJadwal']);
     Route::post('/hasil-pertandingan',[HasilPertandinganApiController::class, 'create']);
 
     // get jadwal

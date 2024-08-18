@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Event;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\HasilPertandinganByJadwalResource;
 use App\Http\Resources\HasilPertandinganResource;
 use App\Models\HasilPertandingan;
 use App\Models\JadwalPertandingan;
@@ -74,9 +75,13 @@ class HasilPertandinganApiController extends Controller
         return new HasilPertandinganResource($data);
     }
 
-    Public Function getHasilPertandinganByCabor($id)
+    Public Function getHasilPertandinganByJadwal($id)
     {
+        $data = HasilPertandingan::where('jadwal_id', $id)
+        ->with('nomor:id,nomor', 'cabor:id,nama')
+        ->orderBy('created_at', 'desc')->first();
 
+        return new HasilPertandinganByJadwalResource($data);
     }
 
     Public Function getMedali()

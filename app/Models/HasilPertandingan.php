@@ -29,9 +29,9 @@ class HasilPertandingan extends Model
         return $this->belongsTo(Cabor::class);
     }
 
-    Public Function nomorPertandingan()
+    Public Function nomor()
     {
-        return $this->belongsTo(NomorPertandingan::class);
+        return $this->belongsTo(NomorPertandingan::class, 'nomor_id');
     }
 
     Public Function event()
