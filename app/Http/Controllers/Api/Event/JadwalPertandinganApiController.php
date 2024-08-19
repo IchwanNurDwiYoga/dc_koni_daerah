@@ -21,13 +21,7 @@ class JadwalPertandinganApiController extends Controller
     Public Function store(Request $request)
     {
         $validator = Validator::make($request->all(),[
-            'event_id'=>'required',
-            'cabor_id'=>'required',
-            'venue_id'=>'required',
-            'nomor_id'=>'required',
-            'provinsi'=>'required',
-            'kabupaten'=>'required',
-            'alamat_lengkap_pertandingan'=>'required',
+            'jadwal_id'=>'required',
             'tanggal'=>'required',
             'jam_mulai'=>'required',
             'jam_selesai'=>'required',
@@ -35,23 +29,39 @@ class JadwalPertandinganApiController extends Controller
 
         if($validator->fails()) return response()->json(['error'=>true, 'message'=>$validator->errors()->all()]);
 
-        $jadwal = JadwalPertandingan::create([
-            [
-                'event_id'=>$request->event_id,
-                'cabor_id'=>$request->cabor_id,
-                'venue_id'=>$request->venue_id,
-                'nomor_id'=>$request->nomor_id,
-                'provinsi'=>$request->provinsi,
-                'kabupaten'=>$request->kabupaten,
-                'alamat_lengkap_pertandingan'=>$request->alamat_lengkap_pertandingan,
-                'tanggal'=>$request->tanggal,
-                'jam_mulai'=>$request->jam_mulai,
-                'jam_selesai'=>$request->jam_selesai,
-                'keterangan'=>$request->keterangan,
-        ]
-        ]);
+        $jadwal = JadwalPertandingan::where('id', $request->jadwal_id)->first();
+            $jadwalNew = JadwalPertandingan::create([
+                'jadwal_id'=>$request->jadwal_id,
+                'event_id'=> $jadwal->event_id,
+                'cabor_id'=> $jadwal->cabor_id,
+                'venue_id'=>$jadwal->venue_id,
+                'nomor_id'=> $jadwal->nomor_id,
+                'provinsi'=> $jadwal->provinsi,
+                'kabupaten'=> $jadwal->kabupaten,
+                'alamat_lengkap_pertandingan'=> $jadwal->alamat_lengkap_pertandingan,
+                'tanggal'=> $request->tanggal,
+                'jam_mulai'=> $request->jam_mulai,
+                'jam_selesai'=> $request->jam_selesai,
+                'keterangan'=> $request->keterangan,
+            ]);
 
-        return response()->json(['success'=>true, 'message'=>'Jadwal Pertandingan berhasil ditambah.', 'data'=>$jadwal->orderBy('created_at', 'desc')->first()]);
+        // $jadwal = JadwalPertandingan::create([
+        //     [
+        //         'event_id'=>$request->event_id,
+        //         'cabor_id'=>$request->cabor_id,
+        //         'venue_id'=>$request->venue_id,
+        //         'nomor_id'=>$request->nomor_id,
+        //         'provinsi'=>$request->provinsi,
+        //         'kabupaten'=>$request->kabupaten,
+        //         'alamat_lengkap_pertandingan'=>$request->alamat_lengkap_pertandingan,
+        //         'tanggal'=>$request->tanggal,
+        //         'jam_mulai'=>$request->jam_mulai,
+        //         'jam_selesai'=>$request->jam_selesai,
+        //         'keterangan'=>$request->keterangan,
+        // ]
+        // ]);
+
+        return response()->json(['success'=>true, 'message'=>'Jadwal Pertandingan berhasil ditambah.', 'data'=>$jadwalNew->orderBy('created_at', 'desc')->first()]);
 
     }
 
