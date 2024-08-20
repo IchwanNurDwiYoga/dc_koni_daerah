@@ -81,7 +81,7 @@ class VenueEventController extends Controller
     public function show(VenueEvent $venueEvent)
     {
         $venues = VenueEvent::with('event')->orderBy('nama_venue')->get();
-        $events = Event::orderBy('nama')->get();
+        $events = Event::orderBy('nama')->where('id', 62)->get();
         return Inertia::render('VenueEvent', [
             'data'=>$venues,
             'event'=>$events

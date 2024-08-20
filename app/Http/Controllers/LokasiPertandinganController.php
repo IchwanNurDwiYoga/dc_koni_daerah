@@ -78,7 +78,7 @@ class LokasiPertandinganController extends Controller
     public function show(LokasiPertandingan $lokasiPertandingan)
     {
         $data = LokasiPertandingan::getByRoleCabor()->with('event', 'cabor:id,nama', 'venue', 'nomor:id,nomor')->get();
-        $event = Event::orderBy('nama')->get();
+        $event = Event::orderBy('nama')->where('id',62)->get();
         $cabor = Cabor::getByRoleCabor()->orderBy('nama')->get();
         $venue = VenueEvent::orderBy('nama_venue')->get();
 
