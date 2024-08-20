@@ -16,7 +16,10 @@ class HasilPertandingan extends Model
         'nomor_id',
         'babak',
         'medali',
-        'peringkat'
+        'peringkat',
+        'laga',
+        'satuan',
+        'hasil',
     ];
 
     Public Function jadwal()

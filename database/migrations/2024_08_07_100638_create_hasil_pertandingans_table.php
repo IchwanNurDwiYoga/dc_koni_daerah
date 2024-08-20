@@ -18,7 +18,10 @@ return new class extends Migration
             $table->bigInteger('nomor_id');
             $table->string('babak');
             $table->string('medali')->nullable()->default('tanpa medali');
+            $table->string('laga');
             $table->string('peringkat');
+            $table->enum('satuan', ['skor', 'poin', 'angkatan/beban', 'waktu']);
+            $table->string('hasil');
             $table->timestamps();
         });
     }
