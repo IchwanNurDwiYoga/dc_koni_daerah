@@ -17,6 +17,14 @@ return new class extends Migration
             $table->bigInteger('event_id');
             $table->date('tanggal_berangkat');
             $table->date('tanggal_pulang');
+            $table->text('rute_berangkat');
+            $table->text('kendaraan_berangkat');
+            $table->text('rute_transit_berangkat')->nullable();
+            $table->text('kendaraan_transit_berangkat')->nullable();
+            $table->text('rute_pulang');
+            $table->text('kendaraan_pulang');
+            $table->text('rute_transit_pulang')->nullable();
+            $table->text('kendaraan_transit_pulang')->nullable();
             $table->timestamps();
         });
     }

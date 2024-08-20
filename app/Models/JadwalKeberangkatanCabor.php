@@ -13,7 +13,15 @@ class JadwalKeberangkatanCabor extends Model
         'cabor_id',
         'event_id',
         'tanggal_berangkat',
-        'tanggal_pulang'
+        'tanggal_pulang',
+        'rute_berangkat',
+        'rute_pulang',
+        'rute_transit_berangkat',
+        'rute_transit_pulang',
+        'kendaraan_berangkat',
+        'kendaraan_pulang',
+        'kendaraan_transit_berangkat',
+        'kendaraan_transit_pulang',
     ];
 
     public function event()

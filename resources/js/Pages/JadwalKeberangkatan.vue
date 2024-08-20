@@ -50,7 +50,8 @@
                             <!-- add new jadwal keberangkatan event section start end -->
 
                             <!-- export venue list to excel section -->
-                            <download-excel :data="data" :fields="excelFields" type="xlsx" name="Jadwal Keberangkatan Cabor.xlsx"
+                            <download-excel :data="data" :fields="excelFields" type="xlsx"
+                                name="Jadwal Keberangkatan Cabor.xlsx"
                                 class="flex items-center justify-center text-white bg-green-700 pointer-type hover:bg-green-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800 cursor-pointer">
                                 Export Excel
                             </download-excel>
@@ -170,7 +171,9 @@
                                     <th scope="col" class="p-4 text-center">Event</th>
                                     <th scope="col" class="p-4 text-center">Cabor</th>
                                     <th scope="col" class="p-4 text-center">Jadwal Keberangkatan</th>
+                                    <th scope="col" class="p-4 text-center">Rute Berangkat</th>
                                     <th scope="col" class="p-4 text-center">Jadwal Kepulangan</th>
+                                    <th scope="col" class="p-4 text-center">Rute Pulang</th>
                                     <th scope="col" class="p-4 text-center">Aksi</th>
                                 </tr>
                             </thead>
@@ -178,7 +181,7 @@
                                 <tr v-if="filteredData.length === 0">
                                     <td colspan="5" class="p-4 text-center">
                                         <span class="text-gray-400 dark:text-gray-300">
-                                            {{search ? 'Atlet tidak ditemukan' : 'Tidak ada data venue event'}}
+                                            {{ search ? 'Atlet tidak ditemukan' : 'Tidak ada data venue event' }}
                                         </span>
                                     </td>
                                 </tr>
@@ -195,13 +198,13 @@
                                         </div>
                                     </td>
                                     <td class="px-4 py-3">
-                                        <div class="flex flex-col">
-                                            <div class="text-lg">{{ field.event.nama }}</div>
+                                        <div class="flex flex-col font-bold">
+                                            <div class="text-md">{{ field.event.nama }}</div>
                                         </div>
                                     </td>
                                     <td class="px-4 py-3">
                                         <div class="flex flex-col font-medium px-2 py-0.5 rounded items-center">
-                                            <div class="text-lg">{{ field.cabor.nama }}</div>
+                                            <div class="text-md">{{ field.cabor.nama }}</div>
                                         </div>
                                     </td>
                                     <td class="px-4 py-3">
@@ -218,6 +221,17 @@
                                         </div>
                                     </td>
                                     <td class="px-4 py-3">
+                                        <div class="flex flex-col items-center">
+                                            <div class="flex flex-col">
+                                                <div class="">{{ field.rute_berangkat }} ({{ field.kendaraan_berangkat
+                                                    }})</div>
+                                            </div>
+                                            <div v-if="field.rute_transit_berangkat != null" class="flex flex-col">
+                                                <div class="">Transit : {{ field.rute_transit_berangkat }}, ({{ field.kendaraan_transit_berangkat }})</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3">
                                         <div class="flex flex-row items-center">
                                             <div class="flex flex-col">
                                                 <div class=""><b>Kepulangan</b>, Hari/Tanggal</div>
@@ -227,6 +241,17 @@
                                             </div>
                                             <div class="flex flex-col">
                                                 <div class="">{{ dateFormat(field.tanggal_pulang) }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <div class="flex flex-col items-center">
+                                            <div class="flex flex-col">
+                                                <div class="">{{ field.rute_pulang }} ({{ field.kendaraan_pulang
+                                                    }})</div>
+                                            </div>
+                                            <div v-if="field.rute_transit_pulang != null" class="flex flex-col">
+                                                <div class="">Transit : {{ field.rute_transit_pulang }} ({{ field.kendaraan_transit_pulang }})</div>
                                             </div>
                                         </div>
                                     </td>
@@ -249,8 +274,8 @@
                                 Menampilkan
                                 <span class="font-semibold text-gray-900 dark:text-white">
                                     {{ filteredData.length ? (currentPage - 1) * perPage + 1 : 0 }} - {{
-                                    filteredData.length ?
-                                    (currentPage - 1) * perPage + filteredData.length : 0 }}
+        filteredData.length ?
+            (currentPage - 1) * perPage + filteredData.length : 0 }}
                                 </span>
                                 dari
                                 <span class="font-semibold text-gray-900 dark:text-white">
@@ -329,7 +354,7 @@
                                             <input v-model="form.tanggal_berangkat" type="date" name="tanggal_berangkat"
                                                 id="tanggal_berangkat"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Pilih tanggal berangkat" />
+                                                placeholder="Pilih tanggal berangkat" required />
                                         </div>
                                         <div>
                                             <label for="tanggal_pulang"
@@ -339,8 +364,131 @@
                                             <input v-model="form.tanggal_pulang" type="date" name="tanggal_pulang"
                                                 id="tanggal_pulang"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Pilih tanggal pulang" />
+                                                placeholder="Pilih tanggal pulang" required />
                                         </div>
+                                        <div class="col-span-2 border-b-8 rounded-lg"></div>
+
+                                        <div class="">
+                                            <label for="rute_berangkat"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                Rute Keberangkatan
+                                            </label>
+                                            <input v-model="form.rute_berangkat" type="text" name="rute_berangkat"
+                                                id="rute_berangkat"
+                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                placeholder="Contoh: Jakarta-Pekanbaru" required>
+                                        </div>
+                                        <div>
+                                            <label for="kendaraan_berangkat"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                Pilih Kendaraan
+                                            </label>
+                                            <select v-model="form.kendaraan_berangkat" id="kendaraan_berangkat" required
+                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                                                <option value="" disabled>Pilih Kendaraan</option>
+                                                <option v-for="item in ['Pesawat', 'BUS']" :key="item" :value="item">
+                                                    {{ item }}
+                                                </option>
+                                            </select>
+                                        </div>
+
+                                        <div class="flex items-center">
+                                            <input id="link-checkbox" type="checkbox" v-model="isChecked"
+                                                @click="isTranit()"
+                                                class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                            <label for="link-checkbox"
+                                                class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">
+                                                Perjalanan Transt?
+                                            </label>
+                                        </div>
+                                        <div class=""></div>
+
+                                        <div v-if="isChecked == true" class="">
+                                            <label for="rute_berangkat_transit"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                Rute Transit Keberangkatan
+                                            </label>
+                                            <input v-model="form.rute_transit_berangkat" type="text"
+                                                name="rute_berangkat_transit" id="rute_berangkat_transit"
+                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                placeholder="Contoh: Pekanbaru-Aceh" required />
+                                        </div>
+                                        <div v-if="isChecked == true">
+                                            <label for="kendaraan_berangkat"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                Pilih Kendaraan Transit
+                                            </label>
+                                            <select v-model="form.kendaraan_transit_berangkat" id="kendaraan_berangkat"
+                                                required
+                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                                                <option value="" disabled>Pilih Kendaraan</option>
+                                                <option v-for="item in ['Pesawat', 'BUS']" :key="item" :value="item">
+                                                    {{ item }}
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <div class="col-span-2 border-b-8 rounded-lg"></div>
+                                        <div class="">
+                                            <label for="rute_pulang"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                Rute Keberangkatan
+                                            </label>
+                                            <input v-model="form.rute_pulang" type="text" name="rute_pulang"
+                                                id="rute_pulang"
+                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                placeholder="Contoh: Jakarta-Pekanbaru" required />
+                                        </div>
+                                        <div>
+                                            <label for="kendaraan_pulang"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                Pilih Kendaraan
+                                            </label>
+                                            <select v-model="form.kendaraan_pulang" id="kendaraan_pulang" required
+                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                                                <option value="" disabled>Pilih Kendaraan</option>
+                                                <option v-for="item in ['Pesawat', 'BUS']" :key="item" :value="item">
+                                                    {{ item }}
+                                                </option>
+                                            </select>
+                                        </div>
+
+                                        <div class="flex items-center">
+                                            <input id="link-checkbox_pulang" type="checkbox" v-model="isCheckedPulang"
+                                                @click="isTranitPulang()"
+                                                class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                                            <label for="link-checkbox_pulang"
+                                                class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300">
+                                                Perjalanan Transt?
+                                            </label>
+                                        </div>
+                                        <div class=""></div>
+
+                                        <div v-if="isCheckedPulang == true" class="">
+                                            <label for="rute_pulang_transit"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                Rute Transit Keberangkatan
+                                            </label>
+                                            <input v-model="form.rute_transit_pulang" type="text"
+                                                name="rute_pulang_transit" id="rute_pulang_transit"
+                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                placeholder="Contoh: Pekanbaru-Aceh" required />
+                                        </div>
+                                        <div v-if="isCheckedPulang == true">
+                                            <label for="kendaraan_pulang_transit"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                Pilih Kendaraan Transit
+                                            </label>
+                                            <select v-model="form.kendaraan_transit_pulang"
+                                                id="kendaraan_pulang_transit" required
+                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                                                <option value="" disabled>Pilih Kendaraan</option>
+                                                <option v-for="item in ['Pesawat', 'BUS']" :key="item" :value="item">
+                                                    {{ item }}
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <div class="col-span-2 border-b-8 rounded-lg"></div>
+
                                     </div>
                                     <div class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
                                         <button type="submit"
@@ -362,31 +510,33 @@
 
                     <!-- delete modal confirmation section -->
                     <div id="delete-modal" tabindex="-1"
-                class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
-                <div class="relative w-full h-auto max-w-md max-h-full">
-                    <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
-                        <button type="button" @click="closeModal()"
-                            class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white">
-                            <IconX class="w-5 h-5" />
-                            <span class="sr-only">Close modal</span>
-                        </button>
-                        <div class="p-6 text-center">
-                            <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" />
-                            <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
-                                Apakah anda yakin menghapus jadwal keberangkatan cabor <b>{{selectedData.cabor?.nama}}</b> di event <b>{{selectedData.event?.nama}}</b>?
-                            </h3>
-                            <button @click="deleteData(selectedData.id)" type="button"
-                                class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
-                                Ya, saya yakin
-                            </button>
-                            <button @click="closeModal()" type="button"
-                                class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
-                                Tidak, batalkan
-                            </button>
+                        class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
+                        <div class="relative w-full h-auto max-w-md max-h-full">
+                            <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+                                <button type="button" @click="closeModal()"
+                                    class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white">
+                                    <IconX class="w-5 h-5" />
+                                    <span class="sr-only">Close modal</span>
+                                </button>
+                                <div class="p-6 text-center">
+                                    <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" />
+                                    <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
+                                        Apakah anda yakin menghapus jadwal keberangkatan cabor
+                                        <b>{{ selectedData.cabor?.nama }}</b> di event
+                                        <b>{{ selectedData.event?.nama }}</b>?
+                                    </h3>
+                                    <button @click="deleteData(selectedData.id)" type="button"
+                                        class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
+                                        Ya, saya yakin
+                                    </button>
+                                    <button @click="closeModal()" type="button"
+                                        class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
+                                        Tidak, batalkan
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
                     <!-- delete modal confirmation section end -->
 
                 </div>
@@ -470,8 +620,6 @@ const venueSelected = ref({})
 const eventChange = (item) => {
     eventSelected.value = item
     form.cabor_id = ''
-    venueSelected.value = ''
-    form.venue_id = ''
 
 }
 
@@ -481,7 +629,6 @@ const nomorChange = () => {
 }
 
 const caborChange = (item) => {
-    console.log({ 'event_id': eventSelected.value, 'cabor_id': item });
     axios.get(`/getNomorPertandingan/${eventSelected.value}/${item}`)
         .then((response) => {
             nomorPertandingan.value = response.data
@@ -490,9 +637,6 @@ const caborChange = (item) => {
             console.log(error)
         })
 
-    venueSelected.value = ''
-    form.venue_id = ''
-    form.nomor_pertandingan_id = ''
 }
 
 const venueChange = (id) => {
@@ -520,7 +664,7 @@ const currentPage = ref(1)
 const perPage = ref(5)
 const search = ref('')
 const totalFilteredData = ref(0)
-const perPageItems = ref([5, 10, 25, 50 , 100])
+const perPageItems = ref([5, 10, 25, 50, 100])
 const isPhotoRemoved = ref(false)
 const isPhotoKtpRemoved = ref(false)
 const editedPhoto = ref(null)
@@ -549,13 +693,13 @@ const excelFields = ref({
 
 const eventItems = computed(() => {
     const items = props.event
-    return isAlleventShowed.value ?  items :  items.slice(0, 3)
+    return isAlleventShowed.value ? items : items.slice(0, 3)
 })
 
 const filterByEvent = (namaEvent) => {
-    if(!eventArray.value.includes(namaEvent)){
+    if (!eventArray.value.includes(namaEvent)) {
         eventArray.value.push(namaEvent)
-    }else{
+    } else {
         const index = eventArray.value.indexOf(namaEvent)
         if (index > -1) {
             eventArray.value.splice(index, 1)
@@ -577,7 +721,7 @@ const filteredData = computed(() => {
             return eventArray.value.includes(item.event.nama)
         })
         totalFilteredData.value = data.length
-    }else {
+    } else {
         data = props.data
     }
     return data.slice(start, end)
@@ -586,7 +730,7 @@ const filteredData = computed(() => {
 const totalPages = computed(() => {
     if (search.value || eventArray.value.length > 0) {
         return Math.ceil(totalFilteredData.value / perPage.value)
-    }else {
+    } else {
         return Math.ceil(props.data.length / perPage.value)
     }
 })
@@ -626,6 +770,15 @@ const form = reactive({
     tanggal_berangkat: '',
     tanggal_pulang: '',
 
+    rute_berangkat:'',
+    rute_pulang: '',
+    rute_transit_berangkat: '',
+    rute_transit_pulang: '',
+    kendaraan_berangkat: '',
+    kendaraan_pulang: '',
+    kendaraan_transit_berangkat: '',
+    kendaraan_transit_pulang: '',
+
 })
 
 const initDrawer = (targetEl) => {
@@ -637,7 +790,7 @@ const initDrawer = (targetEl) => {
         onShow: () => {
         },
         onHide: () => {
-            fotoSize.value = 0  
+            fotoSize.value = 0
             fotoKTPSize.value = 0
         },
     })
@@ -652,7 +805,7 @@ const initModal = (targetEl) => {
         onShow: () => {
         },
         onHide: () => {
-            fotoSize.value = 0  
+            fotoSize.value = 0
             fotoKTPSize.value = 0
         },
     })
@@ -665,7 +818,7 @@ const createModal = () => {
     modal.show()
 }
 
-const deleteModal = (field) =>{
+const deleteModal = (field) => {
     selectedData.value = Object.assign({}, field)
     const targetEl = document.querySelector('#delete-modal')
     const modal = initModal(targetEl)
@@ -838,7 +991,7 @@ const deleteData = (id) => {
     })
 }
 
-function submitData(){
+function submitData() {
     router.post('/jadwal-keberangkatan', form,
         {
             onSuccess: () => {
@@ -865,7 +1018,7 @@ function checkAll(checkbox) {
     const data = filteredData.value
     const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-table-search-"]')
 
-    if(checkedAll.value){
+    if (checkedAll.value) {
         checkboxes.forEach((checkbox) => {
             checkbox.checked = false
         })
@@ -881,7 +1034,7 @@ function checkAll(checkbox) {
 
 }
 
-function handleCheckboxClick(event, id){
+function handleCheckboxClick(event, id) {
     const checkbox = event.target
     if (checkbox.checked) {
         idCheckedArray.value.push(id)
@@ -893,7 +1046,7 @@ function handleCheckboxClick(event, id){
     }
 }
 
-function deleteSelectedData(){
+function deleteSelectedData() {
     router.delete('/athlete', {
         data: {
             ids: idCheckedArray.value
@@ -910,7 +1063,7 @@ function deleteSelectedData(){
     })
 }
 
-function deleteAllData(){
+function deleteAllData() {
     router.delete('/trunc/athlete', {
         onSuccess: () => {
             closeModal()
@@ -955,7 +1108,7 @@ const resetFilter = () => {
 
 let statusEdited = useForm({
     is_aktif: '',
-    page_location:''
+    page_location: ''
 })
 
 const statusUpdate = (item) => {
@@ -990,7 +1143,7 @@ const statusUpdate = (item) => {
         router.post(`/athlete/status-update/${item.id}`,
             {
                 _method: 'PUT',
-                data:statusEdited
+                data: statusEdited
             },
             {
                 onSuccess: () => {
@@ -1008,8 +1161,27 @@ const openMapLocation = (location) => {
 }
 
 const dateFormat = (date) => {
-    const options = { year: 'numeric', month: 'long', day: 'numeric', weekday:'long'}
+    const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }
     return new Date(date).toLocaleDateString('id-ID', options)
+}
+
+var isChecked = ref(false)
+
+const isTranit = () => {
+    if (isChecked) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+var isCheckedPulang = ref(false)
+const isTranitPulang = () => {
+    if (isCheckedPulang) {
+        return true;
+    } else {
+        return false;
+    }
 }
 
 </script>

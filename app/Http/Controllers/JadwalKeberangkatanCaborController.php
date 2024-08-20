@@ -22,32 +22,38 @@ class JadwalKeberangkatanCaborController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(Request $request)
-    {
-
-    }
+    public function create(Request $request) {}
 
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(),[
-            'cabor_id'=>'required',
-            'event_id'=>'required',
-            'tanggal_berangkat'=>'required',
-            'tanggal_pulang'=>'required',
+        // return response()->json($request);
+        $validator = Validator::make($request->all(), [
+            'cabor_id' => 'required',
+            'event_id' => 'required',
+            'tanggal_berangkat' => 'required',
+            'tanggal_pulang' => 'required',
         ]);
 
-        if($validator->fails()){
+        if ($validator->fails()) {
             return to_route('jadwalKeberangkatan')->with('error', $validator->errors()->all());
         }
 
         JadwalKeberangkatanCabor::create([
-            'cabor_id'=>$request->cabor_id,
-            'event_id'=>$request->event_id,
-            'tanggal_berangkat'=>$request->tanggal_berangkat,
-            'tanggal_pulang'=>$request->tanggal_pulang,
+            'cabor_id' => $request->cabor_id,
+            'event_id' => $request->event_id,
+            'tanggal_berangkat' => $request->tanggal_berangkat,
+            'tanggal_pulang' => $request->tanggal_pulang,
+            'rute_berangkat' => $request->rute_berangkat,
+            'rute_pulang' => $request->rute_pulang,
+            'rute_transit_berangkat' => $request->rute_transit_berangkat,
+            'rute_transit_pulang' => $request->rute_transit_pulang,
+            'kendaraan_berangkat' => $request->kendaraan_berangkat,
+            'kendaraan_pulang' => $request->kendaraan_pulang,
+            'kendaraan_transit_berangkat' => $request->kendaraan_transit_berangkat,
+            'kendaraan_transit_pulang' => $request->kendaraan_transit_pulang,
         ]);
 
         return to_route('jadwalKeberangkatan')->with('success', 'Berhasil menambahkan jadwal keberangkaatn dan kepulangan cabor.');
@@ -62,7 +68,7 @@ class JadwalKeberangkatanCaborController extends Controller
         $cabor = Cabor::orderBy('nama')->get();
         $event = Event::orderBy('nama')->get();
 
-        return Inertia::render('JadwalKeberangkatan',[
+        return Inertia::render('JadwalKeberangkatan', [
             'data' => $data,
             'cabor' => $cabor,
             'event' => $event
