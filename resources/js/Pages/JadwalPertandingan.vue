@@ -178,7 +178,7 @@
                                 <tr v-if="filteredData.length === 0">
                                     <td colspan="5" class="p-4 text-center">
                                         <span class="text-gray-400 dark:text-gray-300">
-                                            {{search ? 'Atlet tidak ditemukan' : 'Tidak ada data venue event'}}
+                                            {{ search ? 'Atlet tidak ditemukan' : 'Tidak ada data venue event' }}
                                         </span>
                                     </td>
                                 </tr>
@@ -208,7 +208,7 @@
                                                 </div>
                                                 <div class="flex flex-col">
                                                     <span class=" font-medium px-2 py-0.5 rounded">
-                                                        : 
+                                                        :
                                                     </span>
                                                     <span class=" font-medium px-2 py-0.5 rounded">
                                                         :
@@ -230,8 +230,8 @@
                                             <div class="text-lg">{{ field.venue_event.nama_venue }}</div>
                                             <div class="flex flex-row text-xs">
                                                 {{ field.alamat_lengkap_pertandingan + ', '
-                                                    + field.kabupaten + ', '
-                                                    + field.provinsi }},
+        + field.kabupaten + ', '
+        + field.provinsi }},
                                             </div>
                                             <div @click="openMapLocation(field.venue_event.lokasi_map)"
                                                 class="flex flex-row items-center cursor-pointer">
@@ -265,14 +265,23 @@
                                         </span>
                                     </td>
                                     <td>
-                                        <button
-                                            v-if="$page.props.user.permissions.includes('jadwalPertandingan.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                                            type="button"
-                                            class="text-red-600 inline-flex justify-center items-center hover:text-white border border-red-600 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
-                                            @click="deleteModal(field)">
-                                            <IconTrash class="w-4 h-4 mr-2 -ml-1" />
-                                            Delete
-                                        </button>
+                                        <div class="flex flex-col items-center space-y-4">
+
+                                            <button @click="previewDrawer(field)" id="btn-drawer-preview" type="button"
+                                                aria-controls="drawer-read-product-advanced"
+                                                class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
+                                                <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
+                                                Preview
+                                            </button>
+                                            <button
+                                                v-if="$page.props.user.permissions.includes('jadwalPertandingan.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                type="button"
+                                                class="text-red-600 inline-flex justify-center items-center hover:text-white border border-red-600 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
+                                                @click="deleteModal(field)">
+                                                <IconTrash class="w-4 h-4 mr-2 -ml-1" />
+                                                Delete
+                                            </button>
+                                        </div>
                                     </td>
                                 </tr>
                             </tbody>
@@ -283,8 +292,8 @@
                                 Menampilkan
                                 <span class="font-semibold text-gray-900 dark:text-white">
                                     {{ filteredData.length ? (currentPage - 1) * perPage + 1 : 0 }} - {{
-                                    filteredData.length ?
-                                    (currentPage - 1) * perPage + filteredData.length : 0 }}
+        filteredData.length ?
+            (currentPage - 1) * perPage + filteredData.length : 0 }}
                                 </span>
                                 dari
                                 <span class="font-semibold text-gray-900 dark:text-white">
@@ -372,8 +381,8 @@
                                                 required>
                                                 <option value="" disabled>
                                                     {{ nomorPertandingan.length == 0
-                                                        ? 'Nomor pertandingan tidak tersedia'
-                                                        : 'Pilih nomor pertandingan' }}
+        ? 'Nomor pertandingan tidak tersedia'
+        : 'Pilih nomor pertandingan' }}
                                                 </option>
                                                 <option value="baru">
                                                     Tambah Nomor Pertandingan
@@ -427,6 +436,57 @@
                                                     {{ item.nama_venue }} - {{ item.provinsi }}
                                                 </option>
                                             </select>
+                                        </div>
+                                        <div class="sm:col-span-2">
+                                            <div>
+                                                <label for="atlet"
+                                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                    Pilih Atlet<sup class="text-red-700">*</sup>
+                                                </label>
+                                                <button @click="resetAtlet" :disabled="form.cabor_id == ''"
+                                                    id="dropdownSearchButton" data-dropdown-toggle="dropdownatlet"
+                                                    data-dropdown-placement="bottom"
+                                                    class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                    type="button">
+                                                    {{ form.atlet_id == '' ? 'Pilih atlet' : selectedAtlet.length + `
+                                                    atlet dipilih`}}
+                                                    <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                                </button>
+                                                <div v-if="daftarAtletTerpilih.length > 0"
+                                                    class="sm:col-span-2 h-20 bg-gray-100 mt-2 overflow-y-auto p-2 font-medium rounded-lg">
+                                                    <div v-for="item in daftarAtletTerpilih">
+                                                        {{ item.profil.nama }}
+                                                    </div>
+                                                </div>
+                                                <!-- Dropdown menu -->
+                                                <div id="dropdownatlet"
+                                                    class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                                                    <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200"
+                                                        aria-labelledby="dropdownSearchButton">
+                                                        <li v-for="item in atlet">
+                                                            <div
+                                                                class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                                                <input :id="`checkbox-atlet-${item.id_atlet}`"
+                                                                    type="checkbox" value=""
+                                                                    class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500">
+                                                                <label :for="`checkbox-atlet-${item.id_atlet}`"
+                                                                    class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">{{
+        item.nama_atlet }}</label>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                    <button @click="addAtlet($event)"
+                                                        class="flex w-full items-center p-3 text-sm font-medium text-green-600 border-t border-gray-200 rounded-b-lg bg-gray-50 dark:border-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-red-500 hover:underline">
+                                                        <span class="relative flex h-4 w-4 me-2">
+                                                            <IconUserPlus
+                                                                class="animate-ping absolute inline-flex h-full w-full opacity-75" />
+                                                            <IconUserPlus
+                                                                class="relative inline-flex rounded-full h-4 w-4" />
+                                                        </span>
+                                                        Tambah atlet
+                                                    </button>
+                                                </div>
+                                            </div>
                                         </div>
                                         <div class="sm:col-span-2">
                                             <label for="alamat"
@@ -526,32 +586,92 @@
 
                     <!-- delete modal confirmation section -->
                     <div id="delete-modal" tabindex="-1"
-                class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
-                <div class="relative w-full h-auto max-w-md max-h-full">
-                    <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
-                        <button type="button" @click="closeModal()"
-                            class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white">
-                            <IconX class="w-5 h-5" />
-                            <span class="sr-only">Close modal</span>
-                        </button>
-                        <div class="p-6 text-center">
-                            <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" />
-                            <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
-                                Apakah anda yakin menghapus jadwal untuk cabor <b>{{selectedData.cabor?.nama}}</b> di event <b>{{selectedData.event?.nama}}</b>?
-                            </h3>
-                            <button @click="deleteData(selectedData.id)" type="button"
-                                class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
-                                Ya, saya yakin
-                            </button>
-                            <button @click="closeModal()" type="button"
-                                class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
-                                Tidak, batalkan
-                            </button>
+                        class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
+                        <div class="relative w-full h-auto max-w-md max-h-full">
+                            <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+                                <button type="button" @click="closeModal()"
+                                    class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white">
+                                    <IconX class="w-5 h-5" />
+                                    <span class="sr-only">Close modal</span>
+                                </button>
+                                <div class="p-6 text-center">
+                                    <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" />
+                                    <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
+                                        Apakah anda yakin menghapus jadwal untuk cabor
+                                        <b>{{ selectedData.cabor?.nama }}</b> di event
+                                        <b>{{ selectedData.event?.nama }}</b>?
+                                    </h3>
+                                    <button @click="deleteData(selectedData.id)" type="button"
+                                        class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
+                                        Ya, saya yakin
+                                    </button>
+                                    <button @click="closeModal()" type="button"
+                                        class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-gray-200 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">
+                                        Tidak, batalkan
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
                     <!-- delete modal confirmation section end -->
+
+
+                    <!-- detail jadwal modal section -->
+                    <div id="detail-jadwal-modal" tabindex="-1"
+                        class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
+                        <div class="relative w-full h-auto max-w-md max-h-full">
+                            <div class="relative bg-gray-50 rounded-lg shadow dark:bg-gray-700">
+                                <button type="button" @click="closeModal()"
+                                    class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white">
+                                    <IconX class="w-5 h-5" />
+                                    <span class="sr-only">Close modal</span>
+                                </button>
+                                <div class="p-6 text-center">
+                                    <!-- <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" /> -->
+                                    <h3 class="mb-5 text-lg font-bold text-gray-500 dark:text-gray-400">
+                                        {{ selectedEventNama }}
+                                    </h3>
+                                    <div class="font-bold">
+                                        {{ selectedDataVenue.nama_venue }}
+                                    </div>
+                                    <div class="">
+                                        <small>Alamat:
+                                            {{ selectedData.alamat_lengkap_pertandingan }},
+                                            {{ selectedData.kabupaten}},
+                                            {{selectedData.provinsi}},
+                                        </small>
+                                    </div>
+                                    <div class=""><small>Cabor: {{ selectedCaborNama }}</small></div>
+                                    <div class=""><small>Nomor pertandingan: {{ selectedNomorPertandingan.nomor }},
+                                            {{selectedNomorPertandingan.gender}}</small>
+                                    </div>
+                                    <div class="bg-sky-50">
+                                        <div class="underline font-bold"><small>Peserta</small></div>
+                                        <dd>
+                                            <ul>
+                                                <li v-for="(item) in selectedAtletNama" :key="item.id">
+
+                                                    <a :href="`/athlete/detail/${item.id}`" @click="closeDrawer()"
+                                                        class="text-lg font-medium rounded-md hover:bg-gray-100 hover:text-black">
+                                                        {{item['profil']['nama']}}
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </dd>
+                                    </div>
+                                    <div class="">{{ dateFormat(selectedData.tanggal) }}</div>
+                                    <div class="">{{ selectedData.jam_mulai }} s.d {{ selectedData.jam_selesai }}</div>
+                                    <div @click="openMapLocation(selectedDataVenue.lokasi_map)" class="flex justify-center space-x-2 my-2 cursor-pointer">
+                                        <div class="">
+                                            <IconMapPinFilled class="text-red-700 h-4" />
+                                        </div>
+                                        <div class="font-bold text-sm">Buka Map</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- detail jadwal modal section end -->
 
                 </div>
             </div>
@@ -577,6 +697,7 @@ import {
     IconAlertTriangle,
     IconPower,
     IconBuildingStadium,
+    IconUserPlus
 } from '@tabler/icons-vue';
 import PhotoUploader from './PhotoUploader.vue';
 import Pagination from './Pagination.vue';
@@ -644,11 +765,23 @@ const nomorChange = () => {
     form.gender = ''
 }
 
+const caborSelected = ref('')
+const atlet = ref([]);
+const selectedAtlet = ref([])
+
+
 const caborChange = (item) => {
-    console.log({ 'event_id': eventSelected.value, 'cabor_id': item });
     axios.get(`/getNomorPertandingan/${eventSelected.value}/${item}`)
         .then((response) => {
             nomorPertandingan.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+
+    axios.get(`/peserta-event-cabor/${item}`)
+        .then((response) => {
+            atlet.value = response.data
         })
         .catch((error) => {
             console.log(error)
@@ -684,11 +817,14 @@ const currentPage = ref(1)
 const perPage = ref(5)
 const search = ref('')
 const totalFilteredData = ref(0)
-const perPageItems = ref([5, 10, 25, 50 , 100])
+const perPageItems = ref([5, 10, 25, 50, 100])
 const isPhotoRemoved = ref(false)
 const isPhotoKtpRemoved = ref(false)
 const editedPhoto = ref(null)
 const editedPhotoFile = ref(null)
+const atletNama = ref('')
+const daftarAtletTerpilih = ref([])
+
 let editedData = useForm({
     nama: '',
     nik: '',
@@ -733,7 +869,7 @@ const excelFields = ref({
     "Cabang Olahraga": "cabor.nama",
     "Pelatih": {
         callback: (row) => {
-            if(row.pelatih)
+            if (row.pelatih)
                 return row.pelatih.profil.nama
             else
                 return ""
@@ -743,13 +879,13 @@ const excelFields = ref({
 
 const eventItems = computed(() => {
     const items = props.event
-    return isAlleventShowed.value ?  items :  items.slice(0, 3)
+    return isAlleventShowed.value ? items : items.slice(0, 3)
 })
 
 const filterByEvent = (namaEvent) => {
-    if(!eventArray.value.includes(namaEvent)){
+    if (!eventArray.value.includes(namaEvent)) {
         eventArray.value.push(namaEvent)
-    }else{
+    } else {
         const index = eventArray.value.indexOf(namaEvent)
         if (index > -1) {
             eventArray.value.splice(index, 1)
@@ -771,7 +907,7 @@ const filteredData = computed(() => {
             return eventArray.value.includes(item.event.nama)
         })
         totalFilteredData.value = data.length
-    }else {
+    } else {
         data = props.data
     }
     return data.slice(start, end)
@@ -780,10 +916,26 @@ const filteredData = computed(() => {
 const totalPages = computed(() => {
     if (search.value || eventArray.value.length > 0) {
         return Math.ceil(totalFilteredData.value / perPage.value)
-    }else {
+    } else {
         return Math.ceil(props.data.length / perPage.value)
     }
 })
+
+const filteredAtlet = computed(() => {
+    return atlet.value.filter((item) => {
+        return item.nama_atlet.toLowerCase()
+    })
+})
+
+const changeAtlet = (event, item) => {
+    event.preventDefault()
+    form.atlet = item.id_atlet
+    atletNama.value = item.nama_atlet
+    const dropdown = document.querySelector('#dropdownSearch3')
+    dropdown.classList.remove('show')
+    dropdown.classList.add('hidden')
+
+}
 
 watch(search, () => {
     currentPage.value = 1
@@ -818,14 +970,15 @@ const form = reactive({
     event_id: '',
     cabor_id: '',
     venue_id: '',
+    atlet_id: '',
     nomor_pertandingan_id: '',
-    nomor_pertandingan_baru:'',
+    nomor_pertandingan_baru: '',
     provinsi: '',
     kabupaten: '',
     alamat_lengkap_pertandingan: '',
     tanggal: '',
     jam_mulai: '',
-    jam_selesai:''
+    jam_selesai: ''
 
 })
 
@@ -838,7 +991,7 @@ const initDrawer = (targetEl) => {
         onShow: () => {
         },
         onHide: () => {
-            fotoSize.value = 0  
+            fotoSize.value = 0
             fotoKTPSize.value = 0
         },
     })
@@ -853,7 +1006,7 @@ const initModal = (targetEl) => {
         onShow: () => {
         },
         onHide: () => {
-            fotoSize.value = 0  
+            fotoSize.value = 0
             fotoKTPSize.value = 0
         },
     })
@@ -866,7 +1019,7 @@ const createModal = () => {
     modal.show()
 }
 
-const deleteModal = (field) =>{
+const deleteModal = (field) => {
     selectedData.value = Object.assign({}, field)
     const targetEl = document.querySelector('#delete-modal')
     const modal = initModal(targetEl)
@@ -881,6 +1034,8 @@ const closeModal = () => {
     if (Object.keys(form).length > 0) {
         Object.keys(form).forEach((key) => {
             form[key] = ''
+            selectedAtlet.value = ''
+            daftarAtletTerpilih.value = ''
         })
     }
     kota.value = []
@@ -1038,7 +1193,7 @@ const deleteData = (id) => {
     })
 }
 
-function submitData(){
+function submitData() {
     router.post('/jadwal-pertandingan', form,
         {
             onSuccess: () => {
@@ -1065,7 +1220,7 @@ function checkAll(checkbox) {
     const data = filteredData.value
     const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-table-search-"]')
 
-    if(checkedAll.value){
+    if (checkedAll.value) {
         checkboxes.forEach((checkbox) => {
             checkbox.checked = false
         })
@@ -1081,7 +1236,7 @@ function checkAll(checkbox) {
 
 }
 
-function handleCheckboxClick(event, id){
+function handleCheckboxClick(event, id) {
     const checkbox = event.target
     if (checkbox.checked) {
         idCheckedArray.value.push(id)
@@ -1093,7 +1248,7 @@ function handleCheckboxClick(event, id){
     }
 }
 
-function deleteSelectedData(){
+function deleteSelectedData() {
     router.delete('/athlete', {
         data: {
             ids: idCheckedArray.value
@@ -1110,7 +1265,7 @@ function deleteSelectedData(){
     })
 }
 
-function deleteAllData(){
+function deleteAllData() {
     router.delete('/trunc/athlete', {
         onSuccess: () => {
             closeModal()
@@ -1155,7 +1310,7 @@ const resetFilter = () => {
 
 let statusEdited = useForm({
     is_aktif: '',
-    page_location:''
+    page_location: ''
 })
 
 const statusUpdate = (item) => {
@@ -1190,7 +1345,7 @@ const statusUpdate = (item) => {
         router.post(`/athlete/status-update/${item.id}`,
             {
                 _method: 'PUT',
-                data:statusEdited
+                data: statusEdited
             },
             {
                 onSuccess: () => {
@@ -1208,8 +1363,78 @@ const openMapLocation = (location) => {
 }
 
 const dateFormat = (date) => {
-    const options = { year: 'numeric', month: 'long', day: 'numeric', weekday:'long'}
+    const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }
     return new Date(date).toLocaleDateString('id-ID', options)
 }
 
+const addAtlet = (event) => {
+    event.preventDefault()
+    const dropdown = document.querySelector('#dropdownatlet')
+    dropdown.classList.remove('show')
+    dropdown.classList.add('hidden')
+
+    // get all checked checkbox-atlet and push to array
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
+    checkboxes.forEach((checkbox) => {
+        if (checkbox.checked) {
+            selectedAtlet.value.push(parseInt(checkbox.id.split('-')[2]))
+        }
+    })
+    form.atlet_id = selectedAtlet.value
+
+    daftarAtletTerpilih.value = []
+    for (let i = 0; i < form.atlet_id.length; i++) {
+        axios.get(`/getAtletAwarded/${form.atlet_id[i]}`)
+            .then((response) => {
+                daftarAtletTerpilih.value.push(response.data[0])
+            })
+            .catch((error) => {
+                console.log(error)
+            })
+    }
+}
+
+const resetAtlet = (event) => {
+    event.preventDefault()
+    form.atlet_id = ''
+    selectedAtlet.value = []
+    daftarAtletTerpilih.value = []
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
+    checkboxes.forEach((checkbox) => {
+        checkbox.checked = false
+    })
+}
+
+const selectedEventNama = ref('');
+const selectedNomorPertandingan = ref('');
+const selectedCaborNama = ref('');
+const selectedDataVenue = ref({});
+
+const previewDrawer = (field) => {
+    selectedData.value = Object.assign({}, field)
+    selectedDataVenue.value = Object.assign({}, field.venue_event)
+    selectedEventNama.value = field.event.nama
+    selectedCaborNama.value = field.cabor.nama
+    selectedNomorPertandingan.value = field.nomor
+
+    getAtletAwarded(JSON.parse(field.atlet_id))
+
+    const targetEl = document.querySelector('#detail-jadwal-modal')
+    const drawer = initModal(targetEl)
+    drawer.show()
+}
+
+const selectedAtletNama = ref([])
+const getAtletAwarded = (atlet_id) => {
+    selectedAtletNama.value = []
+    for (let i = 0; i < atlet_id.length; i++) {
+        axios.get(`/getAtletAwarded/${atlet_id[i]}`)
+            .then((response) => {
+                selectedAtletNama.value.push(response.data[0])
+            })
+            .catch((error) => {
+                console.log(error)
+            })
+    }
+}
 </script>

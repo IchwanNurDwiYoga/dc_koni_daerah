@@ -34,23 +34,24 @@ class JadwalPertandinganController extends Controller
      */
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(),[
-            'event_id'=>'required',
-            'cabor_id'=>'required',
-            'nomor_pertandingan_id'=>'required',
-            'provinsi'=>'required',
-            'kabupaten'=>'required',
-            'alamat_lengkap_pertandingan'=>'required',
-            'tanggal'=>'required',
-            'jam_mulai'=>'required',
-            'jam_selesai'=>'required',
+        $validator = Validator::make($request->all(), [
+            'event_id' => 'required',
+            'cabor_id' => 'required',
+            'atlet_id' => 'required',
+            'nomor_pertandingan_id' => 'required',
+            'provinsi' => 'required',
+            'kabupaten' => 'required',
+            'alamat_lengkap_pertandingan' => 'required',
+            'tanggal' => 'required',
+            'jam_mulai' => 'required',
+            'jam_selesai' => 'required',
         ]);
 
-        if($validator->fails()){
+        if ($validator->fails()) {
             return to_route('jadwalPertandingan')->with('error', $validator->errors()->all());
         }
 
-        if($request->nomor_pertandingan_id === 'baru'){
+        if ($request->nomor_pertandingan_id === 'baru') {
             $nomor = NomorPertandingan::create([
                 'event_id' => $request->event_id,
                 'cabor_id' => $request->cabor_id,
@@ -59,34 +60,36 @@ class JadwalPertandinganController extends Controller
             ]);
 
             JadwalPertandingan::create([
-                'event_id'=>$request->event_id,
-                'cabor_id'=>$request->cabor_id,
-                'venue_id'=>$request->venue_id,
-                'nomor_id'=>$nomor->id,
-                'provinsi'=>$request->provinsi,
-                'kabupaten'=>$request->kabupaten,
-                'alamat_lengkap_pertandingan'=>$request->alamat_lengkap_pertandingan,
-                'tanggal'=>$request->tanggal,
-                'jam_mulai'=>$request->jam_mulai,
-                'jam_selesai'=>$request->jam_selesai,
-                'keterangan'=>$request->keterangan,
+                'event_id' => $request->event_id,
+                'cabor_id' => $request->cabor_id,
+                'atlet_id' => json_encode($request->atlet_id),
+                'venue_id' => $request->venue_id,
+                'nomor_id' => $nomor->id,
+                'provinsi' => $request->provinsi,
+                'kabupaten' => $request->kabupaten,
+                'alamat_lengkap_pertandingan' => $request->alamat_lengkap_pertandingan,
+                'tanggal' => $request->tanggal,
+                'jam_mulai' => $request->jam_mulai,
+                'jam_selesai' => $request->jam_selesai,
+                'keterangan' => $request->keterangan,
             ]);
 
             return to_route('jadwalPertandingan')->with('success', 'Berhasil Mendambahkan Jadwal Pertandingan.');
         }
 
         JadwalPertandingan::create([
-            'event_id'=>$request->event_id,
-            'cabor_id'=>$request->cabor_id,
-            'venue_id'=>$request->venue_id,
-            'nomor_id'=>$request->nomor_pertandingan_id,
-            'provinsi'=>$request->provinsi,
-            'kabupaten'=>$request->kabupaten,
-            'alamat_lengkap_pertandingan'=>$request->alamat_lengkap_pertandingan,
-            'tanggal'=>$request->tanggal,
-            'jam_mulai'=>$request->jam_mulai,
-            'jam_selesai'=>$request->jam_selesai,
-            'keterangan'=>$request->keterangan,
+            'event_id' => $request->event_id,
+            'cabor_id' => $request->cabor_id,
+            'atlet_id' => json_encode($request->atlet_id),
+            'venue_id' => $request->venue_id,
+            'nomor_id' => $request->nomor_pertandingan_id,
+            'provinsi' => $request->provinsi,
+            'kabupaten' => $request->kabupaten,
+            'alamat_lengkap_pertandingan' => $request->alamat_lengkap_pertandingan,
+            'tanggal' => $request->tanggal,
+            'jam_mulai' => $request->jam_mulai,
+            'jam_selesai' => $request->jam_selesai,
+            'keterangan' => $request->keterangan,
         ]);
 
         return to_route('jadwalPertandingan')->with('success', 'Berhasil Mendambahkan Jadwal Pertandingan.');
@@ -97,11 +100,11 @@ class JadwalPertandinganController extends Controller
      */
     public function show(JadwalPertandingan $jadwalPertandingan)
     {
-        $jadwal = JadwalPertandingan::getByRoleCabor()->with('cabor','event','nomor', 'venueEvent')->orderBy('created_at','desc')->get();
+        $jadwal = JadwalPertandingan::getByRoleCabor()->with('cabor', 'event', 'nomor', 'venueEvent')->orderBy('created_at', 'desc')->get();
         $event = Event::orderBy('nama')->get();
         $cabor = Cabor::orderBy('nama')->get();
         $venue = VenueEvent::orderBy('nama_venue')->get();
-        return Inertia::render('JadwalPertandingan',[
+        return Inertia::render('JadwalPertandingan', [
             'data' => $jadwal,
             'event' => $event,
             'cabor' => $cabor,

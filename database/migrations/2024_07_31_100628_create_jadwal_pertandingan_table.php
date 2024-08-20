@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->bigInteger('event_id');
             $table->bigInteger('cabor_id');
+            $table->jsonb('atlet_id');
             $table->bigInteger('venue_id');
             $table->bigInteger('nomor_id');
             $table->string('provinsi');

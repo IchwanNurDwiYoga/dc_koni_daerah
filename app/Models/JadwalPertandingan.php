@@ -14,6 +14,7 @@ class JadwalPertandingan extends Model
             'jadwal_id',
             'event_id',
             'cabor_id',
+            'atlet_id',
             'venue_id',
             'nomor_id',
             'provinsi',
