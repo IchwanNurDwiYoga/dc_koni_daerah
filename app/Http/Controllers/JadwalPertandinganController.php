@@ -41,7 +41,6 @@ class JadwalPertandinganController extends Controller
             'nomor_pertandingan_id' => 'required',
             'provinsi' => 'required',
             'kabupaten' => 'required',
-            'alamat_lengkap_pertandingan' => 'required',
             'tanggal' => 'required',
             'jam_mulai' => 'required',
             'jam_selesai' => 'required',

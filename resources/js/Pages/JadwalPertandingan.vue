@@ -406,7 +406,7 @@
                                             <input type="text" v-model="form.nomor_pertandingan_baru" name="nomor"
                                                 id="nomor"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Masukkan nomor pertandingan" />
+                                                placeholder="Masukkan nomor pertandingan" required />
                                         </div>
                                         <div v-if="form.nomor_pertandingan_id === 'baru'">
                                             <label for="gender"
@@ -414,7 +414,8 @@
                                                 Pilih sports gender
                                             </label>
                                             <select v-model="form.gender" id="gender"
-                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                required>
                                                 <option value="" disabled>Pilih sport gender</option>
                                                 <option v-for="item in ['PUTRA', 'PUTRI', 'TERBUKA', 'CAMPURAN']"
                                                     :key="item" :value="item">
@@ -423,11 +424,11 @@
                                             </select>
                                         </div>
                                         <div>
-                                            <label for="cabor"
+                                            <label for="venue"
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                                 Pilih Venue<sup class="text-red-900">*</sup>
                                             </label>
-                                            <select v-model="form.venue_id" id="cabor"
+                                            <select v-model="form.venue_id" id="venue"
                                                 @change="venueChange($event.target.value)"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 required>
@@ -505,7 +506,7 @@
                                             </label>
                                             <select v-model="form.provinsi" id="provinsi"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                @change="getCity($event.target.value)">
+                                                @change="getCity($event.target.value)" required>
                                                 <option value="" disabled>Pilih provinsi</option>
                                                 <option v-for="item in provinsi" :key="item.id" :value="item.name">
                                                     {{ item.name }}
@@ -517,7 +518,7 @@
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                                 Pilih kabupaten
                                             </label>
-                                            <select v-model="form.kabupaten" id="kabupaten"
+                                            <select required v-model="form.kabupaten" id="kabupaten"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                                 <option value="" disabled>Pilih kabupaten</option>
                                                 <option v-for="item in kota" :key="item.id" :value="item.name">
@@ -531,7 +532,7 @@
                                                 Tanggal Pertandingan
                                             </label>
                                             <input v-model="form.tanggal" type="date" name="tanggal_pertandingan"
-                                                id="tanggal_pertandingan"
+                                                required id="tanggal_pertandingan"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 placeholder="Pilih tanggal lahir" />
                                         </div>
@@ -541,6 +542,7 @@
                                                 Jam Mulai
                                             </label>
                                             <input v-model="form.jam_mulai" type="time" name="jam_mulai" id="jam_mulai"
+                                                required
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 placeholder="Pilih jam" />
                                         </div>
@@ -550,7 +552,7 @@
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                                 Jam Selesai
                                             </label>
-                                            <input v-model="form.jam_selesai" type="time" name="jam_selesai"
+                                            <input v-model="form.jam_selesai" type="time" name="jam_selesai" required
                                                 id="jam_selesai"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 placeholder="Pilih jam" />
@@ -637,13 +639,13 @@
                                     <div class="">
                                         <small>Alamat:
                                             {{ selectedData.alamat_lengkap_pertandingan }},
-                                            {{ selectedData.kabupaten}},
-                                            {{selectedData.provinsi}},
+                                            {{ selectedData.kabupaten }},
+                                            {{ selectedData.provinsi }},
                                         </small>
                                     </div>
                                     <div class=""><small>Cabor: {{ selectedCaborNama }}</small></div>
                                     <div class=""><small>Nomor pertandingan: {{ selectedNomorPertandingan.nomor }},
-                                            {{selectedNomorPertandingan.gender}}</small>
+                                            {{ selectedNomorPertandingan.gender }}</small>
                                     </div>
                                     <div class="bg-sky-50">
                                         <div class="underline font-bold"><small>Peserta</small></div>
@@ -661,7 +663,8 @@
                                     </div>
                                     <div class="">{{ dateFormat(selectedData.tanggal) }}</div>
                                     <div class="">{{ selectedData.jam_mulai }} s.d {{ selectedData.jam_selesai }}</div>
-                                    <div @click="openMapLocation(selectedDataVenue.lokasi_map)" class="flex justify-center space-x-2 my-2 cursor-pointer">
+                                    <div @click="openMapLocation(selectedDataVenue.lokasi_map)"
+                                        class="flex justify-center space-x-2 my-2 cursor-pointer">
                                         <div class="">
                                             <IconMapPinFilled class="text-red-700 h-4" />
                                         </div>
