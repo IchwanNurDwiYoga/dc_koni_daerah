@@ -66,7 +66,7 @@ class JadwalKeberangkatanCaborController extends Controller
     {
         $data = JadwalKeberangkatanCabor::getByRoleCabor()->with('cabor', 'event')->get();
         $cabor = Cabor::orderBy('nama')->get();
-        $event = Event::orderBy('nama')->get();
+        $event = Event::orderBy('nama')->where('id', 62)->get();
 
         return Inertia::render('JadwalKeberangkatan', [
             'data' => $data,
