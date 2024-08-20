@@ -20,40 +20,13 @@ class HasilPertandinganApiController extends Controller
             'nomor_id' => 'required',
             'babak' => 'required',
             'peringkat' => 'required',
+            'laga' => 'required',
+            'satuan' => 'required',
+            'hasil' => 'required',
         ]);
 
         if($validator->fails()){
             return response()->json(['error'=>true, 'message'=>$validator->errors()->all()]);
-        }
-
-        if($request->lanjut === 'ya'){
-            $jadwal = JadwalPertandingan::where('id', $request->jadwal_id)->first();
-            $jadwalNew = JadwalPertandingan::create([
-                'jadwal_id'=>$request->jadwal_id,
-                'event_id'=> $jadwal->event_id,
-                'cabor_id'=> $request->cabor_id,
-                'venue_id'=>$jadwal->venue_id,
-                'nomor_id'=> $jadwal->nomor_id,
-                'provinsi'=> $jadwal->provinsi,
-                'kabupaten'=> $jadwal->kabupaten,
-                'alamat_lengkap_pertandingan'=> $jadwal->alamat_lengkap_pertandingan,
-                'tanggal'=> $request->tanggal,
-                'jam_mulai'=> $request->jam_mulai,
-                'jam_selesai'=> $request->jam_selesai,
-                'keterangan'=> $request->keterangan,
-            ]);
-
-            $hasil = HasilPertandingan::create([
-                'jadwal_id' => $request->jadwal_id,
-                'cabor_id' => $request->cabor_id,
-                'event_id' => $request->event_id,
-                'nomor_id' => $request->nomor_id,
-                'babak' => $request->babak,
-                'peringkat' => $request->peringkat,
-                'medali' => $request->medali,
-            ]);
-
-            return response()->json(['success'=>true, 'message'=>'Hasli pertandingan berhasil disimpan.', 'hasil'=>$hasil->orderBy('created_at', 'desc')->first(), 'next_match'=>$jadwalNew]);
         }
 
         $hasil = HasilPertandingan::create([
@@ -64,6 +37,9 @@ class HasilPertandinganApiController extends Controller
             'babak' => $request->babak,
             'peringkat' => $request->peringkat,
             'medali' => $request->medali,
+            'laga' => $request->laga,
+            'satuan' => $request->satuan,
+            'hasil' => $request->hasil,
         ]);
 
         return response()->json(['success'=>true, 'message'=>'Hasli pertandingan berhasil disimpan.', 'data'=>$hasil->orderBy('created_at', 'desc')->first()]);
