@@ -238,8 +238,8 @@
                                     'hover:text-sky-600': !route().current('jadwalKeberangkatan')
                                 }">
                                 <div class="w-max flex items-center px-3 gap-4">
-                                    <IconCalendarEvent class="h-7 w-7" />
-                                    <span class="group-hover:block hidden lg:block">Jadwal Keberangkatan</span>
+                                    <IconCarSuv class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Transportasi</span>
                                 </div>
                                 </Link>
                             </li>
@@ -571,7 +571,8 @@ import {
     IconCursorText,
     IconBuildingStadium,
     IconBuildingSkyscraper,
-    IconLocationFilled
+    IconLocationFilled,
+    IconCarSuv
 } from '@tabler/icons-vue';
 
 export default {
@@ -613,7 +614,8 @@ export default {
         IconCursorText,
         IconBuildingStadium,
         IconBuildingSkyscraper,
-        IconLocationFilled
+        IconLocationFilled,
+        IconCarSuv
     },
     data() {
         return {
