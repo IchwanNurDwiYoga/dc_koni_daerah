@@ -346,6 +346,7 @@
                                                 </option>
                                             </select>
                                         </div>
+                                        <div class="col-span-2 border-b-8 rounded-lg"></div>
                                         <div>
                                             <label for="tanggal_berangkat"
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
@@ -356,18 +357,7 @@
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 placeholder="Pilih tanggal berangkat" required />
                                         </div>
-                                        <div>
-                                            <label for="tanggal_pulang"
-                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                                Tanggal Kepulangan
-                                            </label>
-                                            <input v-model="form.tanggal_pulang" type="date" name="tanggal_pulang"
-                                                id="tanggal_pulang"
-                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Pilih tanggal pulang" required />
-                                        </div>
-                                        <div class="col-span-2 border-b-8 rounded-lg"></div>
-
+                                        <div class=""></div>
                                         <div class="">
                                             <label for="rute_berangkat"
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
@@ -428,10 +418,21 @@
                                             </select>
                                         </div>
                                         <div class="col-span-2 border-b-8 rounded-lg"></div>
+                                        <div>
+                                            <label for="tanggal_pulang"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                Tanggal Kepulangan
+                                            </label>
+                                            <input v-model="form.tanggal_pulang" type="date" name="tanggal_pulang"
+                                                id="tanggal_pulang"
+                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                placeholder="Pilih tanggal pulang" required />
+                                        </div>
+                                        <div class=""></div>
                                         <div class="">
                                             <label for="rute_pulang"
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                                Rute Keberangkatan
+                                                Rute Kepulangan
                                             </label>
                                             <input v-model="form.rute_pulang" type="text" name="rute_pulang"
                                                 id="rute_pulang"
@@ -466,7 +467,7 @@
                                         <div v-if="isCheckedPulang == true" class="">
                                             <label for="rute_pulang_transit"
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                                Rute Transit Keberangkatan
+                                                Rute Transit Kepulangan
                                             </label>
                                             <input v-model="form.rute_transit_pulang" type="text"
                                                 name="rute_pulang_transit" id="rute_pulang_transit"
