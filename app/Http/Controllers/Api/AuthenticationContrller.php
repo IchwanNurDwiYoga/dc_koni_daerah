@@ -72,7 +72,7 @@ class AuthenticationContrller extends Controller
                 return response()->json(['data'=>[
                     "name"=>$user->name,
                     "email"=>$user->email,
-                    "foto_image"=> "https://dc.koniriau.org/images/admin.png",
+                    "foto_image"=> "/images/admin.png",
                 ]]);
             }
         return new AuthenticationResource($user);
