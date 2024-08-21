@@ -200,7 +200,7 @@
                                 }">
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconBuildingSkyscraper class="h-7 w-7" />
-                                    <span class="group-hover:block hidden lg:block">Lokasi Penginapan</span>
+                                    <span class="group-hover:block hidden lg:block">Akomodasi</span>
                                 </div>
                                 </Link>
                             </li>
