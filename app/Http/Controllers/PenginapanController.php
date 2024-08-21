@@ -36,7 +36,6 @@ class PenginapanController extends Controller
             'cabor_id'=>'required',
             'event_id'=>'required',
             'provinsi'=>'required',
-            'alamat_lengkap'=>'required',
         ]);
 
         if($validator->fails()) return to_route('penginapan')->with('error', $validator->errors()->all());
