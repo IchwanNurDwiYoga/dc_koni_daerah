@@ -14,7 +14,6 @@ class Penginapan extends Model
         "event_id",
         "nama_penginapan",
         "provinsi",
-        "kabupaten",
         "alamat_lengkap",
         "lokasi_map",
         "keterangan",

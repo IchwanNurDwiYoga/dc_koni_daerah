@@ -35,11 +35,8 @@ class PenginapanController extends Controller
         $validator = Validator::make($request->all(),[
             'cabor_id'=>'required',
             'event_id'=>'required',
-            'nama_penginapan'=>'required',
             'provinsi'=>'required',
-            'kabupaten'=>'required',
             'alamat_lengkap'=>'required',
-            'lokasi_map'=>'required',
         ]);
 
         if($validator->fails()) return to_route('penginapan')->with('error', $validator->errors()->all());
@@ -50,7 +47,6 @@ class PenginapanController extends Controller
             'nama_penginapan'=>$request->nama_penginapan,
             'alamat_lengkap'=>$request->alamat_lengkap,
             'provinsi'=>$request->provinsi,
-            'kabupaten'=>$request->kabupaten,
             'lokasi_map'=>$request->lokasi_map,
             'keterangan'=>$request->keterangan,
         ]);

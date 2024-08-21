@@ -339,11 +339,11 @@
                                         <div class="sm:col-span-2">
                                             <label for="alamat"
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                                Masukkan Alamat Lengkap Penginapan<sup class="text-red-900">*</sup>
+                                                Masukkan Alamat Lengkap Penginapan
                                             </label>
                                             <textarea v-model="form.alamat_lengkap" id="alamat" rows="1"
                                                 class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Masukkan Alamat Lengkap Penginapan" required>
+                                                placeholder="Masukkan Alamat Lengkap Penginapan">
                                             </textarea>
                                         </div>
                                         <div>
@@ -353,35 +353,21 @@
                                             </label>
                                             <select v-model="form.provinsi" id="provinsi"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                @change="getCity($event.target.value)" required>
+                                                required>
                                                 <option value="" disabled>Pilih provinsi</option>
                                                 <option v-for="item in provinsi" :key="item.id" :value="item.name">
                                                     {{ item.name }}
                                                 </option>
                                             </select>
                                         </div>
-                                        <div>
-                                            <label for="kabupaten"
-                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                                Pilih kabupaten<sup class="text-red-900">*</sup>
-                                            </label>
-                                            <select v-model="form.kabupaten" id="kabupaten"
-                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                required>
-                                                <option value="" disabled>Pilih kabupaten</option>
-                                                <option v-for="item in kota" :key="item.id" :value="item.name">
-                                                    {{ item.name }}
-                                                </option>
-                                            </select>
-                                        </div>
-                                        <div class="sm:col-span-2">
+                                        <div class="">
                                             <label for="lokasi_map"
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                                Lokasi Map<sup class="text-red-900">*</sup>
+                                                Lokasi Map
                                             </label>
                                             <textarea v-model="form.lokasi_map" id="lokasi_map" rows="1"
                                                 class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Masukkan Link Lokasi Map" required>
+                                                placeholder="Masukkan Link Lokasi Map">
                                             </textarea>
                                         </div>
                                         <div class="sm:col-span-2">
@@ -483,38 +469,7 @@ const props = defineProps({
 
 onMounted(() => {
     initFlowbite()
-    getProvince()
 })
-
-const getProvince = () => {
-    axios.get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json')
-        .then((response) => {
-            provinsi.value = response.data
-        })
-        .catch((error) => {
-            console.log(error)
-        })
-}
-
-const getCity = (nama) => {
-    let idProvinsi = ''
-    provinsi.value.forEach((item) => {
-        if (item.name == nama) {
-            idProvinsi = item.id
-        }
-    })
-
-
-    form.kabupaten = ''
-    selectedData.value.kabupaten = ''
-    axios.get(`https://www.emsifa.com/api-wilayah-indonesia/api/regencies/${idProvinsi}.json`)
-        .then((response) => {
-            kota.value = response.data
-        })
-        .catch((error) => {
-            console.log(error)
-        })
-}
 
 const eventSelected = ref({})
 const nomorPertandingan = ref({})
@@ -525,11 +480,6 @@ const eventChange = (item) => {
     form.cabor_id = ''
     venueSelected.value = ''
 
-}
-
-const nomorChange = () => {
-    form.nomor_pertandingan_baru = ''
-    form.gender = ''
 }
 
 const caborChange = (item) => {
@@ -544,19 +494,8 @@ const caborChange = (item) => {
 
 }
 
-const venueChange = (id) => {
-
-    axios.get(`/venue-event/${id}`)
-        .then((response) => {
-            venueSelected.value = response.data
-        })
-        .catch((error) => {
-            console.log(error)
-        })
-}
-
 const title = computed(() => {
-    return 'Lokasi Penginapan'
+    return 'Akomodasi'
 })
 
 const selectedData = ref({})
@@ -586,7 +525,7 @@ let editedData = useForm({
 let eventArray = ref([])
 const selectedCaborData = ref({})
 
-const provinsi = ref([])
+const provinsi = [{ 'id': '1', 'name': 'ACEH' }, { 'id': '2', 'name': 'Sumatera Utara' }];
 const kota = ref([])
 
 const excelFields = ref({
@@ -1091,11 +1030,6 @@ const statusUpdate = (item) => {
 
 const openMapLocation = (location) => {
     window.open(location)
-}
-
-const dateFormat = (date) => {
-    const options = { year: 'numeric', month: 'long', day: 'numeric', weekday:'long'}
-    return new Date(date).toLocaleDateString('id-ID', options)
 }
 
 </script>
