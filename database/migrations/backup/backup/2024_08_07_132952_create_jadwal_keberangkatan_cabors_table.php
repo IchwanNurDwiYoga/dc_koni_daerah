@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('jadwal_keberangkatan_cabor', function (Blueprint $table) {
             $table->id();
+            $table->bigInteger('jadwal_id');
             $table->bigInteger('cabor_id');
             $table->bigInteger('event_id');
             $table->date('tanggal_berangkat');
