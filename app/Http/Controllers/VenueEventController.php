@@ -36,40 +36,17 @@ class VenueEventController extends Controller
             'event_id' => 'required',
             'nama_venue'=>'required',
             'provinsi'=>'required',
-            'kabupaten'=>'required',
-            'foto'=>'required',
-            'foto'=>['mimes:jpg,png,svg,', 'max:1024'],
-            // 'foto_file'=>['mimes:jpg,png,svg,', 'max:1024'],
         ]);
 
         if($validator->fails()){
             return to_route('venueEvent')->with('error', $validator->errors()->all());
         }
 
-        $foto = '';
-
-        $foto1=[];
-
-        if ($request->foto )
-        {
-            $image = $request->file('fotoFile');
-            foreach ($image as $uploadedFile) {
-                $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
-                $destinationPath = storage_path('app/public/venue-event');
-                $uploadedFile->move($destinationPath, $name);
-                $foto = 'venue-event' . '/' . $name;
-            }
-        } else {
-            $foto = null;
-        }
-
         $venue = VenueEvent::create([
             'event_id'=>$request->event_id,
             'nama_venue'=>$request->nama_venue,
             'provinsi' => $request->provinsi,
-            'kabupaten' => $request->kabupaten,
             'lokasi_map' => $request->lokasi_map,
-            'foto' =>$foto
         ]);
 
         return to_route('venueEvent')->with('success', 'Venue Event ditambah.');
@@ -110,14 +87,11 @@ class VenueEventController extends Controller
     public function destroy($id)
     {
         $venue = VenueEvent::where('id', $id)->first();
+        $venue->delete();
         $file_exist = File::exists(public_path('storage/'.$venue->foto));
-        if($file_exist){
-            File::delete(public_path('storage/'.$venue->foto));
-            $venue->delete();
-            return to_route('venueEvent')->with('success', 'Data berhasil dihapus.');
-        }
-        return to_route('venueEvent')->with('error', 'Data gagal dihapus.');
+        return to_route('venueEvent')->with('success', 'Data berhasil dihapus.');
     }
+    
     Public Function getVenueEvent($id)
     {   
         $venue = VenueEvent::where('id', $id)->orderBy('nama_venue')->first();

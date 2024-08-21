@@ -14,10 +14,8 @@ return new class extends Migration
         Schema::create('venue_events', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('event_id');
-            $table->string('foto');
             $table->string('nama_venue');
             $table->string('provinsi');
-            $table->string('kabupaten');
             $table->string('lokasi_map')->nullable();
             $table->timestamps();
         });

@@ -14,7 +14,6 @@ class VenueEvent extends Model
         'provinsi',
         'kabupaten',
         'lokasi_map',
-        'foto'
     ];
 
     Public Function jadwalPertandingan()

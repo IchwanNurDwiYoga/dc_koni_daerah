@@ -11,7 +11,7 @@
                         <div class="flex-1 flex items-center space-x-2">
                             <h5>
                                 <span class="text-gray-500">Semua Venue Event: </span>
-                                <span class="dark:text-white">{{data.length}}</span>
+                                <span class="dark:text-white">{{ data.length }}</span>
                             </h5>
                         </div>
                     </div>
@@ -56,9 +56,9 @@
                             <button id="filterDropdownButton" data-dropdown-toggle="filterDropdown"
                                 class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
                                 type="button" :class="{
-                                    'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
-                                    'disabled-link': filteredData.length == 0
-                                }">
+        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
+        'disabled-link': filteredData.length == 0
+    }">
                                 <IconFilterFilled class="w-4 h-4 mr-1.5" />
                                 Opsi filter
                                 <IconChevronDown class="w-4 h-4 ml-1.5" />
@@ -101,7 +101,7 @@
                                                         class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500" />
                                                     <label for="apple"
                                                         class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-                                                        {{event.nama}}
+                                                        {{ event.nama }}
                                                     </label>
                                                 </li>
                                             </ul>
@@ -116,9 +116,9 @@
                                 <button id="perPageAction" data-dropdown-toggle="perPageActionDropdown"
                                     class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 focus:z-10 focus:ring-4 focus:ring-gray-200"
                                     :class="{
-                                        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
-                                        'disabled-link': filteredData.length == 0
-                                    }" type="button">
+        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
+        'disabled-link': filteredData.length == 0
+    }" type="button">
                                     Tampilkan
                                     <IconChevronDown class="w-4 h-4 ml-1.5" />
                                 </button>
@@ -130,7 +130,7 @@
                                             <a type="button" href="#"
                                                 class=" block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                                                 @click="showPage(perPageItem)">
-                                                {{perPageItem}} data per tabel
+                                                {{ perPageItem }} data per tabel
                                             </a>
                                         </li>
                                     </ul>
@@ -167,7 +167,7 @@
                                 <tr v-if="filteredData.length === 0">
                                     <td colspan="5" class="p-4 text-center">
                                         <span class="text-gray-400 dark:text-gray-300">
-                                            {{search ? 'Atlet tidak ditemukan' : 'Tidak ada data venue event'}}
+                                            {{ search ? 'Atlet tidak ditemukan' : 'Tidak ada data venue event' }}
                                         </span>
                                     </td>
                                 </tr>
@@ -186,16 +186,14 @@
                                     <th scope="row"
                                         class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex flex-col items-center mr-3">
-                                            <img :src="'storage/'+field.foto" :alt="field.nama_venue"
-                                                class="h-[250px] w-auto mr-3" />
                                             <span class="text-xl font-medium px-2 py-0.5 rounded">
-                                                {{field.nama_venue}}
+                                                {{ field.nama_venue }}
                                             </span>
                                             <span class="text-xs font-medium px-2 py-0.5 rounded">
-                                                {{field.event.nama}}
+                                                {{ field.event.nama }}
                                             </span>
                                             <span class="text-xs font-medium px-2 py-0.5 rounded">
-                                                {{field.kabupaten +', '+field.provinsi}}
+                                                {{ field.kabupaten + ', ' + field.provinsi }}
                                             </span>
                                             <span class="text-xs font-medium px-2 py-0.5 rounded">
                                                 <div @click="openMapLocation(field.lokasi_map)"
@@ -231,8 +229,8 @@
                                 Menampilkan
                                 <span class="font-semibold text-gray-900 dark:text-white">
                                     {{ filteredData.length ? (currentPage - 1) * perPage + 1 : 0 }} - {{
-                                    filteredData.length ?
-                                    (currentPage - 1) * perPage + filteredData.length : 0 }}
+        filteredData.length ?
+            (currentPage - 1) * perPage + filteredData.length : 0 }}
                                 </span>
                                 dari
                                 <span class="font-semibold text-gray-900 dark:text-white">
@@ -284,7 +282,7 @@
                                             required>
                                             <option value="" disabled>Pilih Event</option>
                                             <option v-for="item in event" :key="item.id" :value="item.id">
-                                                {{item.nama}}
+                                                {{ item.nama }}
                                             </option>
                                         </select>
                                     </div>
@@ -302,15 +300,14 @@
                                             Pilih provinsi
                                         </label>
                                         <select v-model="form.provinsi" id="provinsi"
-                                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                            @change="getCity($event.target.value)">
+                                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                             <option value="" disabled>Pilih provinsi</option>
                                             <option v-for="item in provinsi" :key="item.id" :value="item.name">
-                                                {{item.name}}
+                                                {{ item.name }}
                                             </option>
                                         </select>
                                     </div>
-                                    <div>
+                                    <!-- <div>
                                         <label for="kabupaten"
                                             class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                             Pilih kabupaten
@@ -322,7 +319,7 @@
                                                 {{item.name}}
                                             </option>
                                         </select>
-                                    </div>
+                                    </div> -->
                                     <div class="sm:col-span-2">
                                         <label for="alamat"
                                             class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
@@ -334,47 +331,13 @@
                                     </textarea>
                                     </div>
                                 </div>
-                                <div class="mb-4">
-                                    <span class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Foto
-                                    </span>
-                                    <div @click="resetFotoSize" class="">
-                                        <PhotoUploader id="upload-foto" @input="upFoto($event)"
-                                            :isDestroyed="isDestroyed">
-                                            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
-                                                <span class="font-semibold">
-                                                    Klik untuk <i>upload</i> foto anda
-                                                </span>
-                                                atau '<i>drag and drop</i>'
-                                            </p>
-                                            <p class="text-xs text-gray-500 dark:text-gray-400">
-                                                SVG, PNG, JPG atau GIF (1024 Kb atau 1 MB)
-                                            </p>
-                                            <div v-if="fotoSize > 1000000"
-                                                class="flex flex-row items-center justify-center pt-2">
-                                                <IconAlertTriangle class="text-red-700 mr-2" />
-                                                <small class="text-red-700">File terlalu besar !</small>
-                                            </div>
-                                        </PhotoUploader>
-                                    </div>
-                                </div>
                                 <div class="">
                                 </div>
                                 <div class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
-                                    <div v-if="form.nama !== '' && fotoSize <= 1000000 && fotoKTPSize <= 1000000"
-                                        class="">
-                                        <button type="submit"
-                                            class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
-                                            Simpan Data
-                                        </button>
-                                    </div>
-                                    <div v-else class="">
-                                        <button type="submit"
-                                            class="w-full sm:w-auto justify-center text-white inline-flex bg-gray-500 hover:bg-gray-400 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800 cursor-not-allowed"
-                                            disabled>
-                                            Simpan Data
-                                        </button>
-                                    </div>
+                                    <button type="submit"
+                                        class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+                                        Simpan Data
+                                    </button>
                                     <button type="button"
                                         class="w-full justify-center sm:w-auto text-gray-500 inline-flex items-center bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-primary-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600"
                                         @click="closeModal()">
@@ -458,38 +421,37 @@ const props = defineProps({
 
 onMounted(() => {
     initFlowbite()
-    getProvince()
 })
 
-const getProvince = () => {
-    axios.get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json')
-        .then((response) => {
-            provinsi.value = response.data
-        })
-        .catch((error) => {
-            console.log(error)
-        })
-}
+// const getProvince = () => {
+//     axios.get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json')
+//         .then((response) => {
+//             provinsi.value = response.data
+//         })
+//         .catch((error) => {
+//             console.log(error)
+//         })
+// }
 
-const getCity = (nama) => {
-    let idProvinsi = ''
-    provinsi.value.forEach((item) => {
-        if (item.name == nama) {
-            idProvinsi = item.id
-        }
-    })
+// const getCity = (nama) => {
+//     let idProvinsi = ''
+//     provinsi.value.forEach((item) => {
+//         if (item.name == nama) {
+//             idProvinsi = item.id
+//         }
+//     })
 
 
-    form.kabupaten = ''
-    selectedData.value.kabupaten = ''
-    axios.get(`https://www.emsifa.com/api-wilayah-indonesia/api/regencies/${idProvinsi}.json`)
-        .then((response) => {
-            kota.value = response.data
-        })
-        .catch((error) => {
-            console.log(error)
-        })
-}
+//     form.kabupaten = ''
+//     selectedData.value.kabupaten = ''
+//     axios.get(`https://www.emsifa.com/api-wilayah-indonesia/api/regencies/${idProvinsi}.json`)
+//         .then((response) => {
+//             kota.value = response.data
+//         })
+//         .catch((error) => {
+//             console.log(error)
+//         })
+// }
 
 const title = computed(() => {
     return 'Venue Event'
@@ -505,7 +467,7 @@ const currentPage = ref(1)
 const perPage = ref(5)
 const search = ref('')
 const totalFilteredData = ref(0)
-const perPageItems = ref([5, 10, 25, 50 , 100])
+const perPageItems = ref([5, 10, 25, 50, 100])
 const isPhotoRemoved = ref(false)
 const isPhotoKtpRemoved = ref(false)
 const editedPhoto = ref(null)
@@ -522,7 +484,7 @@ let editedData = useForm({
 let eventArray = ref([])
 const selectedCaborData = ref({})
 
-const provinsi = ref([])
+// const provinsi = ref([])
 const kota = ref([])
 
 const excelFields = ref({
@@ -554,7 +516,7 @@ const excelFields = ref({
     "Cabang Olahraga": "cabor.nama",
     "Pelatih": {
         callback: (row) => {
-            if(row.pelatih)
+            if (row.pelatih)
                 return row.pelatih.profil.nama
             else
                 return ""
@@ -564,13 +526,13 @@ const excelFields = ref({
 
 const eventItems = computed(() => {
     const items = props.event
-    return isAlleventShowed.value ?  items :  items.slice(0, 3)
+    return isAlleventShowed.value ? items : items.slice(0, 3)
 })
 
 const filterByEvent = (namaEvent) => {
-    if(!eventArray.value.includes(namaEvent)){
+    if (!eventArray.value.includes(namaEvent)) {
         eventArray.value.push(namaEvent)
-    }else{
+    } else {
         const index = eventArray.value.indexOf(namaEvent)
         if (index > -1) {
             eventArray.value.splice(index, 1)
@@ -592,7 +554,7 @@ const filteredData = computed(() => {
             return eventArray.value.includes(item.event.nama)
         })
         totalFilteredData.value = data.length
-    }else {
+    } else {
         data = props.data
     }
     return data.slice(start, end)
@@ -601,7 +563,7 @@ const filteredData = computed(() => {
 const totalPages = computed(() => {
     if (search.value || eventArray.value.length > 0) {
         return Math.ceil(totalFilteredData.value / perPage.value)
-    }else {
+    } else {
         return Math.ceil(props.data.length / perPage.value)
     }
 })
@@ -636,12 +598,10 @@ const onPageChanged = (page) => {
 }
 
 const form = reactive({
-    event_id:'',
-    nama_venue : '',
+    event_id: '',
+    nama_venue: '',
     provinsi: '',
-    kabupaten:'',
     lokasi_map: '',
-    foto : ''
 })
 
 const initDrawer = (targetEl) => {
@@ -653,7 +613,7 @@ const initDrawer = (targetEl) => {
         onShow: () => {
         },
         onHide: () => {
-            fotoSize.value = 0  
+            fotoSize.value = 0
             fotoKTPSize.value = 0
         },
     })
@@ -668,7 +628,7 @@ const initModal = (targetEl) => {
         onShow: () => {
         },
         onHide: () => {
-            fotoSize.value = 0  
+            fotoSize.value = 0
             fotoKTPSize.value = 0
         },
     })
@@ -681,7 +641,7 @@ const createModal = () => {
     modal.show()
 }
 
-const deleteModal = (field) =>{
+const deleteModal = (field) => {
     selectedData.value = Object.assign({}, field)
     const targetEl = document.querySelector('#delete-modal')
     const modal = initModal(targetEl)
@@ -689,8 +649,7 @@ const deleteModal = (field) =>{
 }
 
 const closeModal = () => {
-    fotoSize.value = 0
-    fotoKTPSize.value = 0
+    console.log('ini');
     modal.value.hide()
     isDestroyed.value = true
     if (Object.keys(form).length > 0) {
@@ -698,6 +657,7 @@ const closeModal = () => {
             form[key] = ''
         })
     }
+    form.event_id = ''
     kota.value = []
 }
 
@@ -853,7 +813,7 @@ const deleteData = (id) => {
     })
 }
 
-function submitData(){
+function submitData() {
     router.post('/venue-event', form,
         {
             onSuccess: () => {
@@ -880,7 +840,7 @@ function checkAll(checkbox) {
     const data = filteredData.value
     const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-table-search-"]')
 
-    if(checkedAll.value){
+    if (checkedAll.value) {
         checkboxes.forEach((checkbox) => {
             checkbox.checked = false
         })
@@ -896,7 +856,7 @@ function checkAll(checkbox) {
 
 }
 
-function handleCheckboxClick(event, id){
+function handleCheckboxClick(event, id) {
     const checkbox = event.target
     if (checkbox.checked) {
         idCheckedArray.value.push(id)
@@ -908,7 +868,7 @@ function handleCheckboxClick(event, id){
     }
 }
 
-function deleteSelectedData(){
+function deleteSelectedData() {
     router.delete('/athlete', {
         data: {
             ids: idCheckedArray.value
@@ -925,7 +885,7 @@ function deleteSelectedData(){
     })
 }
 
-function deleteAllData(){
+function deleteAllData() {
     router.delete('/trunc/athlete', {
         onSuccess: () => {
             closeModal()
@@ -970,7 +930,7 @@ const resetFilter = () => {
 
 let statusEdited = useForm({
     is_aktif: '',
-    page_location:''
+    page_location: ''
 })
 
 const statusUpdate = (item) => {
@@ -1005,7 +965,7 @@ const statusUpdate = (item) => {
         router.post(`/athlete/status-update/${item.id}`,
             {
                 _method: 'PUT',
-                data:statusEdited
+                data: statusEdited
             },
             {
                 onSuccess: () => {
@@ -1022,4 +982,9 @@ const openMapLocation = (location) => {
     window.open(location)
 }
 
+
+const provinsi = [
+    { 'id': '1', 'name': 'ACEH' },
+    { 'id': '2', 'name': 'Sumatera Utara' },
+]
 </script>
