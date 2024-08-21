@@ -68,6 +68,7 @@ class AuthenticationContrller extends Controller
                 'profil')
             ->first();
 
+            return response()->json($user);
         return new AuthenticationResource($user);
     }
 
