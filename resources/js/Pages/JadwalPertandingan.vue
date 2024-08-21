@@ -229,9 +229,7 @@
                                         <div class="flex flex-col font-medium px-2 py-0.5 rounded items-center">
                                             <div class="text-lg">{{ field.venue_event.nama_venue }}</div>
                                             <div class="flex flex-row text-xs">
-                                                {{ field.alamat_lengkap_pertandingan + ', '
-        + field.kabupaten + ', '
-        + field.provinsi }},
+                                                {{ field.venue_event.provinsi}},
                                             </div>
                                             <div @click="openMapLocation(field.venue_event.lokasi_map)"
                                                 class="flex flex-row items-center cursor-pointer">
@@ -489,7 +487,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="sm:col-span-2">
+                                        <!-- <div class="sm:col-span-2">
                                             <label for="alamat"
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                                 Masukkan Alamat Lengkap Pertandingan
@@ -498,8 +496,8 @@
                                                 class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 placeholder="Masukkan Alamat Lengkap Pertandingan">
                                     </textarea>
-                                        </div>
-                                        <div>
+                                        </div> -->
+                                        <!-- <div>
                                             <label for="provinsi"
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                                 Pilih provinsi
@@ -508,8 +506,8 @@
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 @change="getCity($event.target.value)" required>
                                                 <option value="" disabled>Pilih provinsi</option>
-                                                <option v-for="item in provinsi" :key="item.id" :value="item.name">
-                                                    {{ item.name }}
+                                                <option v-for="item in ["ACEH", "SUMATERA UTARA"]" :key="item.id" :value="item.name">
+                                                    {{ item }}
                                                 </option>
                                             </select>
                                         </div>
@@ -525,7 +523,7 @@
                                                     {{ item.name }}
                                                 </option>
                                             </select>
-                                        </div>
+                                        </div> -->
                                         <div>
                                             <label for="tanggal_pertandingan"
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
@@ -534,7 +532,7 @@
                                             <input v-model="form.tanggal" type="date" name="tanggal_pertandingan"
                                                 required id="tanggal_pertandingan"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Pilih tanggal lahir" />
+                                                placeholder="Pilih" />
                                         </div>
                                         <div>
                                             <label for="jam_mulai"
@@ -542,7 +540,6 @@
                                                 Jam Mulai
                                             </label>
                                             <input v-model="form.jam_mulai" type="time" name="jam_mulai" id="jam_mulai"
-                                                required
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 placeholder="Pilih jam" />
                                         </div>
@@ -552,7 +549,7 @@
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                                 Jam Selesai
                                             </label>
-                                            <input v-model="form.jam_selesai" type="time" name="jam_selesai" required
+                                            <input v-model="form.jam_selesai" type="time" name="jam_selesai"
                                                 id="jam_selesai"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 placeholder="Pilih jam" />
@@ -1440,4 +1437,5 @@ const getAtletAwarded = (atlet_id) => {
             })
     }
 }
+
 </script>

@@ -18,12 +18,9 @@ return new class extends Migration
             $table->jsonb('atlet_id');
             $table->bigInteger('venue_id');
             $table->bigInteger('nomor_id');
-            $table->string('provinsi');
-            $table->string('kabupaten');
-            $table->string('alamat_lengkap_pertandingan');
             $table->date('tanggal');
-            $table->time('jam_mulai');
-            $table->time('jam_selesai');
+            $table->time('jam_mulai')->nullable();
+            $table->time('jam_selesai')->nullable();
             $table->text('keterangan')->nullable();
             $table->timestamps();
         });

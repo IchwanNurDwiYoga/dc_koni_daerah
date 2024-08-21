@@ -39,11 +39,7 @@ class JadwalPertandinganController extends Controller
             'cabor_id' => 'required',
             'atlet_id' => 'required',
             'nomor_pertandingan_id' => 'required',
-            'provinsi' => 'required',
-            'kabupaten' => 'required',
             'tanggal' => 'required',
-            'jam_mulai' => 'required',
-            'jam_selesai' => 'required',
         ]);
 
         if ($validator->fails()) {
