@@ -68,7 +68,13 @@ class AuthenticationContrller extends Controller
                 'profil')
             ->first();
 
-            return response()->json($user);
+            if($user->email === 'admin@koniriau.org'){
+                return response()->json(['data'=>[
+                    "name"=>$user->name,
+                    "email"=>$user->email,
+                    "foto_image"=> "https://dc.koniriau.org/images/admin.png",
+                ]]);
+            }
         return new AuthenticationResource($user);
     }
 
