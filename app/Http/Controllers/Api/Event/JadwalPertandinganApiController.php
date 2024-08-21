@@ -34,6 +34,7 @@ class JadwalPertandinganApiController extends Controller
                 'jadwal_id'=>$request->jadwal_id,
                 'event_id'=> $jadwal->event_id,
                 'cabor_id'=> $jadwal->cabor_id,
+                'atlet_id'=> $jadwal->atlet_id,
                 'venue_id'=>$jadwal->venue_id,
                 'nomor_id'=> $jadwal->nomor_id,
                 'provinsi'=> $jadwal->provinsi,
