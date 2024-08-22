@@ -23,6 +23,7 @@ class HasilPertandinganResource extends JsonResource
             'laga'=>$this->laga,
             'satuan'=>$this->satuan,
             'hasil'=>$this->hasil,
+            'tanggal'=>$this->jadwal?->tanggal,
             'created_at'=>$this->created_at->toDateTimeString()
         ];
     }
