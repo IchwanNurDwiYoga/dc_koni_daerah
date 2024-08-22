@@ -47,8 +47,8 @@ class HasilPertandinganApiController extends Controller
 
     Public Function getHasilPertandingan()
     {
-        $data = HasilPertandingan::getByRoleCabor()->with('jadwal', 'cabor:id,nama', 'nomorPertandingan', 'event:id,nama')->get();
-        return new HasilPertandinganResource($data);
+        $data = HasilPertandingan::getByRoleCabor()->with('jadwal', 'cabor:id,nama', 'nomor', 'event:id,nama')->get();
+        return HasilPertandinganResource::collection($data);
     }
 
     Public Function getHasilPertandinganByJadwal($id)
