@@ -12,9 +12,9 @@ use Illuminate\Support\Facades\Validator;
 
 class HasilPertandinganApiController extends Controller
 {
-    Public Function create(Request $request)
+    public function create(Request $request)
     {
-        $validator = Validator::make($request->all(),[
+        $validator = Validator::make($request->all(), [
             'cabor_id' => 'required',
             'event_id' => 'required',
             'nomor_id' => 'required',
@@ -25,8 +25,8 @@ class HasilPertandinganApiController extends Controller
             'hasil' => 'required',
         ]);
 
-        if($validator->fails()){
-            return response()->json(['error'=>true, 'message'=>$validator->errors()->all()]);
+        if ($validator->fails()) {
+            return response()->json(['error' => true, 'message' => $validator->errors()->all()]);
         }
 
         $hasil = HasilPertandingan::create([
@@ -42,30 +42,27 @@ class HasilPertandinganApiController extends Controller
             'hasil' => $request->hasil,
         ]);
 
-        return response()->json(['success'=>true, 'message'=>'Hasli pertandingan berhasil disimpan.', 'data'=>$hasil->orderBy('created_at', 'desc')->first()]);
+        return response()->json(['success' => true, 'message' => 'Hasli pertandingan berhasil disimpan.', 'data' => $hasil->orderBy('created_at', 'desc')->first()]);
     }
 
-    Public Function getHasilPertandingan()
+    public function getHasilPertandingan()
     {
-        $data = HasilPertandingan::getByRoleCabor()->with('jadwal', 'cabor:id,nama', 'nomor', 'event:id,nama')->get();
+        $data = HasilPertandingan::getByRoleCabor()->with('jadwal', 'cabor:id,nama', 'nomor', 'event:id,nama')->orderBy('created_at', 'desc')->paginate(5);
         return HasilPertandinganResource::collection($data);
     }
 
-    Public Function getHasilPertandinganByJadwal($id)
+    public function getHasilPertandinganByJadwal($id)
     {
         $data = HasilPertandingan::where('jadwal_id', $id)
-        ->with('nomor:id,nomor', 'cabor:id,nama')
-        ->orderBy('created_at', 'desc')->first();
+            ->with('nomor:id,nomor', 'cabor:id,nama')
+            ->orderBy('created_at', 'desc')->first();
 
-        if($data==null){
-            return response()->json(['data'=>null]);
+        if ($data == null) {
+            return response()->json(['data' => null]);
         }
 
         return new HasilPertandinganByJadwalResource($data);
     }
 
-    Public Function getMedali()
-    {
-
-    }
+    public function getMedali() {}
 }
