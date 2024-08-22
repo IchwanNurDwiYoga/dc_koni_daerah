@@ -84,7 +84,7 @@ class JadwalPertandinganApiController extends Controller
         $namaAtlet = [];
         foreach($atlet_ids as $atlet_id){
             $atlet = Atlet::where('id', $atlet_id)->with('profil:id,nama')->first();
-            array_push($namaAtlet, $atlet->profil->nama);
+            array_push($namaAtlet, ['nama'=>$atlet->profil->nama, 'foto'=>$atlet->profil->foto_image]);
         }
         return new AtletListJadwalResource($namaAtlet);
         // foreach($jadwal->)
