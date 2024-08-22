@@ -109,7 +109,8 @@ Route::middleware('auth:sanctum')->group(function () {
     // input jadwal
     Route::post('/jadwal-pertandingan',[JadwalPertandinganApiController::class, 'store']);
     // jadwal Detail
-    Route::get('/jadwal-pertandingan/{id}',[JadwalPertandinganApiController::class, 'getJadwalDetail']);
+Route::get('/jadwal-pertandingan/{id}',[JadwalPertandinganApiController::class, 'getJadwalDetail']);
+    Route::get('/jadwal-pertandingan/list-atlet/{id}',[JadwalPertandinganApiController::class, 'getJadwalDetailListAtlet']);
 
     // rekap medali
     Route::get('/medali',[MedaliApiController::class, 'getMedali']);

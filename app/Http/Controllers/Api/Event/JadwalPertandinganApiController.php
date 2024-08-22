@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Api\Event;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\AtletListJadwalResource;
 use App\Http\Resources\JadwalPertandinganResource;
+use App\Models\Atlet;
 use App\Models\HasilPertandingan;
 use App\Models\JadwalPertandingan;
 use Illuminate\Http\Request;
@@ -14,7 +16,7 @@ class JadwalPertandinganApiController extends Controller
     Public Function getJadwalPertandingan()
     {
         $data = JadwalPertandingan::getByRoleCabor()
-        ->with('cabor', 'nomor', 'venueEvent')->get();
+        ->with('cabor', 'nomor', 'venueEvent')->orderBy('created_at', 'desc')->get();
         return JadwalPertandinganResource::collection($data);
     }
 
@@ -73,5 +75,19 @@ class JadwalPertandinganApiController extends Controller
             return response()->json(['data'=>null]);
         }
         return new JadwalPertandinganResource($nextMatch);
+    }
+
+    Public Function getJadwalDetailListAtlet($id)
+    {
+        $jadwal = JadwalPertandingan::where('id', $id)->first();
+        $atlet_ids = json_decode($jadwal->atlet_id);
+        $namaAtlet = [];
+        foreach($atlet_ids as $atlet_id){
+            $atlet = Atlet::where('id', $atlet_id)->with('profil:id,nama')->first();
+            array_push($namaAtlet, $atlet->profil->nama);
+        }
+        return new AtletListJadwalResource($namaAtlet);
+        // foreach($jadwal->)
+    
     }
 }

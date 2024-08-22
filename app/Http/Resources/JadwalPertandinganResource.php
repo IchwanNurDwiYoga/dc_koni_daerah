@@ -20,6 +20,7 @@ class JadwalPertandinganResource extends JsonResource
             "jadwal_id" => $this->jadwal_id,
             "event_id" => $this->event_id,
             "cabor_id" => $this->cabor_id,
+            "atlet_id" => $this->atlet_id,
             "venue_id" => $this->venue_id,
             "nomor_id" => $this->nomor_id,
             "provinsi" => $this->venueEvent->provinsi,
