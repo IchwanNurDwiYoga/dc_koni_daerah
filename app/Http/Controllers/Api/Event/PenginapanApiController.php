@@ -14,6 +14,7 @@ class PenginapanApiController extends Controller
         $data = Penginapan::getByRoleCabor()
         ->join('cabor', 'cabor.id','=', 'penginapan.cabor_id')
         ->select('penginapan.*', 'cabor.nama as nama_cabor')
+        ->orderBy('nama_penginapan')
         ->get();
         return new PenginapanResource($data);
     }
