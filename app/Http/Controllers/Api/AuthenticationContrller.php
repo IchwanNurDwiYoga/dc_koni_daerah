@@ -36,21 +36,20 @@ class AuthenticationContrller extends Controller
             // throw ValidationException::withMessages(['success'=>false,'message'=>'Login gagal. Email atau Password salah.', 'user'=>$user, 'token'=>null]); 
         }
 
-        // $user = Auth::user();
-        // if ($user) {
-        //     $currentSessionId = session()->getId();
-        //     $lastSessionId = DB::table('sessions')->where('user_id', $user->id)->value('id');
+        if ($user) {
+            $currentSessionId = session()->getId();
+            $lastSessionId = DB::table('sessions')->where('user_id', $user->id)->value('id');
 
-        //     if ($lastSessionId && $lastSessionId !== $currentSessionId) {
-        //         Auth::logout();
-        //         return response()->json(['data' => ['siccess' => false, 'message' => 'You have been logged out because your account was logged in from another device.']]);
-        //     }
+            if ($lastSessionId && $lastSessionId !== $currentSessionId) {
+                Auth::logout();
+                return response()->json(['success'=>false, 'message' => 'Login Gagal. Akun Anda sedang digunakan diperangkat lain.']);
+            }
 
-        //     DB::table('sessions')->updateOrInsert(
-        //         ['user_id' => $user->id],
-        //         ['ids' => $currentSessionId]
-        //     );
-        // }
+            DB::table('sessions')->updateOrInsert(
+                ['user_id' => $user->id],
+                ['ids' => $currentSessionId]
+            );
+        }
 
         $token = $user->createToken('token')->plainTextToken;
         return response()->json(['success'=>true,'message'=>'Login Berhasil.', 'user'=>$user, 'token'=>$token]);
