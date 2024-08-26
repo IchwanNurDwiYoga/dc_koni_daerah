@@ -97,7 +97,7 @@ class JadwalPertandinganController extends Controller
     {
         $jadwal = JadwalPertandingan::getByRoleCabor()->with('cabor', 'event', 'nomor', 'venueEvent')->orderBy('created_at', 'desc')->get();
         $event = Event::orderBy('nama')->where('id', 62)->get();
-        $cabor = Cabor::orderBy('nama')->get();
+        $cabor = Cabor::getByRoleCabor()->orderBy('nama')->get();
         $venue = VenueEvent::orderBy('nama_venue')->get();
         return Inertia::render('JadwalPertandingan', [
             'data' => $jadwal,
