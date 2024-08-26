@@ -88,4 +88,9 @@ class Event extends Model
     {
         return $this->hasMany(LokasiPertandingan::class);
     }
+
+    Public Function pic()
+    {
+        return $this->hasMany(PICEvent::class);
+    }
 }

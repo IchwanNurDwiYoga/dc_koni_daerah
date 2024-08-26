@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\Event\JadwalPertandinganApiController;
 use App\Http\Controllers\Api\Event\LokasiPertandinganApiController;
 use App\Http\Controllers\Api\Event\MedaliApiController;
 use App\Http\Controllers\Api\Event\PenginapanApiController;
+use App\Http\Controllers\Api\Event\PICEventApiController;
 use App\Http\Controllers\Api\Event\PrestasiApiController;
 use App\Http\Controllers\Api\Event\VenueEventApiController;
 use App\Http\Controllers\Api\PelatihApiController;
@@ -125,6 +126,13 @@ Route::get('/jadwal-pertandingan/{id}',[JadwalPertandinganApiController::class, 
     // jadwal keberangkatan dan kepulangan
     Route::get('/keberangkatan',[JadwalKeberangkatanApiController::class, 'getJadwalKeberangkatan']);
 
+
+    // get pic
+    Route::get('/pic-pb-pon-aceh',[PICEventApiController::class, 'getPICPBAceh']);
+    Route::get('/pic-pb-pon-sumut',[PICEventApiController::class, 'getPICPBSumut']);
+    Route::get('/pic-ofc-pon-aceh',[PICEventApiController::class, 'getPICOFCAceh']);
+    Route::get('/pic-ofc-pon-sumut',[PICEventApiController::class, 'getPICOFCSumut']);
+    
     Route::get('/me',[AuthenticationContrller::class, 'me']);
     Route::get('/logout',[AuthenticationContrller::class, 'logout']);
     });
