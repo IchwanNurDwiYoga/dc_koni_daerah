@@ -34,7 +34,6 @@ class JadwalKeberangkatanCaborController extends Controller
             'cabor_id' => 'required',
             'event_id' => 'required',
             'tanggal_berangkat' => 'required',
-            'tanggal_pulang' => 'required',
         ]);
 
         if ($validator->fails()) {
