@@ -668,7 +668,7 @@
                                                             class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
                                                             <button @click="changeVenue($event, item)"
                                                                 class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">
-                                                                {{ item.nama_venue }}
+                                                                {{ item.nama_venue }} - {{ item.provinsi }}
                                                             </button>
                                                         </div>
                                                     </li>
