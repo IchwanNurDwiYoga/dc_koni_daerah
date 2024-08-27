@@ -240,15 +240,14 @@
                                                 <div class="mx-2">:</div>
                                             </div>
                                             <div class="flex flex-col">
-                                                <div class="">{{ dateFormat(field.tanggal_pulang) }}</div>
+                                                <div class="">{{field.tanggal_pulang!= null ? dateFormat(field.tanggal_pulang) : '' }}</div>
                                             </div>
                                         </div>
                                     </td>
                                     <td class="px-4 py-3">
                                         <div class="flex flex-col items-center">
                                             <div class="flex flex-col">
-                                                <div class="">{{ field.rute_pulang }} ({{ field.kendaraan_pulang
-                                                    }})</div>
+                                                <div class="">{{ field.rute_pulang != null ? field.rute_pulang+'('+field.kendaraan_pulang+')' : '' }}</div>
                                             </div>
                                             <div v-if="field.rute_transit_pulang != null" class="flex flex-col">
                                                 <div class="">Transit : {{ field.rute_transit_pulang }} ({{ field.kendaraan_transit_pulang }})</div>
@@ -355,7 +354,7 @@
                                             <input v-model="form.tanggal_berangkat" type="date" name="tanggal_berangkat"
                                                 id="tanggal_berangkat"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Pilih tanggal berangkat" />
+                                                placeholder="Pilih tanggal berangkat" required/>
                                         </div>
                                         <div class=""></div>
                                         <div class="">
@@ -366,14 +365,14 @@
                                             <input v-model="form.rute_berangkat" type="text" name="rute_berangkat"
                                                 id="rute_berangkat"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Contoh: Jakarta-Pekanbaru">
+                                                placeholder="Contoh: Jakarta-Pekanbaru" required>
                                         </div>
                                         <div>
                                             <label for="kendaraan_berangkat"
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                                 Pilih Kendaraan
                                             </label>
-                                            <select v-model="form.kendaraan_berangkat" id="kendaraan_berangkat"
+                                            <select required v-model="form.kendaraan_berangkat" id="kendaraan_berangkat"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                                 <option value="" disabled>Pilih Kendaraan</option>
                                                 <option v-for="item in ['Pesawat', 'BUS']" :key="item" :value="item">
@@ -426,7 +425,7 @@
                                             <input v-model="form.tanggal_pulang" type="date" name="tanggal_pulang"
                                                 id="tanggal_pulang"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Pilih tanggal pulang" required />
+                                                placeholder="Pilih tanggal pulang" />
                                         </div>
                                         <div class=""></div>
                                         <div class="">
@@ -437,14 +436,14 @@
                                             <input v-model="form.rute_pulang" type="text" name="rute_pulang"
                                                 id="rute_pulang"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Contoh: Jakarta-Pekanbaru" required />
+                                                placeholder="Contoh: Jakarta-Pekanbaru" />
                                         </div>
                                         <div>
                                             <label for="kendaraan_pulang"
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                                 Pilih Kendaraan
                                             </label>
-                                            <select v-model="form.kendaraan_pulang" id="kendaraan_pulang" required
+                                            <select v-model="form.kendaraan_pulang" id="kendaraan_pulang"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                                 <option value="" disabled>Pilih Kendaraan</option>
                                                 <option v-for="item in ['Pesawat', 'BUS']" :key="item" :value="item">
