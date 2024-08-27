@@ -20,6 +20,8 @@ class JadwalPertandingan extends Model
             'tanggal',
             'jam_mulai',
             'jam_selesai',
+            'babak',
+            'pertandingan',
             'keterangan',
     ];
 

@@ -45,16 +45,16 @@ class PesertaEventController extends Controller
             return to_route('pesertaEvent')->with('error', $validator->errors()->first());
         }
         $atlet = $request->atlet;
-        foreach($atlet as $atlet_id){
-            PesertaEvent::create([
-                'event_id'=>$request->event,
-                'atlet_id'=>$atlet_id
-            ]
+        foreach ($atlet as $atlet_id) {
+            PesertaEvent::create(
+                [
+                    'event_id' => $request->event,
+                    'atlet_id' => $atlet_id
+                ]
             );
         }
 
         return to_route('pesertaEvent')->with('success', 'Peserta Event berhasil ditambahkan');
-
     }
 
     /**
@@ -66,33 +66,34 @@ class PesertaEventController extends Controller
         $event = Event::all();
         $jenis_event = JenisEvent::all();
         $pesertaEvent = PesertaEvent::getByRoleCabor()
-        ->join('event', 'event.id', '=', 'peserta_event.event_id')
-        ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
-        ->join('profil', 'profil.id', '=', 'atlet.profil_id')
-        ->join('cabor', 'cabor.id', '=', 'atlet.cabor_id')
-        ->select(
-            'peserta_event.id AS id_peserta_event', 
-            'event.jenis', 'event.nama AS nama_event', 
-            'cabor.nama AS nama_cabor',
-            'profil.nama AS nama_atlet', 
-            'profil.tempat_lahir',
-            'profil.tanggal_lahir',
-            'profil.jenis_kelamin',
-            'profil.status',
-            'profil.agama',
-            'profil.pekerjaan',
-            'profil.pendidikan_terakhir',
-            'profil.nik',
-            'profil.alamat', 
-            'profil.provinsi', 
-            'profil.kabupaten',
-            'profil.nomor_hp',
-            'atlet.*',
+            ->join('event', 'event.id', '=', 'peserta_event.event_id')
+            ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
+            ->join('profil', 'profil.id', '=', 'atlet.profil_id')
+            ->join('cabor', 'cabor.id', '=', 'atlet.cabor_id')
+            ->select(
+                'peserta_event.id AS id_peserta_event',
+                'event.jenis',
+                'event.nama AS nama_event',
+                'cabor.nama AS nama_cabor',
+                'profil.nama AS nama_atlet',
+                'profil.tempat_lahir',
+                'profil.tanggal_lahir',
+                'profil.jenis_kelamin',
+                'profil.status',
+                'profil.agama',
+                'profil.pekerjaan',
+                'profil.pendidikan_terakhir',
+                'profil.nik',
+                'profil.alamat',
+                'profil.provinsi',
+                'profil.kabupaten',
+                'profil.nomor_hp',
+                'atlet.*',
             )
-        ->orderBy('id', 'desc')
-        ->get();
+            ->orderBy('id', 'desc')
+            ->get();
 
-        return Inertia::render('Participant',[
+        return Inertia::render('Participant', [
             'data' => $pesertaEvent,
             'cabor' => $cabor,
             'event' => $event,
@@ -100,30 +101,30 @@ class PesertaEventController extends Controller
         ]);
     }
 
-    Public Function showDetail($id)
+    public function showDetail($id)
     {
         $pesertaEvent = PesertaEvent::where('id', $id)->with('event', 'atlet', 'profil')->get();
         $data = DB::table('peserta_event')
-                    ->where('peserta_event.id', $id)
-                    ->join('event', 'event.id', '=', 'peserta_event.event_id')
-                    ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
-                    ->join('profil', 'atlet.profil_id', '=', 'profil.id')
-                    ->join('cabor', 'atlet.cabor_id', '=', 'cabor.id')
-                    ->select('event.nama AS nama_event', 'cabor.nama AS nama_cabor', 'profil.nama')
-                    ->get();
+            ->where('peserta_event.id', $id)
+            ->join('event', 'event.id', '=', 'peserta_event.event_id')
+            ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
+            ->join('profil', 'atlet.profil_id', '=', 'profil.id')
+            ->join('cabor', 'atlet.cabor_id', '=', 'cabor.id')
+            ->select('event.nama AS nama_event', 'cabor.nama AS nama_cabor', 'profil.nama')
+            ->get();
         return response()->json($data);
         return Inertia::render('ParticipantDetail', [
-            'data'=>$pesertaEvent,
+            'data' => $pesertaEvent,
         ]);
     }
 
-    Public Function pesertaEventByCabor($id)
+    public function pesertaEventByCabor($id)
     {
         $data = PesertaEvent::where('cabor_id', $id)
-        ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
-        ->join('profil', 'profil.id', '=', 'atlet.profil_id')
-        ->select('atlet.cabor_id as cabor_id', 'atlet.id as id_atlet', 'profil.nama as nama_atlet', )
-        ->get();
+            ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
+            ->join('profil', 'profil.id', '=', 'atlet.profil_id')
+            ->select('atlet.cabor_id as cabor_id', 'atlet.id as id_atlet', 'profil.nama as nama_atlet',)
+            ->get();
         // $data = PesertaEvent::orderBy('atlet_id')->get();
         return response()->json($data);
     }
@@ -167,5 +168,20 @@ class PesertaEventController extends Controller
         DB::table('peserta_event')->delete();
 
         return to_route('pesertaEvent')->with(['success' => "Seluruh peserta telah dihapus"]);
+    }
+
+    public function getPesertaEventByEventCabor($event_id, $cabor_id)
+    {
+        // return response()->json([$event_id, $cabor_id]);
+        $data = DB::table('peserta_event')
+            ->join('event', 'event.id', '=', 'peserta_event.event_id')
+            ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
+            ->join('profil', 'atlet.profil_id', '=', 'profil.id')
+            ->join('cabor', 'atlet.cabor_id', '=', 'cabor.id')
+            ->where('event.id', $event_id)
+            ->where('cabor.id', $cabor_id)
+            ->select('event.nama AS nama_event', 'cabor.nama AS nama_cabor', 'profil.nama', 'atlet.id as id_atlet')
+            ->get();
+        return response()->json($data);
     }
 }

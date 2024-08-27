@@ -10,6 +10,7 @@ use App\Http\Controllers\CaborPesertaController;
 use App\Http\Controllers\DiklatController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\FasePertandinganController;
+use App\Http\Controllers\HasilPertandinganController;
 use App\Http\Controllers\JadwalKeberangkatanCaborController;
 use App\Http\Controllers\JadwalPertandinganController;
 use App\Http\Controllers\NomorPertandinganController;
@@ -111,6 +112,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
     Route::delete('/peserta-event', [PesertaEventController::class, 'destroySelected'])->name('pesertaEvent.destroySelected');
     Route::delete('/trunc/peserta-event', [PesertaEventController::class, 'destroyAll'])->name('pesertaEvent.destroyAll');
     Route::get('/peserta-event/detail/{id}', [PesertaEventController::class, 'showDetail'])->name('pesertaEvent.showDetail');
+    Route::get('/peserta-event/{event}/{cabor}', [PesertaEventController::class, 'getPesertaEventByEventCabor'])->name('pesertaEvent.getPesertaEventByEventCabor');
 
     Route::get('/venue', [VenueController::class, 'show'])->name('venue');
     Route::post('/venue', [VenueController::class, 'store'])->name('venue.store');
@@ -277,6 +279,8 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
     Route::post('/lokasi-pertandingan',[LokasiPertandinganController::class, 'store'])->name('lokasiPertandingan.create');
     Route::put('/lokasi-pertandingan/{id}',[LokasiPertandinganController::class, 'update'])->name('lokasiPertandingan.update');
     Route::delete('/lokasi-pertandingan/{id}',[LokasiPertandinganController::class, 'destroy'])->name('lokasiPertandingan.destroy');
+
+    Route::post('/hasil-pertandingan',[HasilPertandinganController::class, 'store'])->name('hasilPertandingan.store');
 
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');
