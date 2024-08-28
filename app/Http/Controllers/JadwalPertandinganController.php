@@ -122,9 +122,20 @@ class JadwalPertandinganController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, JadwalPertandingan $jadwalPertandingan)
+    public function update(Request $request, $id)
     {
-        //
+        $jadwal = JadwalPertandingan::where('id', $id)->first();
+        $jadwal->update([
+            'nomor_id'=>$request->nomor_id,
+            'venue_id'=>$request->venue_id,
+            'babak'=>$request->babak,
+            'pertandingan'=>$request->pertandingan,
+            'tanggal'=>$request->tanggal,
+            'jam_mulai'=>$request->jam_mulai,
+            'jam_selesai'=>$request->jam_selesai,
+            'keterangan'=>$request->keterangan,
+        ]);
+        return to_route('jadwalPertandingan')->with('success', 'Data berhasil diubah');
     }
 
     /**
@@ -132,7 +143,16 @@ class JadwalPertandinganController extends Controller
      */
     public function destroy($id)
     {
-        JadwalPertandingan::where('id', $id)->delete();
+        // JadwalPertandingan::where('id', $id)->delete();
+        try {
+            JadwalPertandingan::destroy($id);
+        } catch (\Throwable $th) {
+            if ($th->getCode() == 23000) {
+                return to_route('jadwalPertandingan')->with('error', 'Data gagal dihapus karena sedang digunakan');
+            }else{
+                return to_route('jadwalPertandingan')->with('error', 'Ada kesalahan saat menghapus data');
+            }
+        }
         return to_route('jadwalPertandingan')->with('success', 'Jadwal Berhasil Dihapus');
     }
 }
