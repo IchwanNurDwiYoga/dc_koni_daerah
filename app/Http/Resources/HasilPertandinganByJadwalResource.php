@@ -16,14 +16,18 @@ class HasilPertandinganByJadwalResource extends JsonResource
     {
         // return parent::toArray($request);
         return [
+            'tanggal'=>$this->jadwal?->tanggal,
             'cabor'=>$this->cabor->nama,
+            'atlet'=>json_decode($this->atlet),
             'nomor'=>$this->nomor->nomor,
             'babak'=>$this->babak,
-            'peringkat'=>$this->peringkat,
-            'medali'=>$this->medali,
+            'venue'=>$this->venue->nama_venue,
+            'provinsi'=>$this->venue->provinsi,
             'laga'=>$this->laga,
+            'peringkat'=>$this->peringkat,
             'satuan'=>$this->satuan,
             'hasil'=>$this->hasil,
+            'medali'=>$this->medali,
             'created_at'=>$this->created_at->toDateTimeString()
         ];
     }
