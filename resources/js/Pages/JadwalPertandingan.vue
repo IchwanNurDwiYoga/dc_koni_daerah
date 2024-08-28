@@ -1744,7 +1744,8 @@ const editData = () => {
         pertandingan: selectedDataToUpdate.value.pertandingan,
         tanggal: selectedDataToUpdate.value.tanggal,
         jam_mulai: selectedDataToUpdate.value.jam_mulai,
-        jam_selesai: selectedDataToUpdate.value.jam_selesai
+        jam_selesai: selectedDataToUpdate.value.jam_selesai,
+        keterangan: selectedDataToUpdate.value.keterangan
     }
 
 
