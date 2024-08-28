@@ -94,13 +94,14 @@ class JadwalKeberangkatanCaborController extends Controller
             'tanggal_berangkat'=>$request->tanggal_berangkat,
             'rute_berangkat'=>$request->rute_berangkat,
             'kendaraan_berangkat'=>$request->kendaraan_berangkat,
-            'rute_transti_berangkat'=>$request->rute_transti_berangkat,
-            'kendaraan_transti_berangkat'=>$request->kendaraan_transti_berangkat,
+            'rute_transit_berangkat'=>$request->rute_transit_berangkat,
+            'kendaraan_transit_berangkat'=>$request->kendaraan_transit_berangkat,
+            
             'tanggal_pulang'=>$request->tanggal_pulang,
-            'rute_pulnag'=>$request->rute_pulnag,
-            'kendaraan_pulnag'=>$request->kendaraan_pulnag,
-            'rute_transti_pulnag'=>$request->rute_transti_pulnag,
-            'kendaraan_transti_pulnag'=>$request->kendaraan_transti_pulnag,
+            'rute_pulang'=>$request->rute_pulang,
+            'kendaraan_pulang'=>$request->kendaraan_pulang,
+            'rute_transit_pulang'=>$request->rute_transit_pulang,
+            'kendaraan_transit_pulang'=>$request->kendaraan_transit_pulang,
         ]);
 
         return to_route('jadwalKeberangkatan')->with('success', 'Data berhasil diuba');
