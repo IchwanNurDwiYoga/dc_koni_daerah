@@ -1169,7 +1169,7 @@
                     <!-- detail jadwal modal section -->
                     <div id="detail-hasil-modal" tabindex="-1"
                         class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
-                        <div class="relative w-full h-auto max-w-7xl max-h-full">
+                        <div class="relative w-full h-auto max-w-8xl max-h-full">
                             <div class="relative bg-gray-50 rounded-lg shadow dark:bg-gray-700">
                                 <button type="button" @click="closeModal()"
                                     class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white">
@@ -1179,7 +1179,7 @@
                                 <div class="p-6 text-center">
                                     <!-- <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" /> -->
                                     <h3 class="mb-5 text-lg font-bold text-gray-500 dark:text-gray-400">
-                                        Hasil Pertandingan
+                                        Hasil Pertandingan 
                                     </h3>
                                     <div class="">
                                         <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
@@ -1192,9 +1192,10 @@
                                                     <th class="text-center">Nomor</th>
                                                     <th class="text-center">Babak</th>
                                                     <th class="text-center">Tempat Tanding</th>
+                                                    <th class="text-center">Pertandingan</th>
+                                                    <th class="text-center">Peringkat</th>
                                                     <th class="text-center">Hasil</th>
                                                     <th class="text-center">Medali</th>
-                                                    <th class="text-center">Aksi</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -1222,6 +1223,12 @@
                                                     <td class="px-4 py-3 font-medium">
                                                         {{ hasilDetail.venue?.nama_venue }} - {{
                                                         hasilDetail.venue?.provinsi }}
+                                                    </td>
+                                                    <td class="px-4 py-3 font-medium">
+                                                        {{ hasilDetail.laga }}
+                                                    </td>
+                                                    <td class="px-4 py-3 font-medium">
+                                                        {{ hasilDetail.peringkat }}
                                                     </td>
                                                     <td class="px-4 py-3 font-medium">
                                                         {{ hasilDetail.satuan }}: {{
