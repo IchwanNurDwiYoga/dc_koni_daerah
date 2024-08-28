@@ -85,9 +85,25 @@ class JadwalKeberangkatanCaborController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, JadwalKeberangkatanCabor $jadwalKeberangkatanCabor)
+    public function update(Request $request, $id)
     {
-        //
+        $data = JadwalKeberangkatanCabor::where('id', $id)->first();
+        $data->update([
+            'event_id'=>$request->event_id,
+            'cabor_id'=>$request->cabor_id,
+            'tanggal_berangkat'=>$request->tanggal_berangkat,
+            'rute_berangkat'=>$request->rute_berangkat,
+            'kendaraan_berangkat'=>$request->kendaraan_berangkat,
+            'rute_transti_berangkat'=>$request->rute_transti_berangkat,
+            'kendaraan_transti_berangkat'=>$request->kendaraan_transti_berangkat,
+            'tanggal_pulang'=>$request->tanggal_pulang,
+            'rute_pulnag'=>$request->rute_pulnag,
+            'kendaraan_pulnag'=>$request->kendaraan_pulnag,
+            'rute_transti_pulnag'=>$request->rute_transti_pulnag,
+            'kendaraan_transti_pulnag'=>$request->kendaraan_transti_pulnag,
+        ]);
+
+        return to_route('jadwalKeberangkatan')->with('success', 'Data berhasil diuba');
     }
 
     /**

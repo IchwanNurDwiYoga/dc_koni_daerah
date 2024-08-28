@@ -263,6 +263,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
 
     Route::get('/jadwal-pertandingan',[JadwalPertandinganController::class, 'show'])->name('jadwalPertandingan');
     Route::post('/jadwal-pertandingan',[JadwalPertandinganController::class, 'store'])->name('jadwalPertandingan.store');
+    Route::put('/jadwal-pertandingan/{id}',[JadwalPertandinganController::class, 'update'])->name('jadwalPertandingan.update');
     Route::delete('/jadwal-pertandingan/{id}',[JadwalPertandinganController::class, 'destroy'])->name('jadwalPertandingan.destroy');
 
     Route::get('/jadwal-keberangkatan',[JadwalKeberangkatanCaborController::class, 'show'])->name('jadwalKeberangkatan');
