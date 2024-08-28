@@ -152,154 +152,6 @@
                         </div>
                     </div>
                     <!-- functional bar end-->
-
-                    <!-- table section -->
-                    <!-- <div class="overflow-x-auto">
-                        <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
-                            <thead
-                                class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
-                                <tr>
-                                    <th scope="col" class="p-4">
-                                        <div class="flex items-center">
-                                            <input :disabled="filteredData.length == 0" id="checkbox-all"
-                                                type="checkbox" @change="checkAll(this)"
-                                                class="w-4 h-4 text-primary-600 bg-gray-100 rounded border-gray-300 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" />
-                                            <label for="checkbox-all" class="sr-only">checkbox</label>
-                                        </div>
-                                    </th>
-                                    <th scope="col" class="p-4 text-center">Event</th>
-                                    <th scope="col" class="p-4 text-center">Lokasi</th>
-                                    <th scope="col" class="p-4 text-center">Jadwal</th>
-                                    <th scope="col" class="p-4 text-center">Keterangan</th>
-                                    <th scope="col" class="p-4 text-center">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr v-if="filteredData.length === 0">
-                                    <td colspan="5" class="p-4 text-center">
-                                        <span class="text-gray-400 dark:text-gray-300">
-                                            {{ search ? 'Atlet tidak ditemukan' : 'Tidak ada data venue event' }}
-                                        </span>
-                                    </td>
-                                </tr>
-                                <tr v-for="field in filteredData" :key="field.id"
-                                    class="border-b dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700">
-                                    <td class="p-4 w-4">
-                                        <div class="flex items-center">
-                                            <input :id="`checkbox-table-search-${field.id}`" type="checkbox"
-                                                @click="handleCheckboxClick($event, field.id)"
-                                                class="w-4 h-4 text-primary-600 bg-gray-100 rounded border-gray-300 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" />
-                                            <label :for="`checkbox-table-search-${field.id}`" class="sr-only">
-                                                checkbox
-                                            </label>
-                                        </div>
-                                    </td>
-                                    <td class="px-4 py-3">
-                                        <div class="flex flex-col">
-                                            <div class="text-lg">{{ field.event.nama }}</div>
-                                            <div class="flex flex-row items-center">
-                                                <div class="flex flex-col">
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        Cabor
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        Nomor
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        Pertandingan
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        Babak
-                                                    </span>
-                                                </div>
-                                                <div class="flex flex-col">
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        :
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        :
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        :
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        :
-                                                    </span>
-                                                </div>
-                                                <div class="flex flex-col">
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        {{ field.cabor.nama }}
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        {{ field.nomor.nomor }}
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        {{ field.pertandingan }}
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        {{ field.babak }}
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="px-4 py-3">
-                                        <div class="flex flex-col font-medium px-2 py-0.5 rounded items-center">
-                                            <div class="text-lg">{{ field.venue_event.nama_venue }}</div>
-                                            <div class="flex flex-row text-xs">
-                                                {{ field.venue_event.provinsi }},
-                                            </div>
-                                            <div @click="openMapLocation(field.venue_event.lokasi_map)"
-                                                class="flex flex-row items-center cursor-pointer">
-                                                <IconMapPinFilled class="w-4 text-red-700" />
-                                                <div class="">Buka Lokasi di MAP</div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="px-4 py-3">
-                                        <div class="flex flex-row">
-                                            <div class="flex flex-col">
-                                                <div class="">Hari/Tanggal</div>
-                                                <div class="">Jam Mulai</div>
-                                            </div>
-                                            <div class="flex flex-col">
-                                                <div class="mx-2">:</div>
-                                                <div class="mx-2">:</div>
-                                            </div>
-                                            <div class="flex flex-col">
-                                                <div class="">{{ dateFormat(field.tanggal) }}</div>
-                                                <div class="">{{ field.jam_mulai }} WIB</div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="px-4 py-3">
-                                        <span class="text-xs font-medium px-2 py-0.5 rounded">
-                                            {{ field.keterangan }}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <div class="flex flex-col items-center space-y-4">
-
-                                            <button @click="previewDrawer(field)" id="btn-drawer-preview" type="button"
-                                                aria-controls="drawer-read-product-advanced"
-                                                class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
-                                                <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
-                                                Preview
-                                            </button>
-                                            <button
-                                                v-if="$page.props.user.permissions.includes('jadwalPertandingan.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                                                type="button"
-                                                class="text-red-600 inline-flex justify-center items-center hover:text-white border border-red-600 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
-                                                @click="deleteModal(field)">
-                                                <IconTrash class="w-4 h-4 mr-2 -ml-1" />
-                                                Delete
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div> -->
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
                             <thead
@@ -317,6 +169,7 @@
                                     <th scope="col" class="p-4 text-center">Lokasi</th>
                                     <th scope="col" class="p-4 text-center">Jadwal</th>
                                     <th scope="col" class="p-4 text-center">Keterangan</th>
+                                    <th scope="col" class="p-4 text-center">Hasil Pertandingan</th>
                                     <th scope="col" class="p-4 text-center">Aksi</th>
                                 </tr>
                             </thead>
@@ -428,13 +281,25 @@
                                     </td>
                                     <td>
                                         <div class="flex flex-col items-center space-y-4">
+                                            <div class="flex flex-col items-center space-y-4">
 
-                                            <!-- <button @click="tambahHasilDrawer(field)" id="btn-drawer-preview"
+<button @click="previewHasilModal(field.id)" id="btn-drawer-preview"
+    type="button" aria-controls="drawer-read-product-advanced"
+    class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
+    <!-- <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" /> -->
+    Hasil Pertandingan
+</button>
+</div>
+                                            <button @click="tambahHasilDrawer(field)" id="btn-drawer-preview"
                                                 type="button" aria-controls="drawer-read-product-advanced"
                                                 class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
-                                                <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
-                                                Tambah Hasil Pertanidngan
-                                            </button> -->
+                                                <!-- <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" /> -->
+                                                Tambah Hasil
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="flex flex-col items-center space-y-4">
                                             <button @click="previewDrawer(field)" id="btn-drawer-preview" type="button"
                                                 aria-controls="drawer-read-product-advanced"
                                                 class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
@@ -912,7 +777,7 @@
                                     class="flex justify-between items-center pb-4 mb-4 rounded-t border-b sm:mb-5 dark:border-gray-600">
                                     <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
                                         <div class="flex flex-col">
-                                            Tambah Hasil Pertandingan  {{selectedData}}
+                                            Tambah Hasil Pertandingan
                                             <div class="">{{ dateFormat(selectedData.tanggal) }}</div>
                                             <div class="flex flex-row">
                                                 <small class="text-red-800 pr-2">*</small>
@@ -934,8 +799,8 @@
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Cabor</label>
                                             <input type="text" name="cabor" id="cabor"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Masukkan cabor pertandingan"
-                                                v-model="selectedCaborNama" disabled />
+                                                placeholder="Masukkan cabor pertandingan" v-model="selectedCaborNama"
+                                                disabled />
                                         </div>
                                         <div>
                                             <label for="nomor"
@@ -944,7 +809,8 @@
                                             <input type="text" name="nomor" id="nomor"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 placeholder="Masukkan nomor pertandingan"
-                                                :value="selectedNomorPertandingan +'-'+selectedNomorPertandinganGender" disabled />
+                                                :value="selectedNomorPertandingan + '-' + selectedNomorPertandinganGender"
+                                                disabled />
                                         </div>
                                         <div>
                                             <label for="babak"
@@ -952,43 +818,83 @@
                                                 Pertandingan</label>
                                             <input type="text" name="babak" id="babak"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Masukkan babak pertandingan"
-                                                v-model="selectedData.babak" disabled />
+                                                placeholder="Masukkan babak pertandingan" v-model="selectedData.babak"
+                                                disabled />
                                         </div>
                                         <div>
                                             <label for="pertandingan"
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Pertandingan</label>
                                             <input type="text" name="pertandingan" id="pertandingan"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Contoh: Riau vs ..." v-model="selectedData.pertandingan" disabled />
-                                        </div>
-
-                                        <!-- <div>
-                                            <label for="tanggal_pertandingan"
-                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                                Tanggal Pertandingan
-                                            </label>
-                                            <input v-model="form.tanggal" type="date" name="tanggal_pertandingan"
-                                                required id="tanggal_pertandingan"
-                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Pilih" />
+                                                placeholder="Contoh: Riau vs ..." v-model="selectedData.pertandingan"
+                                                disabled />
                                         </div>
                                         <div>
-                                            <label for="jam_mulai"
-                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                                Jam Mulai
-                                            </label>
-                                            <input v-model="form.jam_mulai" type="time" name="jam_mulai" id="jam_mulai"
+                                            <label for="peringkat"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Peringkat</label>
+                                            <input type="text" name="peringkat" id="peringkat"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                                placeholder="Pilih jam" />
+                                                placeholder="Peringkat atlet"
+                                                v-model="formHasilPertandingan.peringkat" />
                                         </div>
-                                        <div class=""></div> -->
+                                        <div>
+                                            <label for="medali"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                Medali
+                                            </label>
+                                            <select required v-model="formHasilPertandingan.medali" id="medali"
+                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                                                <option value="" disabled>Medali</option>
+                                                <option v-for="item in ['Emas', 'Perak', 'Perunggu', 'Tidak Ada']"
+                                                    :key="item" :value="item">
+                                                    {{ item }}
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="satuan"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                Tipe Hasil Pertandingan
+                                            </label>
+                                            <select required v-model="formHasilPertandingan.satuan" id="satuan"
+                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                                                <option value="" disabled>Pilih Tipe Hasil Pertandingan Hasil
+                                                    Pertandingandaraan</option>
+                                                <option v-for="item in ['Skor', 'Poin', 'Angkatan/Beban', 'Waktu']"
+                                                    :key="item" :value="item">
+                                                    {{ item }}
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="hasil"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Hasil</label>
+                                            <input type="text" name="hasil" id="hasil"
+                                                :disabled="formHasilPertandingan.satuan == ''"
+                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                :placeholder="formHasilPertandingan.satuan == 'Skor' ? 'Contoh: 12 - 0' : formHasilPertandingan.satuan == 'Poin' ? 'Contoh: 120' : formHasilPertandingan.satuan == 'Angkatan/Beban' ? 'Contoh: 100kg' : formHasilPertandingan.satuan == 'Waktu' ? 'Contoh: 120 detik' : 'Pilih Tipe Hasil Dahulu'"
+                                                v-model="formHasilPertandingan.hasil" />
+                                        </div>
+                                        <div>
+                                            <label for="menang_kalah"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                Menang/Kalah
+                                            </label>
+                                            <select required v-model="formHasilPertandingan.menang_kalah"
+                                                id="menang_kalah"
+                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                                                <option value="" disabled>Menang/Kalah</option>
+                                                <option v-for="item in ['Menang', 'Kalah']" :key="item" :value="item">
+                                                    {{ item }}
+                                                </option>
+                                            </select>
+                                        </div>
                                         <div class="sm:col-span-2">
                                             <label for="alamat"
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                                 Masukkan Keterangan Tambahan
                                             </label>
-                                            <textarea v-model="form.keterangan" id="alamat" rows="4"
+                                            <textarea v-model="formHasilPertandingan.keterangan" id="alamat" rows="4"
                                                 class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 placeholder="Tulis keterangan tambahan">
                                     </textarea>
@@ -1015,6 +921,105 @@
                                         </button>
                                     </div>
                                 </form>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- detail jadwal modal section end -->
+
+                    <!-- detail jadwal modal section -->
+                    <div id="detail-hasil-modal" tabindex="-1"
+                        class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
+                        <div class="relative w-full h-auto max-w-7xl max-h-full">
+                            <div class="relative bg-gray-50 rounded-lg shadow dark:bg-gray-700">
+                                <button type="button" @click="closeModal()"
+                                    class="absolute top-3 right-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-800 dark:hover:text-white">
+                                    <IconX class="w-5 h-5" />
+                                    <span class="sr-only">Close modal</span>
+                                </button>
+                                <div class="p-6 text-center">
+                                    <!-- <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" /> -->
+                                    <h3 class="mb-5 text-lg font-bold text-gray-500 dark:text-gray-400">
+                                        Detail Jadwal Pertandingan 
+                                    </h3>
+                                    <div class="">
+                                        <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+                                            <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400"   >
+                                                <tr>
+                                                    <th class="text-center"  >Hari/Tanggal</th>
+                                                    <th class="text-center"  >Cabor</th>
+                                                    <th class="text-center"  >Atlet</th>
+                                                    <th class="text-center"  >Nomor</th>
+                                                    <th class="text-center"  >Babak</th>
+                                                    <th class="text-center"  >Tempat Tanding</th>
+                                                    <th class="text-center"  >Hasil</th>
+                                                    <th class="text-center"  >Medali</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="text-black text-center" >
+                                                    <td class="px-4 py-3 font-medium"  >
+                                                        {{ dateFormat(hasilDetail?.jadwal?.tanggal)}}
+                                                    </td>
+                                                    <td class="px-4 py-3 font-medium"  >
+                                                        {{ hasilDetail.cabor?.nama != null ? hasilDetail.cabor?.nama : 'Belum ada data' }}
+                                                    </td>
+                                                    <td class="px-4 py-3 font-medium"  >
+                                                        {{ hasilDetail.atlet != null ? hasilDetail.atlet : 'Belum ada data' }}
+                                                    </td>
+                                                    <td class="px-4 py-3 font-medium"  >
+                                                        {{ hasilDetail.nomor?.nomor != null ? hasilDetail.nomor?.nomor : 'Belum ada data' }}
+                                                    </td>
+                                                    <td class="px-4 py-3 font-medium"  >
+                                                        {{ hasilDetail.babak != null ? hasilDetail.babak : 'Belum ada data' }}
+                                                    </td>
+                                                    <td class="px-4 py-3 font-medium"  >
+                                                        {{ hasilDetail.venue?.nama_venue }} - {{ hasilDetail.venue?.provinsi }}
+                                                    </td>
+                                                    <td class="px-4 py-3 font-medium"  >
+                                                        {{ hasilDetail.menang_kalah }} - {{ hasilDetail.satuan }}:{{ hasilDetail.hasil }}
+                                                    </td>
+                                                    <td class="px-4 py-3 font-medium"  >
+                                                        {{ hasilDetail.medali }}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <!-- <div class="">
+                                        <small>Alamat:
+                                            {{ selectedData.alamat_lengkap_pertandingan }},
+                                            {{ selectedData.kabupaten }},
+                                            {{ selectedData.provinsi }},
+                                        </small>
+                                    </div> -->
+                                    <!-- <div class=""><small>Cabor: {{ selectedCaborNama }}</small></div>
+                                    <div class=""><small>Nomor pertandingan: {{ selectedNomorPertandingan.nomor }},
+                                            {{ selectedNomorPertandingan.gender }}</small>
+                                    </div> -->
+                                    <!-- <div class="bg-sky-50">
+                                        <div class="underline font-bold"><small>Peserta</small></div>
+                                        <dd>
+                                            <ul>
+                                                <li v-for="(item) in selectedAtletNama" :key="item.id">
+
+                                                    <a :href="`/athlete/detail/${item.id}`" @click="closeDrawer()"
+                                                        class="text-lg font-medium rounded-md hover:bg-gray-100 hover:text-black">
+                                                        {{ item['profil']['nama'] }}
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </dd>
+                                    </div> -->
+                                    <!-- <div class="">{{ dateFormat(selectedData.tanggal) }}</div>
+                                    <div class="">{{ selectedData.jam_mulai }} s.d {{ selectedData.jam_selesai }}</div>
+                                    <div @click="openMapLocation(selectedDataVenue.lokasi_map)"
+                                        class="flex justify-center space-x-2 my-2 cursor-pointer">
+                                        <div class="">
+                                            <IconMapPinFilled class="text-red-700 h-4" />
+                                        </div>
+                                        <div class="font-bold text-sm">Buka Map</div>
+                                    </div> -->
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1386,6 +1391,12 @@ const closeModal = () => {
             form[key] = ''
             selectedAtlet.value = ''
             daftarAtletTerpilih.value = ''
+        })
+    }
+    if (Object.keys(formHasilPertandingan).length > 0) {
+        Object.keys(formHasilPertandingan).forEach((key) => {
+            formHasilPertandingan[key] = ''
+            selectedData.value = ''
         })
     }
     kota.value = []
@@ -1775,22 +1786,6 @@ const previewDrawer = (field) => {
     drawer.show()
 }
 
-const tambahHasilDrawer = (field) => {
-    selectedData.value = Object.assign({}, field)
-    selectedDataVenue.value = Object.assign({}, field.venue_event)
-    selectedEventNama.value = field.event.nama
-    selectedCaborNama.value = field.cabor.nama
-    selectedCaborNama.value = field.cabor.nama
-    selectedNomorPertandingan.value = field.nomor.nomor
-    selectedNomorPertandinganGender.value = field.nomor.gender
-
-    getAtletAwarded(JSON.parse(field.atlet_id))
-
-    const targetEl = document.querySelector('#form-tambah-hasil-pertandingan')
-    const drawer = initModal(targetEl)
-    drawer.show()
-}
-
 const selectedAtletNama = ref([])
 const getAtletAwarded = (atlet_id) => {
     selectedAtletNama.value = []
@@ -1881,40 +1876,75 @@ const changeVenue = (event, item) => {
 
 };
 
+const tambahHasilDrawer = (field) => {
+    selectedData.value = Object.assign({}, field)
+    selectedDataVenue.value = Object.assign({}, field.venue_event)
+    selectedEventNama.value = field.event.nama
+    selectedCaborNama.value = field.cabor.nama
+    selectedCaborNama.value = field.cabor.nama
+    selectedNomorPertandingan.value = field.nomor.nomor
+    selectedNomorPertandinganGender.value = field.nomor.gender
+
+    console.log(selectedData.value.venue_id);
+    const targetEl = document.querySelector('#form-tambah-hasil-pertandingan')
+    const drawer = initModal(targetEl)
+    drawer.show()
+}
+
 const formHasilPertandingan = reactive({
-    medali : '',
+    medali: '',
     peringkat: '',
     satuan: '',
     hasil: '',
-    keterangan:''
+    menang_kalah: '',
+    keterangan: ''
 })
 
 let inputedHasil = useForm({});
-
+let hasilDetail = ref({})
 function submitDataHasil() {
     inputedHasil = {
-        jadwal_id : selectedData.value.id,
-        cabor_id : selectedData.value.cabor_id,
-        event_id : selectedData.value.event_id,
+        jadwal_id: selectedData.value.id,
+        venue_id: selectedData.value.venue_id,
+        cabor_id: selectedData.value.cabor_id,
+        atlet_id: selectedData.value.atlet_id,
+        event_id: selectedData.value.event_id,
         nomor_id: selectedData.value.nomor_id,
         babak: selectedData.value.babak,
         laga: selectedData.value.pertandingan,
+        medali: formHasilPertandingan.medali,
+        peringkat: formHasilPertandingan.peringkat,
+        satuan: formHasilPertandingan.satuan,
+        hasil: formHasilPertandingan.hasil,
+        menang_kalah: formHasilPertandingan.menang_kalah,
+        keterangan: formHasilPertandingan.keterangan
 
     }
-    router.post('/hasil-pertandingan',
-        {
-            _method: 'POST',
-            data: inputedHasil
-        },
+    router.post('/hasil-pertandingan', inputedHasil,
         {
             onSuccess: () => {
-                closeDrawer()
+                closeModal()
             },
             onError: (e) => {
                 console.log(e)
             }
         }
     )
+}
+
+const previewHasilModal = (field) => {
+    console.log(field);
+    axios.get(`/hasil-pertandingan/${field}`)
+        .then((response) => {
+            hasilDetail.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+
+    const targetEl = document.querySelector('#detail-hasil-modal')
+    const modal = initModal(targetEl)
+    modal.show()
 }
 
 </script>

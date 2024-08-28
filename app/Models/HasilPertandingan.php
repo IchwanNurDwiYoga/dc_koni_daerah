@@ -13,6 +13,7 @@ class HasilPertandingan extends Model
         'jadwal_id',
         'cabor_id',
         'event_id',
+        'venue_id',
         'nomor_id',
         'babak',
         'medali',
@@ -20,6 +21,8 @@ class HasilPertandingan extends Model
         'laga',
         'satuan',
         'hasil',
+        'atlet',
+        'menang_kalah'
     ];
 
     Public Function jadwal()
@@ -40,6 +43,11 @@ class HasilPertandingan extends Model
     Public Function event()
     {
         return $this->belongsTo(Event::class);
+    }
+
+    Public Function venue()
+    {
+        return $this->belongsTo(VenueEvent::class);
     }
 
     public static function getByRoleCabor()

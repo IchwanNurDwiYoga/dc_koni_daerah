@@ -281,6 +281,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
     Route::delete('/lokasi-pertandingan/{id}',[LokasiPertandinganController::class, 'destroy'])->name('lokasiPertandingan.destroy');
 
     Route::post('/hasil-pertandingan',[HasilPertandinganController::class, 'store'])->name('hasilPertandingan.store');
+    Route::get('/hasil-pertandingan/{id}',[HasilPertandinganController::class, 'show'])->name('hasilPertandingan.show');
 
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');
