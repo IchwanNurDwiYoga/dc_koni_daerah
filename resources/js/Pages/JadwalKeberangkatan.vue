@@ -174,6 +174,7 @@
                                     <th scope="col" class="p-4 text-center">Rute Berangkat</th>
                                     <th scope="col" class="p-4 text-center">Jadwal Kepulangan</th>
                                     <th scope="col" class="p-4 text-center">Rute Pulang</th>
+                                    <th scope="col" class="p-4 text-center">Keterangan</th>
                                     <th scope="col" class="p-4 text-center">Aksi</th>
                                 </tr>
                             </thead>
@@ -257,6 +258,9 @@
         field.kendaraan_transit_pulang }})</div>
                                             </div>
                                         </div>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        {{ field.keterangan }}
                                     </td>
                                     <td>
                                         <button
@@ -501,6 +505,16 @@
                                         </div>
                                         <div class="col-span-2 border-b-8 rounded-lg"></div>
 
+                                        <div class="sm:col-span-2">
+                                            <label for="alamat"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                Masukkan Keterangan Tambahan
+                                            </label>
+                                            <textarea v-model="form.keterangan" id="alamat" rows="4"
+                                                class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                placeholder="Tulis keterangan tambahan">
+                                            </textarea>
+                                        </div>
                                     </div>
                                     <div class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
                                         <button type="submit"
@@ -567,7 +581,8 @@
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                                 Pilih Cabor<sup class="text-red-900">*</sup>
                                             </label>
-                                            <select :disabled="selectedData.event_id == ''" v-model="selectedData.cabor_id" id="cabor"
+                                            <select :disabled="selectedData.event_id == ''"
+                                                v-model="selectedData.cabor_id" id="cabor"
                                                 @change="caborChange($event.target.value)"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 required>
@@ -583,8 +598,8 @@
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                                 Tanggal Keberangkatan
                                             </label>
-                                            <input v-model="selectedData.tanggal_berangkat" type="date" name="tanggal_berangkat"
-                                                id="tanggal_berangkat"
+                                            <input v-model="selectedData.tanggal_berangkat" type="date"
+                                                name="tanggal_berangkat" id="tanggal_berangkat"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 placeholder="Pilih tanggal berangkat" required />
                                         </div>
@@ -594,8 +609,8 @@
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                                 Rute Keberangkatan
                                             </label>
-                                            <input v-model="selectedData.rute_berangkat" type="text" name="rute_berangkat"
-                                                id="rute_berangkat"
+                                            <input v-model="selectedData.rute_berangkat" type="text"
+                                                name="rute_berangkat" id="rute_berangkat"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 placeholder="Contoh: Jakarta-Pekanbaru" required>
                                         </div>
@@ -604,7 +619,8 @@
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                                 Pilih Kendaraan
                                             </label>
-                                            <select required v-model="selectedData.kendaraan_berangkat" id="kendaraan_berangkat"
+                                            <select required v-model="selectedData.kendaraan_berangkat"
+                                                id="kendaraan_berangkat"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                                 <option value="" disabled>Pilih Kendaraan</option>
                                                 <option v-for="item in ['Pesawat', 'BUS']" :key="item" :value="item">
@@ -639,8 +655,8 @@
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                                 Pilih Kendaraan Transit
                                             </label>
-                                            <select v-model="selectedData.kendaraan_transit_berangkat" id="kendaraan_berangkat"
-                                                required
+                                            <select v-model="selectedData.kendaraan_transit_berangkat"
+                                                id="kendaraan_berangkat" required
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                                 <option value="" disabled>Pilih Kendaraan</option>
                                                 <option v-for="item in ['Pesawat', 'BUS']" :key="item" :value="item">
@@ -654,8 +670,8 @@
                                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                                 Tanggal Kepulangan
                                             </label>
-                                            <input v-model="selectedData.tanggal_pulang" type="date" name="tanggal_pulang"
-                                                id="tanggal_pulang"
+                                            <input v-model="selectedData.tanggal_pulang" type="date"
+                                                name="tanggal_pulang" id="tanggal_pulang"
                                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                                 placeholder="Pilih tanggal pulang" />
                                         </div>
@@ -720,7 +736,16 @@
                                             </select>
                                         </div>
                                         <div class="col-span-2 border-b-8 rounded-lg"></div>
-
+                                        <div class="sm:col-span-2">
+                                            <label for="alamat"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                Masukkan Keterangan Tambahan
+                                            </label>
+                                            <textarea v-model="selectedData.keterangan" id="alamat" rows="4"
+                                                class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                placeholder="Tulis keterangan tambahan">
+                                            </textarea>
+                                        </div>
                                     </div>
                                     <div class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
                                         <button type="submit"
@@ -1010,6 +1035,7 @@ const form = reactive({
     kendaraan_pulang: '',
     kendaraan_transit_berangkat: '',
     kendaraan_transit_pulang: '',
+    keterangan: '',
 
 })
 
@@ -1147,6 +1173,7 @@ const editData = () => {
         kendaraan_pulang: selectedData.value.kendaraan_pulang,
         rute_transit_pulang: selectedData.value.rute_transit_pulang,
         kendaraan_transit_pulang: selectedData.value.kendaraan_transit_pulang,
+        keterangan: selectedData.value.keterangan,
     }
 
 

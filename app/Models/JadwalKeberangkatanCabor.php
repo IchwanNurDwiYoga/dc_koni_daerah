@@ -22,6 +22,7 @@ class JadwalKeberangkatanCabor extends Model
         'kendaraan_pulang',
         'kendaraan_transit_berangkat',
         'kendaraan_transit_pulang',
+        'keterangan',
     ];
 
     public function event()

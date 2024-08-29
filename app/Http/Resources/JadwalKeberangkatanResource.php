@@ -29,6 +29,7 @@ class JadwalKeberangkatanResource extends JsonResource
             'kendaraan_pulang'=>$this->kendaraan_pulang,
             'kendaraan_transit_berangkat'=>$this->kendaraan_transit_berangkat,
             'kendaraan_transit_pulang'=>$this->kendaraan_transit_pulang,
+            'keterangan'=>$this->keterangan,
         ];
     }
 }

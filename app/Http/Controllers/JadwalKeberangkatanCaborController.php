@@ -53,6 +53,7 @@ class JadwalKeberangkatanCaborController extends Controller
             'kendaraan_pulang' => $request->kendaraan_pulang,
             'kendaraan_transit_berangkat' => $request->kendaraan_transit_berangkat,
             'kendaraan_transit_pulang' => $request->kendaraan_transit_pulang,
+            'keterangan' => $request->keterangan,
         ]);
 
         return to_route('jadwalKeberangkatan')->with('success', 'Berhasil menambahkan jadwal keberangkaatn dan kepulangan cabor.');
@@ -63,7 +64,7 @@ class JadwalKeberangkatanCaborController extends Controller
      */
     public function show(JadwalKeberangkatanCabor $jadwalKeberangkatanCabor)
     {
-        $data = JadwalKeberangkatanCabor::getByRoleCabor()->with('cabor', 'event')->get();
+        $data = JadwalKeberangkatanCabor::getByRoleCabor()->with('cabor', 'event')->orderBy('created_at', 'desc')->get();
         $cabor = Cabor::orderBy('nama')->get();
         $event = Event::orderBy('nama')->where('id', 62)->get();
 
@@ -102,6 +103,7 @@ class JadwalKeberangkatanCaborController extends Controller
             'kendaraan_pulang'=>$request->kendaraan_pulang,
             'rute_transit_pulang'=>$request->rute_transit_pulang,
             'kendaraan_transit_pulang'=>$request->kendaraan_transit_pulang,
+            'keterangan'=>$request->keterangan,
         ]);
 
         return to_route('jadwalKeberangkatan')->with('success', 'Data berhasil diuba');
