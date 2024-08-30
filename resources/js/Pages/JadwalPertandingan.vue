@@ -194,53 +194,33 @@
                                         </div>
                                     </td>
                                     <td class="px-4 py-3">
-                                        <div class="flex flex-col">
-                                            <div class="text-lg">{{ field.event.nama }}</div>
-                                            <div class="flex flex-row items-center">
-                                                <div class="flex flex-col">
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        Cabor
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        Nomor
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        Pertandingan
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        Babak
-                                                    </span>
-                                                </div>
-                                                <div class="flex flex-col">
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        :
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        :
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        :
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        :
-                                                    </span>
-                                                </div>
-                                                <div class="flex flex-col">
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        {{ field.cabor.nama }}
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        {{ field.nomor.nomor }}
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        {{ field.pertandingan }}
-                                                    </span>
-                                                    <span class=" font-medium px-2 py-0.5 rounded">
-                                                        {{ field.babak }}
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        <!-- <div class="flex flex-col"> -->
+                                        <div class="text-lg">{{ field.event.nama }}</div>
+                                        <!-- <div class="flex flex-col items-center"> -->
+                                        <table class="" >
+                                            <tr class="bg-sky-50"  >
+                                                <td>Cabor</td>
+                                                <td>:</td>
+                                                <td>{{ field.cabor.nama }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Nomor</td>
+                                                <td>:</td>
+                                                <td>{{ field.nomor.nomor }}</td>
+                                            </tr>
+                                            <tr class="bg-sky-50" >
+                                                <td>Pertandingan</td>
+                                                <td>:</td>
+                                                <td>{{ field.pertandingan }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Babak</td>
+                                                <td>:</td>
+                                                <td>{{ field.babak }}</td>
+                                            </tr>
+                                        </table>
+                                        <!-- </div> -->
+                                        <!-- </div> -->
                                     </td>
                                     <td class="px-4 py-3">
                                         <div class="flex flex-col font-medium px-2 py-0.5 rounded items-center">
@@ -256,23 +236,23 @@
                                         </div>
                                     </td>
                                     <td class="px-4 py-3">
-                                        <div class="flex flex-row">
-                                            <div class="flex flex-col">
-                                                <div class="">Hari/Tanggal</div>
-                                                <div class="">Jam Mulai</div>
-                                                <div class="">Jam Selesai</div>
-                                            </div>
-                                            <div class="flex flex-col">
-                                                <div class="mx-2">:</div>
-                                                <div class="mx-2">:</div>
-                                                <div class="mx-2">:</div>
-                                            </div>
-                                            <div class="flex flex-col">
-                                                <div class="">{{ dateFormat(field.tanggal) }}</div>
-                                                <div class="">{{ field.jam_mulai }} WIB</div>
-                                                <div class="">{{ field.jam_selesai }} WIB</div>
-                                            </div>
-                                        </div>
+                                        <table>
+                                            <tr>
+                                                <td class="text-sm" >Hari/Tanggal</td>
+                                                <td class="text-sm" >:</td>
+                                                <td class="text-[10pt]" >{{ dateFormat(field.tanggal) }}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-sm" >Jam Mulai</td>
+                                                <td class="text-sm" >:</td>
+                                                <td class="text-sm" >{{ field.jam_mulai }} WIB</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-sm" >Jam Selesai</td>
+                                                <td class="text-sm" >:</td>
+                                                <td class="text-sm" >{{ field.jam_selesai }} WIB</td>
+                                            </tr>
+                                        </table>
                                     </td>
                                     <td class="px-4 py-3">
                                         <span class="text-xs font-medium px-2 py-0.5 rounded">
@@ -567,7 +547,7 @@
                                             <div>
                                                 <label for="atlet"
                                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                                    Pilih Atlet<sup class="text-red-700">*</sup>
+                                                    Pilih Atlet
                                                 </label>
                                                 <button @click="resetAtlet" :disabled="form.cabor_id == ''"
                                                     id="dropdownSearchButton" data-dropdown-toggle="dropdownatlet"
@@ -658,7 +638,7 @@
                                         </div>
                                     </div>
                                     <div class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
-                                        <div v-if="form.cabor_id != '' && form.venue_id != '' && form.atlet_id != ''"
+                                        <div v-if="form.cabor_id != '' && form.venue_id != ''"
                                             class="">
                                             <button type="submit"
                                                 class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
@@ -701,32 +681,35 @@
                                                 <small class="text-red-800 pr-2 ">*</small>
                                                 <small class="text-[12px] font-normal text-gray-500">Wajib Diisi</small>
                                             </div>
-                                            <div
-                                                class="flex w-full items-center text-sm font-medium ">
+                                            <div class="flex w-full items-center text-sm font-medium ">
                                                 <span class="relative flex h-4 w-4 me-2">
                                                     <IconAlertCircleFilled
                                                         class="animate-ping absolute inline-flex h-full w-full opacity-75 text-red-600" />
-                                                    <IconAlertCircleFilled class="relative inline-flex rounded-full h-4 w-4 text-red-600" />
+                                                    <IconAlertCircleFilled
+                                                        class="relative inline-flex rounded-full h-4 w-4 text-red-600" />
                                                 </span>
-                                                <small class="text-[12px] font-normal text-gray-500">Data Evenet, Cabor, dan Atlet tidak dapat diubah.</small>
+                                                <small class="text-[12px] font-normal text-gray-500">Data Evenet, Cabor,
+                                                    dan Atlet tidak dapat diubah.</small>
                                             </div>
-                                            <div
-                                                class="flex w-full items-center text-sm font-medium ">
+                                            <div class="flex w-full items-center text-sm font-medium ">
                                                 <span class="relative flex h-4 w-4 me-2">
                                                     <IconAlertCircleFilled
                                                         class="animate-ping absolute inline-flex h-full w-full opacity-75 text-red-600" />
-                                                    <IconAlertCircleFilled class="relative inline-flex rounded-full h-4 w-4 text-red-600" />
+                                                    <IconAlertCircleFilled
+                                                        class="relative inline-flex rounded-full h-4 w-4 text-red-600" />
                                                 </span>
-                                                <small class="text-[12px] font-normal text-gray-500">Jika terjadi kesalahan pada data tersebut.</small>
+                                                <small class="text-[12px] font-normal text-gray-500">Jika terjadi
+                                                    kesalahan pada data tersebut.</small>
                                             </div>
-                                            <div
-                                                class="flex w-full items-center text-sm font-medium ">
+                                            <div class="flex w-full items-center text-sm font-medium ">
                                                 <span class="relative flex h-4 w-4 me-2">
                                                     <IconAlertCircleFilled
                                                         class="animate-ping absolute inline-flex h-full w-full opacity-75 text-red-600" />
-                                                    <IconAlertCircleFilled class="relative inline-flex rounded-full h-4 w-4 text-red-600" />
+                                                    <IconAlertCircleFilled
+                                                        class="relative inline-flex rounded-full h-4 w-4 text-red-600" />
                                                 </span>
-                                                <small class="text-[12px] font-normal text-gray-500">Silahkan <b>Hapus</b> dan ulangi.</small>
+                                                <small class="text-[12px] font-normal text-gray-500">Silahkan
+                                                    <b>Hapus</b> dan ulangi.</small>
                                             </div>
                                         </div>
                                     </h3>
@@ -1179,7 +1162,7 @@
                                 <div class="p-6 text-center">
                                     <!-- <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" /> -->
                                     <h3 class="mb-5 text-lg font-bold text-gray-500 dark:text-gray-400">
-                                        Hasil Pertandingan 
+                                        Hasil Pertandingan
                                     </h3>
                                     <div class="">
                                         <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
@@ -1212,8 +1195,9 @@
         : 'Belum ada data' }}
                                                     </td>
                                                     <td class="px-4 py-3 font-medium">
-                                                        {{ hasilDetail.nomor?.nomor != null ? hasilDetail.nomor?.nomor+'-'+hasilDetail.nomor?.gender
-                                                         :
+                                                        {{ hasilDetail.nomor?.nomor != null ?
+        hasilDetail.nomor?.nomor + '-' + hasilDetail.nomor?.gender
+        :
                                                         'Belum ada data' }}
                                                     </td>
                                                     <td class="px-4 py-3 font-medium">

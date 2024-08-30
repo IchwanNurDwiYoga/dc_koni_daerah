@@ -37,7 +37,6 @@ class JadwalPertandinganController extends Controller
         $validator = Validator::make($request->all(), [
             'event_id' => 'required',
             'cabor_id' => 'required',
-            'atlet_id' => 'required',
             'nomor_pertandingan_id' => 'required',
             'tanggal' => 'required',
         ]);
