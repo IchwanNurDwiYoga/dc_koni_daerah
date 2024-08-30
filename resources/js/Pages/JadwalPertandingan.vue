@@ -35,18 +35,29 @@
                                 </div>
                             </form>
                         </div>
+                    </div>
+                    <div
+                        class="flex flex-col md:flex-row items-stretch md:items-center md:space-x-3 space-y-3 md:space-y-0  mx-4 py-4 border-t dark:border-gray-700">
+                        
+                        <!-- search bar section start -->
+                        <div class="w-full md:w-1/4">
+                            <form class="flex items-center">
+                                <label for="simple-search-tanggal" class="sr-only">Cari</label>
+                                <div class="relative w-full">
+                                    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                        <IconSearch class="w-5 h-5 text-gray-400" />
+                                    </div>
+                                    <input type="date" id="simple-search-tanggal"
+                                        placeholder="Cari jadwal berdasarkan tanggal" v-model="tanggal" required=""
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500" />
+                                </div>
+                            </form>
+                        </div>
                         <!-- search bar section start end -->
-
                         <div
                             class="w-full md:w-auto flex flex-col md:flex-row space-y-2 md:space-y-0 items-stretch md:items-center justify-end md:space-x-3 flex-shrink-0">
                             <!-- add new venue event section start -->
-                            <button @click="createModal"
-                                v-if="$page.props.user.permissions.includes('jadwalPertandingan.store') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                                type="button" id="crete-product-button"
-                                class="flex items-center justify-center text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800">
-                                <IconPlus class="w-4 h-4 mr-1.5" />
-                                Tambah jadwal pertandingan
-                            </button>
+                            
                             <!-- add new venue event section start end -->
 
                             <!-- export venue list to excel section -->
@@ -56,15 +67,14 @@
                             </download-excel> -->
                             <!-- export venue list to excel section end -->
 
-                            <!-- filter venue event list by event name section -->
+                            <!-- filter jadwal list by cabor name section -->
                             <button id="filterDropdownButton" data-dropdown-toggle="filterDropdown"
                                 class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
                                 type="button" :class="{
         'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
-        'disabled-link': filteredData.length == 0
     }">
                                 <IconFilterFilled class="w-4 h-4 mr-1.5" />
-                                Opsi filter
+                                Filter Cabor
                                 <IconChevronDown class="w-4 h-4 ml-1.5" />
                             </button>
                             <div id="filterDropdown"
@@ -73,7 +83,7 @@
                                     <h6 class="text-sm font-semibold text-black dark:text-white">
                                         Filters
                                     </h6>
-                                    <div v-if="eventArray.length != 0" class="flex items-center space-x-3">
+                                    <div v-if="caborArray.length != 0" class="flex items-center space-x-3">
                                         <a @click="resetFilter" href="#"
                                             class="flex items-center text-sm font-medium text-primary-600 dark:text-primary-500 hover:underline">
                                             Reset
@@ -90,7 +100,7 @@
                                             class="flex items-center justify-between w-full py-2 px-1.5 text-sm font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700"
                                             data-accordion-target="#category-body" aria-expanded="true"
                                             aria-controls="category-body">
-                                            <span>Event</span>
+                                            <span>Cabor</span>
                                             <IconChevronDown class="w-5 h-5 rotate-180 shrink-0"
                                                 data-accordion-icon="" />
                                         </button>
@@ -99,13 +109,13 @@
                                         <div
                                             class="py-2 font-light border-b border-gray-200 dark:border-gray-600 h-40 overflow-y-auto">
                                             <ul class="space-y-2">
-                                                <li v-for="event in event" class="flex items-center">
-                                                    <input @change="filterByEvent(event.nama)"
-                                                        :id="`checkbox-cabor-${event.nama}`" type="checkbox" value=""
+                                                <li v-for="item in cabor" class="flex items-center">
+                                                    <input @change="filterByCabor(item.nama)"
+                                                        :id="`checkbox-cabor-${item.nama}`" type="checkbox" value=""
                                                         class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500" />
-                                                    <label for="apple"
+                                                    <label :for="`checkbox-cabor-${item.nama}`"
                                                         class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-                                                        {{ event.nama }}
+                                                        {{ item.nama }}
                                                     </label>
                                                 </li>
                                             </ul>
@@ -113,8 +123,65 @@
                                     </div>
                                 </div>
                             </div>
-                            <!-- filter venue event list by event name section end -->
+                            <!-- filter jadwal list by cabor name section end -->
 
+                            <!-- filter jadwal list by provinsi name section -->
+                            <button id="filterDropdownButton" data-dropdown-toggle="filterDropdownProvinsi"
+                                class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+                                type="button" :class="{
+        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
+    }">
+                                <IconFilterFilled class="w-4 h-4 mr-1.5" />
+                                Filter Provinsi
+                                <IconChevronDown class="w-4 h-4 ml-1.5" />
+                            </button>
+                            <div id="filterDropdownProvinsi"
+                                class="z-10 hidden px-3 pt-1 bg-white rounded-lg shadow w-80 dark:bg-gray-700 right-0">
+                                <div class="flex items-center justify-between pt-2 mb-4">
+                                    <h6 class="text-sm font-semibold text-black dark:text-white">
+                                        Filters
+                                    </h6>
+                                    <div v-if="provinsiArray.length != 0" class="flex items-center space-x-3">
+                                        <a @click="resetFilter" href="#"
+                                            class="flex items-center text-sm font-medium text-primary-600 dark:text-primary-500 hover:underline">
+                                            Reset
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div id="accordion-flush" data-accordion="collapse"
+                                    data-active-classes="text-black dark:text-white"
+                                    data-inactive-classes="text-gray-500 dark:text-gray-400">
+                                    <!-- Category -->
+                                    <h2 id="category-heading">
+                                        <button type="button"
+                                            class="flex items-center justify-between w-full py-2 px-1.5 text-sm font-medium text-left text-gray-500 border-b border-gray-200 dark:border-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700"
+                                            data-accordion-target="#category-provinsi" aria-expanded="true"
+                                            aria-controls="category-provinsi">
+                                            <span>Provinsi</span>
+                                            <IconChevronDown class="w-5 h-5 rotate-180 shrink-0"
+                                                data-accordion-icon="" />
+                                        </button>
+                                    </h2>
+                                    <div id="category-provinsi" class="hidden" aria-labelledby="category-heading">
+                                        <div
+                                            class="py-2 font-light border-b border-gray-200 dark:border-gray-600 h-40 overflow-y-auto">
+                                            <ul class="space-y-2">
+                                                <li v-for="item in province" class="flex items-center">
+                                                    <input @change="filterByProvinsi(item)"
+                                                        :id="`checkbox-provinsi-${item}`" type="checkbox" value=""
+                                                        class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500" />
+                                                    <label :for="`checkbox-provinsi-${item}`"
+                                                        class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100">
+                                                        {{ item }}
+                                                    </label>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- filter jadwal list by provinsi name section end -->
                             <!-- show data setting section -->
                             <div disabled="" class="flex items-center space-x-3 w-full md:w-auto">
                                 <button id="perPageAction" data-dropdown-toggle="perPageActionDropdown"
@@ -148,6 +215,14 @@
                                 </div>
                             </div>
                             <!-- show data setting section end -->
+
+                            <button @click="createModal"
+                                v-if="$page.props.user.permissions.includes('jadwalPertandingan.store') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                type="button" id="crete-product-button"
+                                class="flex items-center justify-center text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800">
+                                <IconPlus class="w-4 h-4 mr-1.5" />
+                                Tambah jadwal pertandingan
+                            </button>
 
                         </div>
                     </div>
@@ -197,48 +272,49 @@
                                         <!-- <div class="flex flex-col"> -->
                                         <div class="text-lg">{{ field.event.nama }}</div>
                                         <!-- <div class="flex flex-col items-center"> -->
-                                        <table class="" >
-                                            <tr class="bg-sky-50 font-bold"  >
+                                        <table class="">
+                                            <tr class="bg-sky-50 font-bold">
                                                 <td class="text-[10pt]">Cabor</td>
                                                 <td class="text-[10pt]">:</td>
                                                 <td class="text-[10pt]">{{ field.cabor.nama }}</td>
                                             </tr>
                                             <tr>
-                                                <td class="text-[10pt]" >Nomor</td>
-                                                <td class="text-[10pt]" >:</td>
-                                                <td class="text-[10pt]" >{{ field.nomor.nomor }}</td>
+                                                <td class="text-[10pt]">Nomor</td>
+                                                <td class="text-[10pt]">:</td>
+                                                <td class="text-[10pt]">{{ field.nomor.nomor }}</td>
                                             </tr>
-                                            <tr class="bg-sky-50" >
-                                                <td class="text-[10pt]" >Pertandingan</td>
-                                                <td class="text-[10pt]" >:</td>
-                                                <td class="text-[10pt]" >{{ field.pertandingan }}</td>
+                                            <tr class="bg-sky-50">
+                                                <td class="text-[10pt]">Pertandingan</td>
+                                                <td class="text-[10pt]">:</td>
+                                                <td class="text-[10pt]">{{ field.pertandingan }}</td>
                                             </tr>
                                             <tr>
-                                                <td class="text-[10pt]" >Babak</td>
-                                                <td class="text-[10pt]" >:</td>
-                                                <td class="text-[10pt]" >{{ field.babak }}</td>
+                                                <td class="text-[10pt]">Babak</td>
+                                                <td class="text-[10pt]">:</td>
+                                                <td class="text-[10pt]">{{ field.babak }}</td>
                                             </tr>
                                         </table>
                                         <!-- </div> -->
                                         <!-- </div> -->
                                     </td>
-                                    
+
                                     <td class="px-4 py-3">
                                         <table>
                                             <tr>
-                                                <td class="text-sm" >Hari</td>
-                                                <td class="text-sm" >:</td>
-                                                <td class="text-[10pt] font-extrabold" >{{ dateFormat(field.tanggal) }}</td>
+                                                <td class="text-sm">Hari</td>
+                                                <td class="text-sm">:</td>
+                                                <td class="text-[10pt] font-extrabold">{{ dateFormat(field.tanggal) }}
+                                                </td>
                                             </tr>
-                                            <tr class="bg-sky-50" >
-                                                <td class="text-sm" >Mulai</td>
-                                                <td class="text-sm" >:</td>
-                                                <td class="text-sm" >{{ field.jam_mulai }} WIB</td>
+                                            <tr class="bg-sky-50">
+                                                <td class="text-sm">Mulai</td>
+                                                <td class="text-sm">:</td>
+                                                <td class="text-sm">{{ field.jam_mulai }} WIB</td>
                                             </tr>
                                             <tr>
-                                                <td class="text-sm" >Selesai</td>
-                                                <td class="text-sm" >:</td>
-                                                <td class="text-sm" >{{ field.jam_selesai }} WIB</td>
+                                                <td class="text-sm">Selesai</td>
+                                                <td class="text-sm">:</td>
+                                                <td class="text-sm">{{ field.jam_selesai }} WIB</td>
                                             </tr>
                                         </table>
                                     </td>
@@ -320,7 +396,8 @@
                             </span>
                             dari
                             <span class="font-semibold text-gray-900 dark:text-white">
-                                {{ search || eventArray.length ? totalFilteredData : data.length }}
+                                {{ search || tanggal || caborArray.length || provinsiArray.length ? totalFilteredData :
+        data.length }}
                             </span>
                             data
                         </span>
@@ -639,8 +716,7 @@
                                         </div>
                                     </div>
                                     <div class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
-                                        <div v-if="form.cabor_id != '' && form.venue_id != ''"
-                                            class="">
+                                        <div v-if="form.cabor_id != '' && form.venue_id != ''" class="">
                                             <button type="submit"
                                                 class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
                                                 Simpan Data
@@ -823,7 +899,7 @@
                                                 class=" bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                                 <option value="" disabled>Pilih Venue</option>
                                                 <option v-for="item in venue" :key="item.id" :value="item.id">
-                                                    {{ item.nama_venue }}
+                                                    {{ item.nama_venue }} - {{ item.provinsi }}
                                                 </option>
                                             </select>
                                         </div>
@@ -1412,6 +1488,7 @@ const checkedAll = ref(false)
 const currentPage = ref(1)
 const perPage = ref(5)
 const search = ref('')
+const tanggal = ref('')
 const totalFilteredData = ref(0)
 const perPageItems = ref([5, 10, 25, 50, 100])
 const isPhotoRemoved = ref(false)
@@ -1430,10 +1507,14 @@ let editedData = useForm({
     foto: '',
     cabor_id: '',
 })
-let eventArray = ref([])
+let caborArray = ref([])
+let provinsiArray = ref([])
 const selectedCaborData = ref({})
 
-const provinsi = ref([])
+const provinsi = ref([
+    'ACEH',
+    'SUMATERA UTARA'
+])
 const kota = ref([])
 
 const excelFields = ref({
@@ -1473,18 +1554,36 @@ const excelFields = ref({
     }
 })
 
+
 const eventItems = computed(() => {
     const items = props.event
     return isAlleventShowed.value ? items : items.slice(0, 3)
 })
 
-const filterByEvent = (namaEvent) => {
-    if (!eventArray.value.includes(namaEvent)) {
-        eventArray.value.push(namaEvent)
+const filterByCabor = (namaCabor) => {
+    if (!caborArray.value.includes(namaCabor)) {
+        caborArray.value.push(namaCabor)
     } else {
-        const index = eventArray.value.indexOf(namaEvent)
+        const index = caborArray.value.indexOf(namaCabor)
         if (index > -1) {
-            eventArray.value.splice(index, 1)
+            caborArray.value.splice(index, 1)
+        }
+    }
+}
+
+const province = ref([
+    'ACEH',
+    'Sumatera Utara'
+])
+
+const filterByProvinsi = (namaProvinsi) => {
+    console.log(namaProvinsi);
+    if (!provinsiArray.value.includes(namaProvinsi)) {
+        provinsiArray.value.push(namaProvinsi)
+    } else {
+        const index = provinsiArray.value.indexOf(namaProvinsi)
+        if (index > -1) {
+            provinsiArray.value.splice(index, 1)
         }
     }
 }
@@ -1492,25 +1591,126 @@ const filterByEvent = (namaEvent) => {
 const filteredData = computed(() => {
     const start = (currentPage.value - 1) * perPage.value
     const end = start + perPage.value
-    let data = []
-    if (search.value && eventArray.value.length <= 0) {
+    let data = [];
+    // hanya pencarian event
+    if (search.value && caborArray.value.length <= 0 && provinsiArray.value.length <= 0 && !tanggal.value) {
         data = props.data.filter((item) => {
             return item.event.nama.toLowerCase().includes(search.value.toLocaleLowerCase());
         })
         totalFilteredData.value = data.length
-    } else if (!search.value && eventArray.value.length > 0) {
+    }
+
+    // pencarian + cabor
+    else if (search.value && caborArray.value.length > 0 && provinsiArray.value.length <= 0 && !tanggal.value) {
         data = props.data.filter((item) => {
-            return eventArray.value.includes(item.event.nama)
+            return item.event.nama.toLowerCase().includes(search.value.toLocaleLowerCase()) && caborArray.value.includes(item.cabor.nama);
         })
         totalFilteredData.value = data.length
-    } else {
+    }
+    
+    // pencarian + provinsi
+    else if (search.value && caborArray.value.length <= 0 && provinsiArray.value.length > 0 && !tanggal.value) {
+        data = props.data.filter((item) => {
+            return item.event.nama.toLowerCase().includes(search.value.toLocaleLowerCase()) && provinsiArray.value.includes(item.venue_event.provinsi);
+        })
+        totalFilteredData.value = data.length
+    }
+    
+    // pencarian + tanggal
+    else if (search.value && caborArray.value.length <= 0 && provinsiArray.value.length <= 0 && tanggal.value) {
+        data = props.data.filter((item) => {
+            return item.event.nama.toLowerCase().includes(search.value.toLocaleLowerCase()) && item.tanggal.includes(tanggal.value);
+        })
+        totalFilteredData.value = data.length
+    }
+
+    // pencarian + cabor + provinsi
+    else if (search.value && caborArray.value.length > 0 && provinsiArray.value.length > 0 && !tanggal.value) {
+        data = props.data.filter((item) => {
+            return item.event.nama.toLowerCase().includes(search.value.toLocaleLowerCase()) && caborArray.value.includes(item.cabor.nama) && provinsiArray.value.includes(item.venue_event.provinsi);
+        })
+        totalFilteredData.value = data.length
+    }
+    
+    // pencarian + cabor + provinsi
+    else if (search.value && caborArray.value.length > 0 && provinsiArray.value.length <= 0 && tanggal.value) {
+        data = props.data.filter((item) => {
+            return item.event.nama.toLowerCase().includes(search.value.toLocaleLowerCase()) && caborArray.value.includes(item.cabor.nama) && item.tanggal.includes(tanggal.value);
+        })
+        totalFilteredData.value = data.length
+    }
+    
+    // cabor + provinsi + tanggal
+    else if (!search.value && caborArray.value.length > 0 && provinsiArray.value.length > 0 && tanggal.value) {
+        data = props.data.filter((item) => {
+            return caborArray.value.includes(item.cabor.nama) && provinsiArray.value.includes(item.venue_event.provinsi) && item.tanggal.includes(tanggal.value);
+        })
+        totalFilteredData.value = data.length
+    }
+    
+    // pencarian + cabor + provinsi + tanggal
+    else if (search.value && caborArray.value.length > 0 && provinsiArray.value.length > 0 && tanggal.value) {
+        data = props.data.filter((item) => {
+            return item.event.nama.toLowerCase().includes(search.value.toLocaleLowerCase()) && caborArray.value.includes(item.cabor.nama) && provinsiArray.value.includes(item.venue_event.provinsi) && item.tanggal.includes(tanggal.value);
+        })
+        totalFilteredData.value = data.length
+    }
+
+    // hanya cabor
+    else if (!search.value && caborArray.value.length > 0 && provinsiArray.value.length <= 0 && !tanggal.value) {
+        data = props.data.filter((item) => {
+            return caborArray.value.includes(item.cabor.nama)
+        })
+        totalFilteredData.value = data.length
+    }
+    
+    // cabor + provinsi
+    else if (!search.value && caborArray.value.length > 0 && provinsiArray.value.length > 0 && !tanggal.value) {
+        data = props.data.filter((item) => {
+            return caborArray.value.includes(item.cabor.nama) && provinsiArray.value.includes(item.venue_event.provinsi)
+        })
+        totalFilteredData.value = data.length
+    }
+
+    // cabor + tanggal
+    else if (!search.value && caborArray.value.length > 0 && provinsiArray.value.length <= 0 && tanggal.value) {
+        data = props.data.filter((item) => {
+            return caborArray.value.includes(item.cabor.nama) && item.tanggal.includes(tanggal.value)
+        })
+        totalFilteredData.value = data.length
+    }
+
+    // hanya provinsi
+    else if (!search.value && caborArray.value.length <= 0 && provinsiArray.value.length > 0 && !tanggal.value) {
+        data = props.data.filter((item) => {
+            return provinsiArray.value.includes(item.venue_event.provinsi)
+        })
+        totalFilteredData.value = data.length
+    }
+    
+    // provinsi + tanggal
+    else if (!search.value && caborArray.value.length <= 0 && provinsiArray.value.length > 0 && tanggal.value) {
+        data = props.data.filter((item) => {
+            return provinsiArray.value.includes(item.venue_event.provinsi) && item.tanggal.includes(tanggal.value)
+        })
+        totalFilteredData.value = data.length
+    }
+
+    // hanya tanggal
+    else if (!search.value && caborArray.value.length <= 0 && provinsiArray.value.length <= 0 && tanggal.value) {
+        data = props.data.filter((item) => {
+            return item.tanggal.includes(tanggal.value);
+        })
+        totalFilteredData.value = data.length
+    }
+    else {
         data = props.data
     }
     return data.slice(start, end)
 })
 
 const totalPages = computed(() => {
-    if (search.value || eventArray.value.length > 0) {
+    if (search.value || caborArray.value.length > 0) {
         return Math.ceil(totalFilteredData.value / perPage.value)
     } else {
         return Math.ceil(props.data.length / perPage.value)
@@ -1866,7 +2066,7 @@ const deleteAllModal = () => {
 }
 
 const resetFilter = () => {
-    eventArray.value = []
+    caborArray.value = []
     const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-cabor-"]')
     checkboxes.forEach((checkbox) => {
         checkbox.checked = false
@@ -1939,7 +2139,7 @@ const previewDrawer = (field) => {
     selectedNomorPertandingan.value = field.nomor
 
     if (field.atlet_id != null) {
-        getAtletAwarded(JSON.parse(field.atlet_id))  
+        getAtletAwarded(JSON.parse(field.atlet_id))
     }
 
     // selectedAtletNama.value = 'Undefined'
