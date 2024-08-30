@@ -1937,7 +1937,11 @@ const previewDrawer = (field) => {
     selectedCaborNama.value = field.cabor.nama
     selectedNomorPertandingan.value = field.nomor
 
-    getAtletAwarded(JSON.parse(field.atlet_id))
+    if (field.atlet_id != null) {
+        getAtletAwarded(JSON.parse(field.atlet_id))  
+    }
+
+    // selectedAtletNama.value = 'Undefined'
 
     const targetEl = document.querySelector('#detail-jadwal-modal')
     const drawer = initModal(targetEl)
