@@ -199,60 +199,61 @@
                                         <!-- <div class="flex flex-col items-center"> -->
                                         <table class="" >
                                             <tr class="bg-sky-50"  >
-                                                <td>Cabor</td>
-                                                <td>:</td>
-                                                <td>{{ field.cabor.nama }}</td>
+                                                <td class="text-[10pt]">Cabor</td>
+                                                <td class="text-[10pt]">:</td>
+                                                <td class="text-[10pt]">{{ field.cabor.nama }}</td>
                                             </tr>
                                             <tr>
-                                                <td>Nomor</td>
-                                                <td>:</td>
-                                                <td>{{ field.nomor.nomor }}</td>
+                                                <td class="text-[10pt]" >Nomor</td>
+                                                <td class="text-[10pt]" >:</td>
+                                                <td class="text-[10pt]" >{{ field.nomor.nomor }}</td>
                                             </tr>
                                             <tr class="bg-sky-50" >
-                                                <td>Pertandingan</td>
-                                                <td>:</td>
-                                                <td>{{ field.pertandingan }}</td>
+                                                <td class="text-[10pt]" >Pertandingan</td>
+                                                <td class="text-[10pt]" >:</td>
+                                                <td class="text-[10pt]" >{{ field.pertandingan }}</td>
                                             </tr>
                                             <tr>
-                                                <td>Babak</td>
-                                                <td>:</td>
-                                                <td>{{ field.babak }}</td>
+                                                <td class="text-[10pt]" >Babak</td>
+                                                <td class="text-[10pt]" >:</td>
+                                                <td class="text-[10pt]" >{{ field.babak }}</td>
                                             </tr>
                                         </table>
                                         <!-- </div> -->
                                         <!-- </div> -->
                                     </td>
+                                    
+                                    <td class="px-4 py-3">
+                                        <table>
+                                            <tr>
+                                                <td class="text-sm" >Hari</td>
+                                                <td class="text-sm" >:</td>
+                                                <td class="text-[10pt] font-extrabold" >{{ dateFormat(field.tanggal) }}</td>
+                                            </tr>
+                                            <tr class="bg-sky-50" >
+                                                <td class="text-sm" >Mulai</td>
+                                                <td class="text-sm" >:</td>
+                                                <td class="text-sm" >{{ field.jam_mulai }} WIB</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-sm" >Selesai</td>
+                                                <td class="text-sm" >:</td>
+                                                <td class="text-sm" >{{ field.jam_selesai }} WIB</td>
+                                            </tr>
+                                        </table>
+                                    </td>
                                     <td class="px-4 py-3">
                                         <div class="flex flex-col font-medium px-2 py-0.5 rounded items-center">
-                                            <div class="text-lg">{{ field.venue_event.nama_venue }}</div>
+                                            <div class="text-md text-center">{{ field.venue_event.nama_venue }}</div>
                                             <div class="flex flex-row text-xs">
                                                 {{ field.venue_event.provinsi }},
                                             </div>
                                             <div @click="openMapLocation(field.venue_event.lokasi_map)"
                                                 class="flex flex-row items-center cursor-pointer">
-                                                <IconMapPinFilled class="w-4 text-red-700" />
-                                                <div class="">Buka Lokasi di MAP</div>
+                                                <IconMapPinFilled class="text-xs w-4 text-red-700" />
+                                                <div class="text-xs">Buka Lokasi di MAP</div>
                                             </div>
                                         </div>
-                                    </td>
-                                    <td class="px-4 py-3">
-                                        <table>
-                                            <tr>
-                                                <td class="text-sm" >Hari/Tanggal</td>
-                                                <td class="text-sm" >:</td>
-                                                <td class="text-[10pt]" >{{ dateFormat(field.tanggal) }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td class="text-sm" >Jam Mulai</td>
-                                                <td class="text-sm" >:</td>
-                                                <td class="text-sm" >{{ field.jam_mulai }} WIB</td>
-                                            </tr>
-                                            <tr>
-                                                <td class="text-sm" >Jam Selesai</td>
-                                                <td class="text-sm" >:</td>
-                                                <td class="text-sm" >{{ field.jam_selesai }} WIB</td>
-                                            </tr>
-                                        </table>
                                     </td>
                                     <td class="px-4 py-3">
                                         <span class="text-xs font-medium px-2 py-0.5 rounded">
