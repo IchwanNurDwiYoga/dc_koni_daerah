@@ -442,7 +442,6 @@ class AtletController extends Controller
             }
             $image = $request->data['foto'];
             if ($image) {
-                return response()->json($image);
                 foreach ($image as $uploadedFile) {
                     $name = time() . '.' . $uploadedFile->getClientOriginalExtension();
                     $destinationPath = storage_path('app/public/atlet');
