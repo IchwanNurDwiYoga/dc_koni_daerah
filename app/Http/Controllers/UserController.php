@@ -95,6 +95,7 @@ class UserController extends Controller
                 'roles',
                 'permissions'
             ])
+            ->orderBy('created_at', 'desc')
             ->get();
         $roles = Role::query()
             ->orderBy('name')
