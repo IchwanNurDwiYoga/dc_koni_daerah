@@ -198,7 +198,7 @@
                                         <div class="text-lg">{{ field.event.nama }}</div>
                                         <!-- <div class="flex flex-col items-center"> -->
                                         <table class="" >
-                                            <tr class="bg-sky-50"  >
+                                            <tr class="bg-sky-50 font-bold"  >
                                                 <td class="text-[10pt]">Cabor</td>
                                                 <td class="text-[10pt]">:</td>
                                                 <td class="text-[10pt]">{{ field.cabor.nama }}</td>
@@ -255,8 +255,8 @@
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="px-4 py-3">
-                                        <span class="text-xs font-medium px-2 py-0.5 rounded">
+                                    <td class="px-4 py-3 text-center">
+                                        <span class=" text-xs font-medium px-2 py-0.5 rounded">
                                             {{ field.keterangan }}
                                         </span>
                                     </td>
