@@ -11,16 +11,18 @@ class HasilPertandinganController extends Controller
     public function store(Request $request)
     {
         // return response()->json($request);
-        $atlet_id = json_decode($request->atlet_id);
         $nama_atlet = [];
-        foreach ($atlet_id as $id) {
-            $atlet = Atlet::where('id', $id)->with('profil')->first();
-            array_push($nama_atlet, $atlet->profil->nama);
+        if ($request->atlet_id != 'null') {
+            $atlet_id = json_decode($request->atlet_id);
+            foreach ($atlet_id as $id) {
+                $atlet = Atlet::where('id', $id)->with('profil')->first();
+                array_push($nama_atlet, $atlet->profil->nama);
+            }
         }
 
         // return response()->json($nama_atlet);
         $isHasAdded = HasilPertandingan::where('jadwal_id', $request->jadwal_id)->get();
-        if(count($isHasAdded) > 0){
+        if (count($isHasAdded) > 0) {
             return to_route('jadwalPertandingan')->with('error', 'Hasil pertandingan telah ditambah sebelumnya.');
         }
         HasilPertandingan::create([
@@ -44,13 +46,13 @@ class HasilPertandinganController extends Controller
         return redirect('/jadwal-pertandingan')->with('success', 'Hasil pertandingan berhasil ditambah');
     }
 
-    Public Function show($id)
+    public function show($id)
     {
-        $data = HasilPertandingan::where('jadwal_id', $id)->with('cabor:id,nama', 'jadwal:id,tanggal', 'event:id,nama','nomor:id,nomor,gender', 'venue:id,nama_venue,provinsi')->orderBy('created_at', 'desc')->first();
+        $data = HasilPertandingan::where('jadwal_id', $id)->with('cabor:id,nama', 'jadwal:id,tanggal', 'event:id,nama', 'nomor:id,nomor,gender', 'venue:id,nama_venue,provinsi')->orderBy('created_at', 'desc')->first();
         return response()->json($data);
     }
 
-    Public Function update(Request $request, $id)
+    public function update(Request $request, $id)
     {
         HasilPertandingan::where('id', $id)->update([
             'satuan' => $request->satuan,
@@ -61,10 +63,9 @@ class HasilPertandinganController extends Controller
         return to_route('jadwalPertandingan')->with('success', 'Data berhasil diubah');
     }
 
-    Public Function destroy($id)
+    public function destroy($id)
     {
         HasilPertandingan::destroy($id);
         return to_route('jadwalPertandingan')->with('success', 'Data berhasil dihapus.');
     }
-
 }
