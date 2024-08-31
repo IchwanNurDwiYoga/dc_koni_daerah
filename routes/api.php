@@ -115,6 +115,7 @@ Route::get('/jadwal-pertandingan/{id}',[JadwalPertandinganApiController::class, 
 
     // rekap medali
     Route::get('/medali',[MedaliApiController::class, 'getMedali']);
+    Route::get('/medali/total',[MedaliApiController::class, 'getTotalMedali']);
 
     // lokasi pertandingan
     Route::get('/lokasi-pertandingan',[LokasiPertandinganApiController::class, 'getLokasiPertandingan']);

@@ -57,4 +57,37 @@ class MedaliApiController extends Controller
         // return $totalMedals;
         return new RekapMedaliPONResource($totalMedals);
     }
+
+    Public Function getTotalMedali()
+    {
+        // $prestasis = HasilPertandingan::where('event_id', 62)->get();
+        // $totalMedals = [];
+
+        // return response()->json($prestasis);
+
+        // foreach($prestasis as $prestasi){
+            $totalMedals = [
+                'emas' => 0,
+                'perak' => 0,
+                'perunggu' => 0,
+            ];
+
+            $prestasis = HasilPertandingan::where('event_id', 62)->get();
+            foreach($prestasis as $prestasi){
+                switch (strtoupper($prestasi->medali)) {
+                    case 'EMAS':
+                        $totalMedals['emas']++;
+                        break;
+                    case 'PERAK':
+                        $totalMedals['perak']++;
+                        break;
+                    case 'PERUNGGU':
+                        $totalMedals['perunggu']++;
+                        break;
+                }
+            }
+        // }
+
+        return response()->json(['data'=>$totalMedals]);
+    }
 }
