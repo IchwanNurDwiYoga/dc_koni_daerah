@@ -60,7 +60,7 @@ class HasilPertandinganApiController extends Controller
 
     public function getHasilPertandingan()
     {
-        $data = HasilPertandingan::getByRoleCabor()->with('jadwal', 'cabor:id,nama', 'nomor', 'event:id,nama', 'venue:id,nama_venue,provinsi')->orderBy('created_at', 'desc')->get();
+        $data = HasilPertandingan::getByRoleCabor()->with('jadwal', 'cabor:id,nama', 'nomor', 'event:id,nama', 'venue:id,nama_venue,provinsi')->get()->sortByDesc('jadwal.tanggal');
         return HasilPertandinganResource::collection($data);
     }
 

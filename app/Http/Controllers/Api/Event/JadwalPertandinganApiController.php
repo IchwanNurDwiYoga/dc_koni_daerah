@@ -16,7 +16,7 @@ class JadwalPertandinganApiController extends Controller
     Public Function getJadwalPertandingan()
     {
         $data = JadwalPertandingan::getByRoleCabor()
-        ->with('cabor', 'nomor', 'venueEvent')->orderBy('created_at', 'desc')->get();
+        ->with('cabor', 'nomor', 'venueEvent')->orderBy('tanggal', 'desc')->get();
         return JadwalPertandinganResource::collection($data);
     }
 
