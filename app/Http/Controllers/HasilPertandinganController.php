@@ -55,9 +55,11 @@ class HasilPertandinganController extends Controller
     public function update(Request $request, $id)
     {
         HasilPertandingan::where('id', $id)->update([
+            'peringkat' => $request->peringkat,
+            'medali' => $request->medali,
             'satuan' => $request->satuan,
             'hasil' => $request->hasil,
-            'medali' => $request->medali
+            'keterangan' => $request->keterangan,
         ]);
 
         return to_route('jadwalPertandingan')->with('success', 'Data berhasil diubah');
