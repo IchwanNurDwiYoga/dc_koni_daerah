@@ -335,6 +335,18 @@
                                         <span class=" text-xs font-medium px-2 py-0.5 rounded">
                                             {{ field.keterangan }}
                                         </span>
+                                        <table>
+                                            <tr>
+                                                <td>Created By</td>
+                                                <td>:</td>
+                                                <td>{{field.created_by != null ? field.created_by: '-'}}</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Updated By</td>
+                                                <td>:</td>
+                                                <td>{{field.updated_by != null ? field.updated_by : 'no data updated'}}</td>
+                                            </tr>
+                                        </table>
                                     </td>
                                     <td>
                                         <div class="flex flex-col items-center space-y-4">
@@ -1435,6 +1447,7 @@
                                                     <th class="text-center">Peringkat</th>
                                                     <th class="text-center">Hasil</th>
                                                     <th class="text-center">Medali</th>
+                                                    <th class="text-center">Keterangan</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -1476,6 +1489,20 @@
                                                     </td>
                                                     <td class="px-4 py-3 font-medium">
                                                         {{ hasilDetail.medali }}
+                                                    </td>
+                                                    <td class="px-4 py-3 font-medium">
+                                                        <table>
+                                                            <tr>
+                                                                <td>Creater By</td>
+                                                                <td>:</td>
+                                                                <td>{{ hasilDetail.created_by != null ? hasilDetail.created_by : '' }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Updated By</td>
+                                                                <td>:</td>
+                                                                <td>{{ hasilDetail.updated_by != null ? hasilDetail.updated_by : '' }}</td>
+                                                            </tr>
+                                                        </table>
                                                     </td>
                                                     <td v-if="JSON.stringify(hasilDetail) != '{}'"
                                                         class="flex flex-col items-center px-4 py-3 font-medium space-y-2">

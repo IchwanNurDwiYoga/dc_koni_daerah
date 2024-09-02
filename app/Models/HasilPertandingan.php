@@ -22,7 +22,9 @@ class HasilPertandingan extends Model
         'satuan',
         'hasil',
         'atlet',
-        'menang_kalah'
+        'menang_kalah',
+        'created_by',
+        'updated_by'
     ];
 
     Public Function jadwal()

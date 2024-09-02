@@ -5,12 +5,13 @@ namespace App\Http\Controllers;
 use App\Models\Atlet;
 use App\Models\HasilPertandingan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class HasilPertandinganController extends Controller
 {
     public function store(Request $request)
     {
-        // return response()->json($request);
+        $creator = Auth::user()->name;
         $nama_atlet = [];
         if ($request->atlet_id != 'null') {
             $atlet_id = json_decode($request->atlet_id);
@@ -40,7 +41,8 @@ class HasilPertandinganController extends Controller
             'satuan' => $request->satuan,
             'hasil' => $request->hasil,
             'menang_kalah' => $request->menang_kalah,
-            'keterangan' => $request->keterangan
+            'keterangan' => $request->keterangan,
+            'created_by' => $creator
         ]);
 
         return redirect('/jadwal-pertandingan')->with('success', 'Hasil pertandingan berhasil ditambah');
@@ -54,12 +56,14 @@ class HasilPertandinganController extends Controller
 
     public function update(Request $request, $id)
     {
+        $creator = Auth::user()->name;
         HasilPertandingan::where('id', $id)->update([
             'peringkat' => $request->peringkat,
             'medali' => $request->medali,
             'satuan' => $request->satuan,
             'hasil' => $request->hasil,
             'keterangan' => $request->keterangan,
+            'updated_by' => $creator
         ]);
 
         return to_route('jadwalPertandingan')->with('success', 'Data berhasil diubah');

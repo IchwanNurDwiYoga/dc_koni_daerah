@@ -8,6 +8,7 @@ use App\Models\JadwalPertandingan;
 use App\Models\NomorPertandingan;
 use App\Models\VenueEvent;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Inertia\Inertia;
 
@@ -34,6 +35,8 @@ class JadwalPertandinganController extends Controller
      */
     public function store(Request $request)
     {
+        // return response()->json(Auth::user()->name);
+        $creator = Auth::user()->name;
         $validator = Validator::make($request->all(), [
             'event_id' => 'required',
             'cabor_id' => 'required',
@@ -68,6 +71,7 @@ class JadwalPertandinganController extends Controller
                 'babak' => $request->babak,
                 'pertandingan' => $request->pertandingan,
                 'keterangan' => $request->keterangan,
+                'created_by' => $creator
             ]);
 
             return to_route('jadwalPertandingan')->with('success', 'Berhasil Mendambahkan Jadwal Pertandingan.');
@@ -88,6 +92,7 @@ class JadwalPertandinganController extends Controller
             'babak' => $request->babak,
             'pertandingan' => $request->pertandingan,
             'keterangan' => $request->keterangan,
+            'created_by' => $creator
         ]);
 
         return to_route('jadwalPertandingan')->with('success', 'Berhasil Mendambahkan Jadwal Pertandingan.');
@@ -123,6 +128,7 @@ class JadwalPertandinganController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $creator = Auth::user()->name;
         $jadwal = JadwalPertandingan::where('id', $id)->first();
         $jadwal->update([
             'nomor_id'=>$request->nomor_id,
@@ -133,6 +139,7 @@ class JadwalPertandinganController extends Controller
             'jam_mulai'=>$request->jam_mulai,
             'jam_selesai'=>$request->jam_selesai,
             'keterangan'=>$request->keterangan,
+            'updated_by'=>$creator,
         ]);
         return to_route('jadwalPertandingan')->with('success', 'Data berhasil diubah');
     }

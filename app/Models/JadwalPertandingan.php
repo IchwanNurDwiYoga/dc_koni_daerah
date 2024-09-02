@@ -23,6 +23,8 @@ class JadwalPertandingan extends Model
             'babak',
             'pertandingan',
             'keterangan',
+            'created_by',
+            'updated_by',
     ];
 
     /**
