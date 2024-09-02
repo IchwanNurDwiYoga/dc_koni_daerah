@@ -337,14 +337,14 @@
                                         </span>
                                         <table>
                                             <tr>
-                                                <td>Created By</td>
-                                                <td>:</td>
-                                                <td>{{field.created_by != null ? field.created_by: '-'}}</td>
+                                                <td class="text-[8pt]" >Created By</td>
+                                                <td class="text-[8pt]" >:</td>
+                                                <td class="text-[8pt]" >{{field.created_by != null ? field.created_by: '-'}}</td>
                                             </tr>
                                             <tr>
-                                                <td>Updated By</td>
-                                                <td>:</td>
-                                                <td>{{field.updated_by != null ? field.updated_by : 'no data updated'}}</td>
+                                                <td class="text-[8pt]" >Updated By</td>
+                                                <td class="text-[8pt]" >:</td>
+                                                <td class="text-[8pt]" >{{field.updated_by != null ? field.updated_by : 'no data updated'}}</td>
                                             </tr>
                                         </table>
                                     </td>
@@ -1493,14 +1493,14 @@
                                                     <td class="px-4 py-3 font-medium">
                                                         <table>
                                                             <tr>
-                                                                <td>Creater By</td>
-                                                                <td>:</td>
-                                                                <td>{{ hasilDetail.created_by != null ? hasilDetail.created_by : '' }}</td>
+                                                                <td class="text-[8pt]" >Created By</td>
+                                                                <td class="text-[8pt]" >:</td>
+                                                                <td class="text-[8pt]" >{{ hasilDetail.created_by != null ? hasilDetail.created_by : '' }}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td>Updated By</td>
-                                                                <td>:</td>
-                                                                <td>{{ hasilDetail.updated_by != null ? hasilDetail.updated_by : '' }}</td>
+                                                                <td class="text-[8pt]" >Updated By</td>
+                                                                <td class="text-[8pt]" >:</td>
+                                                                <td class="text-[8pt]" >{{ hasilDetail.updated_by != null ? hasilDetail.updated_by : '' }}</td>
                                                             </tr>
                                                         </table>
                                                     </td>
