@@ -15,27 +15,20 @@ class HasilPertandinganApiController extends Controller
 {
     public function create(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'cabor_id' => 'required',
-            'event_id' => 'required',
-            'nomor_id' => 'required',
-            'babak' => 'required',
-            'peringkat' => 'required',
-            'laga' => 'required',
-            'satuan' => 'required',
-            'hasil' => 'required',
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json(['error' => true, 'message' => $validator->errors()->all()]);
+        $isHasAdded = HasilPertandingan::where('jadwal_id', $request->jadwal_id)->get();
+        if (count($isHasAdded) > 0) {
+        return response()->json(['success' => false, 'message' => 'Hasil pertandingan telah ditambah sebelumnya.']);
         }
-
-        $atlet_id = json_decode($request->atlet_id);
         $nama_atlet = [];
-        foreach ($atlet_id as $id) {
-            $atlet = Atlet::where('id', $id)->with('profil')->first();
-            array_push($nama_atlet, $atlet->profil->nama);
+        if ($request->atlet_id != 'null') {
+            $atlet_id = json_decode($request->atlet_id);
+            foreach ($atlet_id as $id) {
+                $atlet = Atlet::where('id', $id)->with('profil')->first();
+                array_push($nama_atlet, $atlet->profil->nama);
+            }
         }
+        // return response()->json($nama_atlet);
+
 
         $hasil = HasilPertandingan::create([
             'jadwal_id' => $request->jadwal_id,
@@ -55,7 +48,7 @@ class HasilPertandinganApiController extends Controller
             'keterangan' => $request->keterangan
         ]);
 
-        return response()->json(['success' => true, 'message' => 'Hasli pertandingan berhasil disimpan.', 'data' => $hasil->orderBy('created_at', 'desc')->first()]);
+        return response()->json(['success' => true, 'message' => 'Hasli pertandingan berhasil disimpan.']);
     }
 
     public function getHasilPertandingan()
