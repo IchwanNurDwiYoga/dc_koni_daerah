@@ -65,7 +65,7 @@ Route::get('/atlet-event/{event}/{id}',[CaborApiController::class, 'getPesertaEv
 
 
 // nomor pertandingan pon
-Route::get('/nomor-pertandingan',[NomorPertandinganApiController::class, 'getNomorPertandingan']);
+Route::get('/nomor-pertandingan',[NomorPertandinganApiController::class, 'getNomorPertandingans']);
 
 Route::get('/top-ten-atlet', [AtletApiController::class, 'topTenAthlet']);
 Route::get('/atlet-detail/{id}', [AtletApiController::class, 'showDetail']);
@@ -81,13 +81,19 @@ Route::get('/atlet-pesera-event', [AtletApiController::class, 'getPesertaEvent']
 // pengurus koni
 Route::get('/pengurus-koni',[PengurusKoniApiController::class, 'getPengurusKoni']);
 
+Route::get('/nomor/{id}',[NomorPertandinganApiController::class, 'getNomorPertandingan']);
+Route::get('/venue-event',[VenueEventApiController::class, 'getVenueEvent']);
+
 
 
 Route::post('/login',[AuthenticationContrller::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
-
+    
     // get cabor
     Route::get('/cabor-event/list',[CaborEventApiController::class, 'getCaborPesertaEvent']);
+    Route::get('/cabor-event/list2',[CaborEventApiController::class, 'getCaborPesertaEvent2']);
+
+    // get nomor
 
     // detail cabor atau list atlet yg mengikuti event
     Route::get('/cabor-event/detail-cabor/{id}', [CaborEventApiController::class, 'getPesertaEventByCabor']);
@@ -98,7 +104,6 @@ Route::middleware('auth:sanctum')->group(function () {
     // prestasi atlet
     Route::get('/prestasi/atlet/{id}',[PrestasiApiController::class, 'prestasiAtlet']);
 
-    Route::get('/venue-event',[VenueEventApiController::class, 'getVenueEvent']);
 
     // cr hasil pertandingan
     Route::get('/hasil-pertandingan',[HasilPertandinganApiController::class, 'getHasilPertandingan']);

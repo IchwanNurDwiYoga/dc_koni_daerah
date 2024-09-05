@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\NomorPertandinganResource;
 use App\Models\NomorPertandingan;
 use Illuminate\Http\Request;
 
@@ -47,9 +48,16 @@ class NomorPertandinganApiController extends Controller
         //
     }
 
-    Public Function getNomorPertandingan()
+    Public Function getNomorPertandingan($id)
     {
-        $nomorPpertandingan = NomorPertandingan::where('event_id', 62)->get();
+        $nomorPpertandingan = NomorPertandingan::where('event_id', 62)->where('cabor_id', $id)->get();
         return response()->json($nomorPpertandingan);
+    }
+
+    Public Function getNomorPertandingans()
+    {
+        $data = NomorPertandingan::where('event_id', 62)->with('cabor:id,nama')->get();
+        return NomorPertandinganResource::collection($data);
+
     }
 }
