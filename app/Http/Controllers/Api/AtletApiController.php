@@ -189,14 +189,14 @@ class AtletApiController extends Controller
 
     Public Function getPesertaEvent()
     {
-        $peserta = PesertaEvent::
-        join('event', 'event.id', '=', 'peserta_event.event_id')
-        ->join('profil', 'profil.id', '=', 'peserta_event.atlet_id')
-        // ->join('cabor', 'cabor.id', '=', 'peserta_event.atlet_id')
+        $pesertaEvent = PesertaEvent::where('event_id', 62)
         ->join('atlet', 'atlet.id', '=', 'peserta_event.atlet_id')
-        ->select('peserta_event.*', 'profil.nama as nama_atlet')
+        ->join('profil', 'profil.id', '=', 'atlet.profil_id')
+        ->join('cabor', 'cabor.id', '=', 'atlet.cabor_id')
+        ->select('profil.nama as nama', 'cabor.nama as cabor', 'peserta_event.atlet_id')
         ->get();
-        return response()->json($peserta);
+        // return response()->json($peserta);
+        return AtletResource::collection($pesertaEvent);
     }
 
     Public Function getCountAtlthete()

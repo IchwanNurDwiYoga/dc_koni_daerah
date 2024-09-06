@@ -76,7 +76,7 @@ Route::get('/medali-atlet/{id}', [AtletApiController::class, 'getMedaliAtlet']);
 Route::get('/atlet-count', [AtletApiController::class, 'getCountAtlthete']);
 
 // event pon
-Route::get('/atlet-pesera-event', [AtletApiController::class, 'getPesertaEvent']);
+Route::get('/atlet-peserta-event', [AtletApiController::class, 'getPesertaEvent']);
 
 // pengurus koni
 Route::get('/pengurus-koni',[PengurusKoniApiController::class, 'getPengurusKoni']);

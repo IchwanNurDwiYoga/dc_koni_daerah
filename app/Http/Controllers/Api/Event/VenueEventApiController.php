@@ -11,8 +11,8 @@ class VenueEventApiController extends Controller
 {
     Public Function getVenueEvent()
     {
-        $data = VenueEvent::where('event_id', 62)->orderBy('nama_venue')->with('event')->get();
+        $data = VenueEvent::where('event_id', 62)->orderBy('provinsi')->with('event')->get();
 
-        return new VenueEventResource($data);
+        return VenueEventResource::collection($data);
     }
 }

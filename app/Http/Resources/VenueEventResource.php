@@ -14,6 +14,10 @@ class VenueEventResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id' => $this->id,
+            'venue' => $this->nama_venue,
+            'provinsi' => $this->provinsi
+        ];
     }
 }

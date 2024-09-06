@@ -33,7 +33,7 @@ class JadwalPertandinganApiController extends Controller
         JadwalPertandingan::create([
             'event_id' => $request->event_id,
             'cabor_id' => $request->cabor_id,
-            'atlet_id' => json_decode($request->atlet_id),
+            'atlet_id' => json_encode($request->atlet_id),
             'venue_id' => $request->venue_id,
             'nomor_id' => $request->nomor_id,
             'tanggal' => $request->tanggal,

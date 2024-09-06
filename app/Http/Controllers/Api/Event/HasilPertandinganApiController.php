@@ -9,16 +9,20 @@ use App\Models\Atlet;
 use App\Models\HasilPertandingan;
 use App\Models\JadwalPertandingan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 
 class HasilPertandinganApiController extends Controller
 {
     public function create(Request $request)
     {
+        $creator = Auth::user()->name;
+
         $isHasAdded = HasilPertandingan::where('jadwal_id', $request->jadwal_id)->get();
         if (count($isHasAdded) > 0) {
         return response()->json(['success' => false, 'message' => 'Hasil pertandingan telah ditambah sebelumnya.']);
         }
+
         $nama_atlet = [];
         if ($request->atlet_id != 'null') {
             $atlet_id = json_decode($request->atlet_id);
@@ -27,8 +31,6 @@ class HasilPertandinganApiController extends Controller
                 array_push($nama_atlet, $atlet->profil->nama);
             }
         }
-        // return response()->json($nama_atlet);
-
 
         $hasil = HasilPertandingan::create([
             'jadwal_id' => $request->jadwal_id,
@@ -45,7 +47,8 @@ class HasilPertandinganApiController extends Controller
             'satuan' => $request->satuan,
             'hasil' => $request->hasil,
             'menang_kalah' => $request->menang_kalah,
-            'keterangan' => $request->keterangan
+            'keterangan' => $request->keterangan,
+            'created_by' => $creator
         ]);
 
         return response()->json(['success' => true, 'message' => 'Hasli pertandingan berhasil disimpan.']);

@@ -21,6 +21,15 @@ class CaborEventApiController extends Controller
         ->orderBy('cabor.nama')->get();
         return new CaborEventResource($cabor);
     }
+   
+    Public Function getCaborPesertaEvent2()
+    {
+        $cabor = CaborPeserta::getByRoleCabor()->where('event_id', 62)
+        ->join('cabor', 'cabor.id', '=', 'cabor_peserta_event.cabor_id')
+        ->select('cabor.nama', 'cabor.id as cabor_id', 'cabor_peserta_event.*', 'cabor.foto')
+        ->orderBy('cabor.nama')->get();
+        return response()->json($cabor);
+    }
 
     public function getPesertaEventByCabor($id)
     {
