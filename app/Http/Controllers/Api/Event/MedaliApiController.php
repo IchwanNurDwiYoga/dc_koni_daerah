@@ -15,47 +15,58 @@ class MedaliApiController extends Controller
 {
     Public Function getMedali()
     {
-        $cabors = CaborPeserta::getByRoleCabor()->with('cabor:id,nama')->get();
 
-        // Initialize an array to store the total medals for each cabor
-        $totalMedals = [];
+        $caboress = Cabor::getByRoleCabor()->withCount(['hasilPertandingan as emas'=>function ($querry){
+            $querry->where('medali', 'emas');
+        }, 'hasilPertandingan as perak'=>function($querry){
+            $querry->where('medali','perak');
+        }, 'hasilPertandingan as perunggu'=>function($querry){
+            $querry->where('medali','perunggu');
+        }])->orderBy('emas', 'desc')->orderBy('perak', 'desc')->orderBy('perunggu', 'desc')->get();
+        return RekapMedaliPONResource::collection($caboress);
+        // return response()->json($caboress);
 
-        // Loop through all cabang olahraga
-        foreach ($cabors as $cabor) {
-            $caborId = $cabor->cabor_id;
-            $caborName = $cabor->cabor->nama;
+        // $cabors = CaborPeserta::getByRoleCabor()->with('cabor:id,nama')->get();
 
-            // Initialize counters for each medal type
-            $totalMedals[$caborId] = [
-                'cabor_id' => $caborId,
-                'cabor' => $cabor->cabor->nama,
-                'emas' => 0,
-                'perak' => 0,
-                'perunggu' => 0,
-            ];
+        // // Initialize an array to store the total medals for each cabor
+        // $totalMedals = [];
 
-                $prestasi = HasilPertandingan::where('cabor_id', $caborId)
-                    ->get();
+        // // Loop through all cabang olahraga
+        // foreach ($cabors as $cabor) {
+        //     $caborId = $cabor->cabor_id;
+        //     $caborName = $cabor->cabor->nama;
 
-            // Loop through the Prestasi data and calculate total medals for each cabor
-            foreach ($prestasi as $prestasiItem) {
-                switch (strtoupper($prestasiItem->medali)) {
-                    case 'EMAS':
-                        $totalMedals[$caborId]['emas']++;
-                        break;
-                    case 'PERAK':
-                        $totalMedals[$caborId]['perak']++;
-                        break;
-                    case 'PERUNGGU':
-                        $totalMedals[$caborId]['perunggu']++;
-                        break;
-                }
-            }
-        }
+        //     // Initialize counters for each medal type
+        //     $totalMedals[$caborId] = [
+        //         'cabor_id' => $caborId,
+        //         'cabor' => $cabor->cabor->nama,
+        //         'emas' => 0,
+        //         'perak' => 0,
+        //         'perunggu' => 0,
+        //     ];
 
-        // Return the total medals array
-        // return $totalMedals;
-        return new RekapMedaliPONResource($totalMedals);
+        //         $prestasi = HasilPertandingan::where('cabor_id', $caborId)
+        //             ->get();
+
+        //     // Loop through the Prestasi data and calculate total medals for each cabor
+        //     foreach ($prestasi as $prestasiItem) {
+        //         switch (strtoupper($prestasiItem->medali)) {
+        //             case 'EMAS':
+        //                 $totalMedals[$caborId]['emas']++;
+        //                 break;
+        //             case 'PERAK':
+        //                 $totalMedals[$caborId]['perak']++;
+        //                 break;
+        //             case 'PERUNGGU':
+        //                 $totalMedals[$caborId]['perunggu']++;
+        //                 break;
+        //         }
+        //     }
+        // }
+
+        // // Return the total medals array
+        // // return $totalMedals;
+        // return new RekapMedaliPONResource($totalMedals);
     }
 
     Public Function getTotalMedali()

@@ -14,6 +14,13 @@ class RekapMedaliPONResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        return [
+            "cabor_id"=>$this->id,
+            "cabor"=>$this->nama,
+            "emas"=>$this->emas,
+            "perak"=>$this->perak,
+            "perunggu"=>$this->perunggu
+        ];
         return parent::toArray($request);
     }
 }
