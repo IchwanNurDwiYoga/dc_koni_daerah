@@ -16,7 +16,7 @@ class MedaliApiController extends Controller
     Public Function getMedali()
     {
 
-        $caboress = Cabor::getByRoleCabor()->withCount(['hasilPertandingan as emas'=>function ($querry){
+        $caboress = Cabor::withCount(['hasilPertandingan as emas'=>function ($querry){
             $querry->where('medali', 'emas');
         }, 'hasilPertandingan as perak'=>function($querry){
             $querry->where('medali','perak');
