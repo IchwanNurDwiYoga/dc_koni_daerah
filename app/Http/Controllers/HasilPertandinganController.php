@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\HasilPertandinganResource;
 use App\Models\Atlet;
+use App\Models\Cabor;
 use App\Models\HasilPertandingan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Inertia\Inertia;
 
 class HasilPertandinganController extends Controller
 {
@@ -46,6 +49,43 @@ class HasilPertandinganController extends Controller
         ]);
 
         return redirect('/jadwal-pertandingan')->with('success', 'Hasil pertandingan berhasil ditambah');
+    }
+
+    Public Function showRekap()
+    {
+        $data = HasilPertandingan::getByRoleCabor()->with('jadwal', 'cabor:id,nama', 'nomor', 'event:id,nama', 'venue:id,nama_venue,provinsi')->get()->sortByDesc('jadwal.tanggal')->sortBy('cabor.nama');
+        $hasil = HasilPertandinganResource::collection($data);
+
+        $cabor = Cabor::getByRoleCabor()->orderBy('nama')->get();
+
+        $totalMedals = [
+            'emas' => 0,
+            'perak' => 0,
+            'perunggu' => 0,
+        ];
+
+        $prestasis = HasilPertandingan::where('event_id', 62)->get();
+        foreach($prestasis as $prestasi){
+            switch (strtoupper($prestasi->medali)) {
+                case 'EMAS':
+                    $totalMedals['emas']++;
+                    break;
+                case 'PERAK':
+                    $totalMedals['perak']++;
+                    break;
+                case 'PERUNGGU':
+                    $totalMedals['perunggu']++;
+                    break;
+            }
+        }
+
+
+        return Inertia::render('HasilPertandingan', [
+            'data' => $hasil,
+            'cabor' => $cabor,
+            'totalMedali' => $totalMedals
+        ]);
+        
     }
 
     public function show($id)

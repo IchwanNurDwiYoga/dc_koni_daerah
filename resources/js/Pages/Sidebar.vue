@@ -113,7 +113,8 @@
         || route().current('jadwalPertandingan')
         || route().current('penginapan')
         || route().current('lokasiPertandingan')
-        || route().current('jadwalKeberangkatan'),
+        || route().current('jadwalKeberangkatan')
+        || route().current('hasilPertandingan'),
     'hover:text-sky-600': !route().current('event')
         || !route().current('sportsParticipant')
         || !route().current('pesertaEvent')
@@ -122,6 +123,7 @@
         || !route().current('penginapan')
         || !route().current('lokasiPertandingan')
         || !route().current('jadwalKeberangkatan')
+        || !route().current('hasilPertandingan')
                                 }">
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconConfetti class="h-7 w-7" />
@@ -227,6 +229,19 @@
                                 <div class="w-max flex items-center px-3 gap-4">
                                     <IconCalendarEvent class="h-7 w-7" />
                                     <span class="group-hover:block hidden lg:block">Jadwal Pertandingan</span>
+                                </div>
+                                </Link>
+                            </li>
+                            <li v-if="$page.props.user.permissions.includes('hasilPertandingan') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="w-max space-y-4 group-hover:w-full lg:w-full">
+                                <Link href="/hasil-pertandingan" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                    :class="{
+                                    'selected': route().current('hasilPertandingan'),
+                                    'hover:text-sky-600': !route().current('hasilPertandingan')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconCalendarEvent class="h-7 w-7" />
+                                    <span class="group-hover:block hidden lg:block">Hasil Pertandingan</span>
                                 </div>
                                 </Link>
                             </li>

@@ -281,6 +281,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
     Route::put('/lokasi-pertandingan/{id}',[LokasiPertandinganController::class, 'update'])->name('lokasiPertandingan.update');
     Route::delete('/lokasi-pertandingan/{id}',[LokasiPertandinganController::class, 'destroy'])->name('lokasiPertandingan.destroy');
 
+    Route::get('/hasil-pertandingan',[HasilPertandinganController::class, 'showRekap'])->name('hasilPertandingan');
     Route::post('/hasil-pertandingan',[HasilPertandinganController::class, 'store'])->name('hasilPertandingan.store');
     Route::get('/hasil-pertandingan/{id}',[HasilPertandinganController::class, 'show'])->name('hasilPertandingan.show');
     Route::put('/hasil-pertandingan/{id}',[HasilPertandinganController::class, 'update'])->name('hasilPertandingan.update');
