@@ -146,8 +146,11 @@ class JadwalPertandinganController extends Controller
 
     Public Function updateAtlet($id, Request $request)
     {
+        $creator = Auth::user()->name;
         $data = JadwalPertandingan::where('id', $id)->update([
-            'atlet_id' => $request->atlet_id
+            'atlet_id' => $request->atlet_id,
+            'updated_by'=>$creator,
+
         ]);
 
         return to_route('jadwalPertandingan')->with('success', 'Data berhasil diubah');
