@@ -144,6 +144,15 @@ class JadwalPertandinganController extends Controller
         return to_route('jadwalPertandingan')->with('success', 'Data berhasil diubah');
     }
 
+    Public Function updateAtlet($id, Request $request)
+    {
+        $data = JadwalPertandingan::where('id', $id)->update([
+            'atlet_id' => $request->atlet_id
+        ]);
+
+        return to_route('jadwalPertandingan')->with('success', 'Data berhasil diubah');
+    }
+
     /**
      * Remove the specified resource from storage.
      */

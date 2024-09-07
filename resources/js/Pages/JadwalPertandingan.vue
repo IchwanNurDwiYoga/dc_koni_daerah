@@ -71,8 +71,8 @@
                             <button id="filterDropdownButton" data-dropdown-toggle="filterDropdown"
                                 class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
                                 type="button" :class="{
-        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
-    }">
+                                    'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
+                                }">
                                 <IconFilterFilled class="w-4 h-4 mr-1.5" />
                                 Filter Cabor
                                 <IconChevronDown class="w-4 h-4 ml-1.5" />
@@ -129,8 +129,8 @@
                             <button id="filterDropdownButton" data-dropdown-toggle="filterDropdownProvinsi"
                                 class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
                                 type="button" :class="{
-        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
-    }">
+                                    'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
+                                }">
                                 <IconFilterFilled class="w-4 h-4 mr-1.5" />
                                 Filter Provinsi
                                 <IconChevronDown class="w-4 h-4 ml-1.5" />
@@ -187,9 +187,9 @@
                                 <button id="perPageAction" data-dropdown-toggle="perPageActionDropdown"
                                     class="w-full md:w-auto flex items-center justify-center py-2 px-4 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 focus:z-10 focus:ring-4 focus:ring-gray-200"
                                     :class="{
-        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
-        'disabled-link': filteredData.length == 0
-    }" type="button">
+                                        'hover:bg-gray-100 hover:text-primary-700': filteredData.length != 0,
+                                        'disabled-link': filteredData.length == 0
+                                    }" type="button">
                                     Tampilkan
                                     <IconChevronDown class="w-4 h-4 ml-1.5" />
                                 </button>
@@ -337,61 +337,80 @@
                                         </span>
                                         <table>
                                             <tr>
-                                                <td class="text-[8pt]" >Created By</td>
-                                                <td class="text-[8pt]" >:</td>
-                                                <td class="text-[8pt]" >{{field.created_by != null ? field.created_by: '-'}}</td>
+                                                <td class="text-[8pt]">Created By</td>
+                                                <td class="text-[8pt]">:</td>
+                                                <td class="text-[8pt]">{{ field.created_by != null ? field.created_by :
+                                                    '-' }}</td>
                                             </tr>
                                             <tr>
-                                                <td class="text-[8pt]" >Updated By</td>
-                                                <td class="text-[8pt]" >:</td>
-                                                <td class="text-[8pt]" >{{field.updated_by != null ? field.updated_by : 'no data updated'}}</td>
+                                                <td class="text-[8pt]">Updated By</td>
+                                                <td class="text-[8pt]">:</td>
+                                                <td class="text-[8pt]">{{ field.updated_by != null ? field.updated_by :
+                                                    'no data updated' }}</td>
                                             </tr>
                                         </table>
                                     </td>
                                     <td>
-                                        <div class="flex flex-col items-center space-y-4">
+                                        <div class="flex flex-col items-center space-y-4 pr-2">
                                             <div class="flex flex-col items-center space-y-4">
 
                                                 <button @click="previewHasilModal(field.id)" id="btn-drawer-preview"
                                                     type="button" aria-controls="drawer-read-product-advanced"
-                                                    class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
+                                                    class="py-2 px-3 flex items-center text-xs font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
                                                     <!-- <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" /> -->
                                                     Hasil Pertandingan
                                                 </button>
+                                                <div v-if="field.atlet_id == 'null'" class="text-center text-[8pt]">
+                                                    Tambahkan Atlet Dahulu
+                                                </div>
+                                                <button v-else @click="tambahHasilDrawer(field)" id="btn-drawer-preview"
+                                                    type="button" aria-controls="drawer-read-product-advanced"
+                                                    class="py-2 px-3 flex items-center text-xs font-medium text-center text-blue-500 focus:outline-none bg-white rounded-lg border border-blue-700 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
+                                                    <!-- <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" /> -->
+                                                    Tambah Hasil
+                                                </button>
                                             </div>
-                                            <button @click="tambahHasilDrawer(field)" id="btn-drawer-preview"
-                                                type="button" aria-controls="drawer-read-product-advanced"
-                                                class="py-2 px-3 flex items-center text-sm font-medium text-center text-blue-500 focus:outline-none bg-white rounded-lg border border-blue-700 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
-                                                <!-- <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" /> -->
-                                                Tambah Hasil
-                                            </button>
                                         </div>
                                     </td>
-                                    <td >
-                                        <div class="flex flex-col items-center space-y-4">
-                                            <button
-                                                v-if="$page.props.user.permissions.includes('jadwalPertandingan.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                                                @click="updateModal(field)" id="btn-drawer-update" type="button"
-                                                aria-controls="drawer-update-product"
-                                                class="py-2 px-3 flex items-center text-sm font-medium text-center text-white bg-primary-700 rounded-lg hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
-                                                <IconEdit class="w-4 h-4 mr-2 -ml-0.5" />
-                                                Edit
-                                            </button>
-                                            <button @click="previewDrawer(field)" id="btn-drawer-preview" type="button"
-                                                aria-controls="drawer-read-product-advanced"
-                                                class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
-                                                <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
-                                                Preview
-                                            </button>
-                                            <button
-                                                v-if="$page.props.user.permissions.includes('jadwalPertandingan.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                                                type="button"
-                                                class="text-red-600 inline-flex justify-center items-center hover:text-white border border-red-600 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
-                                                @click="deleteModal(field)">
-                                                <IconTrash class="w-4 h-4 mr-2 -ml-1" />
-                                                Delete
-                                            </button>
+                                    <td>
+                                        <div class="flex flex-row items-center space-x-2">
+                                            <div class="flex flex-col items-center space-y-4">
+                                                <button
+                                                    v-if="$page.props.user.permissions.includes('jadwalPertandingan.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                    @click="updateAtletModal(field)" id="btn-drawer-update"
+                                                    type="button" aria-controls="drawer-update-product"
+                                                    class="py-2 px-3 flex items-center text-[8pt] font-medium text-center text-white bg-primary-700 rounded-lg hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+                                                    <IconEdit class="w-4 h-4 mr-2 -ml-0.5" />
+                                                    Edit Atlet
+                                                </button>
+                                                <button
+                                                    v-if="$page.props.user.permissions.includes('jadwalPertandingan.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                    @click="updateModal(field)" id="btn-drawer-update" type="button"
+                                                    aria-controls="drawer-update-product"
+                                                    class="py-2 px-3 flex items-center text-[8pt] font-medium text-center text-white bg-primary-700 rounded-lg hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+                                                    <IconEdit class="w-4 h-4 mr-2 -ml-0.5" />
+                                                    Edit Jadwal
+                                                </button>
+
+                                            </div>
+                                            <div class="flex flex-col items-center space-y-4">
+                                                <button @click="previewDrawer(field)" id="btn-drawer-preview"
+                                                    type="button" aria-controls="drawer-read-product-advanced"
+                                                    class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
+                                                    <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
+                                                    Preview
+                                                </button>
+                                                <button
+                                                    v-if="$page.props.user.permissions.includes('jadwalPertandingan.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                    type="button"
+                                                    class="text-red-600 inline-flex justify-center items-center hover:text-white border border-red-600 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
+                                                    @click="deleteModal(field)">
+                                                    <IconTrash class="w-4 h-4 mr-2 -ml-1" />
+                                                    Delete
+                                                </button>
+                                            </div>
                                         </div>
+
                                     </td>
                                 </tr>
                             </tbody>
@@ -403,13 +422,13 @@
                             Menampilkan
                             <span class="font-semibold text-gray-900 dark:text-white">
                                 {{ filteredData.length ? (currentPage - 1) * perPage + 1 : 0 }} - {{
-        filteredData.length ?
-            (currentPage - 1) * perPage + filteredData.length : 0 }}
+                                    filteredData.length ?
+                                        (currentPage - 1) * perPage + filteredData.length : 0 }}
                             </span>
                             dari
                             <span class="font-semibold text-gray-900 dark:text-white">
                                 {{ search || tanggal || caborArray.length || provinsiArray.length ? totalFilteredData :
-        data.length }}
+                                    data.length }}
                             </span>
                             data
                         </span>
@@ -526,8 +545,8 @@
                                                 required>
                                                 <option value="" disabled>
                                                     {{ nomorPertandingan.length == 0
-        ? 'Nomor pertandingan tidak tersedia'
-        : 'Pilih nomor pertandingan' }}
+                                                        ? 'Nomor pertandingan tidak tersedia'
+                                                        : 'Pilih nomor pertandingan' }}
                                                 </option>
                                                 <option value="baru">
                                                     Tambah Nomor Pertandingan
@@ -661,8 +680,8 @@
                                                                     class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500">
                                                                 <label :for="`checkbox-atlet-${item.id_atlet}`"
                                                                     class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">{{
-        item.nama
-    }}</label>
+                                                                        item.nama
+                                                                    }}</label>
                                                             </div>
                                                         </li>
                                                     </ul>
@@ -858,8 +877,8 @@
                                                 required>
                                                 <option value="" disabled>
                                                     {{ nomorPertandingan.length == 0
-        ? 'Nomor pertandingan tidak tersedia'
-        : 'Pilih nomor pertandingan' }}
+                                                        ? 'Nomor pertandingan tidak tersedia'
+                                                        : 'Pilih nomor pertandingan' }}
                                                 </option>
                                                 <option value="baru">
                                                     Tambah Nomor Pertandingan
@@ -1002,6 +1021,143 @@
                         </div>
                     </div>
                     <!-- form add jadwal section end -->
+                    
+                    <!-- form edit jadwal section -->
+                    <div id="update-atlet-modal" tabindex="-1" aria-hidden="true"
+                        class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] md:h-full">
+                        <div class="relative w-full max-w-3xl h-full md:h-full">
+                            <!-- Modal content -->
+                            <div class="relative p-4 bg-white rounded-lg shadow dark:bg-gray-800 sm:p-5">
+                                <!-- Modal header -->
+                                <div
+                                    class="flex justify-between items-center pb-4 mb-4 rounded-t border-b sm:mb-5 dark:border-gray-600">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                                        <div class="flex flex-col">
+                                            Update List Atlet
+                                            <div class="flex flex-row">
+                                                <small class="text-red-800 pr-2 ">*</small>
+                                                <small class="text-[12px] font-normal text-gray-500">Wajib Diisi</small>
+                                            </div>
+                                        </div>
+                                    </h3>
+                                    <button @click="closeModal" type="button"
+                                        class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white">
+                                        <IconX class="w-5 h-5" />
+                                        <span class="sr-only">Close modal</span>
+                                    </button>
+                                </div>
+                                <!-- Modal body -->
+                                <form @submit.prevent="editDataAtlet">
+                                    <div class="grid gap-4 mb-4 sm:grid-cols-2">
+                                        <div>
+                                            <label for="event"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                Pilih Event<sup class="text-red-900">*</sup>
+                                            </label>
+                                            <select v-model="selectedDataToUpdate.event_id" id="event"
+                                                @change="eventChange($event.target.value)"
+                                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                required disabled>
+                                                <option value="" disabled>Pilih Event</option>
+                                                <option v-for="item in event" :key="item.id" :value="item.id">
+                                                    {{ item.nama }}
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="cabor"
+                                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                <b>Cabang Olahraga</b>
+                                            </label>
+                                            <select @change="getCabor($event.target.value)"
+                                                v-model="selectedDataToUpdate.cabor_id" id="cabor" disabled
+                                                class=" bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                                                <option value="" disabled>Pilih cabang olahraga</option>
+                                                <option v-for="item in cabor" :key="item.id" :value="item.id">
+                                                    {{ item.nama }}
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <div class="sm:col-span-2">
+                                            <div>
+                                                <label for="atlet"
+                                                    class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                                    Pilih Atlet
+                                                </label>
+                                                <button @click="resetAtlet" 
+                                                    id="dropdownSearchButton" data-dropdown-toggle="dropdownatlet2"
+                                                    data-dropdown-placement="bottom"
+                                                    class="flex bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                                                    type="button">
+                                                    {{ form.atlet_id == '' ? 'Pilih atlet' : selectedAtlet.length + `
+                                                    atlet dipilih`}}
+                                                    <IconChevronDown class="w-4 h-4 ml-1.5" />
+                                                </button>
+                                                <!-- Dropdown menu -->
+                                                <div id="dropdownatlet2"
+                                                    class="z-50 hidden bg-white rounded-lg shadow w-60 dark:bg-gray-700">
+                                                    <ul class="h-48 px-3 pb-3 overflow-y-auto text-sm text-gray-700 dark:text-gray-200"
+                                                        aria-labelledby="dropdownSearchButton">
+                                                        <li v-for="item in atlet">
+                                                            <div
+                                                                class="flex items-center ps-2 rounded hover:bg-gray-100 dark:hover:bg-gray-600">
+                                                                <input :id="`checkbox-atlet-${item.id_atlet}`"
+                                                                    type="checkbox" value=""
+                                                                    class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-700 dark:focus:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500">
+                                                                <label :for="`checkbox-atlet-${item.id_atlet}`"
+                                                                    class="w-full py-2 ms-2 text-sm font-medium text-gray-900 rounded dark:text-gray-300">{{
+                                                                        item.nama
+                                                                    }}</label>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                    <button @click="addAtlet($event)"
+                                                        class="flex w-full items-center p-3 text-sm font-medium text-green-600 border-t border-gray-200 rounded-b-lg bg-gray-50 dark:border-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-red-500 hover:underline">
+                                                        <span class="relative flex h-4 w-4 me-2">
+                                                            <IconUserPlus
+                                                                class="animate-ping absolute inline-flex h-full w-full opacity-75" />
+                                                            <IconUserPlus
+                                                                class="relative inline-flex rounded-full h-4 w-4" />
+                                                        </span>
+                                                        Tambah atlet
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div v-if="daftarAtletTerpilih.length > 0"
+                                            class="sm:col-span-2 h-20 bg-gray-100 mt-2 overflow-y-auto p-2 font-medium rounded-lg">
+                                            <div v-for="item in daftarAtletTerpilih">
+                                                {{ item.profil.nama }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
+                                        <div v-if="selectedDataToUpdate.cabor_id != '' && selectedDataToUpdate.venue_id != '' && selectedDataToUpdate.atlet_id != ''"
+                                            class="">
+                                            <button type="submit"
+                                                class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
+                                                Simpan Data
+                                            </button>
+                                        </div>
+                                        <div v-else class="">
+                                            <button type=""
+                                                class="w-full sm:w-auto justify-center text-white inline-flex bg-gray-200 hover:bg-gray-200 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-gray-600 dark:hover:bg-gray-200 dark:focus:ring-gray-200 cursor-not-allowed"
+                                                disabled>
+                                                Simpan Data
+                                            </button>
+                                        </div>
+                                        <button type="button"
+                                            class="w-full justify-center sm:w-auto text-gray-500 inline-flex items-center bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-primary-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600"
+                                            @click="closeModal()">
+                                            <IconX class="w-4 h-4 mr-2 -ml-1" />
+                                            Discard
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- form add jadwal section end -->
 
                     <!-- delete modal confirmation section -->
                     <div id="delete-modal" tabindex="-1"
@@ -1033,7 +1189,7 @@
                         </div>
                     </div>
                     <!-- delete modal confirmation section end -->
-                    
+
                     <!-- delete hasil modal confirmation section -->
                     <div id="delete-hasil-modal" tabindex="-1"
                         class="fixed top-0 left-0 right-0 z-50 hidden p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
@@ -1048,9 +1204,11 @@
                                     <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" />
                                     <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
                                         Apakah anda yakin menghapus hasil pertandingan cabor
-                                        <b>{{ selectedData.cabor?.nama }}</b> 
+                                        <b>{{ selectedData.cabor?.nama }}</b>
                                         tanggal <b>{{ dateFormat(selectedData.jadwal?.tanggal) }}</b>
-                                        nomor <b>{{selectedData.nomor?.nomor}} - {{selectedData.nomor?.gender != null ? selectedData.nomor?.gender : ''}}</b>
+                                        nomor <b>{{ selectedData.nomor?.nomor }} - {{ selectedData.nomor?.gender != null
+                                            ?
+                                            selectedData.nomor?.gender : '' }}</b>
                                         dengan hasil <b>{{ selectedData.satuan }}:{{ selectedData.hasil }}</b>?
                                     </h3>
                                     <button @click="deleteDataHasil(selectedData.id)" type="button"
@@ -1457,25 +1615,25 @@
                                                     </td>
                                                     <td class="px-4 py-3 font-medium">
                                                         {{ hasilDetail.cabor?.nama != null ? hasilDetail.cabor?.nama :
-        'Belum ada data' }}
+                                                            'Belum ada data' }}
                                                     </td>
                                                     <td class="px-4 py-3 font-medium">
                                                         {{ hasilDetail.atlet != null ? hasilDetail.atlet
-        : 'Belum ada data' }}
+                                                            : 'Belum ada data' }}
                                                     </td>
                                                     <td class="px-4 py-3 font-medium">
                                                         {{ hasilDetail.nomor?.nomor != null ?
-        hasilDetail.nomor?.nomor + '-' + hasilDetail.nomor?.gender
-        :
-        'Belum ada data' }}
+                                                            hasilDetail.nomor?.nomor + '-' + hasilDetail.nomor?.gender
+                                                            :
+                                                            'Belum ada data' }}
                                                     </td>
                                                     <td class="px-4 py-3 font-medium">
                                                         {{ hasilDetail.babak != null ? hasilDetail.babak
-        : 'Belum ada data' }}
+                                                            : 'Belum ada data' }}
                                                     </td>
                                                     <td class="px-4 py-3 font-medium">
                                                         {{ hasilDetail.venue?.nama_venue }} - {{
-                                                        hasilDetail.venue?.provinsi }}
+                                                            hasilDetail.venue?.provinsi }}
                                                     </td>
                                                     <td class="px-4 py-3 font-medium">
                                                         {{ hasilDetail.laga }}
@@ -1485,7 +1643,7 @@
                                                     </td>
                                                     <td class="px-4 py-3 font-medium">
                                                         {{ hasilDetail.satuan }}: {{
-                                                        hasilDetail.hasil }}
+                                                            hasilDetail.hasil }}
                                                     </td>
                                                     <td class="px-4 py-3 font-medium">
                                                         {{ hasilDetail.medali }}
@@ -1493,14 +1651,16 @@
                                                     <td class="px-4 py-3 font-medium">
                                                         <table>
                                                             <tr>
-                                                                <td class="text-[8pt]" >Created By</td>
-                                                                <td class="text-[8pt]" >:</td>
-                                                                <td class="text-[8pt]" >{{ hasilDetail.created_by != null ? hasilDetail.created_by : '' }}</td>
+                                                                <td class="text-[8pt]">Created By</td>
+                                                                <td class="text-[8pt]">:</td>
+                                                                <td class="text-[8pt]">{{ hasilDetail.created_by != null
+                                                                    ? hasilDetail.created_by : '' }}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td class="text-[8pt]" >Updated By</td>
-                                                                <td class="text-[8pt]" >:</td>
-                                                                <td class="text-[8pt]" >{{ hasilDetail.updated_by != null ? hasilDetail.updated_by : '' }}</td>
+                                                                <td class="text-[8pt]">Updated By</td>
+                                                                <td class="text-[8pt]">:</td>
+                                                                <td class="text-[8pt]">{{ hasilDetail.updated_by != null
+                                                                    ? hasilDetail.updated_by : '' }}</td>
                                                             </tr>
                                                         </table>
                                                     </td>
@@ -1996,8 +2156,6 @@ const initModal = (targetEl) => {
         onShow: () => {
         },
         onHide: () => {
-            fotoSize.value = 0
-            fotoKTPSize.value = 0
         },
     })
     return modal.value
@@ -2025,8 +2183,6 @@ const deleteHasilModal = (field) => {
 }
 
 const closeModal = () => {
-    fotoSize.value = 0
-    fotoKTPSize.value = 0
     modal.value.hide()
     isDestroyed.value = true
     if (Object.keys(form).length > 0) {
@@ -2080,42 +2236,8 @@ const updateModal = (field) => {
 }
 
 const closeDrawer = () => {
-    isDestroyed.value = true
-    isPhotoRemoved.value = false
-    isPhotoKtpRemoved.value = false
     selectedData.value = Object.assign({}, {})
     drawer.value.hide()
-}
-
-const fotoSize = ref(0);
-const fotoKTPSize = ref(0);
-
-const resetFotoSize = () => {
-    fotoSize.value = 0
-    form.foto = ''
-    form.fotoFile = ''
-    editedPhoto.value = ''
-    editedPhotoFile.value = ''
-
-}
-
-const resetKTPFotoSize = () => {
-    fotoKTPSize.value = 0
-    form.foto_ktp = ''
-    form.foto_ktpFile = ''
-}
-
-const upFoto = (event) => {
-    form.foto = event.value[0]
-    form.fotoFile = event.value
-    fotoSize.value = event.value[0].size
-}
-
-const editFoto = (event) => {
-    editedPhoto.value = event.value[0]
-    editedPhotoFile.value = event.value
-    fotoSize.value = event.value[0].size
-
 }
 
 const editData = () => {
@@ -2526,7 +2648,6 @@ const previewHasilModal = (field) => {
 let selectedHasilToUpdate = ref({})
 const updateHasilModal = (field) => {
     closeModal()
-    console.log(field);
     selectedHasilToUpdate.value.id = field.id
     selectedHasilToUpdate.value.cabor = field.cabor.nama
     selectedHasilToUpdate.value.nomor = field.nomor.nomor
@@ -2565,6 +2686,44 @@ function updateHasilPertandingan() {
             }
         }
     )
+}
+
+function updateAtletModal(field) {
+    selectedDataToUpdate.value.id = field.id
+    selectedDataToUpdate.value.event_id = field.event.id
+    selectedDataToUpdate.value.cabor_id = field.cabor.id
+    axios.get(`/peserta-event/62/${field.cabor_id}`)
+        .then((response) => {
+            atlet.value = response.data
+        })
+        .catch((error) => {
+            console.log(error)
+        })
+        console.log(field);
+    const targetEl = document.querySelector('#update-atlet-modal')
+    const modal = initModal(targetEl)
+    modal.show()
+}
+
+const editDataAtlet = () => {
+
+    console.log(selectedAtlet.value);
+
+editedData = {
+    atlet_id: selectedAtlet.value,
+}
+
+
+router.put(`/jadwal-pertandingan/update-atlet/${selectedDataToUpdate.value.id}`, editedData,
+    {
+        onSuccess: () => {
+            closeModal()
+        },
+        onError: (e) => {
+            console.log(e)
+        }
+    }
+)
 }
 
 </script>
