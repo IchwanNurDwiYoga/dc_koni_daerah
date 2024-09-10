@@ -183,6 +183,7 @@
                                     <th scope="col" class="p-4">Topline VO<sub>2</sub>max</th>
                                     <th scope="col" class="p-4">Max Load</th>
                                     <th scope="col" class="p-4">Max Duration/Session</th>
+                                    <th scope="col" class="p-4">Keetrangan</th>
                                     <th scope="col" class="p-4">Aksi</th>
                                 </tr>
                             </thead>
@@ -248,6 +249,20 @@
                                         <span class="text-xs font-medium px-2 py-0.5 rounded">
                                             {{ field.max_duration_per_sesion }}
                                         </span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <div class="flex flex-col items-center">
+                                            <div class="">
+                                                <span class="text-xs text-center font-medium px-2 py-0.5 rounded">
+                                                    Updated By
+                                                </span>
+                                            </div>
+                                            <div class="">
+                                                <span class="text-xs text-center font-medium px-2 py-0.5 rounded">
+                                                    {{ field.updated_by }}
+                                                </span>
+                                            </div>
+                                        </div>
                                     </td>
                                     <td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex items-center space-x-4">

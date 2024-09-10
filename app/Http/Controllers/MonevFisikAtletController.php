@@ -6,6 +6,7 @@ use App\Models\Atlet;
 use App\Models\Cabor;
 use App\Models\MonevFisikAtlet;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Inertia\Inertia;
 
@@ -68,6 +69,8 @@ class MonevFisikAtletController extends Controller
             return to_route('monevFisikAtlet')->with('error', $validator->errors()->all());
         }
 
+        $creator = Auth::user()->name;
+
         MonevFisikAtlet::create([
             'cabor_id' => $request->cabor_id, 
             'atlet_id' => $request->atlet_id,
@@ -80,7 +83,8 @@ class MonevFisikAtletController extends Controller
             'vo2max_baseline'=> $request->vo2max_baseline,
             'max_load'=> $request->max_load,
             'top_line_vo2max'=> $request->tl_vo2max,
-            'max_duration_per_sesion'=>$request->max_duration
+            'max_duration_per_sesion'=>$request->max_duration,
+            'updated_by'=>$creator
         ]);
 
         return to_route('monevFisikAtlet')->with('success', 'beshasil menambahkan data monev untuk atlet '.$request->nama);
@@ -108,11 +112,16 @@ class MonevFisikAtletController extends Controller
      */
     public function update($id, Request $request,)
     {
+
+        $creator = Auth::user()->name;
+
         MonevFisikAtlet::where('id', $id)->update([
             'vo2max_baseline'=> $request->vo2max_baseline,
             'max_load'=> $request->max_load,
             'top_line_vo2max'=> $request->top_line_vo2max,
-            'max_duration_per_sesion'=>$request->max_duration_per_sesion
+            'max_duration_per_sesion'=>$request->max_duration_per_sesion,
+            'updated_by'=>$creator
+
         ]);
 
         return to_route('monevFisikAtlet')->with(['success' => "Data Berhasil Diubah"]);

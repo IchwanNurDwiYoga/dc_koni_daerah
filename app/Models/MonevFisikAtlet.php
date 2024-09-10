@@ -21,7 +21,8 @@ class MonevFisikAtlet extends Model
         'vo2max_baseline',
         'top_line_vo2max',
         'max_load',
-        'max_duration_per_sesion'
+        'max_duration_per_sesion',
+        'updated_by'
     ];
 
     Public Function cabor()
