@@ -18,7 +18,7 @@ class MonevFisikAtletController extends Controller
     {
         $cabor = Cabor::getByRoleCabor()->get();
         $atlet = Atlet::with('profil')->get();
-        $monev = MonevFisikAtlet::with('cabor')->orderBy('created_at', 'desc')->get();
+        $monev = MonevFisikAtlet::with('cabor', 'profil')->orderBy('created_at', 'desc')->get();
         return Inertia::render('MonevFisikAtlet',[
             'data' => $monev,
             'atlet' => $atlet,
@@ -50,8 +50,8 @@ class MonevFisikAtletController extends Controller
      */
     public function store(Request $request)
     {
+
         $validator = Validator::make($request->all(),[
-            'nama' => 'required',
             'tinggi' => 'required',
             'berat' => 'required',
             'tahun_lahir' => 'required',
@@ -70,7 +70,8 @@ class MonevFisikAtletController extends Controller
 
         MonevFisikAtlet::create([
             'cabor_id' => $request->cabor_id, 
-            'atlet' => $request->nama,
+            'atlet_id' => $request->atlet_id,
+            'profil_id' => $request->profil_id,
             'tinggi' => $request->tinggi,
             'berat' => $request->berat,
             'tahun_lahir' => $request->tahun_lahir,
@@ -105,9 +106,17 @@ class MonevFisikAtletController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, MonevFisikAtlet $monevFisikAtlet)
+    public function update($id, Request $request,)
     {
-        //
+        MonevFisikAtlet::where('id', $id)->update([
+            'vo2max_baseline'=> $request->vo2max_baseline,
+            'max_load'=> $request->max_load,
+            'top_line_vo2max'=> $request->top_line_vo2max,
+            'max_duration_per_sesion'=>$request->max_duration_per_sesion
+        ]);
+
+        return to_route('monevFisikAtlet')->with(['success' => "Data Berhasil Diubah"]);
+
     }
 
     /**

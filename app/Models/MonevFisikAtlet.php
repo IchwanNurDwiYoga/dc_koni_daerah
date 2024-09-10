@@ -11,7 +11,8 @@ class MonevFisikAtlet extends Model
     protected $table = 'monev_fisik_atlet';
     protected $fillable = [
         'cabor_id',
-        'atlet',
+        'atlet_id',
+        'profil_id',
         'tinggi',
         'berat',
         'tahun_lahir',
@@ -26,5 +27,10 @@ class MonevFisikAtlet extends Model
     Public Function cabor()
     {
         return $this->belongsTo(Cabor::class);
+    }
+
+    Public Function profil()
+    {
+        return $this->belongsTo(Profil::class);
     }
 }

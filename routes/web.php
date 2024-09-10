@@ -39,6 +39,7 @@ use App\Http\Controllers\PesertaEventController;
 use App\Http\Controllers\RekapDataAtletPelatihCaborController;
 use App\Http\Controllers\SatlakController;
 use App\Http\Controllers\VenueEventController;
+use App\Models\Atlet;
 use App\Models\JadwalPertandingan;
 use App\Models\MonevFisikAtlet;
 use Illuminate\Support\Facades\Route;
@@ -53,6 +54,8 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
+
+Route::get('/nama-depan',[AtletController::class, 'namaDepan']);
 
 Route::get('/login', [LoginController::class, 'login'])->name('login');
 Route::post('/login', [LoginController::class, 'authenticate']);
@@ -252,6 +255,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
 
     Route::get('/monev-fisik',[MonevFisikAtletController::class, 'index'])->name('monevFisikAtlet');
     Route::post('/monev-fisik',[MonevFisikAtletController::class, 'store'])->name('monevFisikAtlet.store');
+    Route::put('/monev-fisik/{id}',[MonevFisikAtletController::class, 'update'])->name('monevFisikAtlet.update');
     Route::delete('/monev-fisik/{id}',[MonevFisikAtletController::class, 'destroy'])->name('monevFisikAtlet.delete');
     Route::get('/monev-fisik/getAtlet/{caborId}',[MonevFisikAtletController::class, 'getAtletCabor'])->name('monevFisikAtlet.getAtletCabor');
     Route::get('/monev-fisik/getAtletDetail/{id}',[MonevFisikAtletController::class, 'getAtletDetail'])->name('monevFisikAtlet.getAtletDetail');

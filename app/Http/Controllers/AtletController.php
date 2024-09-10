@@ -599,4 +599,21 @@ class AtletController extends Controller
 
         return to_route('athlete')->with('success', 'Data berhasil dikosongkan');
     }
+
+    Public Function namaDepan()
+    {
+        $data = Atlet::with('profil:id,nama')->get();
+        // return response()->json($data);
+
+        $namaDepan = [];
+
+        foreach($data as $nama){
+            $namaAtlet = $nama->profil->nama;
+            $nama = explode(' ', $namaAtlet)[0];
+            $formattedName = 
+            array_push($namaDepan, str_replace(' ', '', strtolower($namaAtlet)));
+        }
+
+        return response()->json($namaDepan);
+    }
 }

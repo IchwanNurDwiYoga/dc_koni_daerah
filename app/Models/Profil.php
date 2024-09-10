@@ -181,4 +181,9 @@ class Profil extends Model
     {
         return $this->hasMany(PesertaEvent::class);
     }
+
+    Public Function monev()
+    {
+        return $this->hasMany(MonevFisikAtlet::class);
+    }
 }
