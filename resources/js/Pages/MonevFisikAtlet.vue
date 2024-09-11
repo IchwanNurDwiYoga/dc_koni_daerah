@@ -403,35 +403,35 @@
                                     <label for="vo2max_baseline"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                         VO<sub>2</sub> Max Baseline<sup class="text-red-900">*</sup></label>
-                                    <input type="text" name="vo2max_baseline" id="vo2max_baseline"
+                                    <input type="number" name="vo2max_baseline" id="vo2max_baseline"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        placeholder="Masukkan VO2 Max Baseline" v-model="form.vo2max_baseline"
+                                        placeholder="Masukkan VO2 Max Baseline" v-model="form.vo2max_baseline" step="0.01"
                                         required />
                                 </div>
                                 <div>
                                     <label for="tl_vo2max"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                         Topline VO<sub>2</sub> max<sup class="text-red-900">*</sup></label>
-                                    <input type="text" name="tl_vo2max" id="tl_vo2max"
+                                    <input type="number" name="tl_vo2max" id="tl_vo2max"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        placeholder="Masukkan Topline VO2 Max" v-model="form.tl_vo2max" required />
+                                        placeholder="Masukkan Topline VO2 Max" v-model="form.tl_vo2max" required step="0.01" />
                                 </div>
                                 <div>
                                     <label for="max_load"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                         Max Load<sup class="text-red-900">*</sup></label>
-                                    <input type="text" name="max_load" id="max_load"
+                                    <input type="number" name="max_load" id="max_load"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        placeholder="Masukkan Maxload" v-model="form.max_load" required />
+                                        placeholder="Masukkan Maxload" v-model="form.max_load" required step="0.01" />
                                 </div>
                                 <div>
                                     <label for="max_duration"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                         Max Duration/Session<sup class="text-red-900">*</sup></label>
-                                    <input type="text" name="max_duration" id="max_duration"
+                                    <input type="number" name="max_duration" id="max_duration"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                         placeholder="Masukkan Max Duration/Session" v-model="form.max_duration"
-                                        required />
+                                        required step="0.01" />
                                 </div>
                             </div>
                             <div class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
@@ -536,36 +536,36 @@
                                     <label for="vo2max_baseline"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                         VO<sub>2</sub> Max Baseline<sup class="text-red-900">*</sup></label>
-                                    <input type="text" name="vo2max_baseline" id="vo2max_baseline"
+                                    <input type="number" name="vo2max_baseline" id="vo2max_baseline"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                         placeholder="Masukkan VO2 Max Baseline" v-model="selectedData.vo2max_baseline"
-                                        required />
+                                        step="0.01" required />
                                 </div>
                                 <div>
                                     <label for="tl_vo2max"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                         Topline VO<sub>2</sub> max<sup class="text-red-900">*</sup></label>
-                                    <input type="text" name="tl_vo2max" id="tl_vo2max"
+                                    <input type="number" name="tl_vo2max" id="tl_vo2max"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                         placeholder="Masukkan Topline VO2 Max" v-model="selectedData.top_line_vo2max"
-                                        required />
+                                        step="0.01" required />
                                 </div>
                                 <div>
                                     <label for="max_load"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                         Max Load<sup class="text-red-900">*</sup></label>
-                                    <input type="text" name="max_load" id="max_load"
+                                    <input type="number" name="max_load" id="max_load"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        placeholder="Masukkan Maxload" v-model="selectedData.max_load" required />
+                                        placeholder="Masukkan Maxload" v-model="selectedData.max_load" step="0.01" required />
                                 </div>
                                 <div>
                                     <label for="max_duration"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                         Max Duration/Session<sup class="text-red-900">*</sup></label>
-                                    <input type="text" name="max_duration" id="max_duration"
+                                    <input type="number" name="max_duration" id="max_duration"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                         placeholder="Masukkan Max Duration/Session"
-                                        v-model="selectedData.max_duration_per_sesion" required />
+                                        v-model="selectedData.max_duration_per_sesion" step="0.01" required />
                                 </div>
                             </div>
                             <div class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
@@ -683,14 +683,12 @@ const changeAtlet = (nama) => {
         }
     })
 
-    console.log(atletDetail.value?.id);
-
     form.atlet_id = atletDetail.value?.id
     form.profil_id = atletDetail.value?.profil?.id
     form.nama = atletDetail.value?.profil?.nama
     form.tinggi = atletDetail.value?.profil?.tinggi
     form.berat = atletDetail.value?.profil?.berat
-    form.usia = atletDetail.value?.profil?.usia
+    form.usia = atletDetail.value?.profil?.usia_tahun
     form.tahun_lahir = atletDetail.value?.profil?.tanggal_lahir
 
 
