@@ -38,6 +38,7 @@
                                     <th scope="col" rowspan="2" class="p-4 text-center">No</th>
                                     <th scope="col" rowspan="2" class="p-4 text-center">Cabor</th>
                                     <th scope="col" colspan="3" class="p-4 text-center">Medali</th>
+                                    <th scope="col" rowspan="2" class="p-4 text-center">Total</th>
                                 </tr>
                                 <tr>
                                     <th scope="col" class="p-4 item-center">
@@ -129,13 +130,15 @@
                                     <td class="text-center font-bold text-lg text-yellow-300">{{ item.emas }}</td>
                                     <td class="text-center font-bold text-lg text-gray-400">{{ item.perak }}</td>
                                     <td class="text-center font-bold text-lg text-amber-900">{{ item.perunggu }}</td>
+                                    <td class="text-center font-bold text-lg ">{{ item.emas + item.perak + item.perunggu }}</td>
                                 </tr>
                                 <tr v-if="Object.keys(medaliByEvent).length !== 0"
                                     class="border-b dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-lg font-bold">
-                                    <td class="text-center" colspan="2">Total</td>
+                                    <td class="text-center" colspan="2">Jumlah</td>
                                     <td class="text-center text-yellow-300">{{ totalMedaliByEvent.emas }}</td>
                                     <td class="text-center text-gray-400">{{ totalMedaliByEvent.perak }}</td>
                                     <td class="text-center text-amber-900">{{ totalMedaliByEvent.perunggu }}</td>
+                                    <td class="text-center ">{{ totalMedaliByEvent.emas+totalMedaliByEvent.perak+totalMedaliByEvent.perunggu }}</td>
                                 </tr>
                                 <tr v-if="targetMedali.target_emas != null"
                                     class="border-b dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-lg font-bold">
