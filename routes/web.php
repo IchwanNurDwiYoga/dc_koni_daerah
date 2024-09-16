@@ -37,6 +37,7 @@ use App\Http\Controllers\PemeriksaanFisikController;
 use App\Http\Controllers\PenginapanController;
 use App\Http\Controllers\PesertaEventController;
 use App\Http\Controllers\RekapDataAtletPelatihCaborController;
+use App\Http\Controllers\RekapMedaliController;
 use App\Http\Controllers\SatlakController;
 use App\Http\Controllers\VenueEventController;
 use App\Models\Atlet;
@@ -291,6 +292,11 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
     Route::get('/hasil-pertandingan/{id}',[HasilPertandinganController::class, 'show'])->name('hasilPertandingan.show');
     Route::put('/hasil-pertandingan/{id}',[HasilPertandinganController::class, 'update'])->name('hasilPertandingan.update');
     Route::delete('/hasil-pertandingan/{id}',[HasilPertandinganController::class, 'destroy'])->name('hasilPertandingan.destroy');
+
+    Route::get('/rekap-medali',[RekapMedaliController::class, 'show'])->name('rekapMedali');
+    Route::get('/rekap-medali/event/{id}',[RekapMedaliController::class, 'rekapByEvent'])->name('rekapMedali.rekapByEvent');
+    Route::get('/rekap-medali/event/total/{id}',[RekapMedaliController::class, 'totalMedalByEvent'])->name('rekapMedali.totalByEvent');
+    Route::get('/rekap-medali/event/target/{id}',[RekapMedaliController::class, 'targetMedali'])->name('rekapMedali.targetMedali');
 
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');

@@ -254,6 +254,22 @@
                                 </div>
                                 </Link>
                             </li>
+                            <li v-if="$page.props.user.permissions.includes('rekapMedali') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                class="w-max space-y-4 group-hover:w-full lg:w-full">
+                                <Link href="/rekap-medali" method="GET"
+                                    class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
+                                    'selected': route().current('rekapMedali'),
+                                    'hover:text-sky-600': !route().current('rekapMedali')
+                                }">
+                                <div class="w-max flex items-center px-3 gap-4">
+                                    <IconTrophyFilled class="h-7 w-7" />
+                                    <div class="flex flex-col">
+                                        <span class="group-hover:block hidden lg:block">Rekap Medali</span>
+                                        <!-- <span class="group-hover:block hidden lg:block">Pertandingan</span> -->
+                                    </div>
+                                </div>
+                                </Link>
+                            </li>
                             <li v-if="$page.props.user.permissions.includes('jadwalKeberangkatan') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                 class="w-max space-y-4 group-hover:w-full lg:w-full">
                                 <Link href="/jadwal-keberangkatan" method="GET"
@@ -596,7 +612,8 @@ import {
     IconBuildingStadium,
     IconBuildingSkyscraper,
     IconLocationFilled,
-    IconCarSuv
+    IconCarSuv,
+    IconTrophyFilled
 } from '@tabler/icons-vue';
 
 export default {
@@ -639,7 +656,8 @@ export default {
         IconBuildingStadium,
         IconBuildingSkyscraper,
         IconLocationFilled,
-        IconCarSuv
+        IconCarSuv,
+        IconTrophyFilled
     },
     data() {
         return {

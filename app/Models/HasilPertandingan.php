@@ -73,4 +73,9 @@ class HasilPertandingan extends Model
         }
         return $var;
     }
+
+    function CaborPeserta()
+    {
+        return $this->belongsTo(CaborPeserta::class, 'cabor_id', 'cabor_id');
+    }
 }

@@ -17,7 +17,6 @@
                         </div>
                     </div>
                     <!-- total data count section end -->
-
                     <!-- functional bar -->
                     <div
                         class="flex flex-col md:flex-row items-stretch md:items-center md:space-x-3 space-y-3 md:space-y-0 justify-between mx-4 py-4 border-t dark:border-gray-700">
@@ -406,7 +405,8 @@ const props = defineProps({
         required: true
     },
     cabor: Array,
-    totalMedali: Object
+    totalMedali: Object,
+    event: Array
 })
 
 onMounted(() => {
@@ -502,7 +502,7 @@ const venueChange = (id) => {
 }
 
 const title = computed(() => {
-    return 'Jadwal Pertandingan'
+return 'Hasil Pertandingan'
 })
 
 const selectedData = ref({})

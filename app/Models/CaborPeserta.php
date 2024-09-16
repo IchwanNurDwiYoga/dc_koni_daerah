@@ -55,4 +55,9 @@ class CaborPeserta extends Model
         }
         return $cabor;
     }
+
+    function hasilPertandingan()
+    {
+        return $this->hasMany(HasilPertandingan::class, 'cabor_id', 'cabor_id');
+    }
 }

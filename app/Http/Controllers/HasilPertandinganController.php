@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Resources\HasilPertandinganResource;
 use App\Models\Atlet;
 use App\Models\Cabor;
+use App\Models\Event;
 use App\Models\HasilPertandingan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -55,7 +56,7 @@ class HasilPertandinganController extends Controller
     {
         $data = HasilPertandingan::getByRoleCabor()->with('jadwal', 'cabor:id,nama', 'nomor', 'event:id,nama', 'venue:id,nama_venue,provinsi')->get()->sortByDesc('jadwal.tanggal')->sortBy('cabor.nama');
         $hasil = HasilPertandinganResource::collection($data);
-
+        $event = Event::orderBy('tanggal_mulai','desc')->get();
         $cabor = Cabor::getByRoleCabor()->orderBy('nama')->get();
 
         $totalMedals = [
@@ -83,7 +84,8 @@ class HasilPertandinganController extends Controller
         return Inertia::render('HasilPertandingan', [
             'data' => $hasil,
             'cabor' => $cabor,
-            'totalMedali' => $totalMedals
+            'totalMedali' => $totalMedals,
+            'event' => $event
         ]);
         
     }
