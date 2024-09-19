@@ -37,11 +37,13 @@
                                 <tr>
                                     <th scope="col" rowspan="2" class="p-4 text-center">No</th>
                                     <th scope="col" rowspan="2" class="p-4 text-center">Cabor</th>
-                                    <th scope="col" colspan="3" class="p-4 text-center">Medali</th>
+                                    <th scope="col" colspan="5" class="p-4 text-center border-x border-y">Medali</th>
                                     <th scope="col" rowspan="2" class="p-4 text-center">Total</th>
                                 </tr>
                                 <tr>
-                                    <th scope="col" class="p-4 item-center">
+                                    <th scope="col" class="p-4 text-center border-x border-y">Target Cabor</th>
+                                    <th scope="col" class="p-4 text-center border-x border-y">Proyeksi TA</th>
+                                    <th scope="col" class="p-4 item-center border-x border-y">
                                         <div class="w-full flex flex-col items-center">
                                             <svg fill="#FFD700" height="30px" width="30px" version="1.1" id="Capa_1"
                                                 xmlns="http://www.w3.org/2000/svg"
@@ -66,7 +68,7 @@
                                             </svg>
                                         </div>
                                     </th>
-                                    <th scope="col" class="p-4 item-center">
+                                    <th scope="col" class="p-4 item-center border-x border-y">
                                         <div class="w-full flex flex-col items-center">
                                             <svg fill="#C0C0C0" height="30px" width="30px" version="1.1" id="Capa_1"
                                                 xmlns="http://www.w3.org/2000/svg"
@@ -91,7 +93,7 @@
                                             </svg>
                                         </div>
                                     </th>
-                                    <th scope="col" class="p-4 item-center">
+                                    <th scope="col" class="p-4 item-center border-x border-y">
                                         <div class="w-full flex flex-col items-center">
                                             <svg fill="#CD7F32" height="30px" width="30px" version="1.1" id="Capa_1"
                                                 xmlns="http://www.w3.org/2000/svg"
@@ -127,6 +129,8 @@
                                     class="even:bg-slate-50 border-b dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700">
                                     <td class="text-center">{{ index + 1 }}.</td>
                                     <td class="py-3 px-3">{{ item.cabor.nama }}</td>
+                                    <td class="text-center font-bold text-lg">{{ item.target_medali_cabor }}</td>
+                                    <td class="text-center font-bold text-lg">{{ item.target_medali_tim_ahli }}</td>
                                     <td class="text-center font-bold text-lg text-yellow-300">{{ item.emas }}</td>
                                     <td class="text-center font-bold text-lg text-gray-400">{{ item.perak }}</td>
                                     <td class="text-center font-bold text-lg text-amber-900">{{ item.perunggu }}</td>

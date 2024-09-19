@@ -14,7 +14,9 @@ class CaborPeserta extends Model
     protected $table = 'cabor_peserta_event';
     protected $fillable = [
         'event_id',
-        'cabor_id'
+        'cabor_id',
+        'target_medali_cabor',
+        'target_medali_tim_ahli',
     ];
 
     public function getActivitylogOptions(): LogOptions
