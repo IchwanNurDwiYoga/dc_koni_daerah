@@ -138,7 +138,7 @@
                                 </tr>
                                 <tr v-if="Object.keys(medaliByEvent).length !== 0"
                                     class="border-b dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-lg font-bold">
-                                    <td class="text-center" colspan="2">Jumlah</td>
+                                    <td class="text-center" colspan="4">Jumlah</td>
                                     <td class="text-center text-yellow-300">{{ totalMedaliByEvent.emas }}</td>
                                     <td class="text-center text-gray-400">{{ totalMedaliByEvent.perak }}</td>
                                     <td class="text-center text-amber-900">{{ totalMedaliByEvent.perunggu }}</td>
@@ -146,7 +146,7 @@
                                 </tr>
                                 <tr v-if="targetMedali.target_emas != null"
                                     class="border-b dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-lg font-bold">
-                                    <td class="text-center" colspan="2">Proses Menuju Target</td>
+                                    <td class="text-center" colspan="4">Proses Menuju Target</td>
                                     <td class="text-center">{{ targetMedali.target_emas }} Emas</td>
                                     <td colspan="2"
                                         v-if="((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) <= 25"
@@ -160,7 +160,7 @@
                                         v-else-if="((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) > 50 && ((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) <= 75"
                                         class="text-center text-lime-500">{{
                                             (totalMedaliByEvent.emas /targetMedali.target_emas)*100 + '% Tercapai' }}</td>
-                                    <td colspan="2"
+                                    <td colspan="3"
                                         v-else-if="((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) > 75 && ((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) <= 100"
                                         class="text-center text-sky-500">{{
                                             (totalMedaliByEvent.emas /targetMedali.target_emas)*100 + '% Tercapai' }}</td>
