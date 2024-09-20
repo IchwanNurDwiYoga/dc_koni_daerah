@@ -138,7 +138,9 @@
                                 </tr>
                                 <tr v-if="Object.keys(medaliByEvent).length !== 0"
                                     class="border-b dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-lg font-bold">
-                                    <td class="text-center" colspan="4">Jumlah</td>
+                                    <td class="text-center" colspan="2">Jumlah</td>
+                                    <td class="text-center" >{{ targetMedaliByCabor }}</td>
+                                    <td class="text-center" >{{ targetMedaliByTimAhli }}</td>
                                     <td class="text-center text-yellow-300">{{ totalMedaliByEvent.emas }}</td>
                                     <td class="text-center text-gray-400">{{ totalMedaliByEvent.perak }}</td>
                                     <td class="text-center text-amber-900">{{ totalMedaliByEvent.perunggu }}</td>
@@ -218,6 +220,8 @@ const eventSelected = ref({})
 const medaliByEvent = ref({})
 const totalMedaliByEvent = ref({})
 const targetMedali = ref({})
+const targetMedaliByCabor = ref({})
+const targetMedaliByTimAhli = ref({})
 
 const eventChange = (item) => {
     eventSelected.value = item
@@ -235,6 +239,18 @@ const eventChange = (item) => {
         })
     axios.get(`/rekap-medali/event/target/${item}`).then((response) => {
         targetMedali.value = response.data
+    })
+        .catch((error) => {
+            console.log(error);
+        })
+    axios.get(`/rekap-medali/event/target-by-cabor/${item}`).then((response) => {
+        targetMedaliByCabor.value = response.data
+    })
+        .catch((error) => {
+            console.log(error);
+        })
+    axios.get(`/rekap-medali/event/target-by-tim-ahli/${item}`).then((response) => {
+        targetMedaliByTimAhli.value = response.data
     })
         .catch((error) => {
             console.log(error);

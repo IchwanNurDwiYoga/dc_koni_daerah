@@ -124,4 +124,32 @@ class RekapMedaliController extends Controller
         $event = Event::where('id', $id)->first();
         return response()->json($event);
     }
+
+    Public Function targetByCabor($id)
+    {
+        $data = CaborPeserta::where('event_id', $id)->get();
+
+        $taget = [];
+
+        foreach($data as $targetMedal){
+            array_push($taget, $targetMedal->target_medali_cabor);
+        }
+
+        $totalTarget = array_sum($taget);
+        return response()->json($totalTarget);
+    }
+
+    Public Function targetByTimAhli($id)
+    {
+        $data = CaborPeserta::where('event_id', $id)->get();
+
+        $taget = [];
+
+        foreach($data as $targetMedal){
+            array_push($taget, $targetMedal->target_medali_tim_ahli);
+        }
+
+        $totalTarget = array_sum($taget);
+        return response()->json($totalTarget);
+    }
 }

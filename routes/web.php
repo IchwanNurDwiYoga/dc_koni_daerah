@@ -297,6 +297,8 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
     Route::get('/rekap-medali/event/{id}',[RekapMedaliController::class, 'rekapByEvent'])->name('rekapMedali.rekapByEvent');
     Route::get('/rekap-medali/event/total/{id}',[RekapMedaliController::class, 'totalMedalByEvent'])->name('rekapMedali.totalByEvent');
     Route::get('/rekap-medali/event/target/{id}',[RekapMedaliController::class, 'targetMedali'])->name('rekapMedali.targetMedali');
+    Route::get('/rekap-medali/event/target-by-cabor/{id}',[RekapMedaliController::class, 'targetByCabor'])->name('rekapMedali.targetByCabor');
+    Route::get('/rekap-medali/event/target-by-tim-ahli/{id}',[RekapMedaliController::class, 'targetByTimAhli'])->name('rekapMedali.targetByTimAhli');
 
     Route::delete('/trunc/users', [UserController::class, 'destroyAll'])->name('users.destroyAll');
     Route::post('/role-permission/assign-user2roles', [RolePermissionController::class, 'assignUser2Roles'])->name('role-permission.assignUser2Roles');
