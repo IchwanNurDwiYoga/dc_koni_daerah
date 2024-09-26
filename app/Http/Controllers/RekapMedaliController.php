@@ -152,4 +152,49 @@ class RekapMedaliController extends Controller
         $totalTarget = array_sum($taget);
         return response()->json($totalTarget);
     }
+
+    Public Function targetByCaborAddMedal($id, Request $request)
+    {
+
+        $cabor = CaborPeserta::where('id', $id)->with('cabor:id,nama')->first();
+        CaborPeserta::where('id', $id)->update([
+            'target_medali_cabor'=> $request->target
+        ]);
+        
+        return to_route('rekapMedali')->with('success', 'Target Cabor '.$cabor->cabor->nama.' ditambah');
+    }
+    
+    Public Function targetByCaborRemoveMedal($id, Request $request)
+    {
+
+        $cabor = CaborPeserta::where('id', $id)->with('cabor:id,nama')->first();
+        CaborPeserta::where('id', $id)->update([
+            'target_medali_cabor'=> $request->target
+        ]);
+        
+        return to_route('rekapMedali')->with('error', 'Target Cabor '.$cabor->cabor->nama.' dikurangi');
+    }
+
+
+    Public Function targetByTimAhliAddMedal($id, Request $request)
+    {
+
+        $cabor = CaborPeserta::where('id', $id)->with('cabor:id,nama')->first();
+        CaborPeserta::where('id', $id)->update([
+            'target_medali_tim_ahli'=> $request->target
+        ]);
+        
+        return to_route('rekapMedali')->with('success', 'Target Cabor '.$cabor->cabor->nama.' ditambah');
+    }
+    
+    Public Function targetByTimAhliRemoveMedal($id, Request $request)
+    {
+
+        $cabor = CaborPeserta::where('id', $id)->with('cabor:id,nama')->first();
+        CaborPeserta::where('id', $id)->update([
+            'target_medali_tim_ahli'=> $request->target
+        ]);
+        
+        return to_route('rekapMedali')->with('error', 'Target Cabor '.$cabor->cabor->nama.' dikurangi');
+    }
 }

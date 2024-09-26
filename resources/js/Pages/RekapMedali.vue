@@ -35,10 +35,10 @@
                             <thead
                                 class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                                 <tr>
-                                    <th scope="col" rowspan="2" class="p-4 text-center">No</th>
-                                    <th scope="col" rowspan="2" class="p-4 text-center">Cabor</th>
+                                    <th scope="col" rowspan="2" class="p-4 text-center border-x border-y">No</th>
+                                    <th scope="col" rowspan="2" class="p-4 text-center border-x border-y">Cabor</th>
                                     <th scope="col" colspan="5" class="p-4 text-center border-x border-y">Medali</th>
-                                    <th scope="col" rowspan="2" class="p-4 text-center">Total</th>
+                                    <th scope="col" rowspan="2" class="p-4 text-center border-x border-y">Total</th>
                                 </tr>
                                 <tr>
                                     <th scope="col" class="p-4 text-center border-x border-y">Target Cabor</th>
@@ -129,22 +129,75 @@
                                     class="even:bg-slate-50 border-b dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700">
                                     <td class="text-center">{{ index + 1 }}.</td>
                                     <td class="py-3 px-3">{{ item.cabor.nama }}</td>
-                                    <td class="text-center font-bold text-lg">{{ item.target_medali_cabor }}</td>
-                                    <td class="text-center font-bold text-lg">{{ item.target_medali_tim_ahli }}</td>
+                                    <td class="text-center font-bold text-lg">
+                                        <div class="flex flex-col items-center">
+                                            <div class="flex flex-row items-center">
+                                                <div class=""
+                                                    v-if="$page.props.user.permissions.includes('rekapMedali.targetByCaborRemoveMedal') || $page.props.auth.user.email === 'admin@koniriau.org'">
+                                                    <div @click="reduceTargetCabor(item)"
+                                                        v-if="item.target_medali_cabor > 0" class="px-2 cursor-pointer">
+                                                        <IconSquareRoundedMinusFilled />
+                                                    </div>
+                                                    <div v-if="item.target_medali_cabor <= 0"
+                                                        class="px-2 cursor-not-allowed">
+                                                        <IconSquareRoundedMinusFilled class="text-gray-300" />
+                                                    </div>
+                                                </div>
+                                                {{ item.target_medali_cabor }}
+                                                <div class=""
+                                                    v-if="$page.props.user.permissions.includes('rekapMedali.targetByCaborAddMedal') || $page.props.auth.user.email === 'admin@koniriau.org'">
+                                                    <div @click="addTargetCabor(item)" class="px-2 cursor-pointer">
+                                                        <IconSquareRoundedPlusFilled />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-center font-bold text-lg">
+                                        <div class="flex flex-col items-center">
+                                            <div class="flex flex-row items-center">
+                                                <div class=""
+                                                    v-if="$page.props.user.permissions.includes('rekapMedali.targetByTimAhliRemoveMedal') || $page.props.auth.user.email === 'admin@koniriau.org'">
+                                                    <div @click="reduceTargetTimAhli(item)"
+                                                        v-if="item.target_medali_tim_ahli > 0"
+                                                        class="px-2 cursor-pointer">
+                                                        <IconSquareRoundedMinusFilled />
+                                                    </div>
+                                                    <div v-if="item.target_medali_tim_ahli <= 0"
+                                                        class="px-2 cursor-not-allowed">
+                                                        <IconSquareRoundedMinusFilled class="text-gray-300" />
+                                                    </div>
+                                                </div>
+
+                                                {{ item.target_medali_tim_ahli }}
+
+                                                <div class=""
+                                                    v-if="$page.props.user.permissions.includes('rekapMedali.targetByTimAhliAddMedal') || $page.props.auth.user.email === 'admin@koniriau.org'">
+                                                    <div @click="addTargetTimAhli(item)" class="px-2 cursor-pointer">
+                                                        <IconSquareRoundedPlusFilled />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
                                     <td class="text-center font-bold text-lg text-yellow-300">{{ item.emas }}</td>
                                     <td class="text-center font-bold text-lg text-gray-400">{{ item.perak }}</td>
                                     <td class="text-center font-bold text-lg text-amber-900">{{ item.perunggu }}</td>
-                                    <td class="text-center font-bold text-lg ">{{ item.emas + item.perak + item.perunggu }}</td>
+                                    <td class="text-center font-bold text-lg ">{{ item.emas + item.perak + item.perunggu
+                                        }}</td>
                                 </tr>
                                 <tr v-if="Object.keys(medaliByEvent).length !== 0"
                                     class="border-b dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-lg font-bold">
                                     <td class="text-center" colspan="2">Jumlah</td>
-                                    <td class="text-center" >{{ targetMedaliByCabor }}</td>
-                                    <td class="text-center" >{{ targetMedaliByTimAhli }}</td>
+                                    <td class="text-center">{{ targetMedaliByCabor }}</td>
+                                    <td class="text-center">{{ targetMedaliByTimAhli }}</td>
                                     <td class="text-center text-yellow-300">{{ totalMedaliByEvent.emas }}</td>
                                     <td class="text-center text-gray-400">{{ totalMedaliByEvent.perak }}</td>
                                     <td class="text-center text-amber-900">{{ totalMedaliByEvent.perunggu }}</td>
-                                    <td class="text-center ">{{ totalMedaliByEvent.emas+totalMedaliByEvent.perak+totalMedaliByEvent.perunggu }}</td>
+                                    <td class="text-center ">{{
+                                        totalMedaliByEvent.emas + totalMedaliByEvent.perak + totalMedaliByEvent.perunggu
+                                        }}
+                                    </td>
                                 </tr>
                                 <tr v-if="targetMedali.target_emas != null"
                                     class="border-b dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-lg font-bold">
@@ -153,19 +206,23 @@
                                     <td colspan="2"
                                         v-if="((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) <= 25"
                                         class="text-center text-red-700">{{
-                                            (totalMedaliByEvent.emas /targetMedali.target_emas)*100 + '% Tercapai' }}</td>
+                                            (totalMedaliByEvent.emas / targetMedali.target_emas) * 100 + '% Tercapai' }}
+                                    </td>
                                     <td colspan="2"
                                         v-else-if="((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) > 25 && ((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) <= 50"
                                         class="text-center text-yellow-300">{{
-                                            (totalMedaliByEvent.emas /targetMedali.target_emas)*100 + '% Tercapai' }}</td>
+                                            (totalMedaliByEvent.emas / targetMedali.target_emas) * 100 + '% Tercapai' }}
+                                    </td>
                                     <td colspan="2"
                                         v-else-if="((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) > 50 && ((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) <= 75"
                                         class="text-center text-lime-500">{{
-                                            (totalMedaliByEvent.emas /targetMedali.target_emas)*100 + '% Tercapai' }}</td>
+                                            (totalMedaliByEvent.emas / targetMedali.target_emas) * 100 + '% Tercapai' }}
+                                    </td>
                                     <td colspan="3"
                                         v-else-if="((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) > 75 && ((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) <= 100"
                                         class="text-center text-sky-500">{{
-                                            (totalMedaliByEvent.emas /targetMedali.target_emas)*100 + '% Tercapai' }}</td>
+                                            (totalMedaliByEvent.emas / targetMedali.target_emas) * 100 + '% Tercapai' }}
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
@@ -197,7 +254,9 @@ import {
     IconPower,
     IconBuildingStadium,
     IconUserPlus,
-    IconAlertCircleFilled
+    IconAlertCircleFilled,
+    IconSquareRoundedPlusFilled,
+    IconSquareRoundedMinusFilled
 } from '@tabler/icons-vue';
 import axios from 'axios'
 
@@ -303,4 +362,83 @@ const form = reactive({
     event_id: '',
 });
 
+let editedData = useForm({})
+
+const addTargetCabor = (item) => {
+    item.target_medali_cabor++
+    let currentTerget = item.target_medali_cabor
+    let newTerget = currentTerget++
+
+    editedData = {
+        target: newTerget
+    }
+    router.put(`/rekap-medali/event/target-by-cabor/add-medal/${item.id}`, editedData,
+        {
+            onSuccess: () => {
+                targetMedaliByCabor.value++
+            },
+            onError: (e) => {
+                console.log(e);
+            }
+        }
+    )
+}
+const reduceTargetCabor = (item) => {
+    item.target_medali_cabor--
+    let currentTerget = item.target_medali_cabor
+    let newTerget = currentTerget--
+
+    editedData = {
+        target: newTerget
+    }
+    router.put(`/rekap-medali/event/target-by-cabor/remove-medal/${item.id}`, editedData,
+        {
+            onSuccess: () => {
+                targetMedaliByCabor.value--
+            },
+            onError: (e) => {
+                console.log(e);
+            }
+        }
+    )
+}
+
+const addTargetTimAhli = (item) => {
+    item.target_medali_tim_ahli++
+    let currentTerget = item.target_medali_tim_ahli
+    let newTerget = currentTerget++
+
+    editedData = {
+        target: newTerget
+    }
+    router.put(`/rekap-medali/event/target-by-tim-ahli/add-medal/${item.id}`, editedData,
+        {
+            onSuccess: () => {
+                targetMedaliByTimAhli.value++
+            },
+            onError: (e) => {
+                console.log(e);
+            }
+        }
+    )
+}
+const reduceTargetTimAhli = (item) => {
+    item.target_medali_tim_ahli--
+    let currentTerget = item.target_medali_tim_ahli
+    let newTerget = currentTerget--
+
+    editedData = {
+        target: newTerget
+    }
+    router.put(`/rekap-medali/event/target-by-tim-ahli/remove-medal/${item.id}`, editedData,
+        {
+            onSuccess: () => {
+                targetMedaliByTimAhli.value--
+            },
+            onError: (e) => {
+                console.log(e);
+            }
+        }
+    )
+}
 </script>
