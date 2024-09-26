@@ -199,29 +199,29 @@
                                         }}
                                     </td>
                                 </tr>
-                                <tr v-if="targetMedali.target_emas != null"
+                                <tr v-if="Object.keys(medaliByEvent).length !== 0"
                                     class="border-b dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-lg font-bold">
                                     <td class="text-center" colspan="4">Proses Menuju Target</td>
-                                    <td class="text-center">{{ targetMedali.target_emas }} Emas</td>
+                                    <td class="text-center">{{ targetMedaliByCabor }} Emas</td>
                                     <td colspan="2"
-                                        v-if="((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) <= 25"
+                                        v-if="((totalMedaliByEvent.emas / targetMedaliByCabor) * 100).toFixed(2) <= 25"
                                         class="text-center text-red-700">{{
-                                            (totalMedaliByEvent.emas / targetMedali.target_emas) * 100 + '% Tercapai' }}
+                                            ((totalMedaliByEvent.emas / targetMedaliByCabor) * 100).toFixed() + '% Tercapai' }}
                                     </td>
                                     <td colspan="2"
-                                        v-else-if="((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) > 25 && ((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) <= 50"
+                                        v-else-if="((totalMedaliByEvent.emas / targetMedaliByCabor) * 100).toFixed(2) > 25 && ((totalMedaliByEvent.emas / targetMedaliByCabor) * 100).toFixed(2) <= 50"
                                         class="text-center text-yellow-300">{{
-                                            (totalMedaliByEvent.emas / targetMedali.target_emas) * 100 + '% Tercapai' }}
+                                            ((totalMedaliByEvent.emas / targetMedaliByCabor) * 100).toFixed() + '% Tercapai' }}
                                     </td>
                                     <td colspan="2"
-                                        v-else-if="((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) > 50 && ((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) <= 75"
+                                        v-else-if="((totalMedaliByEvent.emas / targetMedaliByCabor) * 100).toFixed(2) > 50 && ((totalMedaliByEvent.emas / targetMedaliByCabor) * 100).toFixed(2) <= 75"
                                         class="text-center text-lime-500">{{
-                                            (totalMedaliByEvent.emas / targetMedali.target_emas) * 100 + '% Tercapai' }}
+                                            ((totalMedaliByEvent.emas / targetMedaliByCabor) * 100).toFixed() + '% Tercapai' }}
                                     </td>
                                     <td colspan="3"
-                                        v-else-if="((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) > 75 && ((totalMedaliByEvent.emas / targetMedali.target_emas) * 100).toFixed(2) <= 100"
+                                        v-else-if="((totalMedaliByEvent.emas / targetMedaliByCabor) * 100).toFixed(2) > 75 && ((totalMedaliByEvent.emas / targetMedaliByCabor) * 100).toFixed(2) <= 100"
                                         class="text-center text-sky-500">{{
-                                            (totalMedaliByEvent.emas / targetMedali.target_emas) * 100 + '% Tercapai' }}
+                                            ((totalMedaliByEvent.emas / targetMedaliByCabor) * 100).toFixed() + '% Tercapai' }}
                                     </td>
                                 </tr>
                             </tbody>
