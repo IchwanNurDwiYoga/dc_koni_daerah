@@ -317,7 +317,7 @@ class CaborController extends Controller
     Public Function sportsDetail($id)
     {   
         $cabor = Cabor::where('id', $id)->get();
-        $atlet = Atlet::where('cabor_id', $id)->with('profil')->get();
+        $atlet = Atlet::where('cabor_id', $id)->where('status_keatletan', 'KONI')->with('profil')->get();
         $pelatih = Pelatih::where('cabor_id', $id)->with('profil')->get();
         $pengurusCabor = PengurusProvinsiCabor::where('cabor_id', $id)->with('profil')->get();
         $prestasi = Prestasi::where('id', $id)
