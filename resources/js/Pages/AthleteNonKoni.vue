@@ -316,9 +316,9 @@
                                 <div>
                                     <label for="statusKeatletan"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Pilih Status Keatletan
+                                        Pilih Status Keatletan<sup class="text-red-900">*</sup>
                                     </label>
-                                    <select v-model="form.statusKeatletan" id="statusKeatletan"
+                                    <select v-model="form.statusKeatletan" id="statusKeatletan" required
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                         <option value="" disabled>Pilih status Keatletan</option>
                                         <option v-for="item in statusKeatletan" :key="item.id" :value="item.id">

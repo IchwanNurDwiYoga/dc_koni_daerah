@@ -1,4 +1,5 @@
 <template>
+
     <Head :title="title" />
     <Layout :title="title">
         <div class="container">
@@ -9,7 +10,7 @@
                         <div class="flex-1 flex items-center space-x-2">
                             <h5>
                                 <span class="text-gray-500">Semua atlet KONI: </span>
-                                <span class="dark:text-white">{{data.length}}</span>
+                                <span class="dark:text-white">{{ data.length }}</span>
                             </h5>
                         </div>
                     </div>
@@ -37,7 +38,8 @@
                                 <IconPlus class="w-4 h-4 mr-1.5" />
                                 Tambah atlet
                             </button>
-                            <download-excel :data="filteredData" :fields="excelFields" type="xlsx" name="Data Atlet.xlsx"
+                            <download-excel :data="filteredData" :fields="excelFields" type="xlsx"
+                                name="Data Atlet.xlsx"
                                 class="flex items-center justify-center text-white bg-green-700 pointer-type hover:bg-green-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800">
                                 Export Excel
                             </download-excel>
@@ -91,7 +93,7 @@
                                                         class="w-4 h-4 bg-gray-100 border-gray-300 rounded text-primary-600 focus:ring-primary-500 dark:focus:ring-primary-600 dark:ring-offset-gray-700 focus:ring-2 dark:bg-gray-600 dark:border-gray-500" />
                                                     <label for="apple"
                                                         class="ml-2 text-sm font-medium text-gray-900 dark:text-gray-100">
-                                                        {{cab.nama}}
+                                                        {{ cab.nama }}
                                                     </label>
                                                 </li>
                                             </ul>
@@ -118,7 +120,7 @@
                                             <a type="button" href="#"
                                                 class=" block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                                                 @click="showPage(perPageItem)">
-                                                {{perPageItem}} data per tabel
+                                                {{ perPageItem }} data per tabel
                                             </a>
                                         </li>
                                     </ul>
@@ -189,7 +191,7 @@
                                 <tr v-if="filteredData.length === 0">
                                     <td colspan="4" class="p-4 text-center">
                                         <span class="text-gray-400 dark:text-gray-300">
-                                            {{search ? 'Atlet tidak ditemukan' : 'Tidak ada data atlet'}}
+                                            {{ search ? 'Atlet tidak ditemukan' : 'Tidak ada data atlet' }}
                                         </span>
                                     </td>
                                 </tr>
@@ -211,26 +213,37 @@
                                             <img :src="field.profil.foto_image" :alt="field.profil.nama"
                                                 class="h-12 w-auto mr-3" />
                                             <div class="flex flex-col">
-                                                <div class="text-base">{{field.profil.nama}}</div>
+                                                <div class="text-base">{{ field.profil.nama }}</div>
                                                 <div class="flex flex-row text-[8pt] space-x-1">
-                                                    <div v-if="field.is_aktif === 1" class="bg-primary-600 px-2 text-white rounded-md" >Aktif</div>
-                                                    <div v-else class="bg-red-600 px-2 text-white rounded-md" >Nonaktif</div>
+                                                    <div v-if="field.is_aktif === 1"
+                                                        class="bg-primary-600 px-2 text-white rounded-md">Aktif</div>
+                                                    <div v-else class="bg-red-600 px-2 text-white rounded-md">Nonaktif
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </th>
                                     <td class="px-4 py-3">
                                         <span class="text-xs font-medium px-2 py-0.5 rounded">
-                                            {{field.cabor.nama}}
+                                            {{ field.cabor.nama }}
                                         </span>
                                     </td>
                                     <td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                                         <div class="flex items-center space-x-4">
-                                            <div
-                                            v-if="$page.props.user.permissions.includes('athlete.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                                            class="">
-                                                <div @click="statusUpdate(field)" v-if="field.is_aktif === 1" class="tooltip" id="div-activation"><IconPower id="icon-activation" class="h-8 w-8 text-red-600 bg-red-50 rounded-full" /><span class="tooltiptext">Nonaktifkan</span></div>
-                                                <div @click="statusUpdate(field)" v-else class="tooltip" id="div-activation"><IconPower id="icon-activation" class="h-8 w-8 text-primary-600 bg-primary-50 rounded-full" /><span class="tooltiptext">Aktifkan</span></div>
+                                            <div v-if="$page.props.user.permissions.includes('athlete.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                                                class="">
+                                                <div @click="statusUpdate(field)" v-if="field.is_aktif === 1"
+                                                    class="tooltip" id="div-activation">
+                                                    <IconPower id="icon-activation"
+                                                        class="h-8 w-8 text-red-600 bg-red-50 rounded-full" /><span
+                                                        class="tooltiptext">Nonaktifkan</span>
+                                                </div>
+                                                <div @click="statusUpdate(field)" v-else class="tooltip"
+                                                    id="div-activation">
+                                                    <IconPower id="icon-activation"
+                                                        class="h-8 w-8 text-primary-600 bg-primary-50 rounded-full" />
+                                                    <span class="tooltiptext">Aktifkan</span>
+                                                </div>
                                             </div>
                                             <button
                                                 v-if="$page.props.user.permissions.includes('athlete.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
@@ -264,12 +277,12 @@
                         <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
                             Menampilkan
                             <span class="font-semibold text-gray-900 dark:text-white">
-                                {{ filteredData.length?(currentPage - 1) * perPage + 1 : 0 }} - {{ filteredData.length ?
-                                (currentPage - 1) * perPage + filteredData.length : 0 }}
+                                {{ filteredData.length ? (currentPage - 1) * perPage + 1 : 0 }} - {{ filteredData.length ?
+                                    (currentPage - 1) * perPage + filteredData.length : 0 }}
                             </span>
                             dari
                             <span class="font-semibold text-gray-900 dark:text-white">
-                                {{ search || caborArray.length ? totalFilteredData : data.length}}
+                                {{ search || caborArray.length ? totalFilteredData : data.length }}
                             </span>
                             data
                         </span>
@@ -316,13 +329,13 @@
                                 <div>
                                     <label for="statusKeatletan"
                                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                        Pilih Status Keatletan
+                                        Pilih Status Keatletan<sup class="text-red-900">*</sup>
                                     </label>
-                                    <select v-model="form.statusKeatletan" id="statusKeatletan"
+                                    <select v-model="form.statusKeatletan" id="statusKeatletan" required
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                         <option value="" disabled>Pilih status Keatletan</option>
                                         <option v-for="item in statusKeatletan" :key="item.id" :value="item.id">
-                                            {{item.nama}}
+                                            {{ item.nama }}
                                         </option>
                                     </select>
                                 </div>
@@ -336,7 +349,7 @@
                                         required>
                                         <option value="" disabled>Pilih cabang olahraga</option>
                                         <option v-for="item in cabor" :key="item.id" :value="item.id">
-                                            {{item.nama}}
+                                            {{ item.nama }}
                                         </option>
                                     </select>
                                 </div>
@@ -349,7 +362,7 @@
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                         <option value="" disabled>Pilih pelatih</option>
                                         <option v-for="item in pelatihByCabor" :key="item.id" :value="item.id">
-                                            {{item.profil.nama}}
+                                            {{ item.profil.nama }}
                                         </option>
                                     </select>
                                 </div>
@@ -370,7 +383,7 @@
                                     <input v-model="form.nomor_kartu_keluarga" type="number" name="nomor_kartu_keluarga"
                                         id="nomor-kartu-keluarga"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                        placeholder="Masukkan Nomor Kartu Keluarga"/>
+                                        placeholder="Masukkan Nomor Kartu Keluarga" />
                                 </div>
                                 <div>
                                     <label for="nomor-bpjs-kesehatan"
@@ -420,7 +433,7 @@
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                         <option value="" disabled>Pilih jenis kelamin</option>
                                         <option v-for="item in jenisKelamin" :key="item.id" :value="item.id">
-                                            {{item.nama}}
+                                            {{ item.nama }}
                                         </option>
                                     </select>
                                 </div>
@@ -433,7 +446,7 @@
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                         <option value="" disabled>Pilih status</option>
                                         <option v-for="item in status" :key="item.id" :value="item.id">
-                                            {{item.nama}}
+                                            {{ item.nama }}
                                         </option>
                                     </select>
                                 </div>
@@ -446,7 +459,7 @@
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                         <option value="" disabled>Pilih agama</option>
                                         <option v-for="item in agama" :key="item.id" :value="item.id">
-                                            {{item.nama}}
+                                            {{ item.nama }}
                                         </option>
                                     </select>
                                 </div>
@@ -459,7 +472,7 @@
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                         <option value="" disabled>Pilih pekerjaan</option>
                                         <option v-for="item in pekerjaan" :key="item.id" :value="item.id">
-                                            {{item.nama}}
+                                            {{ item.nama }}
                                         </option>
                                     </select>
                                     <!-- <input
@@ -596,7 +609,7 @@
                                         <option value="" disabled>Pilih pendidikan terakhir</option>
                                         <option v-for="item in ['SD', 'SMP', 'SMA', 'D3', 'S1', 'S2', 'S3', 'Lainnya']"
                                             :key="item" :value="item">
-                                            {{item}}
+                                            {{ item }}
                                         </option>
                                     </select>
                                 </div>
@@ -618,7 +631,7 @@
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                         <option value="" disabled>Pilih golongan darah</option>
                                         <option v-for="item in golonganDarah" :key="item.id" :value="item.id">
-                                            {{item.id}}
+                                            {{ item.id }}
                                         </option>
                                     </select>
                                 </div>
@@ -634,7 +647,7 @@
                                         @change="getCity($event.target.value)">
                                         <option value="" disabled>Pilih provinsi</option>
                                         <option v-for="item in provinsi" :key="item.id" :value="item.name">
-                                            {{item.name}}
+                                            {{ item.name }}
                                         </option>
                                     </select>
                                 </div>
@@ -647,7 +660,7 @@
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                         <option value="" disabled>Pilih kabupaten</option>
                                         <option v-for="item in kota" :key="item.id" :value="item.name">
-                                            {{item.name}}
+                                            {{ item.name }}
                                         </option>
                                     </select>
                                 </div>
@@ -722,10 +735,9 @@
                                         <p class="text-xs text-gray-500 dark:text-gray-400">
                                             SVG, PNG, JPG atau GIF (1024 Kb atau 1 MB)
                                         </p>
-                                        <div
-                                            v-if="fotoSize > 1000000"
+                                        <div v-if="fotoSize > 1000000"
                                             class="flex flex-row items-center justify-center pt-2">
-                                            <IconAlertTriangle class="text-red-700 mr-2"/>
+                                            <IconAlertTriangle class="text-red-700 mr-2" />
                                             <small class="text-red-700">File terlalu besar !</small>
                                         </div>
                                     </PhotoUploader>
@@ -747,10 +759,9 @@
                                         <p class="text-xs text-gray-500 dark:text-gray-400">
                                             SVG, PNG, JPG atau GIF (1024 Kb atau 1 MB)
                                         </p>
-                                        <div
-                                            v-if="fotoKTPSize > 1000000"
+                                        <div v-if="fotoKTPSize > 1000000"
                                             class="flex flex-row items-center justify-center pt-2">
-                                            <IconAlertTriangle class="text-red-700 mr-2"/>
+                                            <IconAlertTriangle class="text-red-700 mr-2" />
                                             <small class="text-red-700">File terlalu besar !</small>
                                         </div>
                                     </PhotoUploader>
@@ -763,18 +774,15 @@
                             </div>
                             <div class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
                                 <div v-if="form.nama !== '' && fotoSize <= 1000000 && fotoKTPSize <= 1000000" class="">
-                                    <button
-                                        type="submit"
+                                    <button type="submit"
                                         class="w-full sm:w-auto justify-center text-white inline-flex bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">
                                         Simpan Data
                                     </button>
                                 </div>
                                 <div v-else class="">
-                                    <button
-                                        type="submit"
+                                    <button type="submit"
                                         class="w-full sm:w-auto justify-center text-white inline-flex bg-gray-500 hover:bg-gray-400 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800 cursor-not-allowed"
-                                        disabled
-                                        >
+                                        disabled>
                                         Simpan Data
                                     </button>
                                 </div>
@@ -841,10 +849,9 @@
                                     <p class="text-xs text-gray-500 dark:text-gray-400">
                                         SVG, PNG, JPG atau GIF (1024 Kb atau 1 MB)
                                     </p>
-                                    <div
-                                        v-if="fotoSize > 1000000"
+                                    <div v-if="fotoSize > 1000000"
                                         class="flex flex-row items-center justify-center pt-2">
-                                        <IconAlertTriangle class="text-red-700 mr-2"/>
+                                        <IconAlertTriangle class="text-red-700 mr-2" />
                                         <small class="text-red-700">File terlalu besar !</small>
                                     </div>
                                 </PhotoUploader>
@@ -870,7 +877,7 @@
                             </div>
                             <div v-else class="flex items-center justify-center w-full">
                                 <PhotoUploader class="w-full" id="edit-foto-ktp" @input="editFotoKtp($event)"
-                                    :isDestroyed="isDestroyed" >
+                                    :isDestroyed="isDestroyed">
                                     <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
                                         <span class="font-semibold">
                                             Klik untuk <i>upload</i> foto anda
@@ -880,10 +887,9 @@
                                     <p class="text-xs text-gray-500 dark:text-gray-400">
                                         SVG, PNG, JPG atau GIF (1024 Kb atau 1 MB)
                                     </p>
-                                    <div
-                                        v-if="fotoKTPSize > 1000000"
+                                    <div v-if="fotoKTPSize > 1000000"
                                         class="flex flex-row items-center justify-center pt-2">
-                                        <IconAlertTriangle class="text-red-700 mr-2"/>
+                                        <IconAlertTriangle class="text-red-700 mr-2" />
                                         <small class="text-red-700">File terlalu besar !</small>
                                     </div>
                                 </PhotoUploader>
@@ -897,7 +903,7 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                 <option value="" disabled>Pilih provinsi</option>
                                 <option v-for="item in provinsi" :key="item.id" :value="item.name">
-                                    {{item.name}}
+                                    {{ item.name }}
                                 </option>
                             </select>
                         </div>
@@ -909,7 +915,7 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                 <option value="" disabled>Pilih kabupaten</option>
                                 <option v-for="item in kota" :key="item.id" :value="item.name">
-                                    {{item.name}}
+                                    {{ item.name }}
                                 </option>
                             </select>
                         </div>
@@ -966,14 +972,15 @@
                     </div>
                     <div class="space-y-4 sm:space-y-6">
                         <div>
-                            <label for="statusKeatletan" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                            <label for="statusKeatletan"
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                 <b>Status Keatletan</b>
                             </label>
                             <select v-model="selectedData.status_keatletan" id="statusKeatletan"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                 <option value="" disabled>Pilih status keatletan</option>
                                 <option v-for="item in statusKeatletan" :key="item.id" :value="item.id">
-                                    {{item.nama}}
+                                    {{ item.nama }}
                                 </option>
                             </select>
                         </div>
@@ -1092,7 +1099,7 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                 <option value="" disabled>Pilih status</option>
                                 <option v-for="item in status" :key="item.id" :value="item.id">
-                                    {{item.nama}}
+                                    {{ item.nama }}
                                 </option>
                             </select>
                         </div>
@@ -1104,7 +1111,7 @@
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                 <option value="" disabled>Pilih agama</option>
                                 <option v-for="item in agama" :key="item.id" :value="item.id">
-                                    {{item.nama}}
+                                    {{ item.nama }}
                                 </option>
                             </select>
                         </div>
@@ -1117,7 +1124,7 @@
                                 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                 <option value="" disabled>Pilih pekerjaan</option>
                                 <option v-for="item in pekerjaan" :key="item.id" :value="item.id">
-                                    {{item.nama}}
+                                    {{ item.nama }}
                                 </option>
                             </select>
                             <!-- <input
@@ -1195,8 +1202,8 @@
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                 Ukuran Celana Training
                             </label>
-                            <input v-model="selectedData.ukuran_celana_training" type="text" name="ukuran_celana_training"
-                                id="ukuran_celana_training"
+                            <input v-model="selectedData.ukuran_celana_training" type="text"
+                                name="ukuran_celana_training" id="ukuran_celana_training"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 placeholder="Masukkan ukuran celana training" />
                         </div>
@@ -1230,7 +1237,7 @@
                                 <option value="" disabled>Pilih pendidikan terakhir</option>
                                 <option v-for="item in ['SD', 'SMP', 'SMA', 'D3', 'S1', 'S2', 'S3', 'Lainnya']"
                                     :key="item" :value="item">
-                                    {{item}}
+                                    {{ item }}
                                 </option>
 
                             </select>
@@ -1245,7 +1252,7 @@
                                 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
                                 <option value="" disabled>Pilih golongan darah</option>
                                 <option v-for="item in golonganDarah" :key="item.id" :value="item.id">
-                                    {{item.id}}
+                                    {{ item.id }}
                                 </option>
 
                             </select>
@@ -1262,7 +1269,7 @@
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-4 mt-6 sm:w-1/2">
-                    <div v-if="selectedData.nama !== '' && fotoSize <= 1000000 && fotoKTPSize <= 1000000"class="">
+                    <div v-if="selectedData.nama !== '' && fotoSize <= 1000000 && fotoKTPSize <= 1000000" class="">
                         <button type="submit"
                             class="text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
                             @click="editData(selectedData)">
@@ -1276,7 +1283,7 @@
                             Update data
                         </button>
                     </div>
-                    <button 
+                    <button
                         v-if="$page.props.user.permissions.includes('athlete.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
                         type="button"
                         class="text-red-600 inline-flex justify-center items-center hover:text-white border border-red-600 hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900"
@@ -1353,7 +1360,7 @@
                         <div class="p-6 text-center">
                             <IconInfoCircle class="w-16 h-16 mx-auto text-gray-400" />
                             <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
-                                Apakah anda yakin menghapus data {{selectedData.nama}}?
+                                Apakah anda yakin menghapus data {{ selectedData.nama }}?
                             </h3>
                             <button @click="deleteData(selectedData.atlet_id)" type="button"
                                 class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
@@ -1460,7 +1467,7 @@ const getCityLatihan = (nama) => {
     provinsiLatihan.value.forEach((item) => {
         if (item.name == nama) {
             idProvinsiLatihan = item.id
-        }  
+        }
     })
 
     form.kabupaten_latihan = ''
@@ -1489,7 +1496,7 @@ const currentPage = ref(1)
 const perPage = ref(5)
 const search = ref('')
 const totalFilteredData = ref(0)
-const perPageItems = ref([5, 10, 25, 50 , 100])
+const perPageItems = ref([5, 10, 25, 50, 100])
 const isPhotoRemoved = ref(false)
 const isPhotoKtpRemoved = ref(false)
 const editedPhoto = ref(null)
@@ -1544,7 +1551,7 @@ const golonganDarah = ref([
     { id: 'AB+', nama: 'AB+' },
     { id: 'O+', nama: 'O+' },
     { id: 'A-', nama: 'A-' },
-    { id: 'B-', nama: 'B-'},
+    { id: 'B-', nama: 'B-' },
     { id: 'AB-', nama: 'AB-' },
     { id: 'O-', nama: 'O-' },
 ])
@@ -1582,7 +1589,7 @@ const excelFields = ref({
     "Pendidikan Terakhir": "profil.pendidikan_terakhir",
     "Pelatih": {
         callback: (row) => {
-            if(row.pelatih)
+            if (row.pelatih)
                 return row.pelatih.profil.nama
             else
                 return ""
@@ -1592,13 +1599,13 @@ const excelFields = ref({
 
 const caborItems = computed(() => {
     const items = props.cabor
-    return isAllCaborShowed.value ?  items :  items.slice(0, 3)
+    return isAllCaborShowed.value ? items : items.slice(0, 3)
 })
 
 const filterByCabor = (namaCabor) => {
-    if(!caborArray.value.includes(namaCabor)){
+    if (!caborArray.value.includes(namaCabor)) {
         caborArray.value.push(namaCabor)
-    }else{
+    } else {
         const index = caborArray.value.indexOf(namaCabor)
         if (index > -1) {
             caborArray.value.splice(index, 1)
@@ -1615,18 +1622,18 @@ const filteredData = computed(() => {
             return item.profil.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
-    }else if(caborArray.value.length > 0 && !search.value){
+    } else if (caborArray.value.length > 0 && !search.value) {
         data = props.data.filter((item) => {
             return caborArray.value.includes(item.cabor.nama)
         })
         totalFilteredData.value = data.length
-    }else if(caborArray.value.length > 0 && search.value){
+    } else if (caborArray.value.length > 0 && search.value) {
         data = props.data.filter((item) => {
             return caborArray.value.includes(item.cabor.nama) && item.profil.nama.toLowerCase().includes(search.value.toLowerCase())
         })
         totalFilteredData.value = data.length
-    }else{
-         data = props.data
+    } else {
+        data = props.data
     }
     return data.slice(start, end)
 })
@@ -1634,7 +1641,7 @@ const filteredData = computed(() => {
 const totalPages = computed(() => {
     if (search.value || caborArray.value.length > 0) {
         return Math.ceil(totalFilteredData.value / perPage.value)
-    }else {
+    } else {
         return Math.ceil(props.data.length / perPage.value)
     }
 })
@@ -1697,16 +1704,16 @@ const form = reactive({
     ukuran_baju: '',
     ukuran_sepatu: '',
     ukuran_training_spek: '',
-    ukuran_baju_kaos:'',
-    ukuran_topi:'',
-    ukuran_celana_training:'',
-    ukuran_jaket_training:'',
+    ukuran_baju_kaos: '',
+    ukuran_topi: '',
+    ukuran_celana_training: '',
+    ukuran_jaket_training: '',
     nomor_bpjs_kes: '',
     nomor_bpjs_naker: '',
     alamat_domisili: '',
-    provinsi_latihan:'',
+    provinsi_latihan: '',
     kabupaten_latihan: '',
-   statusKeatletan: '', 
+    statusKeatletan: '',
 })
 
 const initDrawer = (targetEl) => {
@@ -1718,7 +1725,7 @@ const initDrawer = (targetEl) => {
         onShow: () => {
         },
         onHide: () => {
-            fotoSize.value = 0  
+            fotoSize.value = 0
             fotoKTPSize.value = 0
         },
     })
@@ -1733,7 +1740,7 @@ const initModal = (targetEl) => {
         onShow: () => {
         },
         onHide: () => {
-            fotoSize.value = 0  
+            fotoSize.value = 0
             fotoKTPSize.value = 0
         },
     })
@@ -1746,7 +1753,7 @@ const createModal = () => {
     modal.show()
 }
 
-const deleteModal = (field) =>{
+const deleteModal = (field) => {
     selectedData.value = Object.assign({}, field)
     field.atlet_id ?
         selectedData.value.atlet_id = field.atlet_id : selectedData.value.atlet_id = field.id
@@ -1951,7 +1958,7 @@ const deleteData = (id) => {
     })
 }
 
-function submitData(){
+function submitData() {
     router.post('/athlete', form,
         {
             onSuccess: () => {
@@ -1978,7 +1985,7 @@ function checkAll(checkbox) {
     const data = filteredData.value
     const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-table-search-"]')
 
-    if(checkedAll.value){
+    if (checkedAll.value) {
         checkboxes.forEach((checkbox) => {
             checkbox.checked = false
         })
@@ -1994,7 +2001,7 @@ function checkAll(checkbox) {
 
 }
 
-function handleCheckboxClick(event, id){
+function handleCheckboxClick(event, id) {
     const checkbox = event.target
     if (checkbox.checked) {
         idCheckedArray.value.push(id)
@@ -2006,7 +2013,7 @@ function handleCheckboxClick(event, id){
     }
 }
 
-function deleteSelectedData(){
+function deleteSelectedData() {
     router.delete('/athlete', {
         data: {
             ids: idCheckedArray.value
@@ -2023,7 +2030,7 @@ function deleteSelectedData(){
     })
 }
 
-function deleteAllData(){
+function deleteAllData() {
     router.delete('/trunc/athlete', {
         onSuccess: () => {
             closeModal()
@@ -2072,7 +2079,7 @@ const resetFilter = () => {
 
 let statusEdited = useForm({
     is_aktif: '',
-    page_location:''
+    page_location: ''
 })
 
 const statusUpdate = (item) => {
@@ -2107,7 +2114,7 @@ const statusUpdate = (item) => {
         router.post(`/athlete/status-update/${item.id}`,
             {
                 _method: 'PUT',
-                data:statusEdited
+                data: statusEdited
             },
             {
                 onSuccess: () => {
@@ -2123,7 +2130,7 @@ const statusUpdate = (item) => {
 </script>
 
 <style scoped>
-.overlayed{
+.overlayed {
     @apply absolute top-0 right-0 left-0 bottom-0 w-full block;
 }
 
@@ -2132,52 +2139,55 @@ const statusUpdate = (item) => {
 }
 
 .disabled-link {
-    pointer-events: none; /* Mencegah tautan diklik */
-    color: #ccc; /* Ganti warna untuk menunjukkan non-interactivity */
-    cursor: not-allowed; /* Ganti kursor saat hover */
+    pointer-events: none;
+    /* Mencegah tautan diklik */
+    color: #ccc;
+    /* Ganti warna untuk menunjukkan non-interactivity */
+    cursor: not-allowed;
+    /* Ganti kursor saat hover */
 }
 
 .tooltip {
-            position: relative;
-            display: inline-block;
-        }
+    position: relative;
+    display: inline-block;
+}
 
-        /* Teks tooltip */
-        .tooltip .tooltiptext {
-            visibility: hidden;
-            width: 120px;
-            background-color: #555;
-            color: #fff;
-            text-align: center;
-            padding: 5px 0;
-            border-radius: 6px;
-            /* Posisikan teks tooltip - lihat contoh di bawah! */
-            position: absolute;
-            z-index: 1;
-            bottom: 125%;
-            left: 50%;
-            margin-left: -60px; /* Untuk mengatur posisi di tengah */
-            /* Animasi muncul (fade in) tooltip */
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
+/* Teks tooltip */
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 120px;
+    background-color: #555;
+    color: #fff;
+    text-align: center;
+    padding: 5px 0;
+    border-radius: 6px;
+    /* Posisikan teks tooltip - lihat contoh di bawah! */
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -60px;
+    /* Untuk mengatur posisi di tengah */
+    /* Animasi muncul (fade in) tooltip */
+    opacity: 0;
+    transition: opacity 0.3s;
+}
 
-        /* Panah tooltip */
-        .tooltip .tooltiptext::after {
-            content: "";
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            margin-left: -5px;
-            border-width: 5px;
-            border-style: solid;
-            border-color: #555 transparent transparent transparent;
-        }
+/* Panah tooltip */
+.tooltip .tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #555 transparent transparent transparent;
+}
 
-        /* Tampilkan teks tooltip saat mengarahkan mouse ke container tooltip */
-        .tooltip:hover .tooltiptext {
-            visibility: visible;
-            opacity: 1;
-        }
-
+/* Tampilkan teks tooltip saat mengarahkan mouse ke container tooltip */
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
 </style>

@@ -52,7 +52,8 @@ class AtletController extends Controller
                 'nama' => 'required',
                 'nik' => 'required | unique:profil,nik',
                 'cabor_id' => 'required',
-                'alamat_domisili' => 'required'
+                'alamat_domisili' => 'required',
+                'status_keatletan' => 'required'
             ]);
         } else if ($request->fotoFile !== null && $request->foto_ktpFile === null) {
             $validator = Validator::make($request->all(), [
@@ -60,6 +61,7 @@ class AtletController extends Controller
                 'nik' => 'required | unique:profil,nik',
                 'cabor_id' => 'required',
                 'alamat_domisili' => 'required',
+                'status_keatletan' => 'required',
                 'foto' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
             ]);
         } else if ($request->fotoFile === null && $request->foto_ktpFile !== null) {
@@ -68,6 +70,7 @@ class AtletController extends Controller
                 'nik' => 'required | unique:profil,nik',
                 'cabor_id' => 'required',
                 'alamat_domisili' => 'required',
+                'status_keatletan' => 'required',
                 'foto_ktp' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
             ]);
         } else {
@@ -76,6 +79,7 @@ class AtletController extends Controller
                 'nik' => 'required | unique:profil,nik',
                 'cabor_id' => 'required',
                 'alamat_domisili' => 'required',
+                'status_keatletan' => 'required',
                 'foto' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024'],
                 'foto_ktp' => ['mimes:jpg,jpeg,png,svg,gif', 'max:1024']
             ]);
