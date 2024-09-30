@@ -563,6 +563,8 @@ class AtletController extends Controller
     public function destroy($id)
     {
         $image = Atlet::find($id);
+        $image_path = '';
+        $image_path_ktp = '';
         if ($image->profil->foto !== null) {
             $image_path = public_path() . $image->profil->foto;
         }
