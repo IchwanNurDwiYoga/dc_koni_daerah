@@ -359,7 +359,20 @@
                                 }">
                             <div class="w-max flex items-center px-3 gap-4">
                                 <IconRun class="h-7 w-7" />
-                                <span class="group-hover:block hidden lg:block">Atlet</span>
+                                <span class="group-hover:block hidden lg:block">Atlet KONI</span>
+                            </div>
+                            </Link>
+                        </li>
+                        <li v-if="$page.props.user.permissions.includes('athlete.nonKoni') || $page.props.auth.user.email === 'admin@koniriau.org'"
+                            class="w-max space-y-4 group-hover:w-full lg:w-full">
+                            <Link href="/athlete-non-koni" method="GET" class="block py-3 w-[52px]  group-hover:w-full lg:w-full"
+                                :class="{
+                                    'selected': route().current('athlete.nonKoni'),
+                                    'hover:text-sky-600': !route().current('athlete.nonKoni')
+                                }">
+                            <div class="w-max flex items-center px-3 gap-4">
+                                <IconRun class="h-7 w-7" />
+                                <span class="group-hover:block hidden lg:block">Atlet NON-KONI</span>
                             </div>
                             </Link>
                         </li>
@@ -367,7 +380,7 @@
                             class="w-max space-y-4 group-hover:w-full lg:w-full">
                             <Link href="/monev-fisik" method="GET"
                                 class="block py-3 w-[52px]  group-hover:w-full lg:w-full" :class="{
-                                    'selected': route().current('athlete'),
+                                    'selected': route().current('monevFisikAtlet'),
                                     'hover:text-sky-600': !route().current('monevFisikAtlet')
                                 }">
                             <div class="w-max flex items-center px-3 gap-4">

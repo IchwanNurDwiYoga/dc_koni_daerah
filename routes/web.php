@@ -74,6 +74,7 @@ Route::middleware(['auth', 'authorize.route'])->group(function () {
     Route::delete('/trunc/admin', [PengurusKoniController::class, 'destroyAll'])->name('admin.destroyAll');
 
     Route::get('/athlete', [AtletController::class, 'show'])->name('athlete');
+    Route::get('/athlete-non-koni', [AtletController::class, 'showAtletNonKoni'])->name('athlete.nonKoni');
     Route::post('/athlete', [AtletController::class, 'store'])->name('athlete.store');
     Route::put('/athlete/{id}', [AtletController::class, 'update'])->name('athlete.update');
     Route::delete('/athlete/{id}', [AtletController::class, 'destroy'])->name('athlete.destroy');

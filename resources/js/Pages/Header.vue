@@ -77,8 +77,13 @@
                                                         {{ athlete.profil.nik }}
                                                         </p>
                                                     </div>
-                                                    <div class="inline-flex items-center text-base font-semibold text-gray-900 dark:text-white">
+                                                    <div class="flex flex-col">
+                                                        <p class="text-sm font-medium text-gray-900 truncate dark:text-white">
                                                         {{ athlete.cabor.nama }}
+                                                        </p>
+                                                        <p class="text-sm text-gray-500 truncate dark:text-gray-400">
+                                                        Atlet {{ athlete.status_keatletan }}
+                                                        </p>
                                                     </div>
                                                 </div>
                                             </Link>

@@ -240,6 +240,7 @@ class PrestasiController extends Controller
     {
         $atlet = Atlet::getByRoleCabor()
         ->where('cabor_id', $caborId)
+        ->where('status_keatletan', 'KONI')
         ->with('profil')
         ->get();
 

@@ -1,5 +1,4 @@
 <template>
-
     <Head :title="title" />
     <Layout :title="title">
         <div class="container">
@@ -9,7 +8,7 @@
                         class="flex flex-col md:flex-row md:items-center md:justify-between space-y-3 md:space-y-0 md:space-x-4 p-4">
                         <div class="flex-1 flex items-center space-x-2">
                             <h5>
-                                <span class="text-gray-500">Semua atlet: </span>
+                                <span class="text-gray-500">Semua atlet KONI: </span>
                                 <span class="dark:text-white">{{data.length}}</span>
                             </h5>
                         </div>
@@ -38,7 +37,7 @@
                                 <IconPlus class="w-4 h-4 mr-1.5" />
                                 Tambah atlet
                             </button>
-                            <download-excel :data="data" :fields="excelFields" type="xlsx" name="Data Atlet.xlsx"
+                            <download-excel :data="filteredData" :fields="excelFields" type="xlsx" name="Data Atlet.xlsx"
                                 class="flex items-center justify-center text-white bg-green-700 pointer-type hover:bg-green-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800">
                                 Export Excel
                             </download-excel>
@@ -157,13 +156,13 @@
                                             </a>
                                         </li>
                                     </ul>
-                                    <div class="py-1">
+                                    <!-- <div class="py-1">
                                         <a href="#"
                                             class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
                                             @click="deleteAllModal">
                                             Delete all
                                         </a>
-                                    </div>
+                                    </div> -->
                                 </div>
                             </div>
                         </div>
@@ -313,6 +312,19 @@
                                     <input type="text" name="nama" id="nama"
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                         placeholder="Masukkan nama atlet" v-model="form.nama" required="" />
+                                </div>
+                                <div>
+                                    <label for="statusKeatletan"
+                                        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                        Pilih Status Keatletan
+                                    </label>
+                                    <select v-model="form.statusKeatletan" id="statusKeatletan"
+                                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                                        <option value="" disabled>Pilih status Keatletan</option>
+                                        <option v-for="item in statusKeatletan" :key="item.id" :value="item.id">
+                                            {{item.nama}}
+                                        </option>
+                                    </select>
                                 </div>
                                 <div>
                                     <label for="cabor"
@@ -954,6 +966,18 @@
                     </div>
                     <div class="space-y-4 sm:space-y-6">
                         <div>
+                            <label for="statusKeatletan" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
+                                <b>Status Keatletan</b>
+                            </label>
+                            <select v-model="selectedData.status_keatletan" id="statusKeatletan"
+                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+                                <option value="" disabled>Pilih status keatletan</option>
+                                <option v-for="item in statusKeatletan" :key="item.id" :value="item.id">
+                                    {{item.nama}}
+                                </option>
+                            </select>
+                        </div>
+                        <div>
                             <label for="cabor" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
                                 <b>Cabang Olahraga</b>
                             </label>
@@ -1492,6 +1516,10 @@ const status = ref([
     { id: 'Belum Menikah', nama: 'Belum Menikah' },
     { id: 'Menikah', nama: 'Menikah' },
 ])
+const statusKeatletan = ref([
+    { id: 'KONI', nama: 'KONI' },
+    { id: 'NON-KONI', nama: 'NON-KONI' },
+])
 const agama = ref([
     { id: 'Islam', nama: 'Islam' },
     { id: 'Kristen', nama: 'Kristen' },
@@ -1526,6 +1554,7 @@ const kota = ref([])
 const kotaLatihan = ref([])
 
 const excelFields = ref({
+    "Cabang Olahraga": "cabor.nama",
     "Nama Atlet": "profil.nama",
     "NIK": "profil.nik",
     "Nomor Kartu Keluarga": "profil.no_kk",
@@ -1551,7 +1580,6 @@ const excelFields = ref({
     "Provinsi": "profil.provinsi",
     "Kondisi Kesehatan": "kondisi_kesehatan",
     "Pendidikan Terakhir": "profil.pendidikan_terakhir",
-    "Cabang Olahraga": "cabor.nama",
     "Pelatih": {
         callback: (row) => {
             if(row.pelatih)
@@ -1677,7 +1705,8 @@ const form = reactive({
     nomor_bpjs_naker: '',
     alamat_domisili: '',
     provinsi_latihan:'',
-    kabupaten_latihan:'',
+    kabupaten_latihan: '',
+   statusKeatletan: '', 
 })
 
 const initDrawer = (targetEl) => {
@@ -1774,6 +1803,7 @@ const updateDrawer = (field) => {
     selectedData.value.kondisi_kesehatan = field.kondisi_kesehatan
     selectedData.value.provinsi_latihan = field.provinsi_latihan
     selectedData.value.kabupaten_latihan = field.kabupaten_latihan
+    selectedData.value.status_keatletan = field.status_keatletan
 
     console.log(selectedData.value);
 
@@ -1887,6 +1917,7 @@ const editData = () => {
         alamat_domisili: selectedData.value.alamat_domisili,
         provinsi_latihan: selectedData.value.provinsi_latihan,
         kabupaten_latihan: selectedData.value.kabupaten_latihan,
+        status_keatletan: selectedData.value.status_keatletan
     }
 
 

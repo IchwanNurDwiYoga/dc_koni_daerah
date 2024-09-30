@@ -19,6 +19,7 @@ class Atlet extends Model
 
     protected $fillable = [
         'profil_id',
+        'status_keatletan',
         'provinsi_latihan',
         'kabupaten_latihan',
         'cabor_id',

@@ -149,6 +149,7 @@ class AtletController extends Controller
 
         Atlet::create([
             'profil_id' => $profil->id,
+            'status_keatletan'=>$request->statusKeatletan,
             'provinsi_latihan' => $request->provinsi_latihan,
             'kabupaten_latihan' => $request->kabupaten_latihan,
             'kondisi_kesehatan' => $request->kondisi_kesehatan,
@@ -166,6 +167,7 @@ class AtletController extends Controller
     {
         $atlet = Atlet::getByRoleCabor()
             ->orderBy('created_at', 'DESC')
+            ->where('status_keatletan', 'KONI')
             ->with('cabor')
             ->with('pelatih', 'pelatih.profil')
             ->with('profil')
@@ -180,6 +182,31 @@ class AtletController extends Controller
             ->get();
 
         return Inertia::render('Athlete', [
+            'data' => $atlet,
+            'cabor' => $cabor,
+            'pelatih' => $pelatih,
+        ]);
+    }
+    
+    public function showAtletNonKoni(Request $request, Atlet $atlet)
+    {
+        $atlet = Atlet::getByRoleCabor()
+            ->orderBy('created_at', 'DESC')
+            ->where('status_keatletan', 'NON-KONI')
+            ->with('cabor')
+            ->with('pelatih', 'pelatih.profil')
+            ->with('profil')
+            ->get();
+
+        $cabor = Cabor::getByRoleCabor()
+            ->orderBy('nama')
+            ->get();
+
+        $pelatih = Pelatih::getByRoleCabor()
+            ->with('profil')
+            ->get();
+
+        return Inertia::render('AthleteNonKoni', [
             'data' => $atlet,
             'cabor' => $cabor,
             'pelatih' => $pelatih,
@@ -514,6 +541,7 @@ class AtletController extends Controller
             'kondisi_kesehatan' => $request->data['kondisi_kesehatan'],
             'cabor_id' => $request->data['cabor_id'],
             'pelatih_id' => $request->data['pelatih_id'],
+            'status_keatletan' => $request->data['status_keatletan']
         ]);
 
 
