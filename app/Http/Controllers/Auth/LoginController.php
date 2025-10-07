@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
+use App\Models\Tenant;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\RedirectResponse;
 
 class LoginController extends Controller
 {
@@ -19,7 +20,8 @@ class LoginController extends Controller
         $data = [
             'appName' => strtoupper(config('app.name'))
         ];
-        return Inertia::render('Login', $data);
+        $tenant = Tenant::first();
+        return Inertia::render('Login', ['appName'=>$data, 'tenant'=>$tenant]);
     }
 
     /**

@@ -6,7 +6,10 @@
                     <div>
                         <img class="mx-auto h-10 w-auto" src="/images/koniriau.ico" alt="logo">
                     </div>
-                    <div class="text-2xl text-indigo-800 tracking-wide ml-2 font-semibold">{{appName}}</div>
+                    <div class="text-2xl text-indigo-800 tracking-wide ml-2 font-semibold">
+                        <div class="">{{ appName.appName }}</div>
+                        <div class="">{{ tenant.name }}</div>
+                    </div>
                 </div>
             </div>
             <div class="mt-10 px-12 sm:px-24 md:px-48 lg:px-12 lg:mt-16 xl:px-24 xl:max-w-2xl">
@@ -78,7 +81,8 @@ let form = useForm({
 const props = defineProps({
     appName: {
         type: String
-    }
+    },
+    tenant: String
 })
 
 let submit = () => {

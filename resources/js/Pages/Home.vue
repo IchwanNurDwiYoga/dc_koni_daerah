@@ -65,24 +65,6 @@
                 <div class="m-4 flex">
                     <div
                         class="flex h-11.5 w-11.5 items-center justify-center rounded-full bg-meta-2 dark:bg-meta-4">
-                        <img src="/assets/img/dashboard/mall.png" alt="football" class="w-22 h-16"/>
-                    </div>
-
-                    <div class="ml-8">
-                        <h1 class="font-bold text-3xl text-black">
-                            {{venue.length}}
-                        </h1>
-                        <Link href="/venue" class="text-sm font-medium">Venue</Link>
-                    </div>
-                </div>
-            </div>
-            <!-- Card Item End -->
-
-            <!-- Card Item Start -->
-            <div class="rounded-lg shadow bg-white py-6 px-7.5 shadow-default">
-                <div class="m-4 flex">
-                    <div
-                        class="flex h-11.5 w-11.5 items-center justify-center rounded-full bg-meta-2 dark:bg-meta-4">
                         <img src="/assets/img/dashboard/referee.png" alt="football" class="w-22 h-16"/>
                     </div>
 
@@ -108,24 +90,7 @@
                         <h1 class="font-bold text-3xl text-black">
                             {{administrator.length}}
                         </h1>
-                        <Link href="/admin" class="text-sm font-medium">Pengurus KONI Riau</Link>
-                    </div>
-                </div>
-            </div>
-            <!-- Card Item End -->
-            <!-- Card Item Start -->
-            <div class="rounded-lg shadow bg-white py-6 px-7.5 shadow-default">
-                <div class="m-4 flex">
-                    <div
-                        class="flex h-11.5 w-11.5 items-center justify-center rounded-full bg-meta-2 dark:bg-meta-4">
-                        <img src="/assets/img/dashboard/people.png" alt="football" class="w-22 h-16"/>
-                    </div>
-
-                    <div class="ml-8">
-                        <h1 class="font-bold text-3xl text-black">
-                            {{administratorRegency.length}}
-                        </h1>
-                        <Link href="/admin" class="text-sm font-medium">Pengurus KONI Kabupaten/Kota</Link>
+                        <Link href="/admin" class="text-sm font-medium">Pengurus</Link>
                     </div>
                 </div>
             </div>
@@ -422,7 +387,7 @@
             <div class="flex justify-center items-center mt-6" v-if="chartKosong">Tidak ada data perolehan</div>
         </div>
     </div>
-    
+
     <div class="grid grid-cols-12 gap-4 md:mt-6 md:gap-6 2xl:mt-7.5 2xl:gap-7.5">
         <div class="mt-4 col-span-12 xl:col-span-7 text-center">
             <div class="rounded-lg shadow bg-white px-5 pt-6 pb-2.5 sm:px-7.5 xl:pb-1">
@@ -853,7 +818,7 @@ const getTopFiveAthlete = (event_id) =>{
 const topTenAthleteAllEvents = ref([]);
 
 const getTopTenAthlete = () => {
-  
+
 }
 
 const selectedEvent = ref({
@@ -1315,7 +1280,7 @@ const renderCharts = (data) =>{
         labels: {
           show: true,
               style: {
-            
+
             fontFamily: "Inter, sans-serif",
             cssClass: 'text-lg font-bold',
         fontSize: '18px',
@@ -1349,31 +1314,31 @@ const renderCharts = (data) =>{
           name: "Emas",
           color: "#e3a00a",
           data: [
-          props.topTenAllEvents[0].medalCounts.emas >= 1 ? props.topTenAllEvents[0].medalCounts.emas : '0',
-          props.topTenAllEvents[1].medalCounts.emas >= 1 ? props.topTenAllEvents[1].medalCounts.emas : '0',
-          props.topTenAllEvents[2].medalCounts.emas >= 1 ? props.topTenAllEvents[2].medalCounts.emas : '0',
-          props.topTenAllEvents[3].medalCounts.emas >= 1 ? props.topTenAllEvents[3].medalCounts.emas : '0',
-          props.topTenAllEvents[4].medalCounts.emas >= 1 ? props.topTenAllEvents[4].medalCounts.emas : '0',
-          props.topTenAllEvents[5].medalCounts.emas >= 1 ? props.topTenAllEvents[5].medalCounts.emas : '0',
-          props.topTenAllEvents[6].medalCounts.emas >= 1 ? props.topTenAllEvents[6].medalCounts.emas : '0',
-          props.topTenAllEvents[7].medalCounts.emas >= 1 ? props.topTenAllEvents[7].medalCounts.emas : '0',
-          props.topTenAllEvents[8].medalCounts.emas >= 1 ? props.topTenAllEvents[8].medalCounts.emas : '0',
-          props.topTenAllEvents[9].medalCounts.emas >= 1 ? props.topTenAllEvents[9].medalCounts.emas : '0',
+          props.topTenAllEvents[0]?.medalCounts?.emas >= 1 ? props.topTenAllEvents[0]?.medalCounts?.emas : '0',
+          props.topTenAllEvents[1]?.medalCounts?.emas >= 1 ? props.topTenAllEvents[1]?.medalCounts?.emas : '0',
+          props.topTenAllEvents[2]?.medalCounts?.emas >= 1 ? props.topTenAllEvents[2]?.medalCounts?.emas : '0',
+          props.topTenAllEvents[3]?.medalCounts?.emas >= 1 ? props.topTenAllEvents[3]?.medalCounts?.emas : '0',
+          props.topTenAllEvents[4]?.medalCounts?.emas >= 1 ? props.topTenAllEvents[4]?.medalCounts?.emas : '0',
+          props.topTenAllEvents[5]?.medalCounts?.emas >= 1 ? props.topTenAllEvents[5]?.medalCounts?.emas : '0',
+          props.topTenAllEvents[6]?.medalCounts?.emas >= 1 ? props.topTenAllEvents[6]?.medalCounts?.emas : '0',
+          props.topTenAllEvents[7]?.medalCounts?.emas >= 1 ? props.topTenAllEvents[7]?.medalCounts?.emas : '0',
+          props.topTenAllEvents[8]?.medalCounts?.emas >= 1 ? props.topTenAllEvents[8]?.medalCounts?.emas : '0',
+          props.topTenAllEvents[9]?.medalCounts?.emas >= 1 ? props.topTenAllEvents[9]?.medalCounts?.emas : '0',
           ],
         },
         {
           name: "Perak",
           data: [
-          props.topTenAllEvents[0].medalCounts.perak >= 1 ? props.topTenAllEvents[0].medalCounts.perak : '0',
-          props.topTenAllEvents[1].medalCounts.perak >= 1 ? props.topTenAllEvents[1].medalCounts.perak : '0',
-          props.topTenAllEvents[2].medalCounts.perak >= 1 ? props.topTenAllEvents[2].medalCounts.perak : '0',
-          props.topTenAllEvents[3].medalCounts.perak >= 1 ? props.topTenAllEvents[3].medalCounts.perak : '0',
-          props.topTenAllEvents[4].medalCounts.perak >= 1 ? props.topTenAllEvents[4].medalCounts.perak : '0',
-          props.topTenAllEvents[5].medalCounts.perak >= 1 ? props.topTenAllEvents[5].medalCounts.perak : '0',
-          props.topTenAllEvents[6].medalCounts.perak >= 1 ? props.topTenAllEvents[6].medalCounts.perak : '0',
-          props.topTenAllEvents[7].medalCounts.perak >= 1 ? props.topTenAllEvents[7].medalCounts.perak : '0',
-          props.topTenAllEvents[8].medalCounts.perak >= 1 ? props.topTenAllEvents[8].medalCounts.perak : '0',
-          props.topTenAllEvents[9].medalCounts.perak >= 1 ? props.topTenAllEvents[9].medalCounts.perak : '0',
+          props.topTenAllEvents[0]?.medalCounts?.perak >= 1 ? props.topTenAllEvents[0]?.medalCounts?.perak : '0',
+          props.topTenAllEvents[1]?.medalCounts?.perak >= 1 ? props.topTenAllEvents[1]?.medalCounts?.perak : '0',
+          props.topTenAllEvents[2]?.medalCounts?.perak >= 1 ? props.topTenAllEvents[2]?.medalCounts?.perak : '0',
+          props.topTenAllEvents[3]?.medalCounts?.perak >= 1 ? props.topTenAllEvents[3]?.medalCounts?.perak : '0',
+          props.topTenAllEvents[4]?.medalCounts?.perak >= 1 ? props.topTenAllEvents[4]?.medalCounts?.perak : '0',
+          props.topTenAllEvents[5]?.medalCounts?.perak >= 1 ? props.topTenAllEvents[5]?.medalCounts?.perak : '0',
+          props.topTenAllEvents[6]?.medalCounts?.perak >= 1 ? props.topTenAllEvents[6]?.medalCounts?.perak : '0',
+          props.topTenAllEvents[7]?.medalCounts?.perak >= 1 ? props.topTenAllEvents[7]?.medalCounts?.perak : '0',
+          props.topTenAllEvents[8]?.medalCounts?.perak >= 1 ? props.topTenAllEvents[8]?.medalCounts?.perak : '0',
+          props.topTenAllEvents[9]?.medalCounts?.perak >= 1 ? props.topTenAllEvents[9]?.medalCounts?.perak : '0',
 
           ],
           color: "#CCCCCC",
@@ -1381,16 +1346,16 @@ const renderCharts = (data) =>{
         {
           name: "Perunggu",
           data: [
-          props.topTenAllEvents[0].medalCounts.perunggu >= 1 ? props.topTenAllEvents[0].medalCounts.perunggu : '0',
-          props.topTenAllEvents[1].medalCounts.perunggu >= 1 ? props.topTenAllEvents[1].medalCounts.perunggu : '0',
-          props.topTenAllEvents[2].medalCounts.perunggu >= 1 ? props.topTenAllEvents[2].medalCounts.perunggu : '0',
-          props.topTenAllEvents[3].medalCounts.perunggu >= 1 ? props.topTenAllEvents[3].medalCounts.perunggu : '0',
-          props.topTenAllEvents[4].medalCounts.perunggu >= 1 ? props.topTenAllEvents[4].medalCounts.perunggu : '0',
-          props.topTenAllEvents[5].medalCounts.perunggu >= 1 ? props.topTenAllEvents[5].medalCounts.perunggu : '0',
-          props.topTenAllEvents[6].medalCounts.perunggu >= 1 ? props.topTenAllEvents[6].medalCounts.perunggu : '0',
-          props.topTenAllEvents[7].medalCounts.perunggu >= 1 ? props.topTenAllEvents[7].medalCounts.perunggu : '0',
-          props.topTenAllEvents[8].medalCounts.perunggu >= 1 ? props.topTenAllEvents[8].medalCounts.perunggu : '0',
-          props.topTenAllEvents[9].medalCounts.perunggu >= 1 ? props.topTenAllEvents[9].medalCounts.perunggu : '0',
+          props.topTenAllEvents[0]?.medalCounts?.perunggu >= 1 ? props.topTenAllEvents[0]?.medalCounts?.perunggu : '0',
+          props.topTenAllEvents[1]?.medalCounts?.perunggu >= 1 ? props.topTenAllEvents[1]?.medalCounts?.perunggu : '0',
+          props.topTenAllEvents[2]?.medalCounts?.perunggu >= 1 ? props.topTenAllEvents[2]?.medalCounts?.perunggu : '0',
+          props.topTenAllEvents[3]?.medalCounts?.perunggu >= 1 ? props.topTenAllEvents[3]?.medalCounts?.perunggu : '0',
+          props.topTenAllEvents[4]?.medalCounts?.perunggu >= 1 ? props.topTenAllEvents[4]?.medalCounts?.perunggu : '0',
+          props.topTenAllEvents[5]?.medalCounts?.perunggu >= 1 ? props.topTenAllEvents[5]?.medalCounts?.perunggu : '0',
+          props.topTenAllEvents[6]?.medalCounts?.perunggu >= 1 ? props.topTenAllEvents[6]?.medalCounts?.perunggu : '0',
+          props.topTenAllEvents[7]?.medalCounts?.perunggu >= 1 ? props.topTenAllEvents[7]?.medalCounts?.perunggu : '0',
+          props.topTenAllEvents[8]?.medalCounts?.perunggu >= 1 ? props.topTenAllEvents[8]?.medalCounts?.perunggu : '0',
+          props.topTenAllEvents[9]?.medalCounts?.perunggu >= 1 ? props.topTenAllEvents[9]?.medalCounts?.perunggu : '0',
           ],
           color: "#b43a0f",
         },
@@ -1462,7 +1427,7 @@ const renderCharts = (data) =>{
         labels: {
           show: true,
               style: {
-            
+
             fontFamily: "Inter, sans-serif",
             cssClass: 'text-lg font-bold',
         fontSize: '18px',
@@ -1816,10 +1781,10 @@ const filteredData = computed(() => {
     data = props.totalMedaliJenisEvent
   }
   return data.slice(start, end);
-  
+
 });
 
-const filteredTopFive = computed(() => { 
+const filteredTopFive = computed(() => {
   const start = (currentPageTopFive.value - 1) * perPageTopFive.value
   const end = start + perPageTopFive.value
   let data = [];
@@ -1843,5 +1808,5 @@ const totalPagesTopFive = computed(() => {
     }
 })
 
- 
+
 </script>

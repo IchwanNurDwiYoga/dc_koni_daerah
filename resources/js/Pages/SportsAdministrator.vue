@@ -9,7 +9,7 @@
                         >
                         <div class="flex-1 flex items-center space-x-2">
                             <h5>
-                                <span class="text-gray-500">Semua pengurus provinsi: </span>
+                                <span class="text-gray-500">Semua Data: </span>
                                 <span class="dark:text-white">{{data.length}}</span>
                             </h5>
                         </div>
@@ -29,7 +29,7 @@
                                     <input
                                         type="text"
                                         id="simple-search"
-                                        placeholder="Cari pengurus provinsi"
+                                        placeholder="Cari Data"
                                         v-model="search"
                                         required=""
                                         class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full pl-10 p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
@@ -48,15 +48,15 @@
                                 class="flex items-center justify-center text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800"
                                 >
                                 <IconPlus class="w-4 h-4 mr-1.5" />
-                                Tambah pengurus provinsi
+                                Tambah Data
                             </button>
                             <download-excel
+                                :disabled="filteredData.length == 0"
                                 :data="data"
                                 :fields="excelFields"
                                 type="xlsx"
-                                name="Data Pengurus Provinsi.xlsx"
-                                class="flex items-center justify-center text-white bg-green-700 pointer-type hover:bg-green-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800"
-                                >
+                                name="Data Pengurus Cabor.xlsx"
+                                :class="filteredData.length == 0 ? 'flex items-center justify-center text-white bg-green-600 hover:bg-green-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800 cursor-not-allowed':'flex items-center justify-center text-white bg-green-700 pointer-type hover:bg-green-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-primary-600 dark:hover:bg-primary-700 focus:outline-none dark:focus:ring-primary-800'">
                                 Export Excel
                             </download-excel>
                             <button
@@ -265,7 +265,7 @@
                                             <label for="checkbox-all" class="sr-only">checkbox</label>
                                         </div>
                                     </th>
-                                    <th scope="col" class="p-4">Nama Pengurus Provinsi</th>
+                                    <th scope="col" class="p-4">Nama Pengurus</th>
                                     <th scope="col" class="p-4">Cabang Olahraga</th>
                                     <th scope="col" class="p-4">Masa Bakti</th>
                                     <th scope="col" class="p-4">Aksi</th>
@@ -407,7 +407,7 @@
                     <!-- Modal header -->
                     <div class="flex justify-between items-center pb-4 mb-4 rounded-t border-b sm:mb-5 dark:border-gray-600">
                         <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                            Tambah Pengurus Provinsi
+                            Tambah Data
                         </h3>
                         <button
                             @click="closeModal"
@@ -425,14 +425,14 @@
                                 <label
                                     for="nama"
                                     class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                    >Nama Pengurus Provinsi</label
+                                    >Nama Data</label
                                 >
                                 <input
                                     type="text"
                                     name="nama"
                                     id="nama"
                                     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
-                                    placeholder="Masukkan nama pengurus provinsi"
+                                    placeholder="Masukkan nama Data"
                                     v-model="form.nama"
                                     required=""
                                     />
@@ -658,7 +658,7 @@
                                 id="nama"
                                 class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
                                 v-model="selectedData.nama"
-                                placeholder="Masukkan nama pengurus provinsi"
+                                placeholder="Masukkan nama Data"
                                 required=""
                                 />
                         </div>
@@ -1162,7 +1162,7 @@ onMounted(() => {
 })
 
 const title = computed(() => {
-    return 'Pengurus Provinsi Cabang Olahraga'
+    return 'Pengurus Cabang Olahraga'
 })
 
 const selectedData = ref({})
@@ -1426,7 +1426,7 @@ const upFotoKtp = (event) => {
     form.foto_ktp = event.value
     form.foto_ktpFile = event.value[0]
     fotoKTPSize.value = event.value[0].size
-    
+
 }
 
 const editFoto = (event) => {

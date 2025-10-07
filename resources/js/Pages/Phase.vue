@@ -304,16 +304,6 @@
                                                 Edit
                                             </button>
                                             <button
-                                                @click="previewDrawer(field)"
-                                                id="btn-drawer-preview"
-                                                type="button"
-                                                aria-controls="drawer-read-product-advanced"
-                                                class="py-2 px-3 flex items-center text-sm font-medium text-center text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
-                                                >
-                                                <IconEyeFilled class="w-4 h-4 mr-2 -ml-0.5" />
-                                                Preview
-                                            </button>
-                                            <button
 
                                                 v-if="$page.props.user.permissions.includes('phase.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
                                                 @click="deleteModal(field)"
@@ -488,52 +478,6 @@
                     </button>
                 </div>
             </form>
-            <!-- Preview Drawer -->
-            <div
-                id="drawer-read-product-advanced"
-                class="overflow-y-auto fixed top-0 left-0 z-40 p-4 w-full max-w-lg h-screen bg-white transition-transform -translate-x-full dark:bg-gray-800"
-                tabindex="-1"
-                aria-labelledby="drawer-label"
-                aria-hidden="true"
-                >
-                <div class="mb-8">
-                    <h4
-                        id="read-drawer-label"
-                        class="mb-1.5 leading-none text-xl font-semibold text-gray-900 dark:text-white"
-                        >
-                        {{selectedData.fase}}
-                    </h4>
-                </div>
-                <button
-                    @click="closeDrawer()"
-                    type="button"
-                    aria-controls="drawer-read-product-advanced"
-                    class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 absolute top-2.5 right-2.5 inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white"
-                    >
-                    <IconX class="w-5 h-5" />
-                    <span class="sr-only">Close menu</span>
-                </button>
-                <div class="flex bottom-0 left-0 justify-center pb-4 space-x-4 w-full">
-                    <button
-                        v-if="$page.props.user.permissions.includes('phase.update') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                        type="button"
-                        class="text-white w-full inline-flex items-center justify-center bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
-                        @click="previewToUpdateDrawer(selectedData)"
-                        >
-                        <IconEdit class="w-4 h-4 mr-2 -ml-1" />
-                        Edit
-                    </button>
-                    <button
-                        v-if="$page.props.user.permissions.includes('phase.destroy') || $page.props.auth.user.email === 'admin@koniriau.org'"
-                        type="button"
-                        class="inline-flex w-full items-center text-white justify-center bg-red-600 hover:bg-red-700 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-red-500 dark:hover:bg-red-600 dark:focus:ring-red-900"
-                        @click="deleteModal(selectedData)"
-                        >
-                        <IconTrash class="w-4 h-4 mr-2 -ml-1" />
-                        Delete
-                    </button>
-                </div>
-            </div>
             <!-- Delete All Modal -->
             <div
                 id="delete-all-modal"
@@ -670,18 +614,13 @@ import {
     IconInfoCircle,
     IconSearch,
     IconPlus,
-    IconFilterFilled,
     IconChevronDown,
     IconEdit,
-    IconEyeFilled,
     IconTrash,
     IconX,
-    IconMapPinFilled,
 } from '@tabler/icons-vue';
-import PhotoUploader from './PhotoUploader.vue';
 import Pagination from './Pagination.vue';
 import axios from 'axios';
-import {IconUserPlus} from '@tabler/icons-vue';
 
 const props = defineProps({
     data: {
@@ -720,141 +659,7 @@ let editedData = useForm({
     tanggal_selesai: '',
     foto: '',
 })
-const eventType = ref(['Kabupaten/kota', 'Provinsi', 'Nasional', 'Internasional'])
 let eventArray = ref([])
-
-const filterByEventType = (eventType) => {
-    if(!eventArray.value.includes(eventType)){
-        eventArray.value.push(eventType)
-    }else{
-        const index = eventArray.value.indexOf(eventType)
-        if (index > -1) {
-            eventArray.value.splice(index, 1)
-        }
-    }
-}
-
-const eventSelected = ref('')
-const caborSelected = ref('')
-const nomorPertandingan = ref([])
-const eventNama = ref('')
-const caborNama = ref('')
-const nomorPertandinganNama = ref('')
-const faseNama = ref('')
-const atlet = ref([])
-const selectedAtlet = ref([])
-
-
-const changeEvent = (event, item) => {
-    // dont submit form when button click changeEvent
-    event.preventDefault()
-
-    eventSelected.value = item.id
-    form.event_id = item.id
-    eventNama.value = item.nama
-    form.cabor_id = ''
-    caborSelected.value = ''
-    caborNama.value = ''
-    form.nomor = ''
-    nomorPertandingan.value = ''
-    nomorPertandinganNama.value = ''
-
-
-
-    // close dropdown
-    const dropdown = document.querySelector('#dropdownSearch1')
-    dropdown.classList.remove('show')
-    dropdown.classList.add('hidden')
-}
-
-const changeCabor = (event,item) => {
-    event.preventDefault()
-    caborSelected.value = item.id
-    form.cabor_id = item.id
-    caborNama.value = item.nama
-    form.nomor_pertandingan = ''
-    nomorPertandingan.value = ''
-    nomorPertandinganNama.value = ''
-
-    // remove all checked checkbox-atlet
-    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
-    checkboxes.forEach((checkbox) => {
-        checkbox.checked = false
-    })
-
-
-
-    const dropdown = document.querySelector('#dropdownSearch2')
-    dropdown.classList.remove('show')
-    dropdown.classList.add('hidden')
-    axios.get(`/getNomorPertandingan/${eventSelected.value}/${caborSelected.value}`)
-        .then((response) => {
-            nomorPertandingan.value = response.data
-        })
-        .catch((error) => {
-            console.log(error)
-        })
-
-    axios.get(`/getAtlet/${caborSelected.value}`)
-        .then((response) => {
-            atlet.value = response.data
-        })
-        .catch((error) => {
-            console.log(error)
-        })
-
-}
-
-const resetAtlet = (event) => {
-    event.preventDefault()
-    form.atlet_id = ''
-    selectedAtlet.value = []
-    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
-    checkboxes.forEach((checkbox) => {
-        checkbox.checked = false
-    })
-}
-
-const addAtlet = (event) => {
-    event.preventDefault()
-    const dropdown = document.querySelector('#dropdownSearch3')
-    dropdown.classList.remove('show')
-    dropdown.classList.add('hidden')
-
-    // get all checked checkbox-atlet and push to array
-    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-atlet-"]')
-    checkboxes.forEach((checkbox) => {
-        if(checkbox.checked){
-            selectedAtlet.value.push(checkbox.id.split('-')[2])
-        }
-    })
-    form.atlet_id = selectedAtlet.value
-}
-
-const cariEvent = ref('')
-const cariCabor = ref('')
-const cariAtlet = ref('')
-
-const filteredAtlet = computed(() => {
-    return atlet.value.filter((item) => {
-        return item.profil.nama.toLowerCase().includes(cariAtlet.value.toLowerCase())
-    })
-})
-
-
-const filteredCabor = computed(() => {
-    return props.cabor.filter((item) => {
-        return item.nama.toLowerCase().includes(cariCabor.value.toLowerCase())
-    })
-})
-
-
-const filteredEvent = computed(() => {
-    return props.event.filter((item) => {
-        return item.nama.toLowerCase().includes(cariEvent.value.toLowerCase())
-    })
-})
-
 
 const filteredData = computed(() => {
     const start = (currentPage.value - 1) * perPage.value
@@ -972,25 +777,6 @@ const closeModal = () => {
     }
 }
 
-const selectedEventNama = ref('')
-const selectedCaborNama = ref('')
-
-const previewDrawer = (field) => {
-    selectedData.value = Object.assign({}, field)
-
-    const targetEl = document.querySelector('#drawer-read-product-advanced')
-    const drawer = initDrawer(targetEl)
-    drawer.show()
-}
-
-const previewToUpdateDrawer = (field) => {
-    closeDrawer()
-    selectedData.value = Object.assign({}, field)
-    const targetEl = document.querySelector('#drawer-update-product')
-    const drawer = initDrawer(targetEl)
-    drawer.show()
-}
-
 const updateDrawer = (field) => {
     isPhotoRemoved.value = false
     isPhotoKtpRemoved.value = false
@@ -1006,14 +792,6 @@ const closeDrawer = () => {
     isPhotoKtpRemoved.value = false
     selectedData.value = Object.assign({}, {})
     drawer.value.hide()
-}
-
-const upFoto = (event) => {
-    form.foto = event.value
-}
-
-const editFoto = (event) => {
-    editedPhoto.value = event.value
 }
 
 const editData = () => {
@@ -1137,24 +915,6 @@ const deleteAllModal = () => {
     const targetEl = document.querySelector('#delete-all-modal')
     const modal = initModal(targetEl)
     modal.show()
-}
-
-const removeFoto = (id) => {
-    delete selectedData.value.foto
-    isPhotoRemoved.value = true
-}
-
-const resetFilter = () => {
-    eventArray.value = []
-    const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="checkbox-event-"]')
-    checkboxes.forEach((checkbox) => {
-        checkbox.checked = false
-    })
-}
-
-const dateFormat = (date) => {
-    const options = { year: 'numeric', month: 'long', day: 'numeric' }
-    return new Date(date).toLocaleDateString('id-ID', options)
 }
 
 

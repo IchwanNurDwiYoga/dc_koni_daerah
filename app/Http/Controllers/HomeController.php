@@ -318,7 +318,7 @@ class HomeController extends Controller
         // Return the total medals array
         return $totalMedals;
     }
-    
+
     public function getTotalMedaliJenisEvent($id = null): array
     {
         // Get all cabang olahraga

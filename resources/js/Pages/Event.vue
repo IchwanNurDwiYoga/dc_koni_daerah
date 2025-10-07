@@ -518,7 +518,7 @@
                                 </textarea>
                             </div>
                         </div>
-                        <div class="mb-4">
+                        <!-- <div class="mb-4">
                             <span
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
@@ -530,7 +530,7 @@
                                 :isDestroyed="isDestroyed"
                                 >
                             </PhotoUploader>
-                        </div>
+                        </div> -->
                         <div
                             class="items-center space-y-4 sm:flex sm:space-y-0 sm:space-x-4"
                             >
@@ -596,7 +596,7 @@
                                 required=""
                                 />
                         </div>
-                        <div class="mb-4">
+                        <!-- <div class="mb-4">
                             <span
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
@@ -630,7 +630,7 @@
                                     :isDestroyed="isDestroyed"
                                     />
                             </div>
-                        </div>
+                        </div> -->
                         <div class="relative">
                             <span
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
